@@ -145,7 +145,7 @@ gives
 \lambda(3k)^2\ge \lambda(k)^2 (4\lambda(k)^2-3)_+^2.
 ```
 
-Similarly the sharp algebraic lower envelope on the central dyadic cube is
+Similarly a useful algebraic lower bound on the central dyadic cube is
 
 ```math
 \lambda(2k)^2\ge (2\lambda(k)^2-1)_+^2.
