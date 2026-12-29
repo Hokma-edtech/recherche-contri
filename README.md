@@ -8,7 +8,7 @@ number theory, additive combinatorics, and related areas.
 
 | Project | Status |
 | --- | --- |
-| [Persistence of hierarchical crossings](probabilites/persistence-hierarchique/README.md) | Gábor Pete’s question. Proposed proof of path convergence and bounds on persistence. Sharp asymptotic open. |
+| [Persistence of hierarchical crossings](probabilites/persistence-hierarchique/README.md) | Gábor Pete’s question. Manuscript for review. Path convergence and two decay regimes for the diamond family. General geometric classification open. |
 | [Nearest-neighbour percolation in dimension 9](probabilites/percolation-d9/README.md) | Open. [Subcritical triangle bounds](probabilites/percolation-d9/sprinkling.md), [spectral obstruction](probabilites/percolation-d9/spectral.md) and a [conditional criterion](probabilites/percolation-d9/rate.md) |
 
 ## Evidence standard

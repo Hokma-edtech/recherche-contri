@@ -1,0 +1,1013 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,microtype,booktabs,tikz}
+\usepackage[a4paper,textwidth=155mm,textheight=235mm,headheight=14pt,headsep=6mm,footskip=10mm,centering]{geometry}
+\definecolor{ink}{HTML}{173B55}
+\definecolor{sea}{HTML}{006760}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+ pdfauthor={Idriss Olivier Bado},pdftitle={Persistence of critical crossings in hierarchical dynamical percolation}]{hyperref}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\D}{\mathrm D}
+\newcommand{\diam}{\mathsf D}
+\newcommand{\sg}{\mathsf S}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\title[Persistence of hierarchical crossings]{Persistence of critical crossings in\\hierarchical dynamical percolation}
+\author[Idriss Olivier Bado]{Idriss Olivier Bado}
+\address{Aix-Marseille University, Marseille, France}
+\date{29 December 2026}
+\subjclass[2020]{Primary 60K35, 60J27. Secondary 60G17, 60G70}
+\keywords{Dynamical percolation, hierarchical lattices, persistence probability, noise sensitivity, Dirichlet forms}
+\begin{document}
+\begin{abstract}
+We study a question of G\'abor Pete on uninterrupted crossings in
+critical dynamical percolation on hierarchical graphs. After rescaling
+time by the expected number of pivotal edges, the crossing indicators
+converge in total variation on every bounded time interval. We express
+the exponential decay rate of the limiting persistence probability as
+a decreasing limit of finite Dirichlet eigenvalues. This rate is positive for the diamond and remains positive after one
+refinement of its lower branch. After two or more refinements, the
+negative logarithm of persistence grows as
+a power of time strictly less than one, with a positive continuous
+periodic factor on the logarithmic scale. The proof uses a decomposition
+of the crossing polynomial and an entropy estimate obtained by
+conditioning on finitely many ranges of the predicted crossing probabilities.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Two vertices may be connected at both ends of a time interval and
+disconnected somewhere in between. For hierarchical graphs, Alves,
+Baldasso, Moreira and Teixeira~\cite[Theorem~4.1]{ABMT} identified the
+limiting two-time crossing probability. In Section~12, question~7,
+they attribute to G\'abor Pete the following problem. Does the
+probability of a crossing at \emph{every} time in a rescaled interval
+converge as the depth tends to infinity? How does the limit decay as
+the interval grows?
+
+We prove convergence of the entire crossing process. For the second
+question, even two graphs with the same critical density and the same
+shortest crossing length can exhibit different orders of decay.
+We determine the logarithmic asymptotics in two such cases and give
+a spectral formula valid for every seed.
+
+\subsection{Model}
+Let $G$ be a finite connected graph with $m$ edges and two nonadjacent
+terminals joined by at least two edge-disjoint paths. Start with one
+edge $G_0$. To construct $G_{k+1}$ replace each edge of $G_k$ by a
+copy of $G$, identifying the terminals with the endpoints. We use
+undirected connectivity. The crossing process has the same law for
+any fixed choice of the order of identification.
+
+Let $f_k$ indicate the event $C_k$ that the terminals of $G_k$ are
+connected by open edges, and let $f=f_1$. Write
+\[
+ \Phi(x)=\E f(B_1,\ldots,B_m),\qquad F(u)=\Phi(u,\ldots,u),
+\]
+where the $B_i$ are independent with $\Pp(B_i=1)=x_i$. The polynomial
+$\Phi$ is affine in each coordinate. By~\cite[Theorem~3.1]{ABMT}, $F$
+has a unique fixed point $p$ in $(0,1)$. Write
+\[
+ q=1-p,\qquad I_i=\partial_i\Phi(p,\ldots,p),\qquad
+ \zeta=F'(p)=\sum_{i=1}^m I_i>1.
+\]
+Here $I_i$ is the probability that edge $i$ is pivotal, meaning that
+flipping its state changes $f$. The crossing probability on $G_k$
+at density $u$ is $F^{\circ k}(u)$.
+
+For completeness, the terminal assumptions give $F(u)=O(u^2)$ at
+zero and $1-F(u)=O((1-u)^2)$ at one. At any interior fixed point
+the orthogonal expansion in Lemma~\ref{lem:prediction} gives
+$F'(p)=\sum_S |S| w_S$ with $\sum_S w_S=1$ and $w_S\ge0$.
+Some weight occurs at degree at least two, since an increasing
+nonconstant affine Boolean function is a single coordinate.
+Thus every interior zero of $F(u)-u$ crosses upwards, proving
+existence and uniqueness together with the endpoint estimates.
+
+Start the process in the product Bernoulli law $\pi_k$ at density $p$.
+Independently for each edge, at the times of a rate-one Poisson
+process draw its new state afresh from Bernoulli$(p)$. Define
+\[
+ X_k(t)=f_k(\omega_{t/\zeta^k}),\qquad
+ P_k(T)=\Pp\big(X_k(t)=1\ \text{for every }t\in[0,T]\big).
+\]
+The open path connecting the terminals may change during this interval.
+\subsection{Results}
+Let $H_k$ denote minus the generator in rescaled time killed on exiting
+$C_k$, with lowest eigenvalue $\lambda_k$. Precise definitions appear
+in Section~\ref{sec:spectrum}.
+
+\begin{theorem}\label{th:all}
+For every fixed $T<\infty$, the laws of $X_k$ on $[0,T]$ converge in
+total variation with error $O_T(\zeta^{-k})$ to the law of a stationary
+binary process $X$. In particular $P_k(T)$ converges to the persistence
+probability $P(T)$ of $X$. There are $c,C,\theta>0$ depending only on
+$G$ such that
+\begin{equation}\label{eq:univ}
+ p e^{-qT}\le P(T)\le C\exp(-cT^\theta)\qquad(T\ge0).
+\end{equation}
+Moreover $\lambda_k$ is nonincreasing and
+\begin{equation}\label{eq:rate}
+ \lim_{T\to\infty}\frac{-\log P(T)}{T}
+ =\lambda_G=\inf_{k\ge0}\lambda_k .
+\end{equation}
+\end{theorem}
+
+Proposition~\ref{prop:profile} gives a variational approximation to
+$-\log P(T)$ with additive error $O(\log(2+T))$ in terms of resolvents
+of the finite killed chains. It remains informative when $\lambda_G=0$.
+
+Let $\diam$ be the diamond, consisting of two parallel paths of length
+two. Write $\diam_d$ for the graph after $d$ iterations of the diamond
+replacement starting with an edge. Let $G^{(d)}$ be the seed obtained
+from $\diam$ by replacing each of the two lower edges by a copy of
+$\diam_d$, leaving the upper edges unchanged.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[line cap=round,line join=round,scale=.96]
+\draw[ink,thick] (0,0)--(1.65,1)--(3.3,0);
+\draw[sea,thick] (0,0)--(1.65,-1)--(3.3,0);
+\foreach \x/\y in {0/0,1.65/1,1.65/-1,3.3/0}
+ \fill[ink] (\x,\y) circle(2pt);
+\node at (1.65,-1.57) {$\diam$};
+\begin{scope}[xshift=6cm]
+\draw[ink,thick] (0,0)--(2.15,1)--(4.3,0);
+\draw[sea,thick] (0,0)--(2.15,-1)--(4.3,0);
+\foreach \x/\a in {1.075/-25,3.225/25}
+ \node[draw=sea,thick,fill=white,rotate=\a,minimum width=10mm,minimum height=6mm,inner sep=1pt] at (\x,-.5) {$\diam_d$};
+\foreach \x/\y in {0/0,2.15/1,2.15/-1,4.3/0}
+ \fill[ink] (\x,\y) circle(2pt);
+\node at (2.15,-1.57) {$G^{(d)}$};
+\end{scope}
+\end{tikzpicture}
+\caption{Each box represents a two-terminal graph. After choosing a
+seed, the same seed replaces every edge at every step.}\label{fig:seeds}
+\end{figure}
+
+\begin{theorem}\label{th:examples}
+The seeds in Figure~\ref{fig:seeds} have critical density
+$p=(\sqrt5-1)/2$. Put $z=4p^2$ and $\zeta_d=2p^2(1+z^d)$.
+\begin{enumerate}
+\item For $G=\diam$ and $G=G^{(1)}$ we have $\lambda_G>0$ and
+\[
+ P_G(T)=\exp\{-\lambda_G T+o(T)\}.
+\]
+For the ordinary diamond, $10^{-12}<\lambda_{\diam}<0.341$.
+\item For $G^{(d)}$ with $d\ge2$, set
+$\beta_d=\log 2/\log\zeta_d\in(0,1)$.
+There exists a strictly positive continuous function $h_d$ of period
+one such that
+\[
+ -\log P_{G^{(d)}}(T)=
+ T^{\beta_d}\big(h_d(\log_{\zeta_d}T)+o(1)\big).
+\]
+In particular $\lambda_{G^{(d)}}=0$. The statement allows $h_d$ to
+be constant.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Method and related work}
+H\"aggstr\"om, Peres and Steif~\cite{HPS} studied dynamical
+percolation with independent edge dynamics. Jonasson and
+Steif~\cite{JS} studied the number of state changes of Boolean
+functions, including recursive examples on trees.
+Hammond, Mossel and Pete~\cite{HMP} studied exit times for reversible
+chains using pairwise decorrelation, including the question of
+long crossings in planar dynamical percolation. Here the hierarchical
+construction gives a recursion on independent copies of the entire
+process. We use the two-time scale of~\cite{ABMT} to control the fluctuations
+of the conditional probability of a future crossing. We use this
+conditional probability to smooth the dependence of each coefficient
+of a crossing decomposition on the other subgraphs.
+
+A second issue arises when probabilities are exponentially small.
+Conditioning each child on all its siblings can count the same
+information many times. We retain only a finite partition of the
+predicted crossing probabilities. This costs logarithmic entropy
+and preserves the leading constant in a recursive estimate. In the
+refined diamond this constant gives exactly the exponent forced by
+the upper path.
+\section{Coupling entire crossing paths}
+
+The sum of the pivotal probabilities on $G_k$ equals
+$(F^{\circ k})'(p)=\zeta^k$, by differentiating the crossing
+polynomial on the diagonal. The chosen time change cancels precisely
+this factor.
+
+\subsection*{Jump intensities.}
+At a refresh, a pivotal edge goes from open to closed with probability
+$pq$, since pivotality is determined by the other edges. Consequently
+the stationary expected number of downward jumps of $X_k$ during an
+interval of length $u$ is $pq\,u$, for every $k$. The same holds for
+upward jumps. The indicator process need not itself be Markov.
+
+On the space of right-continuous binary paths with left limits on
+$[0,T]$, let $\mu_k^T$ be the law of $X_k$, and write
+$d_k(T)=\|\mu_{k+1}^T-\mu_k^T\|_{\TV}$, with distance defined by
+the supremum over events. Self-similarity gives the identity in law
+\begin{equation}\label{rec}
+ X_{k+1}(t)\ \stackrel{\rm law}{=}
+ f\big(X_k^{(1)}(t/\zeta),\ldots,X_k^{(m)}(t/\zeta)\big)
+\end{equation}
+simultaneously for all times, with independent copies on the right.
+Indeed, each copy meets the rest of the graph only at its terminals.
+
+\subsection*{The error on a short interval.}
+We claim $d_0(u)\le C_0u^2$. For $X_0$ and $X_1$ the total numbers
+of refreshes are Poisson with respective rates $r=1,m/\zeta$.
+For either process the probability of two or more refreshes is at
+most $(ru)^2/2$. On paths with exactly one refresh and a change of
+state, the measure of the jump time in either direction is
+$pq e^{-ru}\,dt$. Indeed the density for the sole refresh is
+$r e^{-ru}\,dt$, and the probability of a change in the specified
+direction at that refresh is $pq/r$. The two time densities therefore
+differ in integrated absolute value by $O(u^2)$. For each starting
+state, subtract the mass of nonconstant paths from its common initial
+probability to compare the constant paths. This proves the claim
+for $u\le1$, and increasing $C_0$ covers $u>1$.
+
+\subsection*{One input at a time.}
+For $k\ge1$, put $u=T/\zeta$. In~\eqref{rec} replace the $m$ laws
+$\mu_{k-1}^u$ by $\mu_k^u$ successively. In replacement $i$ couple
+the two candidate paths maximally, independently of the other inputs.
+For the output paths to differ, the candidates must differ and either
+$i$ must be pivotal initially or a different input must jump. The
+second requirement depends only on the other inputs. Their initial
+law is still product Bernoulli$(p)$. A union bound gives
+\[
+ d_k(T)\le\big[\zeta+2m(m-1)pq\,u\big]d_{k-1}(u).
+\]
+Writing $B=2m(m-1)pq$, iteration and $1+x\le e^x$ yield
+\begin{equation}\label{tv}
+ d_k(T)\le C_0 T^2\zeta^{-k}
+ \exp\!\left(\frac{BT}{\zeta(\zeta-1)}\right).
+\end{equation}
+The series is summable. Completeness in total variation gives the
+claimed convergence rate. The limit laws are consistent by restriction.
+They define a stationary process $X$ on nonnegative times, for example
+by extension on nested integer intervals. Passing to the limit in
+the product laws gives~\eqref{rec} with $X$ on both sides. The event
+of persistence is measurable by testing rational times and the right
+endpoint. Thus $P(T)$ is its probability under the limiting law.
+\section{The killed chain and its spectral measure}\label{sec:spectrum}
+
+Write $\langle\cdot,\cdot\rangle_k$ for the inner product in
+$L^2(\pi_k)$. Let $\E_e$ average only edge $e$ and let $\sg_{k,t}$
+be the semigroup of the full chain in rescaled time. Its generator
+and Dirichlet form are
+\[
+ L_k=\zeta^{-k}\sum_e(\E_e-\mathrm{Id}),\qquad
+ \cE_k(g)=\langle g,-L_kg\rangle_k
+ =\zeta^{-k}\sum_e\|g-\E_e g\|_2^2.
+\]
+On functions supported on $C_k$, let $H_k$ be the compression of
+$-L_k$ to this subspace. We use the original measure restricted to
+$C_k$, of total mass $p$. The operator is positive definite since
+the only functions of zero energy are constants on the full cube.
+Writing $\ind$ for the constant one on $C_k$ gives
+\begin{equation}\label{eq:killed}
+ P_k(T)=\langle\ind,e^{-TH_k}\ind\rangle_k,\qquad
+ \|\ind\|_2^2=p,\qquad
+ \langle\ind,H_k\ind\rangle_k=pq .
+\end{equation}
+Indeed the last quantity is the stationary flow out of $C_k$, as
+computed in Section~2. Thus $P_k(T)/p$ is the Laplace transform of
+a probability measure $\sigma_k$ on $[0,\infty)$ of mean $q$.
+Jensen's inequality gives $P_k(T)\ge p e^{-qT}$. The bounded first
+moments imply tightness, and uniqueness of Laplace transforms shows
+that $\sigma_k$ converges weakly to a probability measure $\sigma$ with
+\begin{equation}\label{eq:laplace}
+ P(T)=p\int_0^\infty e^{-T x}\,\sigma(\dd x).
+\end{equation}
+In particular $-\log P$ is continuous, nondecreasing and concave. Summing~\eqref{tv} for small $T$ gives
+$P(T)=P_0(T)+O(T^2)=p-pqT+O(T^2)$.
+
+\subsection{Lifting test functions}
+If $\ell\ge k$, replace each input of a function $g$ on $G_k$ by the
+crossing indicator of a disjoint copy of $G_{\ell-k}$ inside $G_\ell$.
+Call the resulting function $g^\uparrow$. Each new input is
+Bernoulli$(p)$ and they are independent. In particular the lift
+preserves the distribution and takes functions supported on $C_k$
+to functions supported on $C_\ell$. We claim
+\begin{equation}\label{eq:lift}
+ \cE_\ell(g^\uparrow)=\cE_k(g).
+\end{equation}
+For a given input, fix all other copies and denote by $d$ the difference
+between $g$ at input one and at input zero. The sum of the conditional
+edge variances in its copy, averaged over that copy, is
+$pq\,d^2\zeta^{\ell-k}$ since its total influence is $\zeta^{\ell-k}$.
+Multiply by $\zeta^{-\ell}$, average over the other copies and sum
+over inputs to obtain~\eqref{eq:lift}.
+
+The Rayleigh principle gives $\lambda_\ell\le\lambda_k$. With
+$\lambda_*=\inf_k\lambda_k$ we have $P_k(T)\le p e^{-\lambda_*T}$.
+Conversely take a nonnegative unit minimizer $g$ at depth $k$.
+Such a minimizer exists because taking the absolute value cannot
+increase the energy. Positivity of the killed transition kernel and
+Jensen's inequality for the spectral measure of $g^\uparrow$ give
+\[
+ P_\ell(T)\ge
+ \frac{\langle g^\uparrow,e^{-TH_\ell}g^\uparrow\rangle_\ell}
+      {\|g\|_\infty^2}
+ \ge \frac{e^{-\lambda_k T}}{\|g\|_\infty^2}.
+\]
+First send $\ell$ to infinity with $k$ fixed, then send $T$ to
+infinity and minimize over $k$. This proves~\eqref{eq:rate}.
+It also identifies $\lambda_G$ with $\inf\operatorname{supp}\sigma$,
+by integrating~\eqref{eq:laplace} over any neighbourhood of that
+endpoint.
+
+\subsection{A formula at subexponential scales}
+The bottom of the spectrum alone gives little information when
+$\lambda_G=0$. The next formula uses only finite matrix resolvents
+and polynomial approximation. It separates the spectral data of the
+seed from the time parameter.
+
+\begin{proposition}\label{prop:profile}
+For $j\ge0$ let
+\[
+ m_j=\lim_{k\to\infty}p^{-1}
+ \langle\ind,(\mathrm{Id}+H_k)^{-j}\ind\rangle_k.
+\]
+For $u\ge0$ define
+\[
+ N(u)=\inf\left\{\sum_{i,j=0}^{r} a_i a_j m_{i+j}\ \middle|\
+ \begin{array}{l}
+ r\ge0,\quad a_0,\ldots,a_r\in\R,\\
+ \sum_{i=0}^r a_i y^i\ge1\ \text{on }[(1+u)^{-1},1]
+ \end{array}\right\}.
+\]
+Set $B(T)=\inf_{u\ge0}\{Tu-\log N(u)\}$ with $-\log0=+\infty$.
+For every $T>0$,
+\begin{equation}\label{eq:profile}
+ B(T)-\log(1+B(T))\le -\log(P(T)/p)\le B(T).
+\end{equation}
+In particular $-\log P(T)\sim B(T)$ as $T\to\infty$.
+\end{proposition}
+
+\begin{proof}
+The limits $m_j$ exist by weak convergence and are the moments of
+$Y=(1+Z)^{-1}$ for $Z$ of law $\sigma$. The quadratic form is the
+mean square of a polynomial in $Y$. Therefore $N(u)\ge\Pp(Z\le u)$.
+Approximate the indicator of the closed interval in the definition
+from above by continuous functions taking values in $[0,1]$, with
+a linear transition immediately to the left of the interval. Uniform
+polynomial approximation followed by addition of the uniform error
+produces admissible majorants. Dominated convergence now gives
+$N(u)=\Pp(Z\le u)$, including atoms at either endpoint.
+
+For each $u$, $\E e^{-TZ}\ge e^{-Tu}N(u)$. In the other direction,
+$N(u)\le\min(1,e^{Tu-B(T)})$. Integrating this bound in
+\[
+ \E e^{-TZ}=\int_0^\infty T e^{-Tu}N(u)\dd u
+\]
+and splitting at $B(T)/T$ gives~\eqref{eq:profile}. By Jensen's
+lower bound, $B(T)-\log(1+B(T))\le qT$, so the error is
+$O(\log(2+T))$. The upper bound on persistence proved in
+Section~\ref{sec:mid} implies $B(T)\to\infty$, yielding the equivalence.
+\end{proof}
+\section{Concentration of a future crossing probability}\label{sec:predict}
+
+For a configuration $\omega$ write
+\[
+ Y_{k,L}(\omega)=(\sg_{k,L} f_k)(\omega).
+\]
+This is the probability of a crossing after an additional rescaled
+time $L$, given the present configuration. The next estimate is uniform
+in depth. It will allow us to distinguish small changes of measure
+from changes whose entropy pays for a finite partition.
+
+\begin{lemma}\label{lem:prediction}
+There are $c,\alpha>0$ such that for $k\ge0$ and $L\ge1$,
+\begin{equation}\label{eq:predict}
+ \E_{\pi_k}\exp\{cL^\alpha |Y_{k,L}-p|^2\}\le2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We derive a uniform variance gap, which also follows qualitatively
+from~\cite[Theorem~4.1]{ABMT}. Independence of the child dynamics gives
+\[
+ Y_{k+1,L}=\Phi(Y^{(1)}_{k,L/\zeta},\ldots,Y^{(m)}_{k,L/\zeta})
+\]
+with independent variables on the right under the product law.
+Expand in centred coordinates,
+\[
+ \Phi(x)-p=\sum_{\varnothing\ne S\subseteq\{1,\ldots,m\}}
+ a_S\prod_{i\in S}(x_i-p),\qquad a_{\{i\}}=I_i .
+\]
+Under independent inputs of common mean $p$ the monomials are
+orthogonal. Evaluating the variance for Bernoulli inputs gives
+$\sum_S w_S=1$ with $w_S=a_S^2(pq)^{|S|-1}$. Moreover
+$\sum_{S\ni i}w_S=I_i$ by computing the mean square of the
+discrete derivative in coordinate $i$, which is the indicator of
+pivotality. Thus $\psi(v)=\sum_S w_S v^{|S|}$ satisfies
+$\psi'(1)=\zeta$. For independent copies of a variable with mean $p$
+and variance $pqv$, the output of $\Phi$ has variance $pq\psi(v)$.
+
+Let $s(x)=1-\psi(1-x)$. On $0<x\le1$ we have
+\[
+ x\le s(x),\qquad
+ 0\le\zeta x-s(x)\le \tfrac12\psi''(1)x^2
+ \le \tfrac m2(\zeta-1)x^2.
+\]
+The last bound uses $|S|(|S|-1)\le m(|S|-1)$. Consequently
+\[
+ \frac1{s(x)}\le\frac1{\zeta x}+\frac{m(\zeta-1)}{2\zeta}.
+\]
+At time one, $v=\Var_{\pi_k}(Y_{k,1})/(pq)$ equals
+$\psi^{\circ k}(e^{-2/\zeta^k})$ by the single-edge formula.
+Iterating the reciprocal inequality gives
+\begin{equation}\label{eq:uniformodds}
+ \frac1{1-v}\le \frac{\zeta^{-k}}{1-e^{-2/\zeta^k}}+\frac m2
+ \le \frac{m+3}{2},\qquad
+ \frac v{1-v}\le\frac{m+1}{2}.
+\end{equation}
+Here $(1-e^{-x})^{-1}\le1+1/x$. By $L^2$ contraction this also
+holds for every time at least one.
+
+Take $j=\min(k,\lfloor\log_\zeta L\rfloor)$ and $t=L/\zeta^j$.
+Starting with $Q_0$ distributed as $Y_{k-j,t}$, apply $\Phi$ to $m$
+independent copies at each step to obtain $Q_1,\ldots,Q_j$. Thus
+$Q_j$ has the desired law and each $Q_l$ has mean $p$.
+With $v_l=\Var(Q_l)/(pq)$ and $A=\sum_i I_i^2$ we have
+\[
+ v_{l+1}=\psi(v_l)\le A v_l+(1-A)v_l^2 .
+\]
+The inequality $A<1$ follows from $\psi'(1)>1$ and $\sum_S w_S=1$.
+Since $v_0\le\varepsilon=(m+1)/(m+3)$ by~\eqref{eq:uniformodds},
+we obtain $v_l\le b^l v_0$ with $b=A+(1-A)\varepsilon<1$.
+
+\smallskip\noindent\emph{An exponential moment.}
+For some $1<s\le2$ and $a_0<1$,
+\begin{equation}\label{eq:power}
+ |\Phi(x)-p|^s\le a_0\sum_i|x_i-p|^s,\qquad x\in[0,1]^m.
+\end{equation}
+To see this, start with all coordinates equal to $p$ and change a
+coordinate of largest absolute displacement first. Its slope is at
+most $I_*=\max_i I_i<1$. All successive slopes are at most one.
+The triangle inequality bounds $|\Phi(x)-p|$ by
+$[1-(1-I_*)/m]\sum_i|x_i-p|$. H\"older's inequality gives
+\eqref{eq:power} since $[1-(1-I_*)/m]^s m^{s-1}<1$ for $s$ close
+enough to one.
+
+Choose $1<\rho<\min(a_0^{-1},b^{-s/2})$, let
+$\alpha=\log_\zeta\rho$, and put
+$W_l=\eta t^\alpha\rho^l |Q_l-p|^s$. For $j<k$ we have $1\le t<\zeta$.
+For $j=k$ the initial variable satisfies $|Q_0-p|\le e^{-t}$ by the
+single-edge transition formula. Hence $W_0\le C\eta$ in both cases,
+and the variance estimate gives
+\[
+ \E W_l\le \eta t^\alpha \rho^l(pq\, b^l v_0)^{s/2}\le C\eta .
+\]
+By~\eqref{eq:power}, $W_{l+1}\le r\sum_i W_l^{(i)}$ for independent
+copies, with $r=a_0\rho<1$. If $\E e^{W_l}\le2$, splitting at $M>0$
+yields
+\[
+ \E(e^{rW_l}-1)\le r e^{rM} C\eta+2e^{-(1-r)M}.
+\]
+Choose $M$ large, then $\eta>0$ small, so that this is at most
+$2^{1/m}-1$ and $\E e^{W_0}\le2$. Independence proves
+$\E e^{W_{l+1}}\le2$ by induction. Finally $t^\alpha\rho^j=L^\alpha$
+and $|Q_j-p|^2\le |Q_j-p|^s$.
+\end{proof}
+
+For a probability $\nu$ on the depth-$k$ cube, write
+$\D(\nu\Vert\pi_k)=\E_\nu\log(\dd\nu/\dd\pi_k)$.
+Jensen's inequality applied after a change of measure gives
+$\E_\nu U\le \D(\nu\Vert\pi_k)+\log\E_{\pi_k}e^U$. In particular
+\begin{equation}\label{eq:entpred}
+ \E_\nu |Y_{k,L}-p|^2\le
+ C L^{-\alpha}(1+\D(\nu\Vert\pi_k)).
+\end{equation}
+When the density of $\nu$ is increasing, we also have
+\begin{equation}\label{eq:neg}
+ \E_\nu (p-Y_{k,L})_+^2\le C L^{-\alpha}.
+\end{equation}
+Indeed the graphical coupling preserves the coordinatewise order,
+so the function on the left is decreasing. Its covariance under
+$\pi_k$ with an increasing density is nonpositive. This product
+measure inequality follows by conditioning on one coordinate at a
+time, starting with the two-point covariance identity.
+\section{Survival and changes of measure}\label{sec:mid}
+
+Take a nonnegative $g$ with $\|g\|_{L^2(\pi_k)}=1$. Write
+$\nu=g^2\pi_k$ and put
+\[
+ \Delta_k(g)=\E_\nu f_k-p,\qquad
+ J_{k,T}(g)=\D(\nu\Vert\pi_k)+T\cE_k(g).
+\]
+For increasing $g$ the shift $\Delta_k(g)$ is nonnegative by the
+product measure inequality. We will use the quantity
+\begin{equation}\label{eq:K}
+ K(T)=\sup_{k,g}\frac{\Delta_k(g)}{\sqrt{J_{k,T}(g)}},
+\end{equation}
+where $k\ge0$ and $g$ ranges over nonnegative increasing unit functions
+with $J_{k,T}(g)>0$. Throughout, increasing permits equality. This
+supremum is bounded uniformly in $T$. Indeed
+$\D(\nu\Vert\pi_k)\ge -2\log\E_{\pi_k}g\ge\|g-1\|_2^2$ by Jensen's
+inequality, and $\E_{\pi_k}|g^2-1|\le2\|g-1\|_2$.
+
+\begin{lemma}\label{lem:mid}
+For each depth and every $T>0$ there is an increasing nonnegative
+unit function $g$ supported on $C_k$ such that
+\[
+ \Delta_k(g)=q,\qquad J_{k,T}(g)\le 2(-\log P_k(T)).
+\]
+In particular $-\log P(T)\ge q^2/(2K(T)^2)$.
+\end{lemma}
+\begin{proof}
+Write $h=e^{-TH_k/2}\ind$, extended by zero outside $C_k$. This is
+the conditional probability of survival up to time $T/2$ from the
+given configuration. Coupling two chains with identical clocks and
+refresh values shows that $h$ is increasing. Reversibility gives
+$\|h\|_2^2=P_k(T)$. Use $g=h/\sqrt{P_k(T)}$. Since $h\le1$,
+$\D(g^2\pi_k\Vert\pi_k)\le-\log P_k(T)$. Differentiating
+\eqref{eq:killed} gives $\cE_k(g)=(-\log P_k)'(T)$. Concavity of
+$-\log P_k$ gives $T\cE_k(g)\le-\log(P_k(T)/p)$. Combine the two
+bounds and pass to the limit in $k$.
+\end{proof}
+
+We record an elementary smoothing estimate. For a reversible
+finite-state semigroup $S_t$ with stationary law $\pi$ and Dirichlet
+form $\mathcal A$, a nonnegative unit function $g$ and bounded $u$,
+\begin{equation}\label{eq:smooth}
+ \left|\E_{g^2\pi}(u-S_tu)\right|
+ \le 2\|u\|_\infty\sqrt{2t\,\mathcal A(g)} .
+\end{equation}
+For a stationary chain $(Z_0,Z_t)$ the difference is the expectation
+of $u(Z_t)(g(Z_t)^2-g(Z_0)^2)$. Factor the difference of squares and
+apply Cauchy--Schwarz, using
+$\E(g(Z_t)-g(Z_0))^2=2\langle g,(1-S_t)g\rangle\le2t\mathcal A(g)$.
+The same argument works for a semigroup acting on selected coordinates
+and leaving all other coordinates fixed.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:all}]
+It remains to prove the upper bound in~\eqref{eq:univ}. Use the
+function from Lemma~\ref{lem:mid}, and write $J=J_{k,T}(g)$.
+By~\eqref{eq:smooth} applied to $f_k$ and~\eqref{eq:entpred},
+\[
+ q\le C\sqrt{LJ/T}+C L^{-\alpha/2}\sqrt{1+J}.
+\]
+For $T\ge1$ choose $L=T^{1/(1+\alpha)}$. Then
+$1+J\ge cT^{\alpha/(1+\alpha)}$. Lemma~\ref{lem:mid} gives the
+bound uniformly in $k$, and convergence gives it for $P$.
+\end{proof}
+\section{A criterion from the crossing polynomial}\label{sec:criterion}
+
+For a vector $x$, let $x_{\widehat i}$ denote all coordinates other
+than $i$. Suppose that there are polynomials $b_i$, affine in each
+variable separately, such that
+\begin{align}
+ \Phi(x)-p&=\sum_{i=1}^m (x_i-p)b_i(x_{\widehat i})
+   &&(x\in[0,1]^m),\label{eq:decomp}\\
+ \sum_{i=1}^m b_i(x_{\widehat i})^2&\le a
+   &&(x\in[p,1]^m),\quad 0<a<1.\label{eq:cap}
+\end{align}
+The restriction to $[p,1]^m$ in the second line is useful. The
+coefficients can be larger below $p$. Differentiating~\eqref{eq:decomp}
+at the constant vector $p$ shows that $b_i(p,\ldots,p)=I_i$, so
+$A\le a$. An identity of the form~\eqref{eq:decomp} always follows
+by integrating the gradient on the segment from the constant vector
+$p$ to $x$. The bound~\eqref{eq:cap} depends on the chosen identity.
+
+\begin{theorem}\label{th:criterion}
+Assume~\eqref{eq:decomp}--\eqref{eq:cap}.
+\begin{enumerate}
+\item If $a\zeta<1$, then $\lambda_G>0$.
+\item If $a\zeta>1$ and $\beta=\log(1/a)/\log\zeta$, then
+$-\log P(T)\ge c T^\beta$ for $T\ge1$.
+\item If $a\zeta=1$, then for some finite $M$ and all $T\ge2$,
+$-\log P(T)\ge cT/(1+\log T)^M$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Smoothing the other inputs}
+Fix $k\ge1$ and write a configuration in $m$ independent blocks under
+$\pi_k$, each of law $\pi_{k-1}$. For a nonnegative increasing unit
+function $g$, write $\nu=g^2\pi_k$, $J=J_{k,T}(g)$ and
+$D=\D(\nu\Vert\pi_k)$. Let $e_i$ be the integral over the other
+blocks of the form $\cE_{k-1}$ applied to the slice of $g$ in block
+$i$. Thus
+\begin{equation}\label{eq:energy}
+ \sum_i e_i=\zeta\cE_k(g).
+\end{equation}
+Write $U_i$ for the crossing indicator in block $i$ and $Y_i$ for its
+conditional probability of crossing after time $L$ in the units of
+that block. Set $\bar Y_i=\max(p,Y_i)$. For each summand of
+\eqref{eq:decomp} evaluated at $U$, run all blocks except $i$
+for time $L$. Since $b_i$ is affine in each variable and block
+transitions are independent, the smoothed summand is exactly
+$(U_i-p)b_i(Y_{\widehat i})$. By~\eqref{eq:smooth} and
+\eqref{eq:energy},
+\begin{equation}\label{eq:smoothed}
+ \Delta_k(g)\le \sum_i \E_\nu[(U_i-p)b_i(Y_{\widehat i})]
+             + C\sqrt{L\cE_k(g)} .
+\end{equation}
+Constants in this section can depend on the seed and the chosen
+polynomials. They are independent of $k,T,L$ and $g$.
+
+\subsection{Conditioning with a bounded information cost}
+Let $Z_i$ be any finite-valued function of the other blocks. Put
+$d_i(Z_i)=\E_\nu[U_i-p\mid Z_i]$. We use three estimates, with
+$K_-=K(T/\zeta)$.
+\begin{lemma}\label{lem:bins}
+If every $Z_i$ takes at most $N$ values, then
+\begin{align}
+ \sum_i\E_\nu d_i(Z_i)^2 &\le K_-^2(J+m\log N),\label{eq:bins}\\
+ \E_\nu d_i(Z_i)^2 &\le K_-^2 J \quad\text{for each }i.\label{eq:one}
+\end{align}
+For constant labels, $\sum_i(\E_\nu U_i-p)^2\le K_-^2J$.
+\end{lemma}
+\begin{proof}
+For an atom $B=\{Z_i=z\}$ of positive $\nu$-mass, the conditional
+law of block $i$ has density $g_{i,z}^2$ relative to $\pi_{k-1}$, where
+\[
+ g_{i,z}(x)=
+ \frac{\left(\int_B g(x,y)^2\,\pi_{\widehat i}(\dd y)\right)^{1/2}}
+      {\sqrt{\nu(B)}}.
+\]
+Here $\pi_{\widehat i}$ denotes the product law of the other blocks.
+This function is increasing and has unit norm. The reverse triangle
+inequality in $L^2(B,\pi_{\widehat i})$, applied to two configurations
+differing at a single edge, gives
+\[
+ \sum_z \nu(Z_i=z)\cE_{k-1}(g_{i,z})\le e_i.
+\]
+Indeed each edge variance is $pq$ times the squared difference at
+that edge, averaged over all remaining coordinates.
+
+Write $\nu_i$ for the marginal of block $i$. The mean conditional
+relative entropy is
+\[
+ D_i^*=\sum_z\nu(Z_i=z)\D(g_{i,z}^2\pi_{k-1}\Vert\pi_{k-1})
+      =\D(\nu_i\Vert\pi_{k-1})+\mathcal I_\nu(\omega_i;Z_i),
+\]
+where $\omega_i$ denotes the full configuration in that block and
+$\mathcal I_\nu$ is mutual information. The identity follows by
+splitting the logarithm of the density at the marginal $\nu_i$.
+The information term is at most the entropy of $Z_i$, hence at most
+$\log N$. Also $D_i^*\le D$, by the chain rule conditioning on all
+other blocks and convexity under averaging. Finally
+$\sum_i\D(\nu_i\Vert\pi_{k-1})\le D$, since the difference is
+$\D(\nu\Vert\bigotimes_i\nu_i)\ge0$.
+
+Apply~\eqref{eq:K} to $g_{i,z}$, square and average to get
+$\E_\nu d_i(Z_i)^2\le K_-^2(D_i^*+(T/\zeta)e_i)$. A constant
+conditional density has zero shift. The preceding bounds together
+with~\eqref{eq:energy} give all assertions.
+\end{proof}
+
+In particular, taking $Z_i$ to be the full configuration of the other
+blocks in~\eqref{eq:one}, for every function $V$ of those blocks we get
+\begin{equation}\label{eq:replace}
+ |\E_\nu[(U_i-p)V]|\le K_-\sqrt J\,\|V\|_{L^2(\nu)}.
+\end{equation}
+We use this individual estimate only for error terms.
+
+\subsection{The recursion}
+Take $T\ge2$, $L\ge1$ and a threshold $R\ge1$. We claim
+\begin{align}
+ K(T)&\le(\sqrt a+C\epsilon)K(T/\zeta)+C\sqrt{L/T},\label{eq:step}\\
+ \epsilon&=\sqrt{(1+R)L^{-\alpha}}+T^{-1}+\frac{\log(2T)}R .
+ \nonumber
+\end{align}
+Here $\alpha$ is from Lemma~\ref{lem:prediction}. For $k=0$ the
+one-edge variance identity gives
+$|\Delta_0(g)|\le C\sqrt{\cE_0(g)}$ by factoring the difference of
+the squared values of $g$. Hence it suffices to treat $k\ge1$.
+
+If $J\le R$, replace the coefficients in~\eqref{eq:smoothed} by $I_i$.
+Each block marginal has relative entropy at most $D\le R$.
+The coefficients are Lipschitz on the cube, so~\eqref{eq:entpred}
+and~\eqref{eq:replace} bound the total replacement error by
+$C K_-\sqrt J\sqrt{(1+R)L^{-\alpha}}$. For the constant coefficients,
+Cauchy--Schwarz and the constant-label assertion of
+Lemma~\ref{lem:bins} give
+\[
+ \sum_i I_i\E_\nu(U_i-p)\le\sqrt A\,K_-\sqrt J
+ \le \sqrt a\,K_-\sqrt J .
+\]
+
+If $J>R$, first replace each $Y_i$ by $\bar Y_i$. The marginal
+density of every block is increasing, by integration of $g^2$.
+Thus~\eqref{eq:neg} and~\eqref{eq:replace} bound the cost by
+$C K_-\sqrt J\, L^{-\alpha/2}$. Partition $[p,1]$ into at most
+$\lceil T\rceil+1$ intervals of length at most $T^{-1}$ and replace
+$\bar Y_i$ by the left endpoint $V_i$ of its interval. By
+\eqref{eq:replace} this costs at most $C K_-\sqrt J/T$.
+Use the labels $Z_i=V_{\widehat i}$. Their cardinalities are at most
+$(\lceil T\rceil+1)^{m-1}$. By~\eqref{eq:cap} and~\eqref{eq:bins},
+\begin{align*}
+ \sum_i\E_\nu[(U_i-p)b_i(V_{\widehat i})]
+ &=\E_\nu\sum_i d_i(Z_i)b_i(V_{\widehat i})\\
+ &\le \sqrt a\,K_-\sqrt{J+C\log(2T)}\\
+ &\le \left(\sqrt a+C\frac{\log(2T)}R\right)K_-\sqrt J .
+\end{align*}
+Divide~\eqref{eq:smoothed} by $\sqrt J$ in each case and take
+the supremum to prove~\eqref{eq:step}.
+
+\subsection{Iteration}
+\begin{proof}[Proof of Theorem~\ref{th:criterion}]
+If $a\zeta<1$, we use the energy alone, conditioning on the full
+configuration of the other blocks. More precisely,
+put
+\[
+ M_k=\sup_g\Delta_k(g)/\sqrt{\cE_k(g)}
+\]
+over the same class of nonconstant functions at depth $k$.
+These numbers are finite at each depth by the finite-state Poincar\'e
+inequality. The slice argument of Lemma~\ref{lem:bins} applied with
+energy alone gives
+$\sum_i\E_\nu d_i^2\le M_{k-1}^2\zeta\cE_k(g)$ for the full labels.
+By~\eqref{eq:neg} the $L^2(\nu)$ norm of the vector
+$(b_i(Y_{\widehat i}))_i$ is at most $\sqrt a+C L^{-\alpha/2}$
+after comparison with the clipped vector. Thus~\eqref{eq:smoothed}
+and Cauchy--Schwarz imply
+\[
+ M_k\le\sqrt\zeta(\sqrt a+C L^{-\alpha/2}) M_{k-1}+C\sqrt L.
+\]
+Fix $L$ large enough that the multiplier is less than one. This
+gives $\sup_k M_k<\infty$. Lemma~\ref{lem:mid} then gives
+$-\log P_k(T)\ge q^2 T/(\sup_k M_k)^2$ using
+$T\cE_k(g)\le-\log P_k(T)$. This proves the first assertion.
+
+For the two other cases take $R=(1+\log T)^4$ and
+$L=(1+\log T)^{10/\alpha}$ in~\eqref{eq:step}. Put
+$\beta=\log(1/a)/\log\zeta\le1$ and $W(T)=T^{\beta/2}K(T)$.
+We obtain
+\[
+ W(T)\le \big(1+C(1+\log T)^{-3}\big) W(T/\zeta)
+       +C T^{-(1-\beta)/2}(1+\log T)^{5/\alpha}.
+\]
+Iterate until the argument first drops below $2$. The product of
+the multipliers is bounded, since the logarithms of the successive
+arguments have constant spacing $\log\zeta$. If $\beta<1$, the
+additive terms have bounded sum by exponential decay in this
+logarithmic variable. If $\beta=1$, their sum is
+$O((1+\log T)^{1+5/\alpha})$. Since $K$ is bounded, the remaining
+term at the last scale is bounded. Lemma~\ref{lem:mid} now proves
+the other two assertions.
+\end{proof}
+\section{Two different decay laws}\label{sec:examples}
+
+We first state how an open path can make the second bound of
+Theorem~\ref{th:criterion} sharp. Let $\ell$ be the length of a
+shortest path between the terminals. Requiring every child along
+one such path to remain connected gives, by~\eqref{rec},
+\begin{equation}\label{eq:path}
+ P(\zeta T)\ge P(T)^\ell.
+\end{equation}
+Thus whenever $\ell<\zeta$ we have $\lambda_G=0$ by iteration.
+In addition, any decomposition satisfying~\eqref{eq:decomp} and
+\eqref{eq:cap} has $a\ge1/\ell$. Set the coordinates of a shortest
+path to one and all others to $p$. Then $\Phi=1$ and the sum of the
+coefficients of the path is one. Apply Cauchy--Schwarz.
+
+\begin{corollary}\label{cor:period}
+Suppose $\ell<\zeta$ and~\eqref{eq:decomp}--\eqref{eq:cap} hold with
+$a=1/\ell$. Then with $\beta=\log_\zeta\ell$ there is a positive
+continuous function $h$ of period one such that
+\[
+ -\log P(T)=T^\beta\big(h(\log_\zeta T)+o(1)\big).
+\]
+\end{corollary}
+\begin{proof}
+Put $R(T)=-\log P(T)$. By~\eqref{eq:path},
+$H_n(t)=\ell^{-n}R(\zeta^n t)$ is nonincreasing in $n$. By
+Theorem~\ref{th:criterion}, its limit $H(t)$ is at least $ct^\beta$
+for every $t>0$. Each $H_n$ is concave, so $H$ is finite and concave
+on $(0,\infty)$ and therefore continuous there. The convergence is
+uniform on $[1,\zeta]$ by Dini's theorem. Since $H(\zeta t)=\ell H(t)$,
+the function $h(s)=\ell^{-s}H(\zeta^s)$ has period one.
+Write $T=\zeta^n t$ with $1\le t<\zeta$ and apply uniform convergence.
+\end{proof}
+
+\subsection{One expansion for the whole family}
+Allow $d=0$, so $G^{(0)}=\diam$. In the ordinary diamond the diagonal
+polynomial is $F(u)=2u^2-u^4$. Thus $p=(\sqrt5-1)/2$, $q=p^2$,
+$I_i=q$ for all four inputs and $z=4q$. For $G^{(d)}$, write
+\[
+ \Psi=1-(1-x_1x_2)(1-y_1y_2),
+\]
+where $x_1,x_2$ are the probabilities on the upper edges and $y_1,y_2$
+are the crossing probabilities in the two copies of $\diam_d$.
+At the constant input $p$ we have $y_1=y_2=p$, so the fixed point
+is unchanged. The chain rule gives
+\[
+ \zeta_d=2q(1+z^d),\qquad \zeta_0=z,\quad
+ \zeta_1<2,\quad \zeta_d>2\quad(d\ge2).
+\]
+The last inequalities follow from $0.381<q<0.382$.
+The shortest crossing has length two at every $d$.
+
+The key is to distribute the interaction of the two branches according
+to their different depths. Set
+$U=x_1x_2-p^2$ and $V=y_1y_2-p^2$. For $0\le t\le1$ we have
+\begin{equation}\label{eq:asymmetric}
+ \Psi-p=U(p-tV)+V\big(p-(1-t)U\big).
+\end{equation}
+Expand the two products using
+\[
+ v_1v_2-p^2=(v_1-p)\frac{p+v_2}{2}
+           +(v_2-p)\frac{p+v_1}{2}.
+\]
+If each $y_j-p$ admits a decomposition of squared sum at most $r$,
+these formulas give a decomposition of $\Psi-p$ with squared sum
+bounded by
+\begin{equation}\label{eq:branch}
+ M(x_1,x_2)(p-tV)^2+r M(y_1,y_2)\big(p-(1-t)U\big)^2,
+ \qquad M(v_1,v_2)=\frac{(p+v_1)^2+(p+v_2)^2}{4}.
+\end{equation}
+Indeed the coefficient of a leaf in a lower block is the product of
+its inner coefficient and the outer coefficient of its block. The
+latter depends only on the other blocks. The resulting coefficients
+are affine in each variable and independent of their own coordinate.
+The same argument shows that bounds on squared sums multiply under
+iteration, since block probabilities belong to $[p,1]$ whenever their
+input probabilities do.
+
+The expression in~\eqref{eq:branch} is convex in each of the four
+variables separately. Its maximum on $[p,1]^4$ occurs at a vertex.
+If $i$ coordinates of the upper pair are one and all remaining
+coordinates of that pair equal $p$, then $M(x_1,x_2)=M_i$ and
+$U=u_i$, with
+\[
+ (M_0,M_1,M_2)=(2q,\,3/2-3p/4,\,1+p/2),\qquad
+ (u_0,u_1,u_2)=(0,\,2p-1,\,p).
+\]
+Use $j$ for the corresponding count on the lower pair. The nine
+vertex bounds are
+\[
+ B_{ij}(r,t)=M_i(p-t u_j)^2+r M_j\big(p-(1-t)u_i\big)^2.
+\]
+
+\smallskip\noindent\emph{Depths zero and one.}
+At $d=0$ each lower block is a single edge, so $r=1$. We split the
+interaction equally. At $d=1$ we will use the resulting diamond bound
+$r=0.59$ and $t=1/5$. For these two choices the following inequalities
+are entrywise, with rows and columns numbered from zero.
+\[
+ \big[B_{ij}(1,1/2)\big]<
+ \frac1{1000}\begin{pmatrix}
+ 584&588&574\\588&519&427\\574&427&251
+ \end{pmatrix},\qquad
+ \big[B_{ij}(0.59,1/5)\big]<
+ \frac1{1000}\begin{pmatrix}
+ 465&483&482\\480&451&396\\508&437&332
+ \end{pmatrix}.
+\]
+For a direct rational verification, $0.6180<p<0.6181$ by
+$p^2+p=1$. In the expression for $B_{ij}$ insert the upper bounds
+$(0.764,1.0365,1.30905)$ for the $M_i$, the lower bounds
+$(0,0.236,0.618)$ for the $u_i$ and $0.6181$ for the two leading
+occurrences of $p$. Both factors being squared are nonnegative.
+For instance the upper bound for $B_{20}(0.59,1/5)$ becomes
+\[
+ 1.30905(0.6181)^2+0.59(0.764)(0.6181-0.8\cdot0.618)^2<0.508 .
+\]
+It follows that $a=0.59$ works for the ordinary diamond and $a=0.51$
+for $G^{(1)}$. Since $0.59z<1$ and
+$0.51\zeta_1<0.51\cdot 0.764(1+1.528)<1$, the two rates are
+positive by Theorem~\ref{th:criterion}.
+
+\smallskip\noindent\emph{Depths two and higher.}
+By composition $r=(0.59)^d$ suffices. Choose $t=0$ so that the
+coefficient of the lower branch vanishes when both upper edges are
+open. Since $M_j$ increases with $j$, the maximum in each row occurs
+at $j=2$. The three row maxima simplify to
+\[
+ 2q^2+r/2,\qquad q^2+1/4+qr/2,\qquad 1/2.
+\]
+For $d\ge2$ the first two are less than $1/2$ since $r\le0.3481$
+and $q<0.382$. Thus $a=1/2$ is admissible and is optimal by the
+shortest path observation. Corollary~\ref{cor:period} proves the
+claimed asymptotic. This establishes Theorem~\ref{th:examples},
+apart from the numerical bounds supplied next.
+
+\subsection{Explicit bounds for the diamond rate}\label{sec:explicit}
+
+The positivity proof can be made quantitative. The lower estimate
+below is deliberately conservative.
+\begin{proposition}\label{prop:numeric}
+For the ordinary diamond,
+\[
+ 10^{-12}<\lambda_{\diam}\le
+ \frac{3+p-\sqrt{(3+p)^2-8}}4<\frac{341}{1000}.
+\]
+\end{proposition}
+\begin{proof}
+For the upper bound, restrict the Rayleigh quotient at depth one to
+functions constant on each of two classes, according as exactly one
+or both paths are open. Their masses are $2p^3$ and $p^4$.
+From the first class the exit rate is $2q/z=1/2$. The rate from the
+second to the first is $4q/z=1$. By reversibility the mean rate in
+the opposite direction is $p/2$. The compression of $H_1$ in the
+two class indicators therefore has matrix
+\[
+ \begin{pmatrix}
+  (1+p)/2 & -p/2\\
+  -1 & 1
+ \end{pmatrix}.
+\]
+Its smaller eigenvalue gives the stated upper bound. The last
+inequality follows by evaluating the characteristic polynomial at
+$341/1000$ using $p>618/1000$.
+
+For the lower bound set $L=z^{30}$. We first show
+\begin{equation}\label{eq:smallvar}
+ \Var_{\pi_k}(Y_{k,L})/(pq)<10^{-4}\qquad(k\ge0).
+\end{equation}
+In the notation of Lemma~\ref{lem:prediction} let
+$\psi(v)=\sum_S w_S v^{|S|}$. Since $A<59/100$, the bound
+$\psi(v)\le Av+(1-A)v^2$ implies, for $0\le v<1$,
+\[
+ \frac{\psi(v)}{1-\psi(v)}
+ \le \frac{v}{1-v}\frac{A+(1-A)v}{1+(1-A)v}
+ \le \frac{1}{1.41}\frac{v}{1-v}.
+\]
+When $k\ge30$, start at time one on the depth $k-30$ block.
+By~\eqref{eq:uniformodds} the starting odds are at most $5/2$.
+When $k<30$, start with a single edge at time $t=z^{30-k}$,
+with odds $1/(e^{2t}-1)\le1/(2t)$. Apply the displayed estimate
+$\min(k,30)$ times. Since $z>1.41$, the final odds in both cases
+are at most $(5/2)(1.41)^{-30}<10^{-4}$, using $(1.41)^{10}>30$.
+This proves~\eqref{eq:smallvar}.
+
+For the diamond coefficients from~\eqref{eq:asymmetric} with $t=1/2$, $0\le b_i\le1$ and
+each partial derivative in another variable is bounded in absolute
+value by $\int_0^1 t\dd t=1/2$. By~\eqref{eq:neg} with its underlying
+product comparison and~\eqref{eq:smallvar}, each negative displacement
+$(p-Y_i)_+$ has $L^2(\nu)$ norm at most $1/200$. The norm of the
+change in the coefficient vector upon clipping is therefore at most
+$\sqrt4\,(3/2)/200=0.015$. In~\eqref{eq:smoothed} the four error
+terms are each bounded by $2\sqrt{2Lz\cE_k(g)}$.
+Consequently the energy recursion in Section~6 gives
+\[
+ M_k\le\sqrt z\,(\sqrt{0.59}+0.015)M_{k-1}+8\sqrt{2zL}
+     \le 0.97 M_{k-1}+15z^{15}.
+\]
+Here $\sqrt z<1.237$ and $\sqrt{0.59}<0.769$. The single-edge
+bound $M_0\le2$ follows from Cauchy--Schwarz applied to
+$g- \E g$ and $g+\E g$. As $z^{15}<(1.53)^{15}<600$, the interval
+$[0,300000]$ is preserved by this recursion. Thus
+$\lambda_{\diam}\ge q^2/300000^2>10^{-12}$, as claimed.
+\end{proof}
+
+\enlargethispage{2\baselineskip}
+\section{Further questions}
+
+The spectral formula gives the rate for every seed, and
+Proposition~\ref{prop:profile} describes the additional spectral data
+needed when this rate vanishes. A classification by the geometry of
+an arbitrary finite seed remains open. In particular, when the
+coefficient bound equals $1/\zeta$, the logarithmic loss in
+Theorem~\ref{th:criterion} leaves the positivity of the rate undecided.
+For the ordinary diamond it would be useful to evaluate
+$\lambda_{\diam}$ more explicitly. For the refined diamonds a further
+question is whether the periodic function in Theorem~\ref{th:examples}
+is nonconstant.
+
+\subsection*{Use of artificial intelligence}
+ChatGPT (OpenAI) assisted with the literature search, the development
+and analysis of the proofs, exploratory numerical checks and manuscript
+preparation. The numerical estimates in the proofs follow from the
+formulas and inequalities given in the text.
+
+\begin{thebibliography}{9}
+\bibitem{ABMT}
+C. Alves, R. Baldasso, C. G. Moreira and A. Teixeira,
+\emph{Percolation on hierarchical lattices},
+preprint (2026), \href{https://arxiv.org/abs/2606.11503}{\mbox{arXiv:2606.11503}}.
+See in particular \href{https://arxiv.org/html/2606.11503v1\#S12}{Section~12, question~7}.
+\bibitem{HPS}
+O. H\"aggstr\"om, Y. Peres and J. E. Steif,
+\href{https://www.numdam.org/item/AIHPB_1997__33_4_497_0/}{\emph{Dynamical percolation}},
+Ann. Inst. H. Poincar\'e Probab. Statist. \textbf{33} (1997), no.~4, 497--528.
+\bibitem{HMP}
+A. Hammond, E. Mossel and G. Pete,
+\emph{Exit time tails from pairwise decorrelation in hidden Markov
+chains, with applications to dynamical percolation},
+Electron. J. Probab. \textbf{17} (2012), no.~68, 1--16.
+\href{https://arxiv.org/abs/1111.6618}{\mbox{arXiv:1111.6618}}.
+\bibitem{JS}
+J. Jonasson and J. E. Steif,
+\href{https://research.chalmers.se/en/publication/243324}{\emph{Volatility of Boolean functions}},
+Stochastic Process. Appl. \textbf{126} (2016), no.~10, 2956--2975.
+\end{thebibliography}
+\end{document}
