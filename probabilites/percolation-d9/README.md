@@ -1,5 +1,31 @@
 # Nearest-neighbour percolation on Z^9
 
+## Research note 008 · 29 December 2026
+
+**Proposed proof for independent review.** The
+[continuation argument](triangle9.md) gives a candidate bound for
+nearest-neighbour Bernoulli bond percolation on $\mathbb Z^9$,
+$$
+\nabla(p_c)<1.405 .
+$$
+It also gives $(1-p)\chi'(p)/(18\chi^2)>0.75596$ for
+$1/17\le p<p_c$ without a cutoff on susceptibility.
+
+1. [A detour with two marks](mode_loss.md) controls the displacement
+   of the loss in the joining-bond identity.
+2. [The shifted triangle](mode_shift.md) bounds this displacement
+   using the time integral of the unweighted eighth moment.
+3. [Large Fourier modes](mode_cap.md) give a strict improvement of
+   that integral once the shape estimate has been propagated.
+4. [The main proof](triangle9.md) shows the order of these implications
+   and excludes a first equality in four scalar stopping conditions.
+
+Run `python triangle9.py` in this directory to reproduce the finite
+checks. They verify numerical inequalities. The probabilistic proof
+and the limiting arguments require separate review. The draft used
+AI assistance and has not been peer reviewed or formally verified.
+No priority claim is made. The earlier entries record prior stages.
+
 ## Research note 007 · 29 December 2026
 
 **The rate stays above three quarters through susceptibility 30,000.**
