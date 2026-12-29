@@ -1,4 +1,54 @@
-# Nearest-neighbour percolation on Z^9: research note 001
+# Nearest-neighbour percolation on Z^9
+
+## Research note 002 · 29 December 2026
+
+**Target open.** The estimates concern independent bond percolation.
+Write $\tau_p(x)=\mathbb P_p(0\leftrightarrow x)$, $\chi=\sum_x\tau_p(x)$
+and $\nabla_p=(\tau_p^{*3})(0)$. The following are subcritical results.
+
+| Range | Strict bound | Proof |
+|---|---|---|
+| $p=1/17$ | $\chi<116$ and an exponential bound on open-path distance | [Canonical geodesics](geodesics.md) |
+| $p=1/17$ | $\nabla_p<1.349678$ and $\Gamma_p<0.479009291$ | [Weighted Fourier resolvent](weighted_gamma.md) |
+| $p\le 0.059268$ | $\nabla_p<1.364$ | [Weighted Fourier resolvent](weighted_gamma.md) |
+| $p\le 0.059370$ | $\nabla_p<1.430$ | [Sprinkling](sprinkling.md) |
+| $p\le 0.059380$ | $\nabla_p<3.905$ | [Sprinkling](sprinkling.md) |
+| $p=0.059383$ | $\chi<170666$ and $p_c>0.059383$ | [Canonical geodesics](geodesics.md) |
+
+The first route uses path selection, a comparison of convolutions in
+physical space and a Fourier estimate after adding an independent
+layer of open edges. The bound still depends on $\chi(p)$.
+
+The second route studies differential inequalities.
+
+- [Initialization](initial_d9.md) bounds detour sums and records the
+  conditional implications of the stopped-search estimates.
+- [Spectral certificate](spectral.md) gives a working polynomial for
+  $r=0.96$ and a rigorous lower barrier for the whole specified class
+  of scalar dilation tests. Its spatial-loss test retains extra information.
+- [Rate estimate](rate.md) gives a sufficient continuation criterion.
+  Its initial inequalities have not been established.
+
+The first route does not use the conditional estimates from the second.
+No priority or best-known-bound claim is made. The scripts verify the
+arithmetic. The probabilistic arguments are written proofs and remain
+open to independent review.
+
+Run the following from this directory using Python 3.9 or newer with
+the standard library. The sprinkling script also runs the weighted
+resolvent checks.
+
+```sh
+python geodesic_certificate.py
+python sprinkling.py
+python initial_d9.py
+python spectral_certificate.py
+python rate_check.py
+```
+
+---
+
+## Research note 001 · Original bounds and references
 
 Date: 2026-12-29. Status: **open target; proved initialization bounds and auxiliary lemmas.**
 
