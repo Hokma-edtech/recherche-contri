@@ -1,5 +1,27 @@
 # Nearest-neighbour percolation on Z^9
 
+## Research note 003 · 29 December 2026
+
+**Conditional results. The critical triangle in dimension nine remains open here.**
+The proofs give two separate sufficient estimates. Neither needs the
+numerical continuation assumptions of note 002.
+
+1. [Two-ghost estimate and spatial criterion](two_ghost.md).
+   With $A=\sum_x\tau_p(x)^{4/3}$ the pivotal bound
+   $\|\dot\tau_p\|_\infty\le64 A^{3/4}$ holds for $1/18\le p<p_c$,
+   in time $t=-18\log(1-p)$. A bound $A=O(\chi^{8/39})$ up to criticality
+   would imply the triangle condition. The note also gives an averaged version.
+2. [Fourth-moment criterion](fourth_moment.md).
+   It suffices that $\int\widehat\tau_p^4=o(\chi^{3/5})$.
+   The note describes what failure at the borderline would force.
+   [Fourier mass on shrinking sets](critical_mass.md) sharpens the
+   borderline constant by a cluster-sign resampling argument.
+
+[Spatial concentration](concentration.md) gives a separate
+rearrangement inequality that retains the lattice correction.
+We have yet to derive the required growth bounds along the whole
+subcritical interval. Finite calculations alone do not establish them.
+
 ## Research note 002 · 29 December 2026
 
 **Target open.** The estimates concern independent bond percolation.
