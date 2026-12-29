@@ -1,0 +1,362 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,fancyhdr,xcolor,tikz}
+\usepackage[a4paper,textwidth=157mm,textheight=238mm,headheight=15pt,headsep=6mm,footskip=11mm,centering]{geometry}
+\definecolor{ink}{HTML}{15364C}
+\definecolor{sea}{HTML}{00635D}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdfauthor={Idriss Olivier Bado},pdftitle={Persistence of crossings in hierarchical dynamical percolation}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\scshape Persistence of hierarchical crossings}
+\fancyhead[R]{\footnotesize\scshape I.\,O. Bado}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\law}{\mathcal L}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.3em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\scshape\color{sea} Research note for independent review \quad 29 December 2026\par}
+\vspace{10pt}
+{\LARGE\bfseries\color{ink} Persistence of crossings in hierarchical\\[4pt] dynamical percolation\par}
+\vspace{10pt}
+{\large Idriss Olivier Bado\par}
+\end{center}
+
+\begin{abstract}
+How long can two terminals remain connected when every edge is
+independently refreshed? We give an argument for total variation
+convergence of the rescaled crossing paths on every bounded interval.
+We bound the limiting persistence probability by comparing observations
+at separated times with independent trials having a common random
+success probability. The sharp large-time decay remains undetermined.
+\end{abstract}
+
+\section{The question and the proposed bounds}
+
+Alves, Baldasso, Moreira and Teixeira~\cite[\S12, problem 7]{ABMT}
+attribute the following question to G\'abor Pete. Their Theorem~4.1
+gives the limiting probability of a crossing at two prescribed times.
+What if a crossing is required at \emph{every} intervening time?
+How does the resulting probability decay with the length of the interval?
+The connecting path itself may change with time.
+
+Start with a single edge $G_0$ and replace every edge at each step by
+a fresh copy of a finite connected graph $G$ with two terminals.
+As in~\cite{ABMT}, suppose the terminals are nonadjacent and joined
+by two edge-disjoint paths. Let $m$ be the number of edges of $G$,
+and let $f:\{0,1\}^m\to\{0,1\}$ indicate a terminal crossing.
+Write $F(u)$ for its probability under independent Bernoulli$(u)$
+inputs. By~\cite[Theorem~3.1]{ABMT}, $F$ has a unique interior fixed
+point $p$, and $\zeta=F'(p)>1$. Set $q=1-p$.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,line width=.85pt]
+\draw[ink] (0,0)--(1.6,0);
+\foreach \a in {0,1.6} \fill[ink] (\a,0) circle(2pt);
+\draw[->,gray] (2,0)--(2.7,0);
+\draw[sea] (3.1,0)--(4.2,.64)--(5.3,0)--(4.2,-.64)--cycle;
+\foreach \a/\b in {3.1/0,4.2/.64,5.3/0,4.2/-.64} \fill[ink] (\a,\b) circle(2pt);
+\draw[->,gray] (5.7,0)--(6.4,0);
+\foreach \a/\b/\c/\d in {6.8/0/8.2/.8,8.2/.8/9.6/0,6.8/0/8.2/-.8,8.2/-.8/9.6/0}{
+\foreach \s in {-1,1}{
+\coordinate (M) at ({(\a+\c)/2-.18*\s*(\d-\b)},{(\b+\d)/2+.18*\s*(\c-\a)});
+\draw[sea] (\a,\b)--(M)--(\c,\d);
+\fill[ink] (M) circle(1.5pt);}
+\fill[ink] (\a,\b) circle(2pt);\fill[ink] (\c,\d) circle(2pt);}
+\foreach \a/\b in {.8/0,4.2/1,8.2/2} \node at (\a,-1.09) {\small $G_{\b}$};
+\end{tikzpicture}
+
+{\small The diamond seed. Each edge produces two parallel paths of length two.}
+\end{center}
+
+Begin in equilibrium at density $p$. Each edge is refreshed at rate
+one using an independent Bernoulli$(p)$ variable. Let $X_k(t)$ be the
+indicator of an undirected terminal crossing in $G_k$ at physical
+time $t/\zeta^k$. Put $P_k(T)=\Pp(X_k(t)=1\text{ for all }0\le t\le T)$.
+
+\begin{theorem}\label{main}
+On $[0,T]$ the laws of $X_k$ converge in total variation with error
+$O_T(\zeta^{-k})$. In particular $P(T)=\lim_k P_k(T)$ exists.
+For some constants $c,C>0$ and $\theta\in(0,1)$ depending on the seed,
+\[
+  p e^{-qT}\le P(T)\le C e^{-cT^\theta}\qquad (T\ge0).
+\]
+For the diamond, the upper bound holds for every
+$0<\theta<\log(1/(4p^4))/\log(1/p^2)$, with $p=(\sqrt5-1)/2$
+and constants depending also on $\theta$.
+\end{theorem}
+\clearpage
+\section{Coupling entire crossing paths}
+
+For input $i$, let $I_i$ be the probability that changing only this
+input changes $f$, under the product law at $p$. The probability of
+success is affine in each input probability separately, with slope
+equal to its pivotal probability. Differentiating on the diagonal gives
+$\sum_i I_i=\zeta$. On $G_k$ the analogous sum is
+$(F^{\circ k})'(p)=\zeta^k$. In particular the time change cancels
+the growth of the expected number of pivotal edges.
+
+\paragraph{Jump intensities.}
+At a refresh, a pivotal edge goes from open to closed with probability
+$pq$, since pivotality is determined by the other edges. Consequently
+the stationary expected number of downward jumps of $X_k$ during an
+interval of length $u$ is $pq\,u$, for every $k$. The same holds for
+upward jumps. The indicator process need not itself be Markov.
+
+On the space of right-continuous binary paths with left limits on
+$[0,T]$, let $\mu_k^T$ be the law of $X_k$, and write
+$d_k(T)=\|\mu_{k+1}^T-\mu_k^T\|_{\TV}$, with distance defined by
+the supremum over events. Self-similarity gives the identity in law
+\begin{equation}\label{rec}
+ X_{k+1}(t)\ \stackrel{\rm law}{=}\
+ f\big(X_k^{(1)}(t/\zeta),\ldots,X_k^{(m)}(t/\zeta)\big)
+\end{equation}
+simultaneously for all times, with independent copies on the right.
+Indeed, each copy meets the rest of the graph only at its terminals.
+
+\paragraph{The error on a short interval.}
+We claim $d_0(u)\le C_0u^2$. For $X_0$ and $X_1$ the total numbers
+of refreshes are Poisson with respective rates $r=1,m/\zeta$.
+For either process the probability of two or more refreshes is at
+most $(ru)^2/2$. On paths with exactly one refresh and a change of
+state, the measure of the jump time in either direction is
+$pq e^{-ru}\,dt$. Indeed the density for the sole refresh is
+$r e^{-ru}\,dt$, and the probability of a change in the specified
+direction at that refresh is $pq/r$. The two time densities therefore
+differ in integrated absolute value by $O(u^2)$. For each starting
+state, subtract the mass of nonconstant paths from its common initial
+probability to compare the constant paths. This proves the claim
+for $u\le1$, and increasing $C_0$ covers $u>1$.
+
+\paragraph{One input at a time.}
+For $k\ge1$, put $u=T/\zeta$. In~\eqref{rec} replace the $m$ laws
+$\mu_{k-1}^u$ by $\mu_k^u$ successively. In replacement $i$ couple
+the two candidate paths maximally, independently of the other inputs.
+For the output paths to differ, the candidates must differ and either
+$i$ must be pivotal initially or a different input must jump. The
+second requirement depends only on the other inputs. Their initial
+law is still product Bernoulli$(p)$. A union bound gives
+\[
+ d_k(T)\le\big[\zeta+2m(m-1)pq\,u\big]d_{k-1}(u).
+\]
+Writing $B=2m(m-1)pq$, iteration and $1+x\le e^x$ yield
+\begin{equation}\label{tv}
+ d_k(T)\le C_0 T^2\zeta^{-k}
+ \exp\!\left(\frac{BT}{\zeta(\zeta-1)}\right).
+\end{equation}
+The series is summable. Completeness in total variation gives the
+claimed convergence rate. The limit laws are consistent by restriction.
+They define a stationary process $X$ on nonnegative times, for example
+by extension on nested integer intervals. Passing to the limit in
+the product laws gives~\eqref{rec} with $X$ on both sides. The event
+of persistence is measurable by testing rational times and the right
+endpoint. Thus $P(T)$ is its probability under the limiting law.
+\clearpage
+\section{From separated times to a random parameter}
+
+\paragraph{The lower bound.}
+Kill the configuration chain on $G_k$ on leaving the set $C_k$ of
+crossing configurations. Let $H_k$ be minus its killed generator in
+rescaled time. It is a positive semidefinite self-adjoint matrix in the
+equilibrium inner product restricted to $C_k$, by reversibility of
+each edge refresh. With $\ind$ the constant one on $C_k$, we have
+\[
+ P_k(T)=\langle\ind,e^{-TH_k}\ind\rangle,\quad
+ \langle\ind,\ind\rangle=p,\quad
+ \langle\ind,H_k\ind\rangle=pq.
+\]
+The last expression is the stationary flow out of $C_k$. The spectral
+theorem and Jensen's inequality give $P_k(T)\ge p e^{-qT}$.
+In particular $P(T)>0$. Also $P(T)=p-pqT+O(T^2)$ at zero, since
+\eqref{tv} summed in $k$ bounds $|P(T)-P_0(T)|$ by $O(T^2)$ and
+$P_0(T)=p e^{-qT}$.
+
+\paragraph{Starting the comparison.}
+There are $D>0$ and $b<p$ such that
+$\Pp(X(0)=X(t)=1)\le b$ for $t\ge D$. Indeed for small $D>0$
+this probability at $D$ is $p-pqD+O(D^2)$ by~\eqref{tv} and
+the single-edge chain. It is nonincreasing because at finite $k$
+it is a nonnegative combination of decaying exponentials and a constant
+by reversibility of the full chain. Monotonicity passes to the limit.
+This also follows from~\cite[Theorem~4.1]{ABMT}.
+
+Let $\Phi(x_1,\ldots,x_m)$ be the expectation of $f$ on independent
+bits with success probabilities $x_i$. Choose $b/p<\varepsilon<1$.
+Let $Q_0$ equal the constant $p$ with probability $1-\varepsilon$
+and otherwise be a Bernoulli$(p)$ draw. Recursively define
+\[
+ Q_{j+1}=\Phi(Q_j^{(1)},\ldots,Q_j^{(m)})
+\]
+using independent copies. Multilinearity gives $\E Q_j=p$ for all $j$.
+
+\begin{lemma}\label{comparison}
+For $N$ observations with pairwise time separations at least $D\zeta^j$,
+\[
+ \Pp\big(X(t_1)=\cdots=X(t_N)=1\big)\le\E Q_j^N .
+\]
+\end{lemma}
+\begin{proof}
+For $j=0$ there is equality when $N=1$. For $N\ge2$ use any two
+observations and $b<\varepsilon p\le\E Q_0^N$.
+
+Suppose the assertion holds at $j$ for all $N$. For observations at
+level $j+1$ use the limiting recursion~\eqref{rec}. Make a table with
+one row per independent child and one column per time. The time
+separation within a row is at least $D\zeta^j$. Replace one row at
+a time by trials that, given a fresh $Q_j$, are independent Bernoulli
+variables with this common parameter. Hold all other rows fixed.
+In each column an increasing Boolean function of the one remaining
+bit is zero, one or the bit itself. Hence the event of success in every
+column is impossible, automatic or requires ones on a particular
+subset of the row. In the last case the induction hypothesis for
+that subset shows that the replacement can only increase the probability.
+Independence across rows justifies conditioning even after some
+replacements. Once all rows have been replaced, the columns are
+independent given the $m$ parameters, with common success probability
+$\Phi(Q_j^{(1)},\ldots,Q_j^{(m)})$. Taking expectations proves the claim.
+\end{proof}
+\clearpage
+\section{A stretched exponential upper bound}
+
+\paragraph{Variance contraction.}
+Expand the multilinear polynomial in centred coordinates,
+\[
+ \Phi(x)-p=\sum_{\varnothing\ne S\subseteq\{1,\ldots,m\}}
+     a_S\prod_{i\in S}(x_i-p),\qquad a_{\{i\}}=I_i .
+\]
+For independent inputs of mean $p$ and common variance $v$ the
+monomials are orthogonal, so the output variance is
+$\sum_S a_S^2v^{|S|}$. For Bernoulli inputs this equals $pq$.
+Put $w_S=a_S^2(pq)^{|S|-1}$, $A=\sum_i I_i^2$ and
+$v_j=\Var(Q_j)/(pq)$. It follows that
+\[
+ \sum_S w_S=1,\qquad v_0=\varepsilon,\qquad
+ v_{j+1}=\sum_S w_S v_j^{|S|}\le A v_j+(1-A)v_j^2 .
+\]
+We have $A<1$. Otherwise $f$ would be affine. A nonconstant
+increasing affine Boolean function must equal one input, since two
+positive slopes would each have to be one. This contradicts
+$\zeta>1$. Thus $v_j\downarrow0$ and for every $A<B<1$ there is
+$C_B<\infty$ with $v_j\le C_B B^j$, by using $A+(1-A)v_j\le B$
+from some index onwards.
+
+\begin{lemma}\label{laplace}
+Suppose that for some $1<s\le2$ and $0<a<1$ we have
+\begin{equation}\label{bound}
+  (\Phi(x)-p)_+^s\le a\sum_{i=1}^m(x_i-p)_+^s
+  \quad\text{for all }x\in[0,1]^m .
+\end{equation}
+For every $1<\lambda<\min(a^{-1},A^{-s/2})$ there is $\eta>0$ such that
+\[
+ \E\exp\{\eta\lambda^j(Q_j-p)_+^s\}\le2\qquad(j\ge0).
+\]
+\end{lemma}
+\begin{proof}
+Choose $A<B<\lambda^{-2/s}$. Put $W_j=\eta\lambda^j(Q_j-p)_+^s$.
+The variance bound gives $\E W_j\le K\eta$ uniformly in $j$ by
+the power mean inequality. By~\eqref{bound},
+$W_{j+1}\le r\sum_i W_j^{(i)}$ with $r=a\lambda<1$.
+Suppose $\E e^{W_j}\le2$. Splitting at $L>0$ gives
+\[
+ \E(e^{rW_j}-1)\le r e^{rL}K\eta+2 e^{-(1-r)L}.
+\]
+First take $L$ large and then $\eta$ small to make the right side
+at most $2^{1/m}-1$. Also take $\eta\le\log 2$ for the base case.
+Independence gives $\E e^{W_{j+1}}\le(\E e^{rW_j})^m\le2$.
+\end{proof}
+
+\paragraph{Why the hypothesis holds.}
+Increase each $x_i$ below $p$ to $p$ and write $u_i=(x_i-p)_+$.
+Starting at the constant vector $p$, move a coordinate with maximal
+$u_i$ first. Its slope is at most $I_*=\max I_i\le\sqrt A<1$.
+Every subsequent slope is at most one, since it is a difference of
+probabilities. Consequently
+\[
+ (\Phi(x)-p)_+\le \sum_i u_i-(1-I_*)\max_i u_i
+ \le K_0\sum_i u_i,\qquad K_0=1-(1-I_*)/m<1 .
+\]
+H\"older's inequality gives~\eqref{bound} with
+$a=K_0^s m^{s-1}<1$ for $s>1$ sufficiently close to one.
+
+\clearpage
+\section{Choosing the time scale}
+
+Take $T\ge D$ and $j=\lfloor\log(T/D)/\log(\lambda\zeta)\rfloor$.
+There are $N=1+\lfloor T/(D\zeta^j)\rfloor\ge\lambda^j$
+observations spaced $D\zeta^j$ apart in $[0,T]$. By
+Lemmas~\ref{comparison} and~\ref{laplace},
+\[
+ P(T)\le\E Q_j^N\le (p+q/2)^N+
+       2\exp\{-\eta\lambda^j(q/2)^s\}.
+\]
+Since $\lambda^j\ge\lambda^{-1}(T/D)^\theta$ for
+$\theta=\log\lambda/\log(\lambda\zeta)$, this proves the upper bound.
+Increasing the prefactor covers the remaining compact time interval.
+
+\subsection*{The diamond}
+
+Here $\Phi(x)=1-(1-x_1x_2)(1-x_3x_4)$, so $F(u)=2u^2-u^4$,
+$p=(\sqrt5-1)/2$, $q=p^2$, $I_i=p^2$, $\zeta=4p^2$ and $A=4p^4$.
+We prove~\eqref{bound} with $s=2$ and $a=A$. Raise the coordinates to
+at least $p$ and average within each pair. This increases both pair
+products and decreases the sum of squared excesses. It suffices to
+treat the resulting vector $(p+u,p+u,p+v,p+v)$ with $0\le u,v\le q$.
+Write $R=(u^2+v^2)^{1/2}$ and $h=(u+v)/R$ when $R>0$.
+Expanding and using $(2pu+u^2)(2pv+v^2)\ge4p^2uv$ yields
+\[
+  \frac{\Phi-p}{R}\le 2p^2h+R(p+2p^2-2p^2h^2).
+\]
+If the coefficient of $R$ is nonpositive the right side is at most
+$2\sqrt2\,p^2$, since $h\le\sqrt2$. Otherwise use
+$R^2\le q(u+v)$ and hence $R\le qh$. The resulting bound is
+\[
+ h\big[2p^2+q(p+2p^2)-2qp^2h^2\big]
+ \le 1.30h-0.29h^3
+ \le \frac{2(1.30)}{3}\sqrt{\frac{1.30}{3(0.29)}}
+ <1.07<2\sqrt2\,p^2 .
+\]
+The decimal comparisons follow from $0.618<p<0.619$ and $p^2=1-p$.
+Squaring proves $(\Phi-p)^2\le 4p^4(2u^2+2v^2)$ for the averaged
+vector, including the trivial case $R=0$. We can now take $\lambda$
+arbitrarily close to $1/A$ from below. Since $\zeta/A=1/p^2$,
+this gives the asserted range and completes the proof of
+Theorem~\ref{main}.\hfill$\square$
+
+\paragraph{Remaining issue.}
+Each $P_k(T)/p$ is a mixture of exponentials, so $\log(P(T)/p)$ is
+convex by pointwise convergence and the lower bound. It vanishes at
+zero. Thus $-T^{-1}\log(P(T)/p)$ decreases to a limit in $[0,q]$.
+Is this limit positive, even for the diamond? Our estimates do not
+decide this. For related exit-time questions in planar dynamical
+percolation see~\cite[\S4]{HMP}.
+
+\small
+\paragraph{Status.}
+This note presents a proposed argument. ChatGPT (OpenAI) assisted with
+the literature search, development of the proofs and drafting.
+The argument and its novelty await independent review.
+
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{ABMT}
+C. Alves, R. Baldasso, C. G. Moreira and A. Teixeira.
+\emph{Percolation on hierarchical lattices}.
+\href{https://arxiv.org/html/2606.11503v1\#S12}{\mbox{arXiv:2606.11503v1}} (2026).
+\bibitem{HMP}
+A. Hammond, E. Mossel and G. Pete.
+\emph{Exit time tails from pairwise decorrelation in hidden Markov
+chains, with applications to dynamical percolation}.
+Electron. J. Probab. \textbf{17} (2012), no.\ 68, 1--16.
+\href{https://arxiv.org/abs/1111.6618}{\mbox{arXiv:1111.6618}}.
+\end{thebibliography}
+\end{document}
