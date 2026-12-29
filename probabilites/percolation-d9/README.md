@@ -1,5 +1,27 @@
 # Nearest-neighbour percolation on Z^9
 
+## Research note 004 · 29 December 2026
+
+**An equivalent subcritical test.** Choose $\chi(p_n)=2^n$.
+The [dyadic criterion](dyadic_criterion.md) identifies the critical
+triangle condition with convergence of
+$
+\sum_{n\ge0} 2^{-n}\|\tau_{p_n}*\tau_{p_n}\|_2^2.
+$
+Convergence for nearest-neighbour percolation in dimension nine is still open here.
+
+- [Marked trees and Fourier estimates](marked_tree.md) prove the sufficiency
+  direction via an exponential moment under size bias and a last-exit inequality.
+  In particular, $A=\sum_x\tau_p(x)^{4/3}=O(\chi^a)$ for any fixed $a<1/3$
+  would suffice, weakening the earlier sufficient power $8/39$.
+- [Weighted cluster tails](cluster_tail.md) give a second lower bound
+  for the normalized derivative of susceptibility.
+- [Pivotal interpolation](pivotal.md) gives pointwise differential
+  inequalities and consequences for the bubble and spatial summability.
+
+The comparison of exponents is internal to these notes. No literature
+priority or independent formal verification is claimed.
+
 ## Research note 003 · 29 December 2026
 
 **Conditional results. The critical triangle in dimension nine remains open here.**
