@@ -1,0 +1,2045 @@
+% Compile with pdfLaTeX until the cross-references stabilise.
+% The verification directory is needed only for the rational checks.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=159mm,textheight=239mm,headheight=15pt,headsep=6mm,footskip=11mm,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage{tikz,fancyhdr}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{142F46}
+\definecolor{sea}{HTML}{00605E}
+\usepackage[unicode,colorlinks=true,citecolor=sea,linkcolor=sea,urlcolor=sea,
+pdfauthor={Idriss Olivier Bado},
+pdftitle={The critical triangle condition for nearest-neighbour bond percolation in nine dimensions}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\scshape The critical triangle in nine dimensions}
+\fancyhead[R]{\footnotesize\scshape I.\,O. Bado}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Gint}{\mathcal G}
+\newcommand{\Hint}{\mathcal H}
+\newcommand{\TV}{\mathbb T^9}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[1]
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\footnotesize\color{sea}\sffamily\bfseries RESEARCH DRAFT\quad\textperiodcentered\quad 29 DECEMBER 2026}\\[13pt]
+{\LARGE\bfseries\color{ink} The critical triangle condition for\\[4pt]
+nearest-neighbour bond percolation\\[4pt] in nine dimensions\par}
+\vspace{13pt}
+{\large Idriss Olivier Bado}\\[3pt]
+{\small Aix-Marseille University, Marseille, France}
+\end{center}
+\begin{abstract}
+We give a proposed computer-assisted proof that the critical triangle
+diagram for independent nearest-neighbour bond percolation on
+$\mathbb Z^9$ is less than $1.405$. The argument also yields $0.059365<p_c<0.059592$. We study the Fourier transform of
+the two-point function divided by the susceptibility. Only frequencies
+at which this ratio is at least $3/4$ require pointwise control.
+We bound the error in a pivotal-bond decomposition using a
+simple path with two marked vertices in two independent configurations.
+The displacement of the marks leads to a shifted triangle diagram.
+An integrated eighth moment controls this diagram, and the resulting
+frequency estimate in turn improves the eighth-moment bound.
+We give the finite walk counts, the rational inequalities used at
+$p=1/17$ and the accompanying verification code.
+\end{abstract}
+\noindent{\small\textit{2020 Mathematics Subject Classification.} Primary 60K35, secondary 82B43.}\\
+{\small\textit{Keywords.} Bernoulli percolation, triangle condition, susceptibility, Fourier analysis.}
+
+\section{Introduction}\label{sec:intro}
+
+In independent bond percolation on $\Z^9$, each pair of vertices at
+Euclidean distance one is joined by an open edge with probability $p$,
+independently of the other pairs. Let $C(x)$ be the open cluster of
+$x$, write $x\leftrightarrow z$ for the event that $z\in C(x)$ and set
+\[
+ \tau_p(x)=\PP_p(0\leftrightarrow x),\qquad
+ \chi(p)=\E_p|C(0)|,\qquad
+ p_c=\inf\{p:\PP_p(|C(0)|=\infty)>0\}.
+\]
+The triangle diagram is the convolution
+\begin{equation}\label{eq:triangle}
+ D(p)=\sum_{x,z\in\Z^9}\tau_p(x)\tau_p(z-x)\tau_p(z).
+\end{equation}
+Its finiteness at $p_c$ is the triangle condition of Aizenman and
+Newman~\cite{AN}. We use the time scale $p=1-e^{-t/18}$, on which
+each edge opens at rate $1/18$, and put
+\[
+ R=-\frac{\dd}{\dd t}\frac{1}{\chi(p)}
+   =\frac{(1-p)\chi'(p)}{18\chi(p)^2},\qquad p_0=\frac1{17}.
+\]
+\begin{theorem}\label{thm:main}
+For nearest-neighbour bond percolation on $\Z^9$,
+\[
+ D(p_c)<1.405.
+\]
+Moreover, $p_0<p_c$ and $R>0.75596$ for all $p_0\le p<p_c$.
+\end{theorem}
+
+\noindent A consequence of Theorem~\ref{thm:main} and the results of Aizenman
+and Newman~\cite{AN} and Barsky and Aizenman~\cite{BA} is the following
+collection of mean-field estimates. See also Hutchcroft~\cite{Hutch}.
+\begin{corollary}\label{cor:mf}
+On $\Z^9$ one has
+\begin{align*}
+ \chi(p)&\asymp (p_c-p)^{-1} &&(p\uparrow p_c),\\
+ \PP_{p_c}(|C(0)|\ge n)&\asymp n^{-1/2} &&(n\ge1),\\
+ \PP_p(|C(0)|=\infty)&\asymp p-p_c &&(p\downarrow p_c).
+\end{align*}
+Here $\asymp$ denotes bounds from above and below by positive
+constant multiples in the indicated range.
+\end{corollary}
+
+The rate estimate also gives numerical information on the location of
+the transition. We record it separately because it uses the upper as
+well as the lower estimate on the rate.
+
+\begin{corollary}\label{cor:pc}
+The nearest-neighbour bond threshold on $\Z^9$ satisfies
+\[
+ 0.059365<p_c<0.059592.
+\]
+\end{corollary}
+\begin{proof}
+By Corollary~\ref{cor:mf}, $1/\chi(p)$ tends to zero as $p\uparrow p_c$.
+Theorem~\ref{thm:main} and the constant test in Lemma~\ref{lem:upper},
+which applies up to criticality by Section~\ref{sec:main}, give
+\[
+ \frac{18\cdot0.75596}{1-p_0}(p_c-p_0)
+ \le\frac{1}{\chi(p_0)}
+ =\int_{p_0}^{p_c}\frac{18R(u)}{1-u}\,\dd u
+ \le18\cdot0.991\,\frac{p_c-p_0}{(1+p_0)(1+p_c)} .
+\]
+Use $90.085369229\le\chi(p_0)<116$ from \eqref{eq:data} and solve
+the two inequalities to obtain
+\[
+ p_0+\frac{(1+p_0)^2}{18\cdot0.991\cdot116-(1+p_0)}
+ <p_c\le p_0+\frac{1-p_0}{18\cdot0.75596\cdot90.085369229}.
+ \qedhere
+\]
+\end{proof}
+
+\subsection{Context and method}
+
+Hara and Slade~\cite{HS} proved the triangle condition for
+nearest-neighbour percolation in sufficiently high dimensions and for
+sufficiently spread-out percolation in each dimension above six. For the
+spread-out model, Duminil-Copin and Panis~\cite{DP} gave a different
+approach to mean-field behaviour. In the nearest-neighbour model the
+degree is fixed by the dimension. Fitzner and van der Hofstad~\cite{FH}
+proved the infrared bound in dimensions $d\ge11$ using the
+nonbacktracking lace expansion.
+
+Our starting point is Graham's recent preprint~\cite{Graham} on
+dimension ten. Graham follows the rate $R$ as clusters merge, estimates
+its decrease by a fourfold convolution, and uses a polynomial
+inequality for Fourier moments. We use the merger argument, the
+decomposition at a joining bond and the initialization at the
+nonbacktracking parameter from that work. We give their proofs with the
+constants required here. The argument below for dimension nine does
+not use the conclusion in dimension ten.
+
+The main difficulty is that a bound on the \emph{total} error in the
+joining-bond decomposition gives poor information near frequency zero.
+At zero the normalized transform is identically one. To measure its
+departure from one we need a bound that vanishes with the frequency.
+We keep the position of two vertices on a detour around the joining
+bond. One records where the connection to the first target branches off.
+The other records the vertex whose removal destroys a connection to the
+second target in an independent configuration. The displacement between
+these vertices produces a factor $1-\cos(k\cdot x)$ in a triangle
+diagram.
+
+There are two reasons to concentrate on modes of height at least
+$3/4$. First, the joining identity prevents a mode from crossing this
+level upwards while $R$ has the proposed lower bound. Second, for a
+sufficiently high moment the contribution below that level is absorbed
+by the normalization. Only the volume occupied by the large modes
+remains to be estimated. Section~\ref{sec:main} first gives the entire
+continuation argument. Sections~\ref{sec:rate}--\ref{sec:cap} prove
+its differential and integral estimates. The initial data are derived
+in Sections~\ref{sec:returns}--\ref{sec:start}. All finite decimals used
+in inequalities denote exact rational numbers.
+
+\section{Proof of the main theorem}\label{sec:main}
+
+\subsection{Time, normalization and the diagrams}
+
+Write $t_0=-18\log(1-p_0)$ and $t_c=-18\log(1-p_c)$. On $t<t_c$
+the susceptibility is finite by sharpness~\cite{DT}. We suppress $p$
+where the parameter is clear, writing
+\[
+ y=\chi(p)=\sum_x\tau(x),\quad y_0=\chi(p_0),\quad
+ v=\log(y/y_0),\qquad \dot y=Ry^2,\quad \dot v=Ry .
+\]
+A dot always denotes differentiation in $t$. Let $J$ be the uniform
+probability measure on the eighteen neighbours of zero. We use spatial
+convolution $*$ and Fourier transform
+$\widehat f(k)=\sum_x f(x)e^{ik\cdot x}$ on
+$\TV=(\mathbb R/2\pi\mathbb Z)^9$. All unqualified frequency integrals
+use Haar probability measure. Put
+\[
+ \lambda(k)=\widehat J(k)=\tfrac19\sum_{i=1}^9\cos k_i,\quad
+ \sigma(k)=1-\lambda(k),\quad
+ T(k)=\widehat\tau(k),\quad h(v,k)=T(k)/y.
+\]
+The connectivity matrix restricted to a finite set is the sum of the
+outer products of the indicators of its cluster classes. Taking
+expectations gives positive definiteness of $\tau$, hence $T\ge0$.
+Thus $0\le h\le1$. Equality $h=1$ for $p>0$ requires $k=0$ on the
+torus, since every unit vector has strictly positive mass.
+
+We use the diagrams and scaled moments
+\begin{align}
+ I_j&=\int T^j,\qquad D=I_3,\qquad S=\int\lambda T^4,
+ &\Gamma&=\int\lambda^2 T^4, \label{eq:diagrams}\\
+ H_j&=y^3\int h^j=y^{3-j}I_j,
+ &G_j&=y^3\int\lambda^2 h^j .\label{eq:normal}
+\end{align}
+In particular $\Gamma=(J^{*2}*\tau^{*4})(0)$ and
+\begin{equation}\label{eq:change}
+ G_4\,\dd v=R\Gamma\,\dd t.
+\end{equation}
+Any integral $\int\lambda^i T^j$ with nonnegative integer exponents
+is nonnegative by spatial convolution, including when $i$ is odd.
+
+\paragraph{Differentiation.}
+For an increasing event on a finite set of edges, differentiation of
+the product measure gives $1/18$ times the sum over edges of the
+probabilities that the edge is closed and pivotal. For connection from
+$0$ to $x$ orient a pivotal edge $(a,b)$ from the endpoint reached from
+zero with the edge absent. The van den Berg--Kesten inequality
+(BK)~\cite{BK} bounds the resulting summand, including its rate, by
+$\tau(a)J(b-a)\tau(x-b)$. Evaluated at the upper endpoint of a compact
+subcritical interval, this bound sums over $a,b,x$ to $y^2$ there.
+Couple all edge states by independent uniform labels. For any fixed
+edge and target, the clusters of the relevant sites at the upper
+endpoint are almost surely finite. They determine the events in the
+interval once the box contains those clusters and their neighbours.
+At a fixed time almost surely none of the labels is at threshold.
+Dominated convergence in the integrated finite-box identity, and
+again for continuity of its integrand, gives continuous
+$\ell^1$ differentiability and
+\begin{equation}\label{eq:russo}
+ 0\le\dot\tau\le J*\tau^{*2}\quad\text{in space}.
+\end{equation}
+The nearest-neighbour pivotal event when zero is isolated shows that
+$R>0$. This justifies the change of variable in \eqref{eq:change}
+and all differentiations below. The extension of BK to connections
+with finite path witnesses follows by increasing finite boxes.
+
+\subsection{The four scalar bounds}
+
+Propositions~\ref{prop:walk} and~\ref{prop:start} below show that
+$p_0<p_c$ and give
+\begin{equation}\label{eq:data}
+\begin{aligned}
+ 90.085369229&\le y_0<116,& R(t_0)&\ge0.780198762,\\
+ D(p_0)&<1.349678,& \Gamma(p_0)&<0.479009291,\\
+ h(0,k)&\le(1+93.5\,\sigma(k))^{-1}.&&
+\end{aligned}
+\end{equation}
+Fix $t_1\in[t_0,t_c)$ and assume throughout $[t_0,t_1]$ that
+\begin{equation}\label{eq:stop}
+\begin{aligned}
+ R&\ge b=0.755, & p&\le0.060,\\
+ \Gint(t):=\int_{t_0}^t\Gamma(u)\,\dd u&\le0.0102,
+ &\Hint(v):=\int_0^v H_8(w)\,\dd w&\le0.000035 .
+\end{aligned}
+\end{equation}
+All four bounds hold strictly at $t_0$. We will improve each of
+them, with constants independent of $t_1$. The pointwise estimate on
+$h$ in \eqref{eq:data} is used only at the initial time.
+
+Since $\dd(1/y)/\dd t=-R$, for $t_0\le u\le t\le t_1$,
+\begin{equation}\label{eq:time}
+ t-u\le\frac{1}{b\,y(u)},\qquad
+ t-t_0<0.01472,\qquad
+ p\le p_0+(1-p_0)(t-t_0)/18<0.059594 .
+\end{equation}
+As $J^{*2}(0)=1/18$, spatial positivity gives $I_4\le18\Gamma$.
+By \eqref{eq:russo} and Cauchy--Schwarz,
+$\dot D\le3S\le3\sqrt{\Gamma I_4}\le3\sqrt{18}\,\Gamma$.
+Hence
+\begin{equation}\label{eq:rough}
+ D\le1.349678+3\sqrt{18}\cdot0.0102<1.61 .
+\end{equation}
+
+\subsection{An estimate for each large Fourier mode}
+
+Set
+\[
+ \alpha=\frac{1-p}{(1+p)^2},\qquad q=(1+p)^2,\qquad
+ c=\frac{2p}{(1-p)^2}.
+\]
+We have $\alpha\le68/81$ and $q\le1.1236$. Lemma~\ref{lem:upper}
+with constant test gives $R/\alpha\le0.991$.
+Fix $k\ne0$ and write
+\[
+ d(v)=1-h(v,k),\qquad d_*(v)=\max_{0\le w\le v}d(w),\qquad
+ M_3(k)=\sum_x(1-\cos(k\cdot x))\tau(x)\tau^{*2}(x).
+\]
+By Lemma~\ref{lem:loss}, whenever $h=3/4$,
+\[
+ \partial_v h\le \frac{68/81}{0.755}\left(1+\frac9{16}\right)
+                  -\frac74<0 .
+\]
+Consequently if $h(v,k)\ge3/4$, the same holds throughout $[0,v]$.
+In that case \eqref{eq:data} gives
+\begin{equation}\label{eq:dinit}
+ d(0)\ge93.5\,\sigma(k) h(0,k)\ge70\,\sigma(k)>0.
+\end{equation}
+The estimates of Lemmas~\ref{lem:loss} and~\ref{lem:shift} are
+\begin{equation}\label{eq:use}
+\begin{aligned}
+ \frac R\alpha(\partial_v d+d)
+ &\ge (1-qB)(1-h^2)+h^2\big[(1+c-qD/3)\sigma-qM_3(k)\big],\\
+ B&\le0.079539511+3(16/17)\Gint(t)<0.1084,\\
+ M_3(k)&\le0.75\,\sigma(k)+0.021\,d_*(v).
+\end{aligned}
+\end{equation}
+The last bound depends on the whole past of the mode. We first use it
+only at a time when $d(v)=d_*(v)$. Then $\sigma\le d(v)/70$ by
+\eqref{eq:dinit}. Since $1+c-q(D/3+0.75)>-0.32$ by \eqref{eq:rough},
+division by $d(v)>0$ gives
+\[
+ \frac R\alpha\frac{\partial_v d+d}{d}\ge
+ (1-1.1236\cdot0.1084)(1+h)
+ -h^2(1.1236\cdot0.021+0.32/70).
+\]
+Subtract $0.991(1+0.707h)$ from the right-hand side. The difference is
+concave in $h$, with values exceeding $0.0045$ and $0.0365$ at
+$3/4$ and $1$, respectively. The upper bound on $R/\alpha$ implies
+\begin{equation}\label{eq:logistic}
+ \partial_v d>0.707\,h\,d\qquad
+ \text{if }h\ge3/4\text{ and }d=d_* .
+\end{equation}
+
+We can now remove the restriction $d=d_*$. Indeed it holds at zero,
+where the derivative is therefore positive. If the derivative had a
+first zero in $[0,v]$, the function $d$ would be increasing up to that
+point and would still equal its running maximum there. This contradicts
+\eqref{eq:logistic}. This argument concerns one fixed frequency and
+requires no uniform choice of a first time over the torus.
+
+Integrating $\partial_v\log(d/h)=(\partial_v d)/(dh)>0.707$ and
+using \eqref{eq:dinit} gives the desired bound, also true at $k=0$
+by equality,
+\begin{equation}\label{eq:shape}
+ \boxed{\quad h(v,k)\ge3/4\quad\Longrightarrow\quad
+ h(v,k)\le\frac1{1+93.5\,e^{0.707v}\sigma(k)}.\quad}
+\end{equation}
+
+\subsection{Continuation to the critical point}
+
+The exponent $0.707$ matters because it exceeds $2/3$. In nine
+dimensions the integral of the twenty-fifth power of the right-hand
+side of \eqref{eq:shape}, multiplied by $y^3$, decays at least as
+fast as $\exp((3-9\cdot0.707/2)v)$. Lemma~\ref{lem:cap} combines
+this with a differential inequality below height $3/4$ to give
+\begin{equation}\label{eq:improve}
+ \Hint(v)<0.000035,\qquad \int_0^v G_4(w)\,\dd w<0.00769 .
+\end{equation}
+By \eqref{eq:change}, $\Gint(t)<0.00769/0.755<0.0102$.
+Lemma~\ref{lem:merger} shows that $R+2.42\Gint$ is nondecreasing.
+In particular $R$ is continuous and of bounded variation on the
+interval. Multiplying the measure inequality
+$\dd R\ge-2.42\,\Gamma\,\dd t$ by $2R>0$ and applying the chain
+rule for continuous functions of bounded variation gives
+\[
+ R(t)^2\ge R(t_0)^2-4.84\int_0^v G_4(w)\,\dd w
+       >0.780198762^2-4.84\cdot0.00769>0.75596^2.
+\]
+Together with \eqref{eq:time} this improves all four inequalities
+in \eqref{eq:stop} strictly. A first equality before $t_c$ would give
+a compact interval on which the preceding argument applies, a
+contradiction. Thus the bounds hold for $t_0\le t<t_c$.
+
+\subsection{The final triangle estimate}
+
+A simple open path to $x\ne0$ has a first edge disjoint from its
+remaining part. Hence $\tau\le\delta_0+18p\,J*\tau$ by BK. Pair
+with $\tau^{*3}$ to get $I_4\le D+18pS$. For
+$X=\int_{t_0}^t S(u)\,\dd u$, Cauchy--Schwarz in frequency and time gives
+\[
+ X^2\le\Gint(t)\int_{t_0}^t I_4(u)\,\dd u
+ \le0.0102\,(1.61\cdot0.01472+1.08X).
+\]
+The positive root is smaller than $0.0221$. Apply
+Lemma~\ref{lem:upper} to $\tau^{*2}$ at each time. Its Fourier
+transform is $T^2\ge0$, so $\dot D\le3\cdot0.991(68/81)S$ and
+\[
+ D(p)\le1.349678+3\cdot0.991(68/81)\cdot0.0221<1.405 .
+\]
+For fixed $x$ the event $0\leftrightarrow x$ is a union of finite
+path events. Approximation by finite boxes gives
+$\tau_p(x)\uparrow\tau_{p_c}(x)$ as $p\uparrow p_c$. Monotone
+convergence in \eqref{eq:triangle} preserves the same explicit
+upper bound, proving Theorem~\ref{thm:main}.\hfill$\square$
+
+\section{The joining bond and the susceptibility rate}\label{sec:rate}
+
+We derive the two estimates on $R$ used above. In the upper bound
+we retain an explicit positive error term. Section~\ref{sec:marks}
+will estimate that same term from the other side for a different test
+function. For the lower bound we estimate how quickly the rate can
+decrease as clusters merge. Both arguments build on
+Graham~\cite[Propositions 1 and 2]{Graham}.
+
+\subsection{An identity for even tests}
+
+Write $\E_e$ for averaging over a uniform neighbour $e$ of zero.
+Delete the edge $0e$ from the lattice to obtain $H$. Let
+$K=C_H(0)$ be the open cluster of the origin in $H$. For $i=0,e$ put
+\[
+ \tau_i(x)=\tau(x-i),\qquad
+ \eta_i(x)=\PP_H(i\leftrightarrow x),\qquad
+ \zeta(x)=\PP_H(0\leftrightarrow x,\ e\leftrightarrow x).
+\]
+Write $\xi_i=\eta_i-\zeta$, $\psi=(\tau_0+\tau_e)/2$.
+For any graph $U$ write $\tau^U(i,w)=\PP_U(i\leftrightarrow w)$
+and $f_U(i)=\sum_w\tau^U(i,w)$, with zero for a missing endpoint.
+The notation $U\setminus A$ removes the vertices of $A$ and all
+incident edges.
+
+For a bounded even test $f$ set
+\[
+ [a,b]_f=y^{-2}\sum_{x,w} a(x)b(w)f(w-x),\qquad
+ A=[\tau_0,\tau_0]_f,\qquad C=\E_e[\tau_0,\tau_e]_f .
+\]
+The loss from deleting the first cluster is the linear functional
+\[
+ L_e(f)=y^{-2}\E_H\!\left[
+  \ind_{\{e\notin K\}}\sum_{x\in K,w} f(w-x)
+   \big(\eta_e(w)-\tau^{H\setminus K}(e,w)\big)\right].
+\]
+The difference inside the sum is evaluated with $K$ fixed, in a fresh
+configuration. Define
+\begin{equation}\label{eq:loss}
+ \mathcal L(f)=\E_e\!\left[(1-p)[\zeta,\psi]_f+
+              p[\zeta,\zeta]_f+qL_e(f)\right].
+\end{equation}
+All three summands are nonnegative for $f\ge0$. We claim
+\begin{equation}\label{eq:join}
+ \frac{\sum_x f(x)\dot\tau(x)}{\alpha y^2}
+   =(1+c)C-cA-\mathcal L(f).
+\end{equation}
+
+To see this, translate the oriented pivotal edge to $0e$.
+The original starting point becomes a vertex $x$ in $K$, and its
+target becomes $w$ in the exterior cluster of $e$. The test on the
+original displacement becomes $f(w-x)$. Given $K$ and $e\notin K$,
+the outside configuration is an independent percolation on
+$H\setminus K$. The closed edge costs $1-p$ and the orientation
+average includes $1/18$. Dividing by $\alpha y^2$ therefore gives
+$q\E_e([\xi_0,\eta_e]_f-L_e(f))$.
+Reflection in the midpoint of $0e$ allows us to replace
+$[\xi_0,\eta_e]_f$ by the average of this bracket and
+$[\eta_0,\xi_e]_f$. Restoring the edge yields
+$\tau_i=\xi_i+p\xi_{i'}+\zeta$, where $i'$ is the other endpoint.
+In particular
+\[
+ \xi_0+\xi_e=2(\psi-\zeta)/(1+p),\qquad
+ \xi_0-\xi_e=(\tau_0-\tau_e)/(1-p).
+\]
+The averaged bracket equals $[\xi_0,\xi_e]_f+
+[\xi_0+\xi_e,\zeta]_f/2$. Expand its first term as the difference
+of the brackets of the sum and difference with themselves, divided by
+four. Substitution gives \eqref{eq:join}.
+
+Taking symmetrized point indicators and dropping the loss gives
+\begin{equation}\label{eq:spatial}
+ \dot\tau\le \big((1+c)J-c\delta_0\big)*\tau^{*2}
+ \quad\text{in space}.
+\end{equation}
+For the constant test define
+\[
+ V=\E_H|K|/y,\qquad M=y^{-1}\E_H[|K|\ind_{\{e\in K\}}],\qquad
+ D_{\rm del}=y^{-2}\E_H\!\left[|K|\ind_{\{e\notin K\}}
+       (f_H(e)-f_{H\setminus K}(e))\right].
+\]
+By symmetry these do not depend on the chosen neighbour. Integration
+of the restored-edge identity and the pivotal formula just proved give
+\begin{equation}\label{eq:delrate}
+ V=\frac{1+pM}{1+p},\qquad R=(1-p)\big[V(V-M)-D_{\rm del}\big],
+ \qquad \mathcal L(1)=1-R/\alpha .
+\end{equation}
+
+\subsection{An upper bound from square detours}
+
+\begin{lemma}\label{lem:upper}
+Assume \eqref{eq:stop}. If $f$ is nonnegative, even and summable
+with $\widehat f\ge0$, or $f=1$, then
+\[
+ \sum_x f(x)\dot\tau(x)\le0.991\,\alpha
+             \sum_x f(x)(J*\tau^{*2})(x).
+\]
+\end{lemma}
+\begin{proof}
+The bracket is positive semidefinite, so $0\le C\le A$ and
+$[\tau_u,\psi]_f\le A$ for every $u$. Let $e_1,e_2$ be distinct
+coordinate basis vectors and put
+$U_1=\tau^{*2}(e_1)$, $U_2=\tau^{*2}(e_1+e_2)$.
+For each of the sixteen directed unit vectors $a$ orthogonal to $e$,
+consider the three-edge detour $0,a,a+e,e$, with vertex set $F_a$.
+Require its edges open and $x$ connected to $F_a$. This implies the
+event in $\zeta(x)$ and has probability $p^3\PP(x\leftrightarrow F_a)$,
+because first hitting $F_a$ uses no internal edges. For two different
+directions the edge sets are disjoint. The intersection of their
+events costs at most $p^6\sum_{v\in F_a\cup F_{a'}}\tau_v(x)$ by
+first hitting the union, which contains six vertices.
+
+Apply the first two terms of inclusion-exclusion to this union of
+events and again to the single-site connections to $F_a$. The overlap
+of connections to $v,w\in F_a$ is at most
+$\sum_u\tau_u(x)\tau(v-u)\tau(w-u)$ by decomposing a connecting tree
+into three edge-disjoint paths and applying BK. After pairing with
+$\psi$ this costs at most $A\tau^{*2}(v-w)$. Each square has four
+sides and two diagonals. The four single-site contributions averaged
+in $a,e$ sum to $A+2C+C_2$, where $C_2$ is the bracket for a diagonal
+displacement averaged in its directions. Indeed the two endpoints
+contribute $A+C$ and the opposite side contributes $C+C_2$.
+Moreover $A-2C+C_2\ge0$, since its Fourier multiplier against
+$y^{-2}\widehat f T^2$ is the average of
+$(1-\cos k_i)(1-\cos k_j)$ over $i\ne j$. For the constant test
+this difference vanishes. Hence
+\[
+ \E_e[\zeta,\psi]_f\ge64p^3 C-LA,\qquad
+ L=16p^3(4U_1+2U_2)+720p^6,
+\]
+where $720=6\binom{16}{2}$.
+
+We verify $U_1\le0.20$ and $U_2\le0.09$. Put
+$U=(J^{*2}*\tau^{*2})(0)$. At $p_0$ the nonbacktracking walk sum
+of \eqref{start:nbw} majorizes $\tau$ in space. Its limiting
+transform is $(16/17)/(1-\lambda)$. Expanding below the endpoint
+and passing to the limit by monotone convergence of the walk sums gives
+\[
+ U_1(t_0)\le(16/17)^2\sum_{i\ge1}2i q_i<0.153,\qquad
+ U(t_0)\le(16/17)^2\sum_{i\ge1}(2i-1)q_i<0.093 ,
+\]
+where $q_i=\int\lambda^{2i}$. These upper bounds use the first
+256 terms and Lemma~\ref{lem:returns} for the tails.
+By \eqref{eq:russo} and directional symmetry,
+$\dot U_1\le2\int\lambda^2T^3$ and
+$\dot U\le2\int\lambda^3T^3\le2\int\lambda^2T^3$.
+H\"older's inequality in time and frequency bounds each increment by
+$2(0.017/18)^{1/4}(1/20)^{3/4}<0.038$ using
+\eqref{eq:stop}--\eqref{eq:time}. This proves the first bound.
+Separating the zero displacement and the sixteen perpendicular
+choices in $J^{*2}$ gives $18U\ge1+18p_0^2+16U_2$, proving the second.
+
+Thus $c\ge(1-p)L$ and throughout the interval
+\[
+ (1-p)(64p^3-L)\ge
+ (1-0.061)\big[16p_0^3(4-0.80-0.18)-720(0.061)^6\big]>0.009.
+\]
+In \eqref{eq:join} the saving from $C$ is at least
+$(c-(1-p)L)(A-C)+(1-p)(64p^3-L)C\ge0.009C$.
+Since $y^2 C=\sum_x f(x)(J*\tau^{*2})(x)$, this proves the lemma.
+\end{proof}
+
+\subsection{The decrease of the rate under cluster mergers}
+
+\begin{lemma}\label{lem:merger}
+Under \eqref{eq:stop}, $R+2.42\Gint$ is nondecreasing.
+\end{lemma}
+\begin{proof}
+We first record two estimates that retain the effect of a missing
+edge. For any subgraph $U$ missing at least one incident edge at $x$,
+\begin{equation}\label{eq:tree}
+ \E_U[|C_U(x)|\ind_{\{u\in C_U(x)\}}]\le Vy\,\tau^{*2}(u-x).
+\end{equation}
+For $u=x$ use domination by the graph with one edge removed. Otherwise
+choose the shortest open simple path from $x$ to $u$, breaking ties
+by a fixed order. Given that the edges of a specified path are open,
+its selection is decreasing in all other edges. Every vertex of the
+cluster can be reached from some vertex $w$ of this path using none of
+the path edges, by taking a last departure. After deleting the path
+edges each such $w$ lacks an incident edge. By Harris's
+inequality~\cite{Harris} the conditional expected number reached from
+$w$ off those edges is at most $Vy$. The probability that the selected
+path passes through $w$ is at most $\tau(w-x)\tau(u-w)$ by BK.
+Summation gives \eqref{eq:tree}.
+
+For a deterministic set $A$ and a graph missing an edge at $z$,
+\begin{equation}\label{eq:delete}
+ 0\le f_U(z)-f_{U\setminus A}(z)\le Vy\sum_{u\in A}\tau(u-z).
+\end{equation}
+If $z\in A$, the summand $u=z$ suffices. Otherwise expose the cluster
+$F$ of $z$ off $A$. A lost target lies outside $F$. The last exit
+from $F$ on a path to it must lead to a site $u$ of $A$ in open
+contact with $F$. Given $F$, the contacts use edges independent of
+the configuration on $U\setminus F$. Each potential contact site
+loses an incident edge when $F$ is removed. Thus its expected
+contribution is at most $Vy$ times the probability of contact,
+which before conditioning is bounded by $\tau(u-z)$.
+
+In a free finite cube $\Lambda$ of size $n$, write $s_A=|A|$ for
+a cluster size and $r_{AB}=\sum_{x\in A,z\in B}J(z-x)$. Distinct
+clusters $A,B$ merge at rate $r_{AB}$ because all contact edges are
+closed. Let $y_\Lambda$ be the mean susceptibility over roots.
+The generator applied successively to the sum of squares and to its
+drift gives, with ordered distinct indices,
+\begin{align*}
+ n y_\Lambda&=\E\sum_A s_A^2,\qquad
+ n\dot y_\Lambda=\E\sum_{A\ne B}s_As_Br_{AB},\\
+ n\ddot y_\Lambda
+ &=2\E\sum_{A,B,C\ {\rm distinct}}s_As_Cr_{AB}r_{BC}
+    -\E\sum_{A\ne B}s_As_Br_{AB}^2 .
+\end{align*}
+Indeed, merging $A,B$ removes their two ordered terms and adds
+$2s_Ar_{BC}s_C+2s_Br_{AC}s_C$ for each other $C$ in the drift.
+
+Expose the middle cluster $B$ of the triple sum. Put $U=\Lambda\setminus B$,
+$d_B(x)=\sum_{w\in B}J(x-w)$ and $F_B=\sum_{x\notin B}d_B(x)f_U(x)$.
+Since $n\dot y_\Lambda=\E\sum_Bs_B F_B$, Cauchy--Schwarz gives
+$\E\sum_B F_B^2\ge n\dot y_\Lambda^2/y_\Lambda$.
+This square uses independent exterior clusters. For exterior endpoints
+$x,z$ with $d_B(x)d_B(z)>0$, the excess of the independent product
+over the contribution from distinct clusters is
+\[
+ \E_U\!\left[|C_U(x)|
+  (f_U(z)-f_{U\setminus C_U(x)}(z))\right]
+ \le V^2y^2\tau^{*3}(z-x)
+\]
+by \eqref{eq:delete} and \eqref{eq:tree}. Both endpoints lack an
+edge to $B$.
+
+For clarity, expand the two factors $d_B$ as contacts $(w,x),(w',z)$
+with $w,w'\in B$. Distinct contacts must both be closed. Summing over
+$B$ gives at most $(1-p)^2\tau(w'-w)$ for this event, since after
+conditioning on the closures $w,w'$ still have to be connected.
+Reversed contacts are impossible. For identical contacts the excess
+is exactly $f_U(x)^2\le V^2y^2$, and only one closure is needed.
+Extending the nonnegative sums to the full lattice for each root $w$,
+the excess of $\E\sum_B F_B^2$ over the triple sum, divided by
+$ny^2$, is at most
+\[
+ V^2\left[(1-p)^2\left(\Gamma-\frac{\tau^{*3}(0)}{18}\right)
+            +\frac{1-p}{18}\right].
+\]
+Indeed the unrestricted convolution has factors $J,J,\tau,\tau^{*3}$
+and the diagonal has weight $\sum_x J(x)^2=1/18$.
+
+In the negative pair sum the two contacts run between the same
+clusters. With both contact edges removed, the trees in the two
+clusters joining their respective endpoints to a size-counting target
+are disjoint. BK for these two tree events followed by
+\eqref{eq:tree} for each sum over targets gives the product
+$V^2y^2\tau^{*2}(w'-w)\tau^{*2}(z-x)$ for distinct contacts,
+in addition to the two closures. Identical contacts require just one
+closure and cost at most $V^2y^2$ by BK for the two connections to
+the targets. Thus the pair sum divided by $ny^2$ is bounded by
+\[
+ V^2\left[(1-p)^2\left(\Gamma-\frac{(\tau^{*2}(0))^2}{18}\right)
+             +\frac{1-p}{18}\right].
+\]
+The diagonal subtractions cover all three single-closure terms, since
+$\tau^{*2}(0)\ge1+18p^2$, $\tau^{*3}(0)\ge1+54p^2$ and
+\[
+ (1-p)\big[2\tau^{*3}(0)+(\tau^{*2}(0))^2\big]
+ \ge(1-0.061)(3+144p_0^2)>3 .
+\]
+Consequently
+\[
+ \frac{\dd}{\dd t}\frac{\dot y_\Lambda}{y_\Lambda^2}
+ \ge-3V^2(1-p)^2\Gamma\,(y/y_\Lambda)^2 .
+\]
+
+Integrate between any two times in the interval and exhaust by cubes.
+The proportion of roots at bounded distance from the boundary tends
+to zero. At interior roots the size variables and the indicator that
+two neighbours are separated converge by finiteness of their clusters.
+The first two generator formulas are dominated in expectation by the
+cluster sizes and the products of neighbouring sizes at the upper
+endpoint. These products are integrable by Cauchy--Schwarz and the
+three-arm tree bound $\E|C(0)|^2\le y^3$. The limiting second formula
+is precisely the pivotal formula for $\dot y$. Since $y_\Lambda\ge1$,
+dominated convergence gives $\dd R\ge-3V^2(1-p)^2\Gamma\,\dd t$ in
+integrated form.
+
+Finally, \eqref{eq:loss} and \eqref{eq:delrate} imply
+$(1-p)M\le1-R/\alpha$. Using the weaker bounds $R\ge0.70$ and
+$p\le0.061$ yields
+\[
+ M\le m_1=\frac{1-0.70/(68/81)}{1-0.061},\qquad
+ 3V^2(1-p)^2\le3\left(\frac{1+p_0m_1}{1+p_0}\right)^2(1-p_0)^2<2.42.
+\]
+This proves the assertion.
+\end{proof}
+\section{A detour with two marked vertices}\label{sec:marks}
+
+We return to \eqref{eq:join}. Bounding the loss by its total mass is
+sufficient to prevent upward crossings at height $3/4$. To control
+modes close to one, we retain the displacement between two vertices
+on a single path.
+
+\begin{lemma}\label{lem:loss}
+For $t_0\le t<t_c$ there is a number $B(t)\ge0$ independent of $k$ with
+\[
+ B(t)\le0.079539511+3(16/17)\Gint(t).
+\]
+At each frequency, with $d=1-h$,
+\begin{align}
+ \partial_v h&\le(\alpha/R)(1+h^2)-1-h,\label{eq:cross}\\
+ \frac R\alpha(\partial_v d+d)
+ &\ge (1-qB)(1-h^2)+h^2\big[(1+c-qD/3)\sigma-qM_3(k)\big].
+ \label{eq:markclaim}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $f(x)=\cos(k\cdot x)$ we have $A=h^2$, $C=\lambda h^2$.
+Since $\mathcal L$ is positive, $|\mathcal L(f)|\le\mathcal L(1)=1-R/\alpha$.
+Now $Ry^2(\partial_v h+h)=\widehat{\dot\tau}$ and
+$(1+c)\lambda-c\le1$. Substitution in \eqref{eq:join} gives
+\eqref{eq:cross}.
+
+\paragraph{The two marks.}
+Take two independent configurations on $H$. Let $b_e(u,z)$ be the
+probability of a vertex-simple path from $0$ to $e$ visiting $u$
+and then $z$, open up to $z$ in the first configuration and from $z$
+onwards in the second. Empty pieces are allowed, so $u=0$, $u=z$
+and $z=e$ are permitted. Put $B=\E_e\sum_{u,z}b_e(u,z)$.
+The three path segments have disjoint witnesses in the product of
+the two edge spaces. BK gives
+\begin{equation}\label{eq:pieces}
+ b_e(u,z)\le\tau(u)\tau(z-u)\tau(e-z).
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.25cm,y=.78cm,thick]
+\draw[gray,densely dotted] (0,0)--(1,0);
+\draw[sea,very thick] (0,0)--(-1,0)--(-1,1)--(2,1);
+\draw[ink,very thick,dashed] (2,1)--(2,0)--(1,0);
+\draw[sea] (0,1)--(0,2);
+\foreach \x/\y in {0/0,-1/0,-1/1,0/1,1/1,2/1,2/0,1/0,0/2}
+  \fill[ink] (\x,\y) circle (1.8pt);
+\node[below] at (0,0) {$0$};
+\node[below] at (1,0) {$e$};
+\node[above left] at (0,1) {$u$};
+\node[above] at (2,1) {$z$};
+\node[above] at (0,2) {$x$};
+\draw[sea,very thick] (3,1.65)--(3.6,1.65) node[right,black,font=\small]{first configuration};
+\draw[ink,very thick,dashed] (3,0.85)--(3.6,0.85) node[right,black,font=\small]{second configuration};
+\draw[gray,densely dotted] (3,0.05)--(3.6,0.05) node[right,black,font=\small]{deleted bond};
+\end{tikzpicture}
+\caption{The branch to $x$ leaves the first path at $u$. At $z$ the
+path switches configurations. The second path avoids the strict
+ancestors of $z$ in the first tree.}\label{fig:path}
+\end{figure}
+
+For every bounded nonnegative even $f$, we claim that
+\begin{equation}\label{eq:array}
+ \mathcal L(f)\le q\,\E_e\sum_{u,z}b_e(u,z)[\tau_u,\tau_z]_f .
+\end{equation}
+First consider $z=e$. On the event defining $\zeta(x)$ take a
+simple open path from zero to $e$ and connect $x$ to its first point
+of contact $u$ with that path. These are disjoint witnesses, so
+$\zeta(x)\le\sum_u b_e(u,e)\tau_u(x)$. Since $\zeta\le\psi$ and
+$[\zeta,\psi]_f=[\zeta,\tau_e]_f$ by reflection, the $z=e$ terms
+of \eqref{eq:array} cover both of the first two terms of
+\eqref{eq:loss}, using $q\ge1$.
+
+For the deletion term, work on $e\notin K$. Select an open spanning
+tree of the finite first cluster $K$, rooted at zero. In the second
+configuration delete vertices of $K$ in an order that puts parents
+before children. Let $S$ be the set already deleted just before
+deleting $z$. The decrease of the connection probability from $e$ to
+$w$ at this step is at most
+\begin{equation}\label{eq:step}
+ \tau^{H\setminus S}(e,z)\,\tau_z(w).
+\end{equation}
+Indeed, on loss every simple open path to $w$ just before deletion
+uses $z$. Splitting one there gives the bound by BK. If $w$ was
+already deleted the decrease is zero.
+
+For fixed $x,z$ average the first factor of \eqref{eq:step} against
+$\ind_{\{e\notin K,\ x,z\in K\}}$ in the first configuration. This is
+a probability on the product space. Concatenate the first tree path
+to $z$ and the reverse of a simple second path from $e$ to $z$ off $S$.
+All strict ancestors of $z$ lie in $S$, so the concatenation is simple.
+The branch to $x$ leaves the tree path at some $u$, possibly $z$
+(Figure~\ref{fig:path}).
+Its segment from $u$ to $x$ shares no edge with the prefix. Any
+geometric overlap with the suffix uses a different copy of the edge
+space. Thus the event under consideration implies disjoint occurrence
+of the path event defining $b_e(u,z)$ and a first-configuration
+connection from $u$ to $x$ for some $u$. We drop the tree selection,
+ordering and separation requirements \emph{before} applying BK to
+these increasing events. The result is bounded by
+$\sum_u b_e(u,z)\tau_u(x)$. Multiplying by $\tau_z(w)f(w-x)/y^2$
+and summing the successive decreases proves \eqref{eq:array}.
+The reasoning includes $z=0$ and branches of length zero.
+
+\paragraph{Growth of the mass.}
+A simple detour of length $n$ contributes at most $p_0^n$ for each
+of its $\binom{n+2}{2}=1+2n+\binom n2$ choices of ordered marks.
+By Proposition~\ref{prop:start},
+$B(t_0)\le B_0+2L_0+Z_0\le0.079539511$.
+In a finite box differentiate each path event in the product space.
+After a closed pivotal edge is opened every witness uses that copy
+of the edge. Choose one such witness. Removing the pivotal divides
+one of the three pieces into two, leaving four disjoint open pieces.
+The disjoint connections in the graph with that copy removed are
+independent of its closed state. Apply BK there and then dominate
+each connection by the unrestricted one. For instance, for the
+middle piece the contribution after summing is at most
+\[
+ (1-p)\E_e\sum_{u,z,a,b}
+ \tau(u)\tau(a-u)J(b-a)\tau(z-b)\tau(e-z)=(1-p)\Gamma .
+\]
+The edge is oriented along the path. Its copy is determined by the
+piece, so the closed pivotal costs $(1-p)/18$ exactly once. Each
+of the other two pieces gives the same convolution. Integrating
+and letting the box increase proves the claimed bound for $B$
+by monotone convergence, since $1-p\le16/17$.
+
+\paragraph{Displacement.}
+Let $f(x)=1-\cos(k\cdot x)$. Then
+$[\tau_u,\tau_z]_f=1-h^2+h^2 f(z-u)$. By \eqref{eq:pieces},
+\[
+ \E_e\sum_{u,z}b_e(u,z) f(z-u)
+ \le\sum_x f(x)\tau(x)(J*\tau^{*2})(x)
+ =\int\lambda(\ell)X^2(X-Y)\,\dd\ell ,
+\]
+where $X=T(\ell)$ and $Y=T(\ell+k)$. The remainder
+$X^2(X-Y)-(X^3-Y^3)/3$ is nonnegative by convexity. Replacing
+$\lambda$ by one on this remainder gives an upper bound equal to
+$M_3(k)$, since the integral of the difference of cubes vanishes.
+For the part kept with its multiplier, sign and coordinate symmetry give
+\[
+ \int\lambda(\ell)(X^3-Y^3)\,\dd\ell
+ =\sigma(k)\int\lambda T^3\le\sigma(k)D .
+\]
+Thus \eqref{eq:array} bounds $\mathcal L(f)$ by
+$q[B(1-h^2)+h^2(M_3(k)+\sigma D/3)]$. Inserting this in
+\eqref{eq:join} with $A=1-h^2$ and $C=1-\lambda h^2$ proves
+\eqref{eq:markclaim}.
+\end{proof}
+\section{A uniform estimate for the shifted triangle}\label{sec:shift}
+
+\begin{lemma}\label{lem:shift}
+Assume \eqref{eq:stop}. At every frequency $\theta$,
+\[
+ M_3(\theta)\le0.75\,\sigma(\theta)
+      +0.021\max_{0\le w\le v}(1-h(w,\theta)).
+\]
+\end{lemma}
+\begin{proof}
+Fix $\theta$, put $W(x)=1-\cos(\theta\cdot x)$ and abbreviate
+$\sigma=\sigma(\theta)$, $d_*=\max_{0\le w\le v}(1-h(w,\theta))$.
+We estimate a sequence of diagrams with one marked displacement,
+\[
+ M_j=\sum_x W(x)\tau(x)\tau^{*(j-1)}(x),\qquad 3\le j\le9.
+\]
+If $X=T(k)$, $Y=T(k+\theta)$, reflection $k\mapsto-k-\theta$
+interchanges $X,Y$. Thus
+\[
+ M_j=\int X^{j-1}(X-Y)
+      =\tfrac12\int(X-Y)(X^{j-1}-Y^{j-1}).
+\]
+
+\paragraph{A signed multiplier.}
+In space, each differentiated factor of $M_j$ is tested against
+a nonnegative function. We can therefore apply \eqref{eq:spatial}
+before taking Fourier transforms. With $\mu=(1+c)\lambda-c$ we get
+\[
+ \dot M_j\le\alpha\int\mu
+ \big[X^2(X^{j-1}-Y^{j-1})+(j-1)X^j(X-Y)\big].
+\]
+The first summand differentiates the factor carrying $W$. Each other
+factor pairs with $W\tau$ convolved with $\tau^{*(j-2)}$.
+In both terms the shifts by $\theta$ and $-\theta$ give equal
+integrals by reflection.
+
+The bracket can have either sign. For $0<r<j+1$ the weighted
+arithmetic-geometric mean inequality gives
+\[
+ X^{j+1-r}(X^r-Y^r)-\frac{r}{j+1}(X^{j+1}-Y^{j+1})\ge0 .
+\]
+Apply this with $r=j-1$ and $r=1$. Replace $\mu$ by its upper
+bound one only on the two nonnegative remainders. The differences
+of powers alone integrate to zero, whereas by signed permutation
+symmetry
+\[
+ \int\mu(X^{j+1}-Y^{j+1})
+   =(1+c)\sigma\int\lambda X^{j+1}\le(1+c)\sigma I_{j+1}.
+\]
+To estimate the first unweighted integral, use the interchange of
+$X,Y$ to write it as
+$\tfrac12\int(X^2-Y^2)(X^{j-1}-Y^{j-1})$.
+For $X\ge Y\ge0$ we have
+\[
+ (X+Y)(X^{j-1}-Y^{j-1})\le\frac{2(j-1)}j(X^j-Y^j).
+\]
+Indeed for $X>Y$ division by $X-Y$ reduces this to
+$2\sum_{i=1}^{j-2}X^iY^{j-1-i}\le(j-2)(X^{j-1}+Y^{j-1})$,
+again by the weighted arithmetic-geometric mean inequality.
+Interchanging the variables on the other half gives an upper bound
+$2(j-1)M_{j+1}/j$ for the integral. The second unweighted integral
+including its coefficient is $(j-1)M_{j+1}$. Since $1+c<1.14$,
+\begin{equation}\label{eq:shiftode}
+ \dot M_j\le\alpha(a_j M_{j+1}+b_j\sigma I_{j+1}),\qquad
+ a_j=j+1-2/j,\quad b_j=1.14\,\frac{2(j-1)}{j+1}
+\end{equation}
+for $3\le j\le8$. Likewise $\dot I_j\le j\alpha I_{j+1}$ follows
+by testing \eqref{eq:spatial} against $j\tau^{*(j-1)}$.
+
+\paragraph{The initial marked moment.}
+Let $F,G,m,a$ be as in Proposition~\ref{prop:walk}. Averaging
+$W(gu)$ over the signed coordinate permutations $g$ gives an upper
+bound $\sigma |u|_2^2$. Indeed sign averaging gives one minus a
+product of cosines, which is bounded by the sum of one minus each
+cosine. Use $1-\cos(nz)\le n^2(1-\cos z)$ for integer $n$ and
+average the permutations. Since the walk sum is invariant under
+these symmetries, Parseval's identity and \eqref{walk:claim} give
+\begin{align*}
+ M_j(t_0)
+ &\le \sigma\sum_u |u|_2^2F(u)F^{*(j-1)}(u)
+   =\sigma(j-1)\int\widehat F^{j-2}|\nabla\widehat F|^2\\
+ &\le\sigma(j-1)1.07^2\int G^{j+2}|\nabla\lambda|^2
+   =\sigma L_j,\qquad
+ L_j=\frac{(j-1)1.07^2}{(j+1)a}\int\lambda G^{j+1}.
+\end{align*}
+The last equality follows by integrating the divergence of
+$G^{j+1}\nabla\lambda$ and using $\Delta_k\lambda=-\lambda$.
+The exponential moment of $F$ justifies the differentiations.
+Spatial domination also gives $I_j(t_0)\le\int G^j$.
+
+\paragraph{Integrating the inequalities.}
+Put $\alpha_0=68/81$, $\beta_0=\alpha_0/b$ and
+$U_8=U_9=0.000035$. Recursively set
+\[
+ U_j=\frac{90^{3-j}\int G^j+j\beta_0 U_{j+1}}{j-3},
+ \qquad j=7,6,5,4 .
+\]
+Then $\int_0^v H_j(w)\,\dd w\le U_j$ for $4\le j\le9$.
+For $j=8,9$ use \eqref{eq:stop} and $h\le1$. For lower indices
+integrate $\partial_v H_j\le-(j-3)H_j+j\beta_0 H_{j+1}$, using
+$y_0\ge90$ and dropping the nonnegative terminal value.
+
+Write $P_j=\prod_{\ell=3}^{j-1}a_\ell$, with $P_3=1$.
+Iterate \eqref{eq:shiftode} with $\alpha\le\alpha_0$.
+At level $j$ there are $j-3$ ordered time integrations before the
+initial value, giving the factor $(t-t_0)^{j-3}/(j-3)!$. For an
+inhomogeneous term inserted at time $u$ the same volume has $u$
+in place of $t_0$. Explicitly,
+\begin{align*}
+ M_3(t)\le{}&
+ \sum_{j=3}^8\frac{P_j\alpha_0^{j-3}}{(j-3)!}
+ \left[(t-t_0)^{j-3} M_j(t_0)
+  +\alpha_0 b_j\sigma\int_{t_0}^t(t-u)^{j-3}I_{j+1}(u)\,\dd u\right]\\
+ &+\frac{P_9\alpha_0^6}{5!}\int_{t_0}^t(t-u)^5 M_9(u)\,\dd u .
+\end{align*}
+Fourier inversion gives $\tau^{*8}(x)\le I_8$, whence
+$M_9(u)\le I_8(u)y(u)d_*$. Use $t-u\le1/(b\,y(u))$ from
+\eqref{eq:time} and $\dd u=\dd w/(R\,y(u))$. The last integral
+then involves just $I_8/y^5=H_8$. We obtain
+\[
+ M_3(t)\le
+ \sigma\sum_{j=3}^8\frac{P_j\beta_0^{j-3}}{(j-3)!}
+ \left[\frac{L_j}{90^{j-3}}+\beta_0 b_j U_{j+1}\right]
+ +d_*\frac{P_9}{5!}\beta_0^6 U_8 .
+\]
+The two sums multiplying $\sigma$ are respectively below $0.698$
+and $0.051$. Also $P_9/5!=315$ and $315\beta_0^6 U_8<0.021$.
+
+For reproducibility, let $\rho=a/(m+a)$. After removing the common
+factor $(m+a)^{-j}$ the two series for $\int G^j$ and
+$\int\lambda G^j$ are respectively
+\[
+ 1+\sum_{i\ge1}\binom{2i+j-1}{j-1}\rho^{2i}q_i,\qquad
+ \sum_{i\ge1}\binom{2i+j-2}{j-1}\rho^{2i-1}q_i .
+\]
+The program \texttt{mode\_shift.py} uses Lemma~\ref{lem:returns}
+through $N=4096$ and rounds each $q_i$ and successive power of
+$\rho$ upwards to a multiple of $10^{-42}$. Each tail including
+the prefactor is bounded by $q_N/m^j$ by monotonicity of $q_i$
+and the full negative binomial sum. These are the finite
+bounds used above.
+\end{proof}
+\section{Integrating the large modes}\label{sec:cap}
+
+\begin{lemma}\label{lem:cap}
+If \eqref{eq:stop} and \eqref{eq:shape} hold on $[t_0,t_1]$, then
+\[
+ \int_0^v H_8(w)\,\dd w<0.000035,\qquad
+ \int_0^v G_4(w)\,\dd w<0.00769
+\]
+throughout the interval.
+\end{lemma}
+\begin{proof}
+Here write $a=93.5$, $s=0.707$, $r=3/4$, $n=25$ and
+$\beta=0.991(68/81)/b$. For $j\ge4$ we have
+\begin{equation}\label{eq:moment}
+ \partial_v G_j\le-(j-3)G_j+j\beta G_{j+1},\qquad
+ \partial_v H_j\le-(j-3)H_j+j\beta H_{j+1}.
+\end{equation}
+Indeed, the derivatives of $y^{3-j}$ give the negative terms.
+For the other terms apply Lemma~\ref{lem:upper} with tests
+$J^{*2}*(\tau/y)^{*(j-1)}$ and $(\tau/y)^{*(j-1)}$, respectively.
+Both are nonnegative in space and frequency. The resulting integrals
+after normalization have factors $\lambda^3h^{j+1}$ and
+$\lambda h^{j+1}$, bounded by $\lambda^2h^{j+1}$ and $h^{j+1}$.
+
+We choose $n$ so that $n-3-n\beta r>0$. Since $H_{n+1}\le rH_n+E$
+with $E(v)=y^3\int h^n(h-r)_+$, we have
+\begin{equation}\label{eq:high}
+ \partial_v H_n\le-(n-3-n\beta r)H_n+n\beta E .
+\end{equation}
+Thus only the part of the torus with $h>r$ requires a volume estimate.
+
+\paragraph{Volume near zero.}
+Put $x=a e^{sv}\sigma(k)$. By \eqref{eq:shape} the integrand of
+$E/y^3$ is bounded by $(1+x)^{-25}((1+x)^{-1}-r)_+$, which vanishes
+for $x\ge1/3$. On $[-\pi,\pi]^9$ use $u_i=2\sin(k_i/2)$, so
+$\sigma=|u|^2/18$. On this support the inverse Jacobian is at most
+\[
+ \prod_i(1-u_i^2/4)^{-1/2}
+ \le(1-|u|^2/4)^{-1/2}\le(1-18/(12a))^{-1/2}<1.009.
+\]
+The unit ball in nine dimensions has volume $32\pi^4/945$.
+Before the Jacobian factor the radial volume element for normalized
+Haar measure is $\frac92 C e^{-9sv/2} x^{7/2}\,\dd x$, where
+\[
+ C=\frac{32\pi^4}{945(2\pi)^9}(18/a)^{9/2}
+   <1.317\cdot10^{-10}.
+\]
+The substitution $w=x/(1+x)$ and $\sqrt{1-w}\le1-w/2$ give
+\begin{align*}
+ &\int_0^{1/3}x^{7/2}(1+x)^{-25}((1+x)^{-1}-r)\,\dd x\\
+ &\quad=\int_0^{1/4} w^{7/2}(1-w)^{39/2}(1/4-w)\,\dd w\\
+ &\quad\le\int_0^{1/4}w^{7/2}(1-w)^{19}(1-w/2)(1/4-w)\,\dd w=:P .
+\end{align*}
+This last number is rational. Expand the polynomial and use
+\[
+ \int_0^{1/4} w^{7/2+k}(1/4-w)\,\dd w
+ =\frac{2^{-11-2k}}{(9/2+k)(11/2+k)} .
+\]
+With $C_*=(9/2)\cdot1.317\cdot10^{-10}\cdot1.009P$, the identity
+$y=y_0 e^v$ implies
+\[
+ E(v)\le y_0^3 C_* e^{-(9s/2-3)v},\qquad
+ \int_0^v E(w)\,\dd w\le\frac{y_0^3 C_*}{9s/2-3}.
+\]
+Here $9s/2-3=0.1815$, which is why the large-mode bound integrates
+uniformly up to criticality.
+
+\paragraph{Descending through the moments.}
+For $5\le j\le n$ put $\epsilon_j=\ind_{\{j<8\}}$ and define
+\[
+ S_j=\int\frac{\lambda^{2\epsilon_j}}{(1+a\sigma)^j}
+ =(1+a)^{-j}\sum_{i\ge0}\binom{2i+j-1}{j-1}
+ \left(\frac a{1+a}\right)^{2i}q_{i+\epsilon_j}.
+\]
+The expansion uses symmetry of the law of $\lambda$ under sign
+change. By \eqref{eq:data}, $y_0^3 S_j$ bounds $H_j(0)$ for
+$j\ge8$ and $G_j(0)$ for $5\le j<8$. Set
+\[
+ B_n=\frac{S_n+n\beta C_* /(9s/2-3)}{n-3-n\beta r},\qquad
+ B_j=\frac{S_j+j\beta B_{j+1}}{j-3}\quad(5\le j<n).
+\]
+Integrate \eqref{eq:high} and drop the nonnegative terminal value.
+Iterate \eqref{eq:moment} down to order eight, then use $G_8\le H_8$
+and continue with the weighted moments. At order four use the better
+initial bound $G_4(0)=\Gamma(p_0)/y_0$. This gives
+\[
+ \int_0^v H_8\,\dd w\le y_0^3 B_8,\qquad
+ \int_0^v G_4\,\dd w\le\frac{0.479009291}{y_0}+4\beta y_0^3B_5 .
+\]
+The first expression is increasing in $y_0$ and the second is convex.
+It suffices to check the endpoints $90,116$. The exact inequalities
+in \texttt{mode\_cap.py} give the stated bounds. The program sums
+$i=0,\ldots,4095$, rounding the return probabilities and successive
+even powers upwards in units of $10^{-38}$. The remaining terms
+contribute at most $q_{4096}$ by monotonicity and the complete
+negative binomial sum. The volume estimate uses $\pi>3.14159$.
+\end{proof}
+\section{Return probabilities for the simple walk}\label{sec:returns}
+
+The computations above and the initialization below use the same
+sequence. We include a recurrence to make the numerical estimates
+independent of tables of lattice integrals.
+
+\begin{lemma}\label{lem:returns}
+Let $q_i=\int\lambda^{2i}=J^{*2i}(0)$, with $q_0=1$. All odd
+moments vanish. Start with $T_{0,0}=1$, $T_{0,j}=0$ for $1\le j\le9$.
+For $i\ge1$ compute, in order $j=9,\ldots,0$,
+\[
+ iT_{i,j}=(9-j)T_{i,j+1}+2ij(2i-1)T_{i-1,j-1},
+ \qquad q_i=T_{i,0}/18^{2i},
+\]
+where terms with indices outside $0,\ldots,9$ vanish. Moreover
+$q_i\le2i^{-9/2}$ for $i>64$.
+\end{lemma}
+\begin{proof}
+Translation by $(\pi,\ldots,\pi)$ changes the sign of $\lambda$.
+A return in $2i$ steps uses equal numbers of positive and negative
+steps along each axis. With $\Phi(u)=\sum_{r\ge0}u^r/(r!)^2$ its
+count is therefore $(2i)![u^i]\Phi^9$. Put $\partial=u\,\dd/\dd u$
+and $T_{i,j}=(2i)![u^i]\Phi^{9-j}(\partial\Phi)^j$.
+These are integers by the same multinomial expansion. Applying
+$\partial$ to the product gives the recurrence since
+$\partial^2\Phi=u\Phi$.
+
+For $0\le x\le1$, $x^{2i}\le e^{-2i(1-x)}$. By sign symmetry and
+separation of the coordinates,
+\[
+ q_i\le2\left[\frac1\pi\int_0^\pi
+                 e^{-2i(1-\cos w)/9}\,\dd w\right]^9 .
+\]
+On $[0,\pi/2]$ the bound $1-\cos w\ge4w^2/\pi^2$ follows from
+concavity of $\sin$ on $[0,\pi/4]$. Extend the Gaussian integral to
+the positive half-line. On $[\pi/2,\pi]$ the integrand is at most
+$e^{-2i/9}\le2/(2i/9)^2$. The bracket times $\sqrt i$ is at most
+$\sqrt{9\pi/2}/4+81/(4i^{3/2})<1$ for $i>64$.
+\end{proof}
+\section{Two walk bounds at the initial parameter}\label{sec:walk}
+
+In this section the letters $q,b,c$ denote local walk weights.
+We use a shortest open path in two ways.  To bound the susceptibility
+we retain constraints involving up to eight steps.  For the
+convolution estimates we retain fewer constraints, which allows us to
+compute the Fourier transform of the resulting walk sum and to control
+its first derivatives.
+
+\begin{proposition}\label{prop:walk}
+At $p_0=1/17$ we have
+\[
+ p_0<p_c,\qquad y_0<116,\qquad
+ \Gamma(p_0)<0.479009291,\qquad D(p_0)<1.349678 .
+\]
+There is a nonnegative function $F$ on $\mathbb Z^9$ with an exponential
+moment such that $\tau_{p_0}(u)\le F(u)$ for every $u$.  With
+\[
+ m=\frac{656}{94571},\qquad a=1.052489084,\qquad
+ G(k)=\frac{1}{m+a\sigma(k)},
+\]
+it satisfies
+\begin{equation}\label{walk:claim}
+ 0<\widehat F(k)\le G(k),\qquad
+ |\partial_i\widehat F(k)|\le 1.07\,G(k)^2|\partial_i\lambda(k)|
+ \quad (1\le i\le9).
+\end{equation}
+\end{proposition}
+
+\subsection{Necessary conditions for a path to be selected}
+
+For now let $p$ vary in a neighbourhood of $p_0$.  At each site choose
+a uniform random ordering of its outgoing directions.  These orderings
+are independent of each other and of the bonds.  For each site reached
+from zero, select the lexicographically first shortest open path to it,
+breaking ties by the ordering at the first vertex of divergence.
+A shortest path is simple, and there are only finitely many paths of a
+given length.  Consequently the sum of selection probabilities over
+simple paths from zero to $u$ equals $\tau_p(u)$, including the empty
+path if $u=0$.
+
+Fix a simple path $\gamma=(x_0,\ldots,x_n)$ from zero.  A \emph{chord}
+joins two of its vertices that are lattice neighbours but are
+nonconsecutive along $\gamma$.  Write $C$ for the number of chords
+and $C_j$ for the number whose endpoint indices differ by $j$.
+Selection requires the path bonds to be open and all chords to be
+closed, with probability $p^n(1-p)^C$.
+
+For each lattice site $z$, list in increasing order the indices $i$
+such that $x_i$ is a neighbour of $z$.  Successive entries differ by
+an even number, called the gap.  Let $N_2$ count gaps of size two,
+summed over $z$, excluding the gap from $i$ to $i+2$ at $z=x_{i+1}$.
+Thus $N_2$ is exactly the number of perpendicular turns.  In fact a
+turn has one alternative common neighbour of its endpoints, and a
+straight segment has none.  Let $N_*$ count all gaps of size four, six
+or eight.
+
+Suppose $z$ is outside the path, with $k\ge2$ entries and $t$ gaps of
+size two.  Call the $k$ bonds from $z$ to the path spokes.  Two open
+spokes whose indices differ by at least four would shorten the path.
+Hence at most two spokes are open.  If two are open, their indices
+differ by two and the step along $\gamma$ must precede the alternative
+step to $z$ in the ordering at the earlier vertex.  The probability
+of these necessary conditions at $z$ is bounded as follows, with
+$q=1-p^2/2$ and $b=1-p^2$.
+\begin{align*}
+ &(1-p)^k+kp(1-p)^{k-1}+\tfrac{t}{2}p^2(1-p)^{k-2}\\
+ &\hspace{1cm}=(1-p)^{k-1}
+   \left(1+(k-1)p+\frac{tp^2}{2(1-p)}\right)
+ \le q^t b^{k-1-t}.
+\end{align*}
+For the inequality, divide by $(1-p)^{k-1}$ and expand
+$(1+p+p^2/(2(1-p)))^t(1+p)^{k-1-t}$ to first order in the
+increments above one, retaining a lower bound.
+The spoke sets for different exterior sites are disjoint and avoid
+the path and its chords.  The orderings used at distinct exterior
+sites are also disjoint, by uniqueness of the alternative centre of
+a turn.  We can therefore multiply the bounds over $z$.
+
+At an interior path vertex with $j$ incident chords the list has
+$j+2$ entries.  The gap between the two path neighbours is excluded,
+leaving at most $j$ counted gaps.  At an endpoint there are at most
+$j$ gaps in all.  Summing over path vertices gives at most $2C$
+counted gaps with centres on the path.  Since $b\le q\le1$, inserting
+their factors costs at most $b^{-2C}$.  Dropping the exterior factors
+for gaps larger than eight gives
+\begin{equation}\label{walk:long}
+ \mathbb P(\gamma\text{ selected})
+ \le p^n q^{N_2}b^{N_*}
+ \left(\frac{1-p}{b^2}\right)^{C_3+C_5+C_7}.
+\end{equation}
+Here $(1-p)/b^2<1$ near $p_0$, so discarding the remaining chords is
+valid.  Alternatively, retain only turns throughout this argument.
+Inserting the missing turn factors costs at most $q^{-2C}$, giving
+\begin{equation}\label{walk:short}
+ \mathbb P(\gamma\text{ selected})
+ \le p^n q^{N_2}r^{C_3},\qquad r=\frac{1-p}{q^2}<1 .
+\end{equation}
+
+\subsection{A finite matrix for the total mass}
+
+For the use of finite memory in upper bounds on self-avoiding
+walks, see P\"onitz and Tittmann~\cite{Ponitz}. Here we must also
+account for the weights of excluded shortcuts.
+Extend the sum of the weights in \eqref{walk:long} to all walks having
+no repeated vertex at index distance at most eight.  The following
+transition rule defines the weights on this larger class and agrees
+with \eqref{walk:long} on simple paths.  A state consists of the last
+seven increments, or all increments if there are fewer, up to signed
+permutations of axes.  To represent a state, number axes in order of
+first occurrence and choose the sign of each first occurrence positive.
+Start with the empty state $\varnothing$.
+
+For each of the eighteen possible next steps, form the extended segment.
+Reject the step if its endpoint is a previous vertex of the segment.
+Otherwise count the following increments.
+\begin{itemize}
+\item Count one chord for each previous vertex adjacent to the new
+endpoint at index distance three, five or seven.
+\item For each neighbour $z$ of the new endpoint, find the most recent
+previous vertex adjacent to $z$, if present.  Count the gap to the new
+endpoint towards $N_2$ or $N_*$ by the preceding rules, including
+the exclusion of the actual intermediate vertex for a gap of two.
+\end{itemize}
+If the increments are $i,j,l$ for chords, $N_2,N_*$ respectively,
+add $p((1-p)/b^2)^i q^j b^l$ to the matrix entry from the old state
+to the representative of the new suffix.  All tests are invariant
+under the symmetries used in choosing representatives.  Writing $A$
+for this nonnegative matrix, we obtain
+\[
+ \chi(p)\le \sum_{n\ge0}(A^n\mathbf 1)_{\varnothing}.
+\]
+
+Here is a reproducible integer test of the sum.  At $p=p_0$ there are
+$4452$ reachable states and $80136$ candidate transitions before
+rejection.  Set $d=398364189540770304$ and $M=dA$, an integer matrix.
+Starting with $v^{(0)}=10^{19}\mathbf 1$, repeat the update
+\[
+ u=Mv^{(j)},\qquad
+ v^{(j+1)}_i=10^{19}
+       +\left\lfloor\frac{u_i-u_{\varnothing}}{d}\right\rfloor
+ \qquad (0\le j<24).
+\]
+For $v=v^{(24)}$ we find $\min_i v_i>0$ and
+$\varepsilon=\min_i(dv_i-(Mv)_i)>0$, with
+\[
+ \frac{d v_{\varnothing}}{\varepsilon}
+ =\frac{85000000000000000000}{733389480077686807}<116 .
+\]
+Only the final residual is used.  Indeed $w=dv/\varepsilon$ satisfies
+$w\ge\mathbf 1+Aw$, which bounds each partial sum by iteration.
+Also $Av<v$ persists at some $p>p_0$ by continuity.  The same residual
+argument yields finite susceptibility there, proving $p_0<p_c$.
+
+\subsection{A shorter memory for convolution bounds}
+
+From now on $p=p_0$.  Let $F(u)$ be the sum of the weights on the
+right of \eqref{walk:short} over walks to $u$ with no immediate reversal
+and no four-step square, including the empty walk.  The exponent $C_3$
+counts occurrences of $(v,w,-v)$ with $v\perp w$, which are precisely
+the three-step chords in a walk without immediate reversals.  Thus
+$F\ge\tau_{p_0}$ in space.  Put
+\[
+ Q=18,\qquad H=16,\qquad x=pq,\qquad s=p-x,\qquad c=1-r .
+\]
+Classify a nonempty walk as type 0 if it has one step or ends with
+two equal steps.  For perpendicular last steps $(v,w)$ assign type 2
+if the final three steps are $(-w,v,w)$, and type 1 otherwise.
+The extension matrix in this order is
+\[
+ A_*=\begin{pmatrix}
+ p & Hx & 0\\
+ p & (H-1)x & rx\\
+ p & (H-1)x & 0
+ \end{pmatrix}.
+\]
+Indeed, after $(v,w)$ only the extension $-v$ makes a three-step
+chord.  It receives weight $rx$ in type 1 and closes a forbidden
+square in type 2.  Every straight extension has weight $p$.
+
+For $m$ as in Proposition~\ref{prop:walk}, substitution gives
+$w=\mathbf 1+A_*w$ with positive entries
+\[
+ w_0=\frac{1/m-1}{Qp},\qquad
+ w_1=\frac{(1-p)w_0-1}{Hx},\qquad w_2=\frac{w_1}{1+rx}.
+\]
+Thus $A_*w\le\rho w$ for some $\rho<1$.  The sum of weights at
+length $n\ge1$ equals $Qp(A_*^{n-1}\mathbf 1)_0$, so $F$ has an
+exponential moment and $\widehat F(0)=1+Qp w_0=1/m$.
+
+\subsection{The Fourier transform of the shorter walk sum}
+
+Let $v,w$ range over signed coordinate vectors and put
+$z_v=e^{ik\cdot v}$.  Write $f_v,U_{vw},V_{vw}$ for the weighted
+Fourier sums of walks ending with $v$, $(v,w)$ and $(v,w,-v)$,
+respectively, using $v\perp w$ for the last two.  Appending $w$
+after $v$ gives
+\begin{equation}\label{walk:uv}
+ \begin{aligned}
+ U_{vw}&=xz_w(f_v-cU_{-w,v}-rV_{-v,-w}),\\
+ V_{vw}&=rxz_{-v}(U_{vw}-V_{-w,v}).
+ \end{aligned}
+\end{equation}
+In the first line the suffix $(-w,v)$ incurs the chord penalty.
+If the suffix is $(-v,-w,v)$, the new step closes a square and the
+two subtractions add to one.  The second line excludes the square
+when appending $-v$.  Since $\widehat F=1+\sum_v f_v$, summing
+over penultimate directions, including the straight continuation and
+the one-step walk, yields
+\begin{equation}\label{walk:f}
+ \begin{aligned}
+ f_v&=z_v(P+s f_v-x f_{-v}-xE_v),\qquad P=x\widehat F+s,\\
+ E_v&=\sum_{w\perp v}(cU_{-v,w}+rV_{-w,-v}).
+ \end{aligned}
+\end{equation}
+
+To separate the input $P$, first solve \eqref{walk:uv}--\eqref{walk:f}
+with $P$ replaced by one.  In this system write
+$f_v=z_v g_v$, $U_{vw}=xz_vz_w h_{vw}$ and
+$V_{vw}=rx^2z_w i_{vw}$.  The equations become
+\begin{align*}
+ g_v&=1+s z_vg_v-xz_{-v}g_{-v}
+ -\sum_{w\perp v}
+  \big(c x^2 z_{-v}z_w h_{-v,w}+r^2x^3 z_{-v}i_{-w,-v}\big),\\
+ h_{vw}&=g_v-cx z_{-w}h_{-w,v}-r^2x^2 z_{-w}z_{-v}i_{-v,-w},\\
+ i_{vw}&=h_{vw}-rxz_{-w}i_{-w,v}.
+\end{align*}
+To bound the series obtained by iteration, take absolute values of
+the coefficients and replace each phase factor by a variable $t$.
+Since $s+x=p$, the three majorant sums satisfy
+\begin{align*}
+ U&=1+ptU+Hcx^2t^2 V+Hr^2x^3t W,\\
+ V&=U+cxtV+r^2x^2t^2 W,\qquad
+ W=V+rxtW .
+\end{align*}
+In terms of the polynomials
+\begin{align*}
+ A_1&=1-rxt,\qquad B_1=(1-cxt)A_1-r^2x^2t^2,\\
+ C_1&=(1-pt)B_1-Hcx^2t^2 A_1-Hr^2x^3t,
+\end{align*}
+the solution is $(U,V,W)=(B_1,A_1,1)/C_1$.  All three polynomials
+are positive at one by substitution and hence in a neighbourhood of
+one.  For the nonnegative coefficient matrix $K$ of this system and
+$u=(U,V,W)^{\mathsf T}$,
+\[
+ u-K^3u=(\mathrm{Id}+K+K^2)(1,0,0)^{\mathsf T}>0
+\]
+componentwise.  This proves geometric convergence in the weighted
+supremum norm, also at some $t>1$.  The full system is dominated
+entry by entry on vectors constant within each of the three types,
+so its Neumann series converges absolutely and the solution is unique.
+
+Define $\mathcal R=\sum_v z_v g_v$.  Returning to the original
+input multiplies the solution by $P$, and therefore
+\[
+ \widehat F=1+(x\widehat F+s)\mathcal R,\qquad
+ \mathcal R(0)=\frac{1-m}{x+sm}.
+\]
+By symmetry $\mathcal R$ is real and invariant under signed
+permutations.  To exhibit its main term, put
+$z=1+s^2-x^2$ and $d_v=z-2s\cos(k\cdot v)$.
+The pair of equations \eqref{walk:f} for opposite directions at
+unit input has determinant $d_v$ and numerator
+$(z_v-s)(1-xE_v)-x(1-xE_{-v})$ for $f_v$.  Summing gives
+\begin{align}
+ \mathcal R&=\mathcal R_b-\Delta,\qquad
+ \mathcal R_b=\sum_v\frac{z_v-p}{d_v},\nonumber\\
+ \Delta&=\sum_v\sum_{w\perp v}\frac{1-pz_{-v}}{d_v}
+   \big(cx^2 z_w h_{-v,w}+r^2x^3 i_{-w,-v}\big).
+ \label{walk:delta}
+\end{align}
+
+\subsection{Bounds on the symbol and its first derivatives}
+
+For $-1\le u\le1$ the elementary identity
+\[
+ \frac{1-p}{z-2s}-\frac{u-p}{z-2su}
+ =\frac{(1-u)(z-2sp)}{(z-2s)(z-2su)}
+\]
+controls each opposite pair in $\mathcal R_b$.  It and direct
+differentiation give
+\begin{align*}
+ \mathcal R_b(0)-\mathcal R_b(k)&\ge \ell\,\sigma(k),
+ &\ell&=\frac{Q(z-2sp)}{(z-2s)(z+2s)},\\
+ |\partial_i\mathcal R_b(k)|&\le \ell_+|\partial_i\lambda(k)|,
+ &\ell_+&=\frac{Q(z-2sp)}{(z-2s)^2}.
+\end{align*}
+
+Expand $1/d_v$ geometrically in $s(z_v+z_{-v})/z$.
+In \eqref{walk:delta} the sum of absolute coefficients of terms
+with $n$ phases is bounded by $[t^n]L(t)$, where
+\[
+ L(t)=QH\,\frac{1+pt}{z-2st}\big(cx^2t V(t)+r^2x^3 W(t)\big),
+ \qquad \eta=L'(1)+L''(1).
+\]
+This series converges at some $t>1$.  A product of $n$ phases
+has displacement $a'\in\mathbb Z^9$ with $|a'|_2\le n$.  Average
+the product over signed permutations, using invariance of $\Delta$.
+Averaging signs replaces the exponential by a product of cosines.
+Telescoping the product and using
+$1-\cos(bu)\le b^2(1-\cos u)$ for integer $b$ bounds its difference
+from one, after averaging permutations, by $|a'|_2^2\sigma(k)$.
+Likewise $|\sin(bu)|\le |b||\sin u|$ bounds the absolute derivative
+in coordinate $i$ by $|a'|_2^2|\sin k_i|/9$ after averaging.
+Since $\sum_n n^2[t^n]L(t)=\eta$, we have
+\[
+ |\Delta(k)-\Delta(0)|\le\eta\sigma(k),\qquad
+ |\partial_i\Delta(k)|\le\eta|\partial_i\lambda(k)|.
+\]
+
+For clarity, the rational comparisons used here are
+\begin{align*}
+ \eta&<0.107895976,&
+ s\left(\frac{Q(1+p)}{z-2s}+L(1)\right)&<0.002,\\
+ a_*:=\frac{x(\ell-\eta)}{1+s\mathcal R(0)}&>a,&
+ \frac{p(\ell_++\eta)}{(1+s\mathcal R(0))^2}&<1.07 .
+\end{align*}
+They follow by evaluating $L$ to second order at one, with
+$x=577/9826$, $s=1/9826$, $r=314432/332929$.
+The bound on $s$ times the majorant for $|\mathcal R|$ gives
+$1+s\mathcal R(k)>0$.  Moreover,
+$\mathcal R(0)-\mathcal R(k)\ge(\ell-\eta)\sigma(k)$, hence
+\[
+ 1-x\mathcal R(k)
+ \ge (1+s\mathcal R(0))(m+a_*\sigma(k))>0 .
+\]
+Consequently
+\[
+ 0<\widehat F(k)=\frac{1+s\mathcal R(k)}{1-x\mathcal R(k)}
+ \le\frac{1}{m+a_*\sigma(k)}\le G(k).
+\]
+The derivative of this quotient is
+$p\,\partial_i\mathcal R/(1-x\mathcal R)^2$, proving
+\eqref{walk:claim}.
+
+\subsection{Evaluation of the two convolutions}
+
+We apply $\tau_{p_0}\le F$ to each factor of the convolutions in
+space before using Fourier inversion.  In particular,
+$\Gamma(p_0)\le\int\lambda^2\widehat F^4$ and
+$D(p_0)\le\int\widehat F^3$.
+For these two numerical bounds retain the exact rational value of
+$a_*$ and set $\theta=a_* /(m+a_*)$.  Expanding the powers of
+$(1-\theta\lambda)^{-1}$ and using the vanishing of odd moments gives
+\begin{align*}
+ \Gamma(p_0)&\le(m+a_*)^{-4}
+   \sum_{i\ge1}\binom{2i+1}{3}\theta^{2i-2}q_i
+   <0.479009291,\\
+ D(p_0)&\le(m+a_*)^{-3}
+   \sum_{i\ge0}\binom{2i+2}{2}\theta^{2i}q_i
+   <1.349678.
+\end{align*}
+To reproduce the inequalities, use Lemma~\ref{lem:returns} through
+$N=4096$ and round each $q_i$ upwards to a multiple of $10^{-30}$.
+Starting at one, multiply successively by $\theta^2$ and round upwards
+to the same precision at each step.  In either sum the omitted tail,
+including its prefactor, is bounded by $q_N/m^j$ with $j=4,3$,
+respectively.  Indeed $q_i\le q_N$ for $i>N$, and the complete
+binomial series at $\theta$ dominates the indicated subseries.
+This finishes the proof of Proposition~\ref{prop:walk}.
+\section{Initial estimates from simple detours}\label{sec:start}
+
+In this section we fix $p=p_0=1/17$ and write $y=y_0$ and
+$\tau=\tau_{p_0}$. Proposition~\ref{prop:walk} ensures that $y$ is finite.
+Let $e$ be a neighbour of the origin and let $H$ be the lattice with
+the edge $\{0,e\}$ removed. A \emph{detour} is a simple path $\gamma$
+from $0$ to $e$ in $H$. Write $n=n(\gamma)$ for its length and put
+\[
+ (B_0,L_0,Z_0)=
+ \sum_{\gamma}p^n\left(1,n,\binom n2\right).
+\]
+These sums are independent of the choice of $e$.
+
+\begin{proposition}\label{prop:start}
+The detour sums satisfy
+\[
+ B_0\le 0.004344832,\qquad
+ L_0\le 0.017240914,\qquad
+ Z_0\le 0.040712851 .
+\]
+The initial susceptibility, rate and Fourier transform satisfy
+\begin{equation}\label{start:basic}
+ y_0\ge 90.085369229,\qquad R(t_0)\ge 0.780198762,\qquad
+ h(0,k)\le \frac{1}{1+93.5\,\sigma(k)} .
+\end{equation}
+\end{proposition}
+
+The proof uses the deletion, surplus and root identities of
+Graham~\cite[Appendices A--C]{Graham}. We give the details in degree
+eighteen. The factors $n$ and $\binom n2$ have a probabilistic meaning.
+Deleting the first cluster from an independent configuration marks a
+vertex of a detour. Estimating the size of the first cluster introduces
+a second vertex on the portion preceding that mark. To control Fourier
+modes we will also estimate the squared distance of a marked vertex
+from the origin.
+
+\subsection{Counting the detours}
+
+Set $Q=18$ and $b=Q-1$. For $0<x<p$, let $G_x(u)$ sum $x^n$ over
+nonbacktracking walks of length $n$ from $0$ to $u$, including the
+empty walk. The first three Fourier coefficients in the length
+variable are $1$, $Q\lambda$ and $(Q\lambda)^2-Q$. For $n\ge3$,
+extending a walk of length $n-1$ by one step gives the recurrence
+\[
+ g_n=Q\lambda g_{n-1}-b g_{n-2},
+ \qquad g_n=[x^n]\widehat G_x .
+\]
+Indeed a forbidden last reversal is obtained by taking a walk of
+length $n-2$ and appending a permissible step followed by its inverse.
+Consequently
+\begin{equation}\label{start:nbw}
+ \widehat G_x=\frac{1-x^2}{1+bx^2-Qx\lambda}.
+\end{equation}
+Let $A(x)=G_x(e)-x$. By symmetry $G_x(e)=\int\lambda\widehat G_x$.
+Expansion of \eqref{start:nbw} gives
+\begin{equation}\label{start:A}
+ A(x)=\sum_{i\ge1} f_i(x)q_i-x,\qquad
+ f_i(x)=\frac{1-x^2}{Qx}
+       \left(\frac{Qx}{1+bx^2}\right)^{2i}.
+\end{equation}
+
+Closing a detour by the edge from $e$ to $0$ produces a closed walk
+with no reversal even across the join of the last and first steps.
+Let $a_m$ count closed nonbacktracking walks of length $m$ rooted at
+zero, and $c_m$ those with this extra condition. For $m>0$ we have
+\begin{equation}\label{start:core}
+ c_m=a_m-(b-1)\sum_{1\le j<m/2}a_{m-2j}.
+\end{equation}
+To see this, strip matching first and reversed last steps until
+the remaining walk is cyclically nonbacktracking. The core is
+nonempty since an empty core would require an immediate reversal.
+For each core, a stripped portion of length $j>0$ on one side
+has $(b-1)b^{j-1}$ choices. Choose the step adjacent to the core
+first, avoiding its two incident steps, then extend without reversing.
+Translate the resulting walk to its prescribed root. Thus
+\[
+ \sum_{m\ge1}a_mx^m
+ =\frac{1-x^2}{1-bx^2}\sum_{m\ge1}c_mx^m .
+\]
+This proves \eqref{start:core} by inversion. Also
+$G_x(0)-1=Qx A(x)/(1+bx^2)$ by \eqref{start:nbw}.
+Specifying the last direction divides the cyclic count by $Q$, so
+\begin{equation}\label{start:cyclic}
+ \sum_{n\ge3}\frac{c_{n+1}}{Q}x^n=U(x)A(x),
+ \qquad U(x)=\frac{1-bx^2}{(1+bx^2)(1-x^2)} .
+\end{equation}
+
+For the first four possible lengths we can remove the walks with
+repeated vertices exactly. The entries are
+\[
+\begin{array}{c@{\qquad}r@{\qquad}r@{\qquad}r@{\qquad}r}
+ \toprule
+ n&3&5&7&9\\
+ \midrule
+ c_{n+1}/Q & 16&944&102\,128&12\,692\,640\\
+ s_n\ \text{(simple)} &16&944&86\,688&10\,123\,680\\
+ \bottomrule
+\end{array}
+\]
+The first row follows by integrating the coefficients of
+\eqref{start:nbw} and using \eqref{start:core}. For the second row
+fix $e=e_1$, extend an initially empty path one step at a time and
+reject each repeated vertex. A path reaching $e$ contributes one
+exactly when no steps remain. Reject a prefix if its endpoint has
+$\ell^1$ distance to $e$ greater than the remaining length. One can
+group unused coordinates by symmetry. Initially only axis $1$ is
+distinguished. With $j$ distinguished axes, try both signs on each
+of them and, if $j<9$, one positive step on a new axis with multiplicity
+$2(9-j)$. This last move distinguishes the new axis for all subsequent
+steps of that branch.
+
+It follows coefficient by coefficient that the detour generating
+function is bounded by
+\[
+ P(x)=U(x)A(x)-
+ \sum_{n\in\{3,5,7,9\}}\left(\frac{c_{n+1}}Q-s_n\right)x^n .
+\]
+Hence the three desired bounds follow from $P(p)$, $pP'(p)$ and
+$p^2P''(p)/2$, interpreted by limits from the left.
+
+Here are details of the numerical enclosures. Write
+$\mathcal D=x\,d/dx$. We have $f_i(p)=16/17$ and
+\begin{align*}
+ \ell_i&=(\mathcal D\log f_i)(p)
+        =2i\frac{b-1}{b+1}-\frac{b^2+1}{b^2-1},\\
+ \nu_i&=(\mathcal D^2\log f_i)(p)
+        =-\frac{4b^2}{(b^2-1)^2}-\frac{8ib}{(b+1)^2}.
+\end{align*}
+Thus the three multipliers of $f_i(p)q_i$ in the sum in
+\eqref{start:A} are $1$, $\ell_i$ and
+$(\ell_i^2-\ell_i+\nu_i)/2$. On $[1/Q,p]$ the ratio raised to $2i$
+in $f_i$ is at most one, and the first two derivatives of $f_i$
+are bounded by a constant times $i^2$. Lemma~\ref{lem:returns}
+therefore justifies the limiting differentiations. For $i>N=4096$
+the three multipliers are nonnegative and bounded above by
+$1,2i,2i^2$, respectively. Integrating the power bounds from
+Lemma~\ref{lem:returns} gives the respective tail bounds
+\[
+ \frac{4}{7N^{7/2}},\qquad
+ \frac{8}{5N^{5/2}},\qquad
+ \frac{8}{3N^{3/2}}.
+\]
+For $i\le N$ enclose $q_i$ between adjacent multiples of $10^{-35}$
+and take account of the sign of each multiplier. Subtract $p$ in
+the first two sums for the direct step. For the product $UA$, let
+$U_j=p^jU^{(j)}(p)/j!$ and define $A_j$ likewise. The three
+quantities to enclose are $\sum_{i=0}^j U_i A_{j-i}$ for $j=0,1,2$.
+Here $U_0>0$ and $U_1,U_2<0$, so the negative terms use lower
+bounds on $A_0,A_1$. After the finite subtractions in $P$, the
+resulting rational upper bounds, rounded upwards, are
+\begin{equation}\label{start:fine}
+ \begin{aligned}
+ B_0&\le \overline B=0.00434483152273,\\
+ L_0&\le \overline L=0.01724091355584,\\
+ Z_0&\le \overline Z=0.04071285027183 .
+ \end{aligned}
+\end{equation}
+We keep this precision when bounding $y_0$ and $R(t_0)$.
+
+\subsection{Cluster sizes under ordered deletion}
+
+Recall from Section~\ref{sec:rate} the quantities
+\[
+ K=C_H(0),\qquad V=\frac{\mathbb E|K|}{y},\qquad
+ M=\frac{\mathbb E[|K|\mathbf 1_{\{e\in K\}}]}{y},\qquad
+ V=\frac{1+pM}{1+p}.
+\]
+Put $W=2V-1$. If two distinct incident edges are deleted at a vertex,
+its expected cluster size is at most $Wy$. In a common configuration,
+a target lost on removing one incident edge cannot also be lost on
+removing the other separately. Otherwise every simple path from the
+vertex to the target would use both edges. The two single-deletion
+losses are thus disjoint and each is contained in the joint loss.
+This argument also gives a bound for each individual target. Further
+deletions can only decrease the connection probabilities.
+
+When the edges of a prescribed path are conditioned open, every
+vertex of its cluster is reachable from some path vertex without using
+any of the path edges. Indeed one can take the last departure from the
+path. The remaining edges have their original product law. For a
+detour in $H$, removing its edges leaves at least two missing incident
+edges at every path vertex, including the endpoints. The path union
+bound therefore gives
+\begin{equation}\label{start:M}
+ M\le \sum_\gamma p^n(n+1)W=W(B_0+L_0).
+\end{equation}
+
+For a graph $G$ write $f_G(u)=\mathbb E|C_G(u)|$. The deletion
+loss in \eqref{eq:delrate} is
+\[
+ D_{\rm del}=y^{-2}\mathbb E\!\left[
+ |K|\mathbf 1_{\{e\notin K\}}\big(f_H(e)-f_{H\setminus K}(e)\big)
+ \right].
+\]
+On $e\notin K$, choose a rooted open spanning tree of $K$ and
+delete the vertices of $K$ in parent-first order from an independent
+sample on $H$. If $A$ is the set already deleted just before removing
+$z$, then
+\begin{equation}\label{start:one}
+ f_{H\setminus A}(e)-f_{H\setminus(A\cup\{z\})}(e)
+ \le Wy\,\mathbb P_{H\setminus A}(e\leftrightarrow z).
+\end{equation}
+To prove this, reveal the cluster $F$ of $e$ with $A$ and $z$ absent.
+Upon restoring $z$, new sites are gained precisely when there is an
+open edge from $F$ to $z$. In that event the added sites are the
+cluster of $z$ in the graph off $A\cup F$. Conditional on $F$, the
+edges from $F$ to $z$ are independent of the edges of this latter
+graph. When contact is possible, $z$ lacks at least one edge to $F$
+in the latter graph and another to its deleted parent. At the root
+the missing edge $\{0,e\}$ replaces the parent edge and is distinct
+from any possible contact. This proves \eqref{start:one}.
+
+Each simple path witnessing the connection in \eqref{start:one}
+avoids the strict ancestors of $z$. Its reversal, appended to the
+tree path from $0$ to $z$, is a detour with a split at position
+$i$, where $0\le i<n$. For each such split the fresh suffix costs
+$p^{n-i}$. In the first sample retain only the condition that the
+prefix is open, of probability $p^i$. The conditional expectation
+of $|K|$ is at most $y(iW+V)$ by the last-departure bound. The last
+prefix vertex has at least one missing edge after removing the path
+edges, also for $i=0$. Each detour and split specify the two pieces
+uniquely. Summing \eqref{start:one} proves
+\begin{equation}\label{start:loss}
+ D_{\rm del}\le W\sum_\gamma p^n\sum_{i=0}^{n-1}(iW+V)
+            = W^2Z_0+WV L_0 .
+\end{equation}
+
+\subsection{Surplus edges and the initial rate}
+
+For $C=C(0)$ let $N_C$ be the number of open edges of $C$ and let
+$\Xi=N_C-|C|+1$ be its surplus. Count each edge in its positive
+coordinate direction. Translating its initial vertex to the origin,
+the sum over the original root counts the size of the cluster
+containing the edge. Conditional on the edge being open, that
+cluster is the union of the two endpoint clusters with the edge
+removed. The intersection has expected size $My$. Therefore
+\[
+ \mathbb E N_C=9py(2V-M),\qquad
+ \frac1y=\frac8{17}M+\frac{\mathbb E\Xi}{y}.
+\]
+The last equality uses $p=1/17$ and the formula for $V$.
+
+Each edge outside a spanning tree gives a distinct simple open cycle,
+so $\Xi$ is bounded by the number of such cycles in $C$. Count each
+cycle of length $n+1$ at each of its edges with weight $1/(n+1)$.
+Translate the marked edge as before. The other edges form a detour
+and the probability that the entire cycle is open is $p^{n+1}$.
+Given this event, deleting all the cycle edges in the last-departure
+bound gives an expected cluster size at most $(n+1)Wy$. Thus
+\begin{equation}\label{start:surplus}
+ \frac{\mathbb E\Xi}{y}\le9pWB_0,\qquad
+ \frac1y\le \frac{8M+9WB_0}{17}.
+\end{equation}
+All counts here are sums of nonnegative terms, so the exchanges of
+summation and expectation are valid by Tonelli's theorem.
+
+Set $s=\overline B+\overline L$ and
+\[
+ m_*=\frac{(1-p)s}{1+p-2ps},\qquad
+ V_*=\frac{1+pm_*}{1+p},\qquad W_*=2V_*-1 .
+\]
+Solving \eqref{start:M} gives $M\le m_*$, hence $V\le V_*$ and
+$W\le W_*$. The product $V(V-M)$ equals
+$[1-(1-p)M-pM^2]/(1+p)^2$ and decreases with $M$. Using
+\eqref{eq:delrate}, \eqref{start:loss} and \eqref{start:surplus}
+now gives, by rational substitution from \eqref{start:fine},
+\begin{align*}
+ y_0&\ge \frac{17}{8m_*+9W_*\overline B}>90.085369229,\\
+ R(t_0)&\ge(1-p)\left[V_*(V_*-m_*)-
+ W_*(W_*\overline Z+V_*\overline L)\right]>0.780198762.
+\end{align*}
+
+\subsection{A squared displacement on a detour}
+
+For the Fourier bound we need
+\begin{equation}\label{start:distance}
+ D_*=\sum_\gamma p^n\sum_{u\in\gamma}|u|_2^2 <0.049 .
+\end{equation}
+Close each detour with the edge from $e$ to $0$, let $e$ vary over
+the $Q$ neighbours, and mark a vertex $u\ne0$ of the resulting
+oriented cycle. The two arcs from $0$ to $u$, taken in order starting
+with the arc following the orientation, are nonempty nonbacktracking
+walks. The ordered pair determines the cycle and its mark.
+No pair consisting of the same single step twice is obtained. With
+$G_p(u)=\lim_{x\uparrow p}G_x(u)$, this gives
+\[
+ QpD_*\le\sum_{u\ne0}|u|_2^2G_p(u)^2-Qp^2 .
+\]
+For $0<x<p$ write $\widehat G_x=a_x/(1-r_x\lambda)$ as in
+\eqref{start:nbw}, with $a_x=(1-x^2)/(1+bx^2)$ and
+$r_x=Qx/(1+bx^2)$. Parseval's identity and integration by parts
+on the torus yield
+\begin{align*}
+ \sum_u |u|_2^2G_x(u)^2
+ &=a_x^2r_x^2\int\frac{|\nabla\lambda|^2}{(1-r_x\lambda)^4}
+ =\frac{a_x^2r_x}{3}\int\frac{\lambda}{(1-r_x\lambda)^3}\\
+ &=\frac{a_x^2}{3}\sum_{i\ge1}i(2i+1)r_x^{2i}q_i .
+\end{align*}
+Indeed $\Delta\lambda=-\lambda$ and the integral of the divergence
+of $(1-r_x\lambda)^{-3}\nabla\lambda$ vanishes. As $x\uparrow p$,
+the left side increases and the series on the right increases because
+$r_x\uparrow1$. Also $a_x\to16/17$. By Lemma~\ref{lem:returns}
+the tail of the limiting series beyond $N=4096$ is at most
+$4N^{-3/2}$. Replacing $q_i$ in the finite sum by its upper rounding
+to a multiple of $10^{-38}$ gives
+\[
+ D_*\le
+ \frac{1}{Qp}\left[
+ \frac{(16/17)^2}{3}
+ \left(\sum_{i=1}^N i(2i+1)\frac{\lceil 10^{38}q_i\rceil}{10^{38}}
+        +4N^{-3/2}\right)-Qp^2\right]<0.049 .
+\]
+
+\subsection{The equation at the origin}
+
+Delete the origin and consider the random clusters $A$ meeting its
+neighbour set. Write $s(A)$ for the number of neighbours in $A$ and
+$g(j)=1-(1-p)^j$. For $x\ne0$, write $s_x$ for the number of
+neighbours in the cluster of $x$, possibly zero. Define
+\[
+ \nu(x)=Qp(J*\tau-\tau)(x)\quad(x\ne0),\qquad \nu(0)=0 .
+\]
+The root equation of Graham~\cite[Appendix C]{Graham} here takes the form
+\begin{equation}\label{start:root}
+ \nu(x)=\mathbb E a(s_x)+
+ \mathbb E\sum_A p\,s(A)\big(g(s(A))-p\big)
+               \tau^{\setminus A}(0,x),
+ \quad x\ne0 ,
+\end{equation}
+where $a(j)=pj-g(j)-p^2(j-1)g(j)$. In this formula
+$\tau^{\setminus A}(0,x)$ is a connection probability in a fresh
+configuration with the sites of $A$ deleted, taken as zero for $x\in A$.
+
+For completeness, conditional on the partition off zero, the edges
+from zero hit distinct clusters independently, with hit probabilities
+$g(s(A))$. The conditional expected number of neighbours connected to
+$x$ in the restored graph is
+\[
+ s_x+g(s_x)\sum_{A\not\ni x}s(A)g(s(A)).
+\]
+Multiply by $p$, split $g(s(A))$ as $p+(g(s(A))-p)$ and subtract
+$Qp\,g(s_x)$. The terms involving only $s_x$ give $a(s_x)$ since
+$Qp=1+(Q-1)p^2$. For each remaining term one may expose the single
+cluster $A$ by rooting it at its first neighbour in a fixed ordering
+of the neighbours. Whether this is its first neighbour is determined
+by $A$ itself. Given $A$, the graph off $A\cup\{0\}$ and the edges
+at zero are fresh. If $x\notin A$, a simple path from $0$ to $x$
+cannot visit $A$, whose boundary edges off zero are closed. Hence
+the conditional mean of $\mathbf1_{\{x\notin A\}}g(s_x)$ is
+$\tau^{\setminus A}(0,x)$. This proves \eqref{start:root}.
+
+We use the bounds, for $0\le j\le Q$,
+\begin{equation}\label{start:pair}
+ a(j)\le\binom j2 p^2(1-p)^2,\qquad
+ pj(g(j)-p)\le 2\binom j2 p^2(1-p).
+\end{equation}
+For the first, $a(0)=a(1)=0$ and the second forward difference at
+$j$ is $(1-p)^j[p^2(1-p)^2+jp^4]$. It decreases with $j$ since
+$p\le1/2$. Summing twice gives the bound. The second follows for
+$j\ge1$ from $g(j)-p=(1-p)[1-(1-p)^{j-1}]$ and also holds at zero.
+
+\subsection{Fourier cost of two incident deletions}
+
+For a summable function $f$ define
+$\mathcal W_k(f)=\sum_x(1-\cos(k\cdot x))f(x)$.
+In the rest of the section let $h=h(0,k)$ and $\sigma=\sigma(k)$.
+The value of $\nu$ at the origin has no effect on this functional, so
+\begin{equation}\label{start:W}
+ \mathcal W_k(\nu)=Qpy\,\sigma h .
+\end{equation}
+An overline denotes averaging $k$ over signed coordinate permutations.
+For $\tau_u(x)=\tau(x-u)$ we have
+\[
+ y(1-h)\le \overline{\mathcal W_k(\tau_u)}
+     \le y\big(1-h+h\sigma|u|_2^2\big).
+\]
+Indeed $\mathcal W_k(\tau_u)=y(1-h\cos(k\cdot u))$ and $h\ge0$.
+Averaging signs turns the cosine into a product of cosines.
+Telescoping that product and using $1-\cos(jt)\le j^2(1-\cos t)$
+before permuting the axes gives the upper bound.
+
+Write $\tau_u^-$ for the connection function from $u$ after deleting
+two specified incident edges. For one of these edges $\{u,w\}$,
+let $\xi_w$ be the probability that $w$ reaches the target and $u$
+is disconnected from $w$ in the single-edge-deleted graph. Write
+$\zeta$ for the probability that both roots reach the target there.
+Restoring the edge gives
+\[
+ (1-p^2)\xi_w=\tau_w-p\tau_u-(1-p)\zeta .
+\]
+The loss from this deletion is $p\xi_w$. By the disjointness of
+the two single-deletion losses proved above,
+$\tau_u^-\le\tau_u-p\sum_w\xi_w$, with the sum over the two opposite
+endpoints. To bound $\zeta$, use a union bound over open simple
+detours from $u$ to $w$ and apply the last-departure bound at each
+of their vertices. The estimate for translates and the inequality
+$|u+v|_2^2\le2|u|_2^2+2|v|_2^2$ give
+\[
+ \overline{\mathcal W_k(\zeta)}
+ \le y\left[(B_0+L_0)(1-h)
+     +2h\sigma\big((B_0+L_0)|u|_2^2+D_*\big)\right].
+\]
+Use the lower estimate on the translates $\tau_w$ and the upper
+estimates on the remaining terms. We obtain
+\begin{equation}\label{start:two}
+ \overline{\mathcal W_k(\tau_u^-)}
+ \le y\left[c_0(1-h)+ h\sigma(d_0|u|_2^2+d_1)\right],
+\end{equation}
+where
+\[
+ c_0=1-\frac{2p}{1+p}+\frac{2p(B_0+L_0)}{1+p},
+ \quad d_0=1+\frac{2p^2}{1-p^2}+\frac{4p(B_0+L_0)}{1+p},
+ \quad d_1=\frac{4pD_*}{1+p}.
+\]
+
+\subsection{Summing over cycles through the origin}
+
+Apply \eqref{start:pair} in \eqref{start:root}. Each binomial
+coefficient counts unordered pairs of distinct neighbours connected
+off zero. For a fixed pair, take a union bound over all simple paths
+joining them off zero. Such a path $\pi$ has $n-1$ edges and $n$
+vertices for some $n\ge3$. Adding its two edges to the origin
+produces a simple cycle. We describe separately the two terms of
+\eqref{start:root} after applying $\mathcal W_k$ and averaging.
+
+For the first term the target $x$ must be in the cluster of $\pi$
+off zero. Conditional on $\pi$ being open, take the last vertex $u$
+of $\pi$ on a path to $x$. The suffix uses no edge of $\pi$ and
+avoids zero. At an interior $u$ the two incident path edges are
+therefore absent, and at an endpoint the missing edge to zero and
+one path edge are absent. The cost for each $u\in\pi$ is bounded
+by \eqref{start:two}. Thus the total contribution from $\pi$ is
+at most
+\[
+ p^{n-1}p^2(1-p)^2\,y
+ \left[n c_0(1-h)+h\sigma
+ \left(d_0\sum_{u\in\pi}|u|_2^2+n d_1\right)\right].
+\]
+For the second term the two neighbours belong to $A$. In the
+fresh graph with $A$ removed, the origin lacks both edges to them.
+The bound \eqref{start:two} at $u=0$ is independent of the rest
+of $A$, so the same path union bound gives at most
+\[
+ p^{n-1}2p^2(1-p)\,y\left[c_0(1-h)+h\sigma d_1\right].
+\]
+
+Each unoriented cycle through zero arises once from an unordered
+pair and its joining path. It arises twice from detours when the
+endpoint ranges over the $18$ neighbours, according to which edge
+at zero closes the cycle. The squared-distance sum is the same in
+both orientations. Thus the two prefactors after extracting $p^n y$
+and summing over a fixed detour family are
+$A_0=9p(1-p)^2$ and $A_1=18p(1-p)$. With $m=A_0L_0+A_1B_0$,
+\eqref{start:W} gives
+\[
+ Qp\sigma h\le m c_0(1-h)+(A_0d_0D_*+m d_1)h\sigma .
+\]
+Using $B_0\le0.004344832$, $L_0\le0.017240914$ and
+$D_*<0.049$ gives
+\[
+ \frac{Qp-A_0d_0D_*-m d_1}{m c_0}>93.5 .
+\]
+Rearranging proves the last assertion of
+Proposition~\ref{prop:start}.
+\section*{Verification and scope}
+\addcontentsline{toc}{section}{Verification and scope}
+
+The accompanying programs use integers and rational numbers. From the
+directory containing this manuscript, run
+\begin{center}
+\texttt{python3 verification/triangle9.py}
+\end{center}
+with Python 3.9 or later and assertions enabled. No external packages
+or downloaded tables are required. The following guide identifies
+which parts of the argument have finite arithmetic checks.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Program & Quantities checked\\
+\midrule
+\texttt{geodesic\_certificate.py} & Transition counts and positive residual for $y_0<116$\\
+\texttt{weighted\_gamma.py} & Walk symbol, initial triangle and $\Gamma(p_0)$\\
+\texttt{initial\_d9.py} & Return counts and three detour sums, called by the driver\\
+\texttt{rate\_check.py} & Square detours and the merger coefficient\\
+\texttt{mode\_shift.py} & Initial, integrated and terminal terms of the shifted triangle\\
+\texttt{mode\_cap.py} & Volume bound and integrated moments of orders eight and four\\
+\texttt{triangle9.py} & Initial data, Fourier slope, continuation and bounds on $p_c$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The programs check finite inequalities. The path inclusions, stochastic
+comparisons, differential inequalities and limiting arguments require
+mathematical review. This manuscript presents a proposed proof and
+has not undergone independent peer review.
+
+\paragraph{Use of artificial intelligence.}
+ChatGPT (OpenAI) assisted in developing the mathematical argument,
+searching the literature, writing and running the verification programs,
+checking the derivations and drafting this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{AN}
+M. Aizenman and C. M. Newman.
+Tree graph inequalities and critical behavior in percolation models.
+\emph{J. Stat. Phys.} \textbf{36} (1984), 107--143.
+
+\bibitem{BA}
+D. J. Barsky and M. Aizenman.
+Percolation critical exponents under the triangle condition.
+\emph{Ann. Probab.} \textbf{19} (1991), 1520--1536.
+
+\bibitem{BK}
+J. van den Berg and H. Kesten.
+Inequalities with applications to percolation and reliability.
+\emph{J. Appl. Probab.} \textbf{22} (1985), 556--569.
+
+\bibitem{DP}
+H. Duminil-Copin and R. Panis.
+An alternative approach for the mean-field behaviour of spread-out
+Bernoulli percolation in dimensions $d>6$.
+Preprint, \href{https://arxiv.org/abs/2410.03647v2}{arXiv:2410.03647v2} (2025).
+
+\bibitem{DT}
+H. Duminil-Copin and V. Tassion.
+A new proof of the sharpness of the phase transition for Bernoulli
+percolation and the Ising model.
+\emph{Comm. Math. Phys.} \textbf{343} (2016), 725--745.
+
+\bibitem{FH}
+R. Fitzner and R. van der Hofstad.
+Mean-field behavior for nearest-neighbor percolation in $d>10$.
+\emph{Electron. J. Probab.} \textbf{22} (2017), paper 43, 1--65.
+
+\bibitem{Graham}
+P. Graham.
+The triangle condition for nearest-neighbor bond percolation in ten
+dimensions. Preprint, 16 December 2026.
+\url{https://hexagonmath.org/pdf/2612.03135v1}.
+
+\bibitem{HS}
+T. Hara and G. Slade.
+Mean-field critical behaviour for percolation in high dimensions.
+\emph{Comm. Math. Phys.} \textbf{128} (1990), 333--391.
+
+\bibitem{Harris}
+T. E. Harris.
+A lower bound for the critical probability in a certain percolation process.
+\emph{Proc. Cambridge Philos. Soc.} \textbf{56} (1960), 13--20.
+
+\bibitem{Hutch}
+T. Hutchcroft.
+On the derivation of mean-field percolation critical exponents from
+the triangle condition.
+\emph{J. Stat. Phys.} \textbf{189} (2022), article 6.
+
+\bibitem{Ponitz}
+A. P\"onitz and P. Tittmann.
+Improved upper bounds for self-avoiding walks in $\Z^d$.
+\emph{Electron. J. Combin.} \textbf{7} (2000), paper R21.
+\end{thebibliography}
+\end{document}

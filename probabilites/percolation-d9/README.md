@@ -1,5 +1,9 @@
 # Nearest-neighbour percolation on Z^9
 
+## Article · 29 December 2026
+
+The [standalone manuscript and verification programs](article/README.md) give the detailed proof proposed in note 008, including an explicit interval for the critical probability. The proof awaits independent review.
+
 ## Research note 008 · 29 December 2026
 
 **Proposed proof for independent review.** The
