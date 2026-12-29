@@ -1,13 +1,33 @@
 # Nearest-neighbour percolation on Z^9
 
+## Research note 005 · 29 December 2026
+
+**Equivalent spatial and energy tests.** For $h(x)=\mathbb P_{p_c}(0\leftrightarrow x)$
+let $N(s)$ count the vertices with $h(x)>s$. Then
+$$
+\nabla(p_c)<\infty\quad\Longleftrightarrow\quad
+\int_0^1s^2 N(s)^2\,ds<\infty .
+$$
+
+- [Spatial distribution](spatial_distribution.md) proves both directions,
+  including an equivalent test in terms of the largest expected cluster
+  mass over deterministic sets of each cardinality.
+- [Increments](increments.md) gives the converse for the $4/3$ power
+  test from note 004 and a collision probability interpretation.
+- [Time energy](time_energy.md) bounds the cost of triangle growth in
+  terms of the squared time derivative of the two-point function.
+
+These characterizations leave convergence in dimension nine to be proved.
+No priority claim is made.
+
 ## Research note 004 · 29 December 2026
 
 **An equivalent subcritical test.** Choose $\chi(p_n)=2^n$.
 The [dyadic criterion](dyadic_criterion.md) identifies the critical
 triangle condition with convergence of
-$
+$$
 \sum_{n\ge0} 2^{-n}\|\tau_{p_n}*\tau_{p_n}\|_2^2.
-$
+$$
 Convergence for nearest-neighbour percolation in dimension nine is still open here.
 
 - [Marked trees and Fourier estimates](marked_tree.md) prove the sufficiency

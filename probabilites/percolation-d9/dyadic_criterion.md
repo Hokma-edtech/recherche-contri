@@ -177,7 +177,8 @@ Thus each of the following is sufficient for the critical triangle.
 - $A=O(\chi^{1/3}/(\log\chi)^{1/3+\varepsilon})$ for some $\varepsilon>0$.
 - $A=O(\chi^a)$ for some $a<1/3$.
 
-The converse addresses $F$, not the upper estimate $A^3$.
+The separate [increment argument](increments.md) shows that the
+first test using $A^3$ is also necessary.
 For a concrete finite check, [the sprinkling bound](sprinkling.md)
 and (1) imply
 $$
