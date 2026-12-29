@@ -1,5 +1,38 @@
 # Nearest-neighbour percolation on Z^9
 
+## Research note 006 · 29 December 2026
+
+**A sufficient rate and an interval where it holds.** Put
+$R=(1-p)\chi'(p)/(18\chi(p)^2)$. If the critical triangle is infinite,
+$R$ must first hit $3/4$ after $1/17$ at some
+$$
+0.059364<p_*<\min\{p_c,0.059598\}.
+$$
+The proof is in three parts.
+
+1. [Ordered deletion and detours](deletion_paths.md) establish
+   $\chi(1/17)\ge90.085369229$ and $R(1/17)\ge0.780198762$.
+2. [Rate propagation](rate_window.md) gives $R>0.7512$ on
+   $[1/17,0.059364]$.
+3. [Spatial comparison in nine dimensions](profile.md) proves that
+   maintaining $R\ge3/4$ on the remaining subcritical interval would
+   give an expected critical cluster mass at most $C m^{10000/30033}$
+   on every deterministic set of $m$ sites, implying the triangle condition.
+
+**Open step.** We have not excluded a crossing in this interval. The
+upper endpoint is a conditional bound. A crossing would be inconclusive
+for triangle finiteness. The proofs have not been formally verified or
+peer reviewed.
+
+Reproduce the exact numerical checks with Python 3.9 or newer.
+
+~~~sh
+python initial_d9.py
+python rate_check.py
+python rate_window.py
+python profile_certificate.py
+~~~
+
 ## Research note 005 · 29 December 2026
 
 **Equivalent spatial and energy tests.** For $h(x)=\mathbb P_{p_c}(0\leftrightarrow x)$
@@ -86,12 +119,12 @@ layer of open edges. The bound still depends on $\chi(p)$.
 The second route studies differential inequalities.
 
 - [Initialization](initial_d9.md) bounds detour sums and records the
-  conditional implications of the stopped-search estimates.
+  implications of the detour estimates, proved by [ordered deletion](deletion_paths.md).
 - [Spectral certificate](spectral.md) gives a working polynomial for
   $r=0.96$ and a rigorous lower barrier for the whole specified class
   of scalar dilation tests. Its spatial-loss test retains extra information.
 - [Rate estimate](rate.md) gives a sufficient continuation criterion.
-  Its initial inequalities have not been established.
+  The spectral continuation hypotheses remain unverified. See note 006 for the spatial method.
 
 The first route does not use the conditional estimates from the second.
 No priority or best-known-bound claim is made. The scripts verify the

@@ -206,9 +206,11 @@ $$
 B\le0.004344832,\quad L\le0.017240914,\quad Z\le0.040712851.
 $$
 
-## 3. Consequences under the stopping estimates of Graham
+## 3. Consequences of the detour estimates
 
-Use the joining-bond identity and stopped-search estimates
+The [ordered deletion proof](deletion_paths.md) now supplies all the
+probabilistic inputs below for dimension nine. They correspond to the
+joining-bond identity and stopped-search estimates
 [(6), (11), (12) in Graham's preprint](https://hexagonmath.org/pdf/2612.03135v1)
 with the local degree changed from 20 to 18. We detail the required inputs
 to separate the arithmetic from their probabilistic justification.
@@ -236,6 +238,6 @@ $$
 \chi(1/17)\ge90.085369229,\qquad R_0\ge0.780198762.
 $$
 
-These last two implications use the cited probabilistic estimates. The
-script certifies their arithmetic. The initial Gamma estimate and detour
-bounds in Sections 1 and 2 do not require that argument.
+The script certifies the arithmetic of the final substitution. The
+initial Gamma estimate and detour bounds in Sections 1 and 2 do not
+require the ordered deletion argument.

@@ -235,8 +235,10 @@ $$
 Finite-path exhaustion gives left continuity of each $\tau_p(x)$,
 so monotone convergence would give the critical triangle condition.
 
-**Status.** The hypotheses on $B_{t_0}$ and $R_0$ have not been verified.
+**Status of this spectral continuation.** The simultaneous conditions
+on $B_{t_0}$ and $R_0$ have not been verified.
 At $r=0.96$ we require $b>0.79867$ even before paying the initial cost.
-The conditional lower bound on $R_0$ in the initialization note does
-not suffice. None of the finite subcritical triangle estimates uses
+The [proved initial rate bound](deletion_paths.md) is insufficient for that test.
+A separate [spatial argument](profile.md) uses a threshold of $0.75$
+and the [rate calculation](rate_window.md) verifies it on an initial interval. None of the finite subcritical triangle estimates uses
 these continuation hypotheses.
