@@ -1,0 +1,241 @@
+\section{Proof of the main theorem}\label{sec:main}
+
+\subsection{Time, normalization and the diagrams}
+
+Write $t_0=-18\log(1-p_0)$ and $t_c=-18\log(1-p_c)$. On $t<t_c$
+the susceptibility is finite by sharpness~\cite{DT}. We suppress $p$
+where the parameter is clear, writing
+\[
+ y=\chi(p)=\sum_x\tau(x),\quad y_0=\chi(p_0),\quad
+ v=\log(y/y_0),\qquad \dot y=Ry^2,\quad \dot v=Ry .
+\]
+A dot always denotes differentiation in $t$. Let $J$ be the uniform
+probability measure on the eighteen neighbours of zero. We use spatial
+convolution $*$ and Fourier transform
+$\widehat f(k)=\sum_x f(x)e^{ik\cdot x}$ on
+$\TV=(\mathbb R/2\pi\mathbb Z)^9$. All unqualified frequency integrals
+use Haar probability measure. Put
+\[
+ \lambda(k)=\widehat J(k)=\tfrac19\sum_{i=1}^9\cos k_i,\quad
+ \sigma(k)=1-\lambda(k),\quad
+ T(k)=\widehat\tau(k),\quad h(v,k)=T(k)/y.
+\]
+The connectivity matrix restricted to a finite set is the sum of the
+outer products of the indicators of its cluster classes. Taking
+expectations gives positive definiteness of $\tau$, hence $T\ge0$.
+Thus $0\le h\le1$. Equality $h=1$ for $p>0$ requires $k=0$ on the
+torus, since every unit vector has strictly positive mass.
+
+We use the diagrams and scaled moments
+\begin{align}
+ I_j&=\int T^j,\qquad D=I_3,\qquad S=\int\lambda T^4,
+ &\Gamma&=\int\lambda^2 T^4, \label{eq:diagrams}\\
+ H_j&=y^3\int h^j=y^{3-j}I_j,
+ &G_j&=y^3\int\lambda^2 h^j .\label{eq:normal}
+\end{align}
+In particular $\Gamma=(J^{*2}*\tau^{*4})(0)$ and
+\begin{equation}\label{eq:change}
+ G_4\,\dd v=R\Gamma\,\dd t.
+\end{equation}
+Any integral $\int\lambda^i T^j$ with nonnegative integer exponents
+is nonnegative by spatial convolution, including when $i$ is odd.
+
+\paragraph{Differentiation.}
+For an increasing event on a finite set of edges, differentiation of
+the product measure gives $1/18$ times the sum over edges of the
+probabilities that the edge is closed and pivotal. For connection from
+$0$ to $x$ orient a pivotal edge $(a,b)$ from the endpoint reached from
+zero with the edge absent. The van den Berg--Kesten inequality
+(BK)~\cite{BK} bounds the resulting summand, including its rate, by
+$\tau(a)J(b-a)\tau(x-b)$. Evaluated at the upper endpoint of a compact
+subcritical interval, this bound sums over $a,b,x$ to $y^2$ there.
+Couple all edge states by independent uniform labels. For any fixed
+edge and target, the clusters of the relevant sites at the upper
+endpoint are almost surely finite. They determine the events in the
+interval once the box contains those clusters and their neighbours.
+At a fixed time almost surely none of the labels is at threshold.
+Dominated convergence in the integrated finite-box identity, and
+again for continuity of its integrand, gives continuous
+$\ell^1$ differentiability and
+\begin{equation}\label{eq:russo}
+ 0\le\dot\tau\le J*\tau^{*2}\quad\text{in space}.
+\end{equation}
+The nearest-neighbour pivotal event when zero is isolated shows that
+$R>0$. This justifies the change of variable in \eqref{eq:change}
+and all differentiations below. The extension of BK to connections
+with finite path witnesses follows by increasing finite boxes.
+
+\subsection{The continuation argument}
+
+Propositions~\ref{prop:walk} and~\ref{prop:start} show that
+$p_0<p_c$ and give the initial bounds
+\begin{equation}\label{eq:data}
+\begin{aligned}
+ 90&\le y_0<145, & R(t_0)&\ge0.780,\\
+ D(p_0)&<1.351, & \Gamma(p_0)&<0.487,\\
+ h(0,k)&\le (1+93.5\,\sigma(k))^{-1}.&&
+\end{aligned}
+\end{equation}
+Write
+\[
+ \Gint(t)=\int_{t_0}^t\Gamma(u)\,\dd u,\qquad
+ \Hint_\delta(v)=\int_0^v e^{-\delta(v-w)} H_8(w)\,\dd w .
+\]
+The integral $\Hint_0$ controls the terms in the shifted triangle
+that are proportional to $\sigma$. The remaining term contains the
+past values of $1-h$ at the frequency of interest. We will see why
+a positive $\delta$ suffices for this term.
+
+Fix a compact subcritical interval $[t_0,t_1]$ and suppose throughout it
+that
+\begin{equation}\label{eq:stop}
+\begin{aligned}
+ R&\ge b=0.751,& p&\le0.060,& D&\le1.4,\\
+ \Gint(t)&\le0.0112,&
+ \Hint_0(v)&\le0.000080,&
+ \Hint_{0.53}(v)&\le0.000035 .
+\end{aligned}
+\end{equation}
+All six inequalities are strict at the initial point. We show that
+they improve strictly on the entire interval. In particular, we impose
+no further assumption on the shape of $h$.
+
+Integrating $\dd(1/y)/\dd t=-R$ gives, for $t_0\le u\le t\le t_1$,
+\begin{equation}\label{eq:time}
+ t-u\le\frac{1}{b\,y(u)},\qquad
+ t-t_0<0.0148,\qquad
+ p\le p_0+\frac{1-p_0}{18}(t-t_0)<0.0596 .
+\end{equation}
+We use
+\[
+ \alpha=\frac{1-p}{(1+p)^2},\qquad q=(1+p)^2,\qquad
+ c=\frac{2p}{(1-p)^2}.
+\]
+Thus $\alpha\le68/81$, $q\le\bar q:=1.124$. The estimate on square detours
+in Lemma~\ref{lem:upper} gives $R/\alpha\le0.9904$.
+
+\subsection{Propagation at a single frequency}
+
+Fix a frequency $k\ne0$. Write $d(v)=1-h(v,k)$ and introduce
+\[
+ d_\delta(v)=\max_{0\le w\le v}e^{\delta(v-w)}d(w),
+ \qquad \delta=0.53 .
+\]
+This choice ensures $d(w)\le e^{-\delta(v-w)}d_\delta(v)$ at all
+earlier times. At a time when $e^{-\delta v}d(v)$ attains its
+maximum so far, $d_\delta(v)$ equals $d(v)$.
+
+
+Put $M_3(k)=\sum_x(1-\cos(k\cdot x))\tau(x)\tau^{*2}(x)$.
+By Lemma~\ref{lem:loss}, whenever $h=3/4$,
+\[
+ \partial_v h\le \frac{68/81}{0.751}\left(1+\frac9{16}\right)
+                  -\frac74<0 .
+\]
+Consequently if $h(v,k)\ge3/4$, the same holds throughout $[0,v]$.
+In that case \eqref{eq:data} gives
+\begin{equation}\label{eq:dinit}
+ d(0)\ge93.5\,\sigma(k) h(0,k)\ge70\,\sigma(k)>0.
+\end{equation}
+The estimates of Lemmas~\ref{lem:loss} and~\ref{lem:shift} are
+\begin{equation}\label{eq:use}
+\begin{aligned}
+ \frac R\alpha(\partial_v d+d)
+ &\ge (1-B)(1-h^2)+h^2\big[(1+c-\bar q D/3)\sigma-\bar q M_3(k)\big],\\
+ B&\le0.08696+3\bar q(16/17)\Gint(t)<0.1226,\\
+ M_3(k)&\le0.80\,\sigma(k)+0.022\,d_\delta(v).
+\end{aligned}
+\end{equation}
+The last estimate depends on the past of this mode. We first use it
+only at a time when $d(v)=d_\delta(v)$. Then $\sigma\le d(v)/70$ by
+\eqref{eq:dinit}. Since $1+c-\bar q (D/3+0.80)>-0.30$ by \eqref{eq:stop},
+division by $d(v)>0$ gives
+\[
+ \frac R\alpha\frac{\partial_v d+d}{d}\ge
+ (1-0.1226)(1+h)
+ -h^2(1.124\cdot0.022+0.30/70).
+\]
+Subtract $0.9904(1+0.71h)$ from the right-hand side. The difference is
+concave in $h$, with values exceeding $0.001$ and $0.031$ at
+$3/4$ and $1$, respectively. The upper bound on $R/\alpha$ implies
+\begin{equation}\label{eq:logistic}
+ \partial_v d>0.71\,h\,d>0.53\,d\qquad
+ \text{if }h\ge3/4\text{ and }d=d_\delta .
+\end{equation}
+
+Consider $g(w)=e^{-\delta w}d(w)$ on $[0,v]$. At zero the maximum
+condition is automatic, so $g'(0)>0$. At a first zero of $g'$ the
+function would still attain its running maximum, and
+\eqref{eq:logistic} would give $g'>0$ there. By continuity of $g'$
+this proves that $g$ is increasing on the entire interval. In
+particular \eqref{eq:logistic} holds throughout. The argument is for
+one fixed frequency and avoids choosing a first exceptional mode
+over a continuum of frequencies.
+
+Integrating $\partial_v\log(d/h)=(\partial_v d)/(dh)>0.71$ and
+using \eqref{eq:dinit} gives the desired bound, also true at $k=0$
+by equality,
+\begin{equation}\label{eq:shape}
+ \boxed{\quad h(v,k)\ge3/4\quad\Longrightarrow\quad
+ h(v,k)\le\frac1{1+93.5\,e^{0.71v}\sigma(k)}.\quad}
+\end{equation}
+
+\subsection{Continuation to the critical point}
+
+The exponent $0.71$ exceeds $2/3$. In nine dimensions the integral of the twenty-fifth power of the right-hand
+side of \eqref{eq:shape}, multiplied by $y^3$, decays at least as
+fast as $\exp((3-9\cdot0.71/2)v)$. Lemma~\ref{lem:cap} combines
+this with a differential inequality below height $3/4$ to give
+\begin{equation}\label{eq:improve}
+ \Hint_0(v)<0.000080,\qquad \Hint_{0.53}(v)<0.000035,\qquad \int_0^v G_4(w)\,\dd w<0.0084 .
+\end{equation}
+By \eqref{eq:change}, $\Gint(t)<0.0084/0.751<0.0112$.
+Lemma~\ref{lem:merger} shows that $R+2.42\Gint$ is nondecreasing.
+In particular $R$ is continuous and of bounded variation on the
+interval. Multiplying the measure inequality
+$\dd R\ge-2.42\,\Gamma\,\dd t$ by $2R>0$ and applying the chain
+rule for continuous functions of bounded variation gives
+\[
+ R(t)^2\ge R(t_0)^2-4.84\int_0^v G_4(w)\,\dd w
+       >0.780^2-4.84\cdot0.0084>0.753^2.
+\]
+
+\subsection{Retaining the contribution at the origin}
+
+It remains to improve the assumed bound on $D$. A simple open path
+to $x\ne0$ has a first edge disjoint from its remaining part. Thus
+$\tau\le\delta_0+18p\,J*\tau$ by BK. Pairing with $\tau^{*3}$ gives
+$I_4\le D+18pS$. A direct use of Cauchy--Schwarz loses useful
+information because $\tau^{*2}$ has a large value at the origin.
+Put $A=\tau^{*2}$ and $a=2/3$. By Parseval,
+\[
+ \Gamma-2aS+a^2 I_4
+ =\|J*A-aA\|_2^2
+ \ge\big(aA(0)-(J*A)(0)\big)^2 .
+\]
+Here $A(0)\ge1+18p_0^2>1.06$, whereas $(J*A)(0)\le0.172$ by
+Lemma~\ref{lem:upper}. Together with $S\ge0$ and \eqref{eq:stop}
+this yields
+\[
+ (2a-1.08a^2)S\le\Gamma+1.4a^2-(1.06a-0.172)^2.
+\]
+Integrating and applying \eqref{eq:time} gives
+\[
+ \int_{t_0}^t S(u)\,\dd u
+ \le\frac{0.0112+0.0148\big[1.4a^2-(1.06a-0.172)^2\big]}
+          {2a-1.08a^2}<0.0194 .
+\]
+Lemma~\ref{lem:upper} with test $A$, whose transform is $T^2\ge0$,
+gives $\dot D\le3\cdot0.9904(68/81)S$. Consequently
+\[
+ D(p)\le1.351+3\cdot0.9904(68/81)\cdot0.0194<1.4 .
+\]
+
+All six inequalities in \eqref{eq:stop} have now improved strictly.
+If one failed before $t_c$, continuity would give a first equality
+on a compact subcritical interval, contradicting these improvements.
+Thus the conclusions hold for all $t_0\le t<t_c$. For fixed $x$,
+connection is a union of finite path events, so approximation by
+finite boxes gives $\tau_p(x)\uparrow\tau_{p_c}(x)$ as $p\uparrow p_c$.
+Monotone convergence in \eqref{eq:triangle} preserves the same explicit
+upper bound. This proves Theorem~\ref{thm:main}.\hfill$\square$

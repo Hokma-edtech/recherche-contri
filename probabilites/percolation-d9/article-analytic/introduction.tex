@@ -1,0 +1,135 @@
+\section{Introduction}\label{sec:intro}
+
+In independent bond percolation on $\Z^9$, each pair of vertices at
+Euclidean distance one is joined by an open edge with probability $p$,
+independently of the other pairs. Let $C(x)$ be the open cluster of
+$x$, write $x\leftrightarrow z$ for the event that $z\in C(x)$ and set
+\[
+ \tau_p(x)=\PP_p(0\leftrightarrow x),\qquad
+ \chi(p)=\E_p|C(0)|,\qquad
+ p_c=\inf\{p:\PP_p(|C(0)|=\infty)>0\}.
+\]
+The triangle diagram is the convolution
+\begin{equation}\label{eq:triangle}
+ D(p)=\sum_{x,z\in\Z^9}\tau_p(x)\tau_p(z-x)\tau_p(z).
+\end{equation}
+Its finiteness at $p_c$ is the triangle condition of Aizenman and
+Newman~\cite{AN}. We use the time scale $p=1-e^{-t/18}$, on which
+each edge opens at rate $1/18$, and put
+\[
+ R=-\frac{\dd}{\dd t}\frac{1}{\chi(p)}
+   =\frac{(1-p)\chi'(p)}{18\chi(p)^2},\qquad p_0=\frac1{17}.
+\]
+\begin{theorem}\label{thm:main}
+For nearest-neighbour bond percolation on $\Z^9$,
+\[
+ D(p_c)<1.4.
+\]
+Moreover, $p_0<p_c$ and $R>0.753$ for all $p_0\le p<p_c$.
+\end{theorem}
+
+\noindent A consequence of Theorem~\ref{thm:main} and the results of Aizenman
+and Newman~\cite{AN} and Barsky and Aizenman~\cite{BA} is the following
+collection of mean-field estimates. See also Hutchcroft~\cite{Hutch}.
+\begin{corollary}\label{cor:mf}
+On $\Z^9$ one has
+\begin{align*}
+ \chi(p)&\asymp (p_c-p)^{-1} &&(p\uparrow p_c),\\
+ \PP_{p_c}(|C(0)|\ge n)&\asymp n^{-1/2} &&(n\ge1),\\
+ \PP_p(|C(0)|=\infty)&\asymp p-p_c &&(p\downarrow p_c).
+\end{align*}
+Here $\asymp$ denotes bounds from above and below by positive
+constant multiples in the indicated range.
+\end{corollary}
+
+Combining the lower bound on $R$ with an upper bound obtained from
+square detours also locates the transition.
+
+\begin{corollary}\label{cor:pc}
+The nearest-neighbour bond threshold on $\Z^9$ satisfies
+\[
+ 0.05925<p_c<0.05960.
+\]
+\end{corollary}
+\begin{proof}
+By Corollary~\ref{cor:mf}, $1/\chi(p)$ tends to zero as $p\uparrow p_c$.
+Theorem~\ref{thm:main} and the constant test in Lemma~\ref{lem:upper},
+which applies up to criticality by Section~\ref{sec:main}, give
+\[
+ \frac{18\cdot0.753}{1-p_0}(p_c-p_0)
+ \le\frac{1}{\chi(p_0)}
+ =\int_{p_0}^{p_c}\frac{18R(u)}{1-u}\,\dd u
+ \le18\cdot0.9904\,\frac{p_c-p_0}{(1+p_0)(1+p_c)} .
+\]
+Use $90\le\chi(p_0)<145$ from \eqref{eq:data} and solve
+the two inequalities to obtain
+\[
+ p_0+\frac{(1+p_0)^2}{18\cdot0.9904\cdot145-(1+p_0)}
+ <p_c\le p_0+\frac{1-p_0}{18\cdot0.753\cdot90}.
+ \qedhere
+\]
+\end{proof}
+
+\subsection{Context and method}
+
+One way to understand the role of the dimension is to write the
+triangle as the integral of the cube of the Fourier transform of
+$\tau_p$ for $p<p_c$. A uniform upper bound of order $|k|^{-2}$
+near the origin would lead to the radial integral
+$\int_0^1 r^{d-7}\,\dd r$, finite precisely for $d>6$.
+We will instead control the growth of the triangle by integrating
+in the percolation parameter.
+
+Hara and Slade~\cite{HS} proved the triangle condition for
+nearest-neighbour percolation in sufficiently high dimensions and for
+sufficiently spread-out percolation in each dimension above six. For the
+spread-out model, Duminil-Copin and Panis~\cite{DP} gave a different
+approach to mean-field behaviour. In the nearest-neighbour model the
+degree is fixed by the dimension. Fitzner and van der Hofstad~\cite{FH}
+proved the infrared bound in dimensions $d\ge11$ using the
+nonbacktracking lace expansion.
+
+Our starting point is Graham's recent preprint~\cite{Graham} on
+dimension ten. Graham lists dimensions seven, eight and nine as
+the remaining nearest-neighbour cases. His argument follows the rate
+$R$ as clusters merge, estimates
+its decrease by a fourfold convolution and uses a polynomial
+inequality for Fourier moments. We use the merger argument, the
+decomposition at a joining bond and the initialization at the
+nonbacktracking parameter from that work. We give their proofs with the
+constants required here. The argument for dimension nine is independent
+of the conclusion in dimension ten.
+
+The main difficulty is that a bound on the \emph{total} error in the
+joining-bond decomposition gives poor information near frequency zero.
+At zero the normalized transform is identically one. To measure its
+departure from one we need a bound that vanishes with the frequency.
+We keep the position of two vertices on a detour around the joining
+bond. One records where the connection to the first target branches off.
+The other records the vertex whose removal destroys a connection to the
+second target in an independent configuration. The displacement between
+these vertices produces a factor $1-\cos(k\cdot x)$ in a triangle
+diagram.
+
+There are two reasons to concentrate on modes of height at least
+$3/4$. First, the joining identity prevents a mode from crossing this
+level upwards while $R$ has the lower bound in the continuation argument. Second, for a
+sufficiently high moment the contribution below that level is absorbed
+by the normalization. Only the volume occupied by the large modes
+remains to be estimated.
+
+There is a potential circularity. A bound on the
+large modes controls an eighth moment, but estimating the motion of a
+large mode itself requires information on that moment. We separate
+two contributions. The part proportional to the frequency displacement
+uses the full time integral. The part proportional to the height
+deficit uses an exponentially weighted integral. Applying the
+differential inequality at a maximum of the weighted deficit provides
+exactly the required weight on earlier times.
+
+Section~\ref{sec:main} first gives the entire
+continuation argument. Sections~\ref{sec:rate}--\ref{sec:cap} prove
+its differential and integral estimates. The initial data are derived
+in Sections~\ref{sec:returns}--\ref{sec:start}. All finite decimals used
+in inequalities denote exact rational numbers.
+

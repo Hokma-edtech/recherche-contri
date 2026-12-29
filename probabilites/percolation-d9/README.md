@@ -1,5 +1,9 @@
 # Nearest-neighbour percolation on Z^9
 
+## Analytic manuscript · 29 December 2026
+
+The [analytic version](article-analytic/README.md) gives a proposed proof of $D(p_c)<1.4$ using a three-state walk comparison, a recurrence for sixteen return probabilities and an analytic tail estimate. All inequalities can be checked from the manuscript alone. The argument awaits independent mathematical review.
+
 ## Article · 29 December 2026
 
 The [standalone manuscript and verification programs](article/README.md) give the detailed proof proposed in note 008, including an explicit interval for the critical probability. The proof awaits independent review.

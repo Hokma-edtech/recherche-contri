@@ -1,0 +1,209 @@
+\section{Integrating the large modes}\label{sec:cap}
+
+\begin{lemma}\label{lem:cap}
+Assume \eqref{eq:stop} and \eqref{eq:shape} on a compact interval
+beginning at $t_0$. At every time in this interval,
+\[
+ \int_0^v H_8(w)\,\dd w<0.000078\,(y_0/145)^3,\qquad
+ \Hint_{0.53}(v)<0.000034,\qquad
+ \int_0^v G_4(w)\,\dd w<0.0084.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $a=93.5$, $s=0.71$, $r=3/4$, $n=25$ and
+$\beta=1.108>0.9904(68/81)/0.751$. For $j\ge4$ we have
+\begin{equation}\label{eq:moment}
+ \partial_v G_j\le-(j-3)G_j+j\beta G_{j+1},\qquad
+ \partial_v H_j\le-(j-3)H_j+j\beta H_{j+1}.
+\end{equation}
+Indeed, differentiation of $y^{3-j}$ gives the negative terms.
+For the other terms apply Lemma~\ref{lem:upper} with the tests
+$J^{*2}*(\tau/y)^{*(j-1)}$ and $(\tau/y)^{*(j-1)}$, respectively.
+Both are nonnegative in space and frequency. The resulting integrals
+involve $\lambda^3 h^{j+1}$ and $\lambda h^{j+1}$, bounded by
+$\lambda^2 h^{j+1}$ and $h^{j+1}$. Both integrals are themselves
+nonnegative by spatial convolution.
+
+The choice of $n$ gives $g=n-3-n\beta r=1.225>0$. Put
+$E(v)=y^3\int h^n(h-r)_+$. Then $H_{n+1}\le rH_n+E$, so
+\begin{equation}\label{eq:high}
+ \partial_v H_n\le-gH_n+n\beta E .
+\end{equation}
+Only the part of the torus with $h>r$ enters the source $E$.
+
+\paragraph{Volume near zero.}
+Put $A=9/2$ and $x=a e^{sv}\sigma(k)$. By \eqref{eq:shape} the
+integrand of $E/y^3$ is at most $(1+x)^{-25}((1+x)^{-1}-r)_+$,
+which vanishes for $x\ge1/3$. On $[-\pi,\pi]^9$ set
+$u_i=2\sin(k_i/2)$, so $\sigma=|u|^2/18$. On the support above,
+the inverse Jacobian satisfies
+\[
+ \prod_i(1-u_i^2/4)^{-1/2}
+ \le(1-|u|^2/4)^{-1/2}\le(1-18/(12a))^{-1/2}<1.009 .
+\]
+The volume of the Euclidean unit ball in dimension nine is
+$32\pi^4/945$. Before the Jacobian factor the radial volume element
+with Haar normalization is $C e^{-Asv}x^{A-1}\,\dd x$, where
+\[
+ C=A\frac{32\pi^4}{945(2\pi)^9}(18/a)^A<5.863\cdot10^{-10}.
+\]
+Write $D_1=n-A=41/2$ and $z=1-r=1/4$. The substitution $w=x/(1+x)$
+gives the radial integral
+\[
+ P=\int_0^z w^{A-1}(1-w)^{D_1-1}(z-w)\,\dd w
+   =(z-A/n)\mathrm B_z(A,D_1)+Q/n,
+ \quad Q=z^A(1-z)^{D_1}.
+\]
+Here $\mathrm B_z$ is the incomplete beta integral up to $z$. The
+identity follows by integrating the derivative of $w^A(1-w)^{D_1}$.
+On $[z,1]$ use
+$w^{A-1}\ge z^{A-1}+(A-1)z^{A-2}(w-z)$. It gives
+\[
+ \mathrm B_z(A,D_1)\le
+ \frac{8!\,40!\,\pi}{4^{24}4!\,20!\,24!}
+ -\frac{Q}{zD_1}\left(1+\frac{(A-1)(1-z)}{z(D_1+1)}\right).
+\]
+Substitution yields $P<8.16\cdot10^{-7}$. For these two estimates the bounds
+$3.1415<\pi<3.1416$ suffice. Since $As-3=0.195$, we conclude
+\begin{equation}\label{eq:volume}
+ E(v)\le1.009\,CP y_0^3 e^{-0.195v}
+       <4.83\cdot10^{-16} y_0^3 e^{-0.195v}.
+\end{equation}
+
+\paragraph{Initial moments by a beta integral.}
+We first show that, for $c,l>0$ and integers $j\ge5$,
+\begin{equation}\label{eq:beta-cap}
+ \int\frac{\lambda^2}{(c+l\sigma)^j}
+ \le T_j(c,l):=0.515\, l^{-A}c^{A-j}\mathrm B(A,j-A).
+\end{equation}
+Indeed the return probabilities of Lemma~\ref{lem:returns} satisfy
+\[
+ q_i\le 2\cdot0.515\,\mathrm B(2i-1,A)\qquad(i\ge1).
+\]
+For $1\le i\le15$ the table there gives
+$q_i/(2\mathrm B(2i-1,A))<0.511$, using
+$\mathrm B(1,A)=1/A$ and
+$\mathrm B(k+1,A)=k\mathrm B(k,A)/(k+A)$.
+For $i\ge16$ Cauchy--Schwarz in the gamma integral gives
+$\Gamma(x+1/2)/\Gamma(x)\le\sqrt{x}$ for $x>0$. Thus
+\[
+ \frac{\Gamma(2i+7/2)}{\Gamma(2i-1)}
+ \le (2i-1)(2i)(2i+1)(2i+2)\sqrt{2i+3}.
+\]
+Using $q_i\le0.46\,i^{-A}$ and $(2i-1)(2i+1)\le(2i)^2$ now gives
+\[
+ \frac{q_i}{2\mathrm B(2i-1,A)}
+ \le \frac{0.46\,2^{A-1}}{\Gamma(A)}\frac{17}{16}\sqrt{\frac{35}{32}}<0.5 .
+\]
+
+Expand $(c+l-l\lambda)^{-j}$ in powers of $\lambda$. Odd moments
+vanish, and every surviving coefficient is positive. The return bound
+therefore dominates the left-hand side of \eqref{eq:beta-cap} by
+\[
+ 0.515\int_{-1}^{1}
+ \frac{(1-|t|)^{A-1}}{(c+l(1-t))^j}\,\dd t .
+\]
+Replace $1-|t|$ by $1-t$, put $u=1-t$ and extend the resulting
+integral to $u\in[0,\infty)$. The beta integral gives
+\eqref{eq:beta-cap}.
+
+Let $T_j=T_j(1,a)$ and $J_j=\int h(0,k)^j\,\dd k$.
+By \eqref{eq:data}, $\int\lambda^2h(0,k)^j\,\dd k\le T_j$.
+Since $1-\lambda^2\le2\sigma$ and
+$a\sigma h(0,k)\le1-h(0,k)$, we have
+\[
+ (1+2/a)J_j\le T_j+(2/a)J_{j-1}.
+\]
+Since $J^{*2}(0)=1/18$, the term at zero in the convolution
+$\Gamma=(J^{*2}*\tau^{*4})(0)$ gives $\int T^4\le18\Gamma$.
+Thus $J_4\le18\Gamma(p_0)/y_0^4\le18(0.487)/90^4$.
+Now $T_5=0.515\,a^{-A}35\pi/128$ and $T_{j+1}/T_j=(j-A)/j$.
+Successive substitution gives upper bounds $5.8,2.2,1.17,1.05$
+for $J_j/T_j$ at $j=5,6,7,8$, respectively. As $T_j/T_{j+1}$
+decreases, the last bound persists for all $j\ge8$. In particular
+\[
+ H_j(0)\le1.05\,y_0^3 T_j\quad(j\ge8),\qquad
+ T_8<5.35\cdot10^{-12},\qquad G_7(0)\le y_0^3 T_7<1.5\cdot10^{-11}y_0^3 .
+\]
+For orders five and six use instead the walk majorant $F$ of
+Proposition~\ref{prop:walk}. Applying spatial domination to the
+convolution before Fourier inversion gives
+\[
+ G_j(0)\le y_0^{3-j}\int\lambda^2\widehat F^j
+ \le y_0^{3-j} T_j(0.006936,1.0524).
+\]
+The same beta values yield $G_5(0)<4.23/y_0^2$ and $G_6(0)<61/y_0^3$.
+
+\paragraph{The two time integrals.}
+Fix an endpoint $v$ in the interval. For a nonnegative function $f$
+on $[0,v]$ write
+\[
+ N_\delta(f)=\sup_{0\le u\le v}\int_0^u e^{-\delta(u-w)}f(w)\,\dd w
+ \qquad (\delta\ge0).
+\]
+If $f'\le-df+F_1$ with $d>0$ and $F_1\ge0$, then
+\begin{equation}\label{eq:convcap}
+ N_\delta(f)\le \big(f(0)+N_\delta(F_1)\big)/d .
+\end{equation}
+Indeed, writing $e_d(u)=e^{-du}$ and using convolution on the positive
+half-line, we have $f\le f(0)e_d+e_d*F_1$. Convolve with $e_\delta$.
+Since $e_\delta\le1$ and $\int_0^\infty e_d=1/d$, associativity gives
+\eqref{eq:convcap}. The denominator $d$ is unchanged by the weight.
+
+By \eqref{eq:volume},
+$N_\delta(E)\le4.83\cdot10^{-16} y_0^3 L_\delta$, where we may take
+$L_0=1/0.195$ and $L_{0.53}=1.08$. For the second value, the maximum of
+$(e^{-0.195u}-e^{-0.53u})/(0.53-0.195)$ over $u\ge0$ is
+\[
+ (0.195/0.53)^{0.195/(0.53-0.195)}/0.53
+ < 0.37^{4/7}/0.53<1.08 .
+\]
+Apply \eqref{eq:convcap} to \eqref{eq:high} and then to
+\eqref{eq:moment} down to order eight. Linearity in the initial
+bounds and in the source gives
+\[
+ N_\delta(H_8)\le 1.05\,y_0^3 T_8 f_8+
+ \frac{25\beta^{18}}g\frac{24\cdot23\cdot22}{7\cdot6\cdot5}N_\delta(E),
+\]
+where $f_{25}=1/g$ and $f_j=(1+\beta(j-A)f_{j+1})/(j-3)$ for
+$j=24,\ldots,8$. Indeed the factor $j-A$ comes from
+$j T_{j+1}/T_j$, and the product $\prod_{j=8}^{24}j/(j-3)$ telescopes.
+The source coefficient is below $7476$. To make the scalar estimate
+$f_8<1.245$ transparent, the following rows list upper bounds for
+$10^4 f_j$. Each entry $b_j$ for $j<25$ satisfies
+$(j-3)b_j\ge10^4+\beta(j-A)b_{j+1}$, and $gb_{25}\ge10^4$.
+\begin{center}
+\small
+\begin{tabular}{@{}r*{9}{r}@{}}
+\toprule
+$j$ &25&24&23&22&21&20&19&18&17\\
+$b_j$ &8164&8876&9598&10322&11040&11742&12416&13048&13623\\
+\midrule
+$j$ &16&15&14&13&12&11&10&9&8\\
+$b_j$ &14122&14525&14809&14948&14914&14677&14206&13472&12449\\
+\bottomrule
+\end{tabular}
+\end{center}
+Consequently
+\[
+ N_\delta(H_8)\le y_0^3\big(1.05\cdot5.35\cdot10^{-12}\cdot1.245
+       +7476\cdot4.83\cdot10^{-16}L_\delta\big).
+\]
+Taking $\delta=0$ and $0.53$ and using $y_0\le145$ gives the first
+two bounds of the lemma.
+
+\paragraph{Order four.}
+Use $G_8\le H_8$ and \eqref{eq:convcap} with $\delta=0$. Upper bounds
+$U_j$ for the integrals of $G_j$ are given, with $y=y_0$, by
+\begin{align*}
+ U_8&=0.000078(y/145)^3,&
+ U_7&=(1.5\cdot10^{-11}y^3+7\beta U_8)/4,\\
+ U_6&=(61/y^3+6\beta U_7)/3,&
+ U_5&=(4.23/y^2+5\beta U_6)/2,\\
+ U_4&=0.487/y+4\beta U_5 .
+\end{align*}
+As a positive linear combination of $y^3,y^{-1},y^{-2},y^{-3}$,
+$U_4$ is convex. At $y=90$ and $145$ its values are below $0.00798$
+and $0.00832$, respectively. This proves the last bound.
+\end{proof}

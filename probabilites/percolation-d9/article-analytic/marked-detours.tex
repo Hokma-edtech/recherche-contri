@@ -1,0 +1,161 @@
+\section{A detour with two marked vertices}\label{sec:marks}
+
+We return to \eqref{eq:join}. Bounding the loss by its total mass is
+sufficient to prevent upward crossings at height $3/4$. To control
+modes close to one, we retain the displacement between two vertices
+on a single path.
+
+\begin{lemma}\label{lem:loss}
+Under \eqref{eq:stop} there is a number $B(t)\ge0$ independent of $k$ with
+\[
+ B(t)\le0.08696+3\bar q(16/17)\Gint(t).
+\]
+At each frequency, with $d=1-h$,
+\begin{align}
+ \partial_v h&\le(\alpha/R)(1+h^2)-1-h,\label{eq:cross}\\
+ \frac R\alpha(\partial_v d+d)
+ &\ge (1-B)(1-h^2)+h^2\big[(1+c-\bar q D/3)\sigma-\bar q M_3(k)\big].
+ \label{eq:markclaim}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $f(x)=\cos(k\cdot x)$ we have $A=h^2$, $C=\lambda h^2$.
+Since $\mathcal L$ is positive, $|\mathcal L(f)|\le\mathcal L(1)=1-R/\alpha$.
+Now $Ry^2(\partial_v h+h)=\widehat{\dot\tau}$ and
+$(1+c)\lambda-c\le1$. Substitution in \eqref{eq:join} gives
+\eqref{eq:cross}.
+
+\paragraph{The two marks.}
+Take two independent configurations on $H$. Let $b_e(u,z)$ be the
+probability of a vertex-simple path from $0$ to $e$ visiting $u$
+and then $z$, open up to $z$ in the first configuration and from $z$
+onwards in the second. Empty pieces are allowed, so $u=0$, $u=z$
+and $z=e$ are permitted. Define
+\[
+ w_e(z)=
+ \begin{cases}1&z=e,\\ \bar q&z\ne e,\end{cases}
+ \qquad B=\E_e\sum_{u,z}w_e(z)b_e(u,z).
+\]
+The smaller weight at the endpoint will account for the two terms
+of \eqref{eq:loss} that precede the deletion loss.
+The three path segments have disjoint witnesses in the product of
+the two edge spaces. BK gives
+\begin{equation}\label{eq:pieces}
+ b_e(u,z)\le\tau(u)\tau(z-u)\tau(e-z).
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.25cm,y=.78cm,thick]
+\draw[gray,densely dotted] (0,0)--(1,0);
+\draw[sea,very thick] (0,0)--(-1,0)--(-1,1)--(2,1);
+\draw[ink,very thick,dashed] (2,1)--(2,0)--(1,0);
+\draw[sea] (0,1)--(0,2);
+\foreach \x/\y in {0/0,-1/0,-1/1,0/1,1/1,2/1,2/0,1/0,0/2}
+  \fill[ink] (\x,\y) circle (1.8pt);
+\node[below] at (0,0) {$0$};
+\node[below] at (1,0) {$e$};
+\node[above left] at (0,1) {$u$};
+\node[above] at (2,1) {$z$};
+\node[above] at (0,2) {$x$};
+\draw[sea,very thick] (3,1.65)--(3.6,1.65) node[right,black,font=\small]{first configuration};
+\draw[ink,very thick,dashed] (3,0.85)--(3.6,0.85) node[right,black,font=\small]{second configuration};
+\draw[gray,densely dotted] (3,0.05)--(3.6,0.05) node[right,black,font=\small]{deleted bond};
+\end{tikzpicture}
+\caption{The branch to $x$ leaves the first path at $u$. At $z$ the
+path switches configurations. The second path avoids the strict
+ancestors of $z$ in the first tree.}\label{fig:path}
+\end{figure}
+
+For every bounded nonnegative even $f$, we claim that
+\begin{equation}\label{eq:array}
+ \mathcal L(f)\le \E_e\sum_{u,z}w_e(z)b_e(u,z)[\tau_u,\tau_z]_f .
+\end{equation}
+First consider $z=e$. On the event defining $\zeta(x)$ take a
+simple open path from zero to $e$ and connect $x$ to its first point
+of contact $u$ with that path. These are disjoint witnesses, so
+$\zeta(x)\le\sum_u b_e(u,e)\tau_u(x)$. Since $\zeta\le\psi$ and
+$[\zeta,\psi]_f=[\zeta,\tau_e]_f$ by reflection, the $z=e$ terms
+of \eqref{eq:array} cover both of the first two terms of
+\eqref{eq:loss}, because their coefficients sum to one.
+
+For the deletion term, work on $e\notin K$. Select an open spanning
+tree of the finite first cluster $K$, rooted at zero. In the second
+configuration delete vertices of $K$ in an order that puts parents
+before children. Let $S$ be the set already deleted just before
+deleting $z$. The decrease of the connection probability from $e$ to
+$w$ at this step is at most
+\begin{equation}\label{eq:step}
+ \tau^{H\setminus S}(e,z)\,\tau_z(w).
+\end{equation}
+Indeed, on loss every simple open path to $w$ just before deletion
+uses $z$. Splitting one there gives the bound by BK. If $w$ was
+already deleted the decrease is zero.
+
+For fixed $x,z$ average the first factor of \eqref{eq:step} against
+$\ind_{\{e\notin K,\ x,z\in K\}}$ in the first configuration. This is
+a probability on the product space. Concatenate the first tree path
+to $z$ and the reverse of a simple second path from $e$ to $z$ off $S$.
+All strict ancestors of $z$ lie in $S$, so the concatenation is simple.
+The branch to $x$ leaves the tree path at some $u$, possibly $z$
+(Figure~\ref{fig:path}).
+Its segment from $u$ to $x$ shares no edge with the prefix. Any
+geometric overlap with the suffix uses a different copy of the edge
+space. Thus the event under consideration implies disjoint occurrence
+of the path event defining $b_e(u,z)$ and a first-configuration
+connection from $u$ to $x$ for some $u$. We drop the tree selection,
+ordering and separation requirements \emph{before} applying BK to
+these increasing events. The result is bounded by
+$\sum_u b_e(u,z)\tau_u(x)$. Multiplying by $\tau_z(w)f(w-x)/y^2$
+and summing the successive decreases, with $q\le\bar q$, proves \eqref{eq:array}.
+The reasoning includes $z=0$ and branches of length zero.
+
+\paragraph{Growth of the mass.}
+A simple detour of length $n$ has $n+1$ pairs of marks with
+$z=e$ and $\sum_{i=0}^{n-1}(i+1)=n+\binom n2$ with $z\ne e$.
+For each pair the probability that this path works is $p_0^n$ at
+the initial time. By Proposition~\ref{prop:start},
+\[
+ B(t_0)\le B_0+L_0+\bar q(L_0+Z_0)
+ \le0.004347+0.01725+1.124(0.01725+0.0409)<0.08696 .
+\]
+In a finite box differentiate each path event in the product space.
+After a closed pivotal edge is opened every witness uses that copy
+of the edge. Choose one such witness. Removing the pivotal divides
+one of the three pieces into two, leaving four disjoint open pieces.
+The disjoint connections in the graph with that copy removed are
+independent of its closed state. Apply BK there and then dominate
+each connection by the unrestricted one. For instance, for the
+middle piece the contribution before weighting is at most
+\[
+ (1-p)\E_e\sum_{u,z,a,b}
+ \tau(u)\tau(a-u)J(b-a)\tau(z-b)\tau(e-z)=(1-p)\Gamma .
+\]
+The edge is oriented along the path. Its copy is determined by the
+piece, so the closed pivotal costs $(1-p)/18$ exactly once. Each
+of the other two pieces gives the same convolution. Integrating
+and letting the box increase proves the claimed bound for $B$
+by monotone convergence, since $1-p\le16/17$ and $w_e(z)\le\bar q$.
+
+\paragraph{Displacement.}
+Let $f(x)=1-\cos(k\cdot x)$. Then
+$[\tau_u,\tau_z]_f=1-h^2+h^2 f(z-u)$. By \eqref{eq:pieces},
+\[
+ \E_e\sum_{u,z}b_e(u,z) f(z-u)
+ \le\sum_x f(x)\tau(x)(J*\tau^{*2})(x)
+ =\int\lambda(\ell)X^2(X-Y)\,\dd\ell ,
+\]
+where $X=T(\ell)$ and $Y=T(\ell+k)$. The remainder
+$X^2(X-Y)-(X^3-Y^3)/3$ is nonnegative by convexity. Replacing
+$\lambda$ by one on this remainder gives an upper bound equal to
+$M_3(k)$, since the integral of the difference of cubes vanishes.
+For the part kept with its multiplier, sign and coordinate symmetry give
+\[
+ \int\lambda(\ell)(X^3-Y^3)\,\dd\ell
+ =\sigma(k)\int\lambda T^3\le\sigma(k)D .
+\]
+Thus \eqref{eq:array} bounds $\mathcal L(f)$ by
+$B(1-h^2)+\bar q h^2(M_3(k)+\sigma D/3)$. Inserting this in
+\eqref{eq:join} with $A=1-h^2$ and $C=1-\lambda h^2$ proves
+\eqref{eq:markclaim}.
+\end{proof}

@@ -1,0 +1,300 @@
+\section{A walk majorant at the initial parameter}\label{sec:walk}
+
+A shortest open path cannot use three sides of a square if the
+fourth side is open. At a turn there is also a second path of the
+same length around the square. A random ordering of outgoing steps
+allows us to charge for this tie. Keeping only these local
+restrictions leads to a walk sum with three types of final steps.
+The same sum controls both the susceptibility and the initial
+Fourier integrals.
+
+\begin{proposition}\label{prop:walk}
+At $p_0=1/17$ we have
+\[
+ p_0<p_c,\qquad y_0<145,\qquad
+ \Gamma(p_0)<0.487,\qquad D(p_0)<1.351 .
+\]
+There is a nonnegative function $F$ on $\mathbb Z^9$ with an exponential
+moment such that $\tau_{p_0}(u)\le F(u)$ for every $u$.  With
+\[
+ m=\frac{656}{94571},\qquad a=1.05248,\qquad
+ G(k)=\frac{1}{m+a\sigma(k)},
+\]
+it satisfies
+\begin{equation}\label{walk:claim}
+ 0<\widehat F(k)\le G(k),\qquad
+ |\partial_i\widehat F(k)|\le 1.07\,G(k)^2|\partial_i\lambda(k)|
+ \quad (1\le i\le9).
+\end{equation}
+\end{proposition}
+
+\subsection{Necessary conditions for a path to be selected}
+
+For now let $p$ vary in a neighbourhood of $p_0$.  At each site choose
+a uniform random ordering of its outgoing directions.  These orderings
+are independent of each other and of the bonds.  For each site reached
+from zero, select the lexicographically first shortest open path to it,
+breaking ties by the ordering at the first vertex of divergence.
+A shortest path is simple, and there are only finitely many paths of a
+given length.  Consequently the sum of selection probabilities over
+simple paths from zero to $u$ equals $\tau_p(u)$, including the empty
+path if $u=0$.
+
+Fix a simple path $\gamma=(x_0,\ldots,x_n)$ from zero.  A \emph{chord}
+joins two of its vertices that are lattice neighbours but are
+nonconsecutive along $\gamma$.  Write $C$ for the number of chords
+and $C_j$ for the number whose endpoint indices differ by $j$.
+Selection requires the path bonds to be open and all chords to be
+closed, with probability $p^n(1-p)^C$.
+
+For every perpendicular turn $(x_i,x_{i+1},x_{i+2})$ let $z$
+be the other common neighbour of $x_i,x_{i+2}$. If $z$ is off the
+path and both bonds through $z$ are open, selection requires that the
+ordering at $x_i$ prefer the step towards $x_{i+1}$ to that towards
+$z$. For a fixed exterior $z$ let $t_z$ count these turns.
+If two open bonds from $z$ lead to path vertices whose indices differ
+by at least four, the path can be shortened. Since all indices of
+neighbours of $z$ have the same parity, at most two such bonds may
+be open. For $k\ge2$ neighbours on the path, the probability of
+the necessary conditions at $z$ is therefore at most
+\[
+ (1-p)^k+kp(1-p)^{k-1}+\tfrac{t_z}{2}p^2(1-p)^{k-2}.
+\]
+Indeed two permissible open bonds have indices differing by two,
+so they determine a turn. In the rest of this section write $q=1-p^2/2$ and use $c$ for a local walk weight.
+For $k\ge2$ the last display is at most
+$q^{t_z}(1-p^2)^{k-1-t_z}\le q^{t_z}$.
+To see this, divide by $(1-p)^{k-1}$ and expand
+\[
+ \left(1+p+\frac{p^2}{2(1-p)}\right)^{t_z}
+ (1+p)^{k-1-t_z}
+ \ge 1+(k-1)p+\frac{t_zp^2}{2(1-p)} .
+\]
+The case $k\le1$ is immediate. The sets of bonds at different
+exterior vertices are disjoint and avoid the path and its chords.
+The orderings involved at distinct exterior vertices are disjoint
+as well, since a turn has a unique alternative centre.
+
+Let $N_2$ be the total number of turns. We must account for turns
+whose other centre $z$ lies on the path. At an interior path vertex
+with $j$ incident chords, the list of neighbouring path indices has
+$j+2$ entries. Any two that differ by two are consecutive in this
+list by parity. The two actual path neighbours form one such pair
+with centre $z$ itself, leaving at most $j$ pairs for which $z$ is
+the other centre. At an endpoint there are at most $j$ pairs in
+all. Thus at most $2C$ turn factors are missing. Multiplying our
+bounds and using $r=(1-p)/q^2<1$ near $p_0$, we find
+\begin{equation}\label{walk:short}
+ \PP(\gamma\text{ selected})\le p^n q^{N_2} r^C
+                   \le p^n q^{N_2} r^{C_3}.
+\end{equation}
+
+\subsection{Three types of final steps}
+
+From now on $p=p_0$ unless otherwise stated. Let $F(u)$ be the sum of the weights on the
+right of \eqref{walk:short} over walks to $u$ with no immediate reversal
+and no four-step square, including the empty walk.  The exponent $C_3$
+counts occurrences of $(v,w,-v)$ with $v\perp w$, which are precisely
+the three-step chords in a walk without immediate reversals.  Thus
+$F\ge\tau_{p_0}$ in space.  Put
+\[
+ Q=18,\qquad H=16,\qquad x=pq,\qquad s=p-x,\qquad c=1-r .
+\]
+Classify a nonempty walk as type 0 if it has one step or ends with
+two equal steps.  For perpendicular last steps $(v,w)$ assign type 2
+if the final three steps are $(-w,v,w)$, and type 1 otherwise.
+The extension matrix in this order is
+\[
+ A_*=\begin{pmatrix}
+ p & Hx & 0\\
+ p & (H-1)x & rx\\
+ p & (H-1)x & 0
+ \end{pmatrix}.
+\]
+Indeed, after $(v,w)$ only the extension $-v$ makes a three-step
+chord.  It receives weight $rx$ in type 1 and closes a forbidden
+square in type 2.  Every straight extension has weight $p$.
+
+For $m$ as in Proposition~\ref{prop:walk}, substitution gives
+$w=\mathbf 1+A_*w$ with positive entries
+\[
+ w_0=\frac{1/m-1}{Qp},\qquad
+ w_1=\frac{(1-p)w_0-1}{Hx},\qquad w_2=\frac{w_1}{1+rx}.
+\]
+Thus $A_*w\le\rho w$ for some $\rho<1$.  The sum of weights at
+length $n\ge1$ equals $Qp(A_*^{n-1}\mathbf 1)_0$, so $F$ has an
+exponential moment and $\widehat F(0)=1+Qp w_0=1/m$.
+
+It follows that $y_0\le1/m<145$. By continuity the strict
+inequality $A_*w<w$ persists with the same vector at some
+$p>p_0$, with entries of the matrix evaluated at that parameter.
+Inequality~\eqref{walk:short} therefore gives finite susceptibility
+there as well. In particular $p_0<p_c$.
+
+\subsection{The Fourier transform of the walk sum}
+
+Let $v,w$ range over signed coordinate vectors and put
+$z_v=e^{ik\cdot v}$.  Write $f_v,U_{vw},V_{vw}$ for the weighted
+Fourier sums of walks ending with $v$, $(v,w)$ and $(v,w,-v)$,
+respectively, using $v\perp w$ for the last two.  Appending $w$
+after $v$ gives
+\begin{equation}\label{walk:uv}
+ \begin{aligned}
+ U_{vw}&=xz_w(f_v-cU_{-w,v}-rV_{-v,-w}),\\
+ V_{vw}&=rxz_{-v}(U_{vw}-V_{-w,v}).
+ \end{aligned}
+\end{equation}
+In the first line the suffix $(-w,v)$ incurs the chord penalty.
+If the suffix is $(-v,-w,v)$, the new step closes a square and the
+two subtractions add to one.  The second line excludes the square
+when appending $-v$.  Since $\widehat F=1+\sum_v f_v$, summing
+over penultimate directions, including the straight continuation and
+the one-step walk, yields
+\begin{equation}\label{walk:f}
+ \begin{aligned}
+ f_v&=z_v(P+s f_v-x f_{-v}-xE_v),\qquad P=x\widehat F+s,\\
+ E_v&=\sum_{w\perp v}(cU_{-v,w}+rV_{-w,-v}).
+ \end{aligned}
+\end{equation}
+
+To separate the input $P$, first solve \eqref{walk:uv}--\eqref{walk:f}
+with $P$ replaced by one.  In this system write
+$f_v=z_v g_v$, $U_{vw}=xz_vz_w h_{vw}$ and
+$V_{vw}=rx^2z_w i_{vw}$.  The equations become
+\begin{align*}
+ g_v&=1+s z_vg_v-xz_{-v}g_{-v}
+ -\sum_{w\perp v}
+  \big(c x^2 z_{-v}z_w h_{-v,w}+r^2x^3 z_{-v}i_{-w,-v}\big),\\
+ h_{vw}&=g_v-cx z_{-w}h_{-w,v}-r^2x^2 z_{-w}z_{-v}i_{-v,-w},\\
+ i_{vw}&=h_{vw}-rxz_{-w}i_{-w,v}.
+\end{align*}
+To bound the series obtained by iteration, take absolute values of
+the coefficients and replace each phase factor by a variable $t$.
+Since $s+x=p$, the three majorant sums satisfy
+\begin{align*}
+ U&=1+ptU+Hcx^2t^2 V+Hr^2x^3t W,\\
+ V&=U+cxtV+r^2x^2t^2 W,\qquad
+ W=V+rxtW .
+\end{align*}
+In terms of the polynomials
+\begin{align*}
+ A_1&=1-rxt,\qquad B_1=(1-cxt)A_1-r^2x^2t^2,\\
+ C_1&=(1-pt)B_1-Hcx^2t^2 A_1-Hr^2x^3t,
+\end{align*}
+the solution is $(U,V,W)=(B_1,A_1,1)/C_1$.  All three polynomials
+are positive at one by substitution and hence in a neighbourhood of
+one.  For the nonnegative coefficient matrix $K$ of this system and
+$u=(U,V,W)^{\mathsf T}$,
+\[
+ u-K^3u=(\mathrm{Id}+K+K^2)(1,0,0)^{\mathsf T}>0
+\]
+componentwise.  This proves geometric convergence in the weighted
+supremum norm, also at some $t>1$.  The full system is dominated
+entry by entry on vectors constant within each of the three types,
+so its Neumann series converges absolutely and the solution is unique.
+
+Define $\mathcal R=\sum_v z_v g_v$.  Returning to the original
+input multiplies the solution by $P$, and therefore
+\[
+ \widehat F=1+(x\widehat F+s)\mathcal R,\qquad
+ \mathcal R(0)=\frac{1-m}{x+sm}.
+\]
+By symmetry $\mathcal R$ is real and invariant under signed
+permutations.  To exhibit its main term, put
+$z=1+s^2-x^2$ and $d_v=z-2s\cos(k\cdot v)$.
+The pair of equations \eqref{walk:f} for opposite directions at
+unit input has determinant $d_v$ and numerator
+$(z_v-s)(1-xE_v)-x(1-xE_{-v})$ for $f_v$.  Summing gives
+\begin{align}
+ \mathcal R&=\mathcal R_b-\Delta,\qquad
+ \mathcal R_b=\sum_v\frac{z_v-p}{d_v},\nonumber\\
+ \Delta&=\sum_v\sum_{w\perp v}\frac{1-pz_{-v}}{d_v}
+   \big(cx^2 z_w h_{-v,w}+r^2x^3 i_{-w,-v}\big).
+ \label{walk:delta}
+\end{align}
+
+\subsection{Bounds on the symbol and its first derivatives}
+
+For $-1\le u\le1$ the elementary identity
+\[
+ \frac{1-p}{z-2s}-\frac{u-p}{z-2su}
+ =\frac{(1-u)(z-2sp)}{(z-2s)(z-2su)}
+\]
+controls each opposite pair in $\mathcal R_b$.  It and direct
+differentiation give
+\begin{align*}
+ \mathcal R_b(0)-\mathcal R_b(k)&\ge \ell\,\sigma(k),
+ &\ell&=\frac{Q(z-2sp)}{(z-2s)(z+2s)},\\
+ |\partial_i\mathcal R_b(k)|&\le \ell_+|\partial_i\lambda(k)|,
+ &\ell_+&=\frac{Q(z-2sp)}{(z-2s)^2}.
+\end{align*}
+
+Expand $1/d_v$ geometrically in $s(z_v+z_{-v})/z$.
+In \eqref{walk:delta} the sum of absolute coefficients of terms
+with $n$ phases is bounded by $[t^n]L(t)$, where
+\[
+ L(t)=QH\,\frac{1+pt}{z-2st}\big(cx^2t V(t)+r^2x^3 W(t)\big),
+ \qquad \eta=L'(1)+L''(1).
+\]
+This series converges at some $t>1$.  A product of $n$ phases
+has displacement $a'\in\mathbb Z^9$ with $|a'|_2\le n$.  Average
+the product over signed permutations, using invariance of $\Delta$.
+Averaging signs replaces the exponential by a product of cosines.
+Telescoping the product and using
+$1-\cos(bu)\le b^2(1-\cos u)$ for integer $b$ bounds its difference
+from one, after averaging permutations, by $|a'|_2^2\sigma(k)$.
+Likewise $|\sin(bu)|\le |b||\sin u|$ bounds the absolute derivative
+in coordinate $i$ by $|a'|_2^2|\sin k_i|/9$ after averaging.
+Since $\sum_n n^2[t^n]L(t)=\eta$, we have
+\[
+ |\Delta(k)-\Delta(0)|\le\eta\sigma(k),\qquad
+ |\partial_i\Delta(k)|\le\eta|\partial_i\lambda(k)|.
+\]
+
+We spell out the arithmetic behind the derivative estimate. Put
+$x=577/9826$, $s=1/9826$ and $r=314432/332929$, as obtained at
+$p_0=1/17$. With $A_1,C_1$ as above, write $L=N/P$ where
+\[
+ N=QH(1+pt)(cx^2tA_1+r^2x^3),\qquad P=(z-2st)C_1 .
+\]
+For any of these functions denote its coefficient of $(t-1)^j$ by
+a subscript $[j]$. Polynomial multiplication and the recursion
+\[
+ L_{[j]}=\frac{N_{[j]}-\sum_{i=1}^j P_{[i]} L_{[j-i]}}{P_{[0]}}
+ \quad (0\le j\le2)
+\]
+give $0<L_{[0]}<0.126124$, $0<L_{[1]}<0.084334$ and
+$0<L_{[2]}<0.011782$. Hence $\eta=L_{[1]}+2L_{[2]}<0.1079$.
+We obtain the rational bounds
+\begin{align*}
+ \ell&>18.06206,&
+ s\left(\frac{Q(1+p)}{z-2s}+L(1)\right)&<0.002,\\
+ a_*:=\frac{x(\ell-\eta)}{1+s\mathcal R(0)}&>a,&
+ \frac{p(\ell_++\eta)}{(1+s\mathcal R(0))^2}&<1.07 .
+\end{align*}
+Here we used $16.91113<\mathcal R(0)<16.91114$ and
+$\ell_+<18.06945$.
+The bound on $s$ times the majorant for $|\mathcal R|$ gives
+$1+s\mathcal R(k)>0$.  Moreover,
+$\mathcal R(0)-\mathcal R(k)\ge(\ell-\eta)\sigma(k)$, hence
+\[
+ 1-x\mathcal R(k)
+ \ge (1+s\mathcal R(0))(m+a_*\sigma(k))>0 .
+\]
+Consequently
+\[
+ 0<\widehat F(k)=\frac{1+s\mathcal R(k)}{1-x\mathcal R(k)}
+ \le\frac{1}{m+a_*\sigma(k)}\le G(k).
+\]
+The derivative in coordinate $i$ of this quotient is
+$p\,\partial_i\mathcal R/(1-x\mathcal R)^2$, proving
+\eqref{walk:claim}.
+
+\subsection{Evaluation of the two convolutions}
+
+We apply $\tau_{p_0}\le F$ to each factor of the convolutions in
+space before using Fourier inversion.  In particular,
+$\Gamma(p_0)\le\int\lambda^2\widehat F^4$ and
+$D(p_0)\le\int\widehat F^3$.
+Since $0<\widehat F\le G$, the two inequalities now follow from
+Lemma~\ref{lem:integrals}. This proves Proposition~\ref{prop:walk}.

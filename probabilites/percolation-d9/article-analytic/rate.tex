@@ -1,0 +1,297 @@
+\section{The joining bond and the susceptibility rate}\label{sec:rate}
+
+We derive the two estimates on $R$ used above. In the upper bound
+we retain an explicit positive error term. Section~\ref{sec:marks}
+will estimate that same term from the other side for a different test
+function. For the lower bound we estimate how quickly the rate can
+decrease as clusters merge. Both arguments build on
+Graham~\cite[Propositions 1 and 2]{Graham}.
+
+\subsection{An identity for even tests}
+
+Write $\E_e$ for averaging over a uniform neighbour $e$ of zero.
+Delete the edge $0e$ from the lattice to obtain $H$. Let
+$K=C_H(0)$ be the open cluster of the origin in $H$. For $i=0,e$ put
+\[
+ \tau_i(x)=\tau(x-i),\qquad
+ \eta_i(x)=\PP_H(i\leftrightarrow x),\qquad
+ \zeta(x)=\PP_H(0\leftrightarrow x,\ e\leftrightarrow x).
+\]
+Write $\xi_i=\eta_i-\zeta$, $\psi=(\tau_0+\tau_e)/2$.
+For any graph $U$ write $\tau^U(i,w)=\PP_U(i\leftrightarrow w)$
+and $f_U(i)=\sum_w\tau^U(i,w)$, with zero for a missing endpoint.
+The notation $U\setminus A$ removes the vertices of $A$ and all
+incident edges.
+
+For a bounded even test $f$ set
+\[
+ [a,b]_f=y^{-2}\sum_{x,w} a(x)b(w)f(w-x),\qquad
+ A=[\tau_0,\tau_0]_f,\qquad C=\E_e[\tau_0,\tau_e]_f .
+\]
+The loss from deleting the first cluster is the linear functional
+\[
+ L_e(f)=y^{-2}\E_H\!\left[
+  \ind_{\{e\notin K\}}\sum_{x\in K,w} f(w-x)
+   \big(\eta_e(w)-\tau^{H\setminus K}(e,w)\big)\right].
+\]
+The difference inside the sum is evaluated with $K$ fixed, in a fresh
+configuration. Define
+\begin{equation}\label{eq:loss}
+ \mathcal L(f)=\E_e\!\left[(1-p)[\zeta,\psi]_f+
+              p[\zeta,\zeta]_f+qL_e(f)\right].
+\end{equation}
+All three summands are nonnegative for $f\ge0$. We claim
+\begin{equation}\label{eq:join}
+ \frac{\sum_x f(x)\dot\tau(x)}{\alpha y^2}
+   =(1+c)C-cA-\mathcal L(f).
+\end{equation}
+
+To see this, translate the oriented pivotal edge to $0e$.
+The original starting point becomes a vertex $x$ in $K$, and its
+target becomes $w$ in the exterior cluster of $e$. The test on the
+original displacement becomes $f(w-x)$. Given $K$ and $e\notin K$,
+the outside configuration is an independent percolation on
+$H\setminus K$. The closed edge costs $1-p$ and the orientation
+average includes $1/18$. Dividing by $\alpha y^2$ therefore gives
+$q\E_e([\xi_0,\eta_e]_f-L_e(f))$.
+Reflection in the midpoint of $0e$ allows us to replace
+$[\xi_0,\eta_e]_f$ by the average of this bracket and
+$[\eta_0,\xi_e]_f$. Restoring the edge yields
+$\tau_i=\xi_i+p\xi_{i'}+\zeta$, where $i'$ is the other endpoint.
+In particular
+\[
+ \xi_0+\xi_e=2(\psi-\zeta)/(1+p),\qquad
+ \xi_0-\xi_e=(\tau_0-\tau_e)/(1-p).
+\]
+The averaged bracket equals $[\xi_0,\xi_e]_f+
+[\xi_0+\xi_e,\zeta]_f/2$. Expand its first term as the difference
+of the brackets of the sum and difference with themselves, divided by
+four. Substitution gives \eqref{eq:join}.
+
+Taking symmetrized point indicators and dropping the loss gives
+\begin{equation}\label{eq:spatial}
+ \dot\tau\le \alpha\big((1+c)J-c\delta_0\big)*\tau^{*2}
+ \quad\text{in space}.
+\end{equation}
+For the constant test define
+\[
+ V=\E_H|K|/y,\qquad M=y^{-1}\E_H[|K|\ind_{\{e\in K\}}],\qquad
+ D_{\rm del}=y^{-2}\E_H\!\left[|K|\ind_{\{e\notin K\}}
+       (f_H(e)-f_{H\setminus K}(e))\right].
+\]
+By symmetry these do not depend on the chosen neighbour. Integration
+of the restored-edge identity and the pivotal formula just proved give
+\begin{equation}\label{eq:delrate}
+ V=\frac{1+pM}{1+p},\qquad R=(1-p)\big[V(V-M)-D_{\rm del}\big],
+ \qquad \mathcal L(1)=1-R/\alpha .
+\end{equation}
+
+\subsection{An upper bound from square detours}
+
+\begin{lemma}\label{lem:upper}
+Assume \eqref{eq:stop}. Then $(J*\tau^{*2})(0)<0.172$ and $R\le0.9904\,\alpha$. More generally, if $f$ is nonnegative, even and summable
+with $\widehat f\ge0$, or $f=1$, then
+\[
+ \sum_x f(x)\dot\tau(x)\le0.9904\,\alpha
+             \sum_x f(x)(J*\tau^{*2})(x).
+\]
+\end{lemma}
+\begin{proof}
+For a summable test the Fourier expression for the bracket has
+nonnegative weight $\widehat f/y^2$. For $f=1$ it is the product
+of the two normalized sums. In either case it is positive
+semidefinite, so $0\le C\le A$ and
+$[\tau_u,\psi]_f\le A$ for every $u$. Let $e_1,e_2$ be distinct
+coordinate basis vectors and put
+$U_1=\tau^{*2}(e_1)$, $U_2=\tau^{*2}(e_1+e_2)$.
+For each of the sixteen directed unit vectors $a$ orthogonal to $e$,
+consider the three-edge detour $0,a,a+e,e$, with vertex set $F_a$.
+Require its edges open and $x$ connected to $F_a$. This implies the
+event in $\zeta(x)$ and has probability $p^3\PP(x\leftrightarrow F_a)$,
+because first hitting $F_a$ uses no internal edges. For two different
+directions the edge sets are disjoint. The intersection of their
+events costs at most $p^6\sum_{v\in F_a\cup F_{a'}}\tau_v(x)$ by
+first hitting the union, which contains six vertices.
+
+Apply the first two terms of inclusion-exclusion to this union of
+events and again to the single-site connections to $F_a$. The overlap
+of connections to $v,w\in F_a$ is at most
+$\sum_u\tau_u(x)\tau(v-u)\tau(w-u)$ by decomposing a connecting tree
+into three edge-disjoint paths and applying BK. After pairing with
+$\psi$ this costs at most $A\tau^{*2}(v-w)$. Each square has four
+sides and two diagonals. The four single-site contributions averaged
+in $a,e$ sum to $A+2C+C_2$, where $C_2$ is the bracket for a diagonal
+displacement averaged in its directions. Indeed the two endpoints
+contribute $A+C$ and the opposite side contributes $C+C_2$.
+Moreover $A-2C+C_2\ge0$, since its Fourier multiplier against
+$y^{-2}\widehat f T^2$ is the average of
+$(1-\cos k_i)(1-\cos k_j)$ over $i\ne j$. For the constant test
+this difference vanishes. Hence
+\[
+ \E_e[\zeta,\psi]_f\ge64p^3 C-LA,\qquad
+ L=16p^3(4U_1+2U_2)+720p^6,
+\]
+where $720=6\binom{16}{2}$.
+
+We verify $U_1<0.172$ and $U_2<0.060$. Put
+$U=(J^{*2}*\tau^{*2})(0)$. At $p_0$ the nonbacktracking walk sum
+of \eqref{start:nbw} majorizes $\tau$ in space. Its limiting
+transform is $(16/17)/(1-\lambda)$. Expanding below the endpoint
+and passing to the limit by monotone convergence of the walk sums gives
+\[
+ U_1(t_0)\le(16/17)^2\sum_{i\ge1}2i q_i<0.153,\qquad
+ U(t_0)\le(16/17)^2\sum_{i\ge1}(2i-1)q_i<0.093 ,
+\]
+where $q_i=\int\lambda^{2i}$. The first sixteen terms of the
+two sums are below $0.171819$ and $0.104079$ by
+Lemma~\ref{lem:returns}. Each tail is at most
+$0.92\int_{16.5}^\infty x^{-7/2}\,\dd x<0.000333$
+by convexity on the intervals centred at the integers.
+By \eqref{eq:russo} and directional symmetry,
+$\dot U_1\le2\int\lambda^2T^3$ and
+$\dot U\le2\int\lambda^3T^3\le2\int\lambda^2T^3$.
+H\"older's inequality in time and frequency bounds each increment by
+$2(0.015/18)^{1/4}(0.02)^{3/4}<0.019$ using
+\eqref{eq:stop}--\eqref{eq:time}. This proves the first bound.
+Separating the zero displacement and the sixteen perpendicular
+choices in $J^{*2}$ gives $18U\ge1+18p_0^2+16U_2$, proving the second.
+
+Thus $c\ge(1-p)L$ and throughout the interval
+\[
+ (1-p)(64p^3-L)\ge
+ 0.94\big[16p_0^3(4-0.688-0.120)-720(0.060)^6\big]>0.0096.
+\]
+In \eqref{eq:join} the saving from $C$ is at least
+$(c-(1-p)L)(A-C)+(1-p)(64p^3-L)C\ge0.0096C$.
+Since $y^2 C=\sum_x f(x)(J*\tau^{*2})(x)$, this proves the test inequality. Taking $f=1$ gives the bound on $R$.
+\end{proof}
+
+\subsection{The decrease of the rate under cluster mergers}
+
+\begin{lemma}\label{lem:merger}
+Under \eqref{eq:stop}, $R+2.42\Gint$ is nondecreasing.
+\end{lemma}
+\begin{proof}
+We first record two estimates that retain the effect of a missing
+edge. For any subgraph $U$ missing at least one incident edge at $x$,
+\begin{equation}\label{eq:tree}
+ \E_U[|C_U(x)|\ind_{\{u\in C_U(x)\}}]\le Vy\,\tau^{*2}(u-x).
+\end{equation}
+For $u=x$ use domination by the graph with one edge removed. Otherwise
+choose the shortest open simple path from $x$ to $u$, breaking ties
+by a fixed order. Given that the edges of a specified path are open,
+its selection is decreasing in all other edges. Every vertex of the
+cluster can be reached from some vertex $w$ of this path using none of
+the path edges, by taking a last departure. After deleting the path
+edges each such $w$ lacks an incident edge. By Harris's
+inequality~\cite{Harris} the conditional expected number reached from
+$w$ off those edges is at most $Vy$. The probability that the selected
+path passes through $w$ is at most $\tau(w-x)\tau(u-w)$ by BK.
+Summation gives \eqref{eq:tree}.
+
+For a deterministic set $A$ and a graph missing an edge at $z$,
+\begin{equation}\label{eq:delete}
+ 0\le f_U(z)-f_{U\setminus A}(z)\le Vy\sum_{u\in A}\tau(u-z).
+\end{equation}
+If $z\in A$, the summand $u=z$ suffices. Otherwise expose the cluster
+$F$ of $z$ off $A$. A lost target lies outside $F$. The last exit
+from $F$ on a path to it must lead to a site $u$ of $A$ in open
+contact with $F$. Given $F$, the contacts use edges independent of
+the configuration on $U\setminus F$. Each potential contact site
+loses an incident edge when $F$ is removed. Thus its expected
+contribution is at most $Vy$ times the probability of contact,
+which before conditioning is bounded by $\tau(u-z)$.
+
+In a free finite cube $\Lambda$ of size $n$, write $s_A=|A|$ for
+a cluster size and $r_{AB}=\sum_{x\in A,z\in B}J(z-x)$. Distinct
+clusters $A,B$ merge at rate $r_{AB}$ because all contact edges are
+closed. Let $y_\Lambda$ be the mean susceptibility over roots.
+The generator applied successively to the sum of squares and to its
+drift gives, with ordered distinct indices,
+\begin{align*}
+ n y_\Lambda&=\E\sum_A s_A^2,\qquad
+ n\dot y_\Lambda=\E\sum_{A\ne B}s_As_Br_{AB},\\
+ n\ddot y_\Lambda
+ &=2\E\sum_{A,B,C\ {\rm distinct}}s_As_Cr_{AB}r_{BC}
+    -\E\sum_{A\ne B}s_As_Br_{AB}^2 .
+\end{align*}
+Indeed, merging $A,B$ removes their two ordered terms and adds
+$2s_Ar_{BC}s_C+2s_Br_{AC}s_C$ for each other $C$ in the drift.
+
+Expose the middle cluster $B$ of the triple sum. Put $U=\Lambda\setminus B$,
+$d_B(x)=\sum_{w\in B}J(x-w)$ and $F_B=\sum_{x\notin B}d_B(x)f_U(x)$.
+Since $n\dot y_\Lambda=\E\sum_Bs_B F_B$, Cauchy--Schwarz gives
+$\E\sum_B F_B^2\ge n\dot y_\Lambda^2/y_\Lambda$.
+This square uses independent exterior clusters. For exterior endpoints
+$x,z$ with $d_B(x)d_B(z)>0$, the excess of the independent product
+over the contribution from distinct clusters is
+\[
+ \E_U\!\left[|C_U(x)|
+  (f_U(z)-f_{U\setminus C_U(x)}(z))\right]
+ \le V^2y^2\tau^{*3}(z-x)
+\]
+by \eqref{eq:delete} and \eqref{eq:tree}. Both endpoints lack an
+edge to $B$.
+
+For clarity, expand the two factors $d_B$ as contacts $(w,x),(w',z)$
+with $w,w'\in B$. Distinct contacts must both be closed. Summing over
+$B$ gives at most $(1-p)^2\tau(w'-w)$ for this event, since after
+conditioning on the closures $w,w'$ still have to be connected.
+Reversed contacts are impossible. For identical contacts the excess
+is exactly $f_U(x)^2\le V^2y^2$, and only one closure is needed.
+Extending the nonnegative sums to the full lattice for each root $w$,
+the excess of $\E\sum_B F_B^2$ over the triple sum, divided by
+$ny^2$, is at most
+\[
+ V^2\left[(1-p)^2\left(\Gamma-\frac{\tau^{*3}(0)}{18}\right)
+            +\frac{1-p}{18}\right].
+\]
+Indeed the unrestricted convolution has factors $J,J,\tau,\tau^{*3}$
+and the diagonal has weight $\sum_x J(x)^2=1/18$.
+
+In the negative pair sum the two contacts run between the same
+clusters. With both contact edges removed, the trees in the two
+clusters joining their respective endpoints to a size-counting target
+are disjoint. BK for these two tree events followed by
+\eqref{eq:tree} for each sum over targets gives the product
+$V^2y^2\tau^{*2}(w'-w)\tau^{*2}(z-x)$ for distinct contacts,
+in addition to the two closures. Identical contacts require just one
+closure and cost at most $V^2y^2$ by BK for the two connections to
+the targets. Thus the pair sum divided by $ny^2$ is bounded by
+\[
+ V^2\left[(1-p)^2\left(\Gamma-\frac{(\tau^{*2}(0))^2}{18}\right)
+             +\frac{1-p}{18}\right].
+\]
+The diagonal subtractions cover all three single-closure terms, since
+$\tau^{*2}(0)\ge1+18p^2$, $\tau^{*3}(0)\ge1+54p^2$ and
+\[
+ (1-p)\big[2\tau^{*3}(0)+(\tau^{*2}(0))^2\big]
+ \ge(1-0.061)(3+144p_0^2)>3 .
+\]
+Consequently
+\[
+ \frac{\dd}{\dd t}\frac{\dot y_\Lambda}{y_\Lambda^2}
+ \ge-3V^2(1-p)^2\Gamma\,(y/y_\Lambda)^2 .
+\]
+
+Integrate between any two times in the interval and exhaust by cubes.
+The proportion of roots at bounded distance from the boundary tends
+to zero. At interior roots the size variables and the indicator that
+two neighbours are separated converge by finiteness of their clusters.
+The first two generator formulas are dominated in expectation by the
+cluster sizes and the products of neighbouring sizes at the upper
+endpoint. These products are integrable by Cauchy--Schwarz and the
+three-arm tree bound $\E|C(0)|^2\le y^3$. The limiting second formula
+is precisely the pivotal formula for $\dot y$. Since $y_\Lambda\ge1$,
+dominated convergence gives $\dd R\ge-3V^2(1-p)^2\Gamma\,\dd t$ in
+integrated form.
+
+Finally, \eqref{eq:loss} and \eqref{eq:delrate} imply
+$(1-p)M\le1-R/\alpha$. Using the weaker bounds $R\ge0.70$ and
+$p\le0.061$ yields
+\[
+ M\le m_1=\frac{1-0.70/(68/81)}{1-0.061},\qquad
+ 3V^2(1-p)^2\le3\left(\frac{1+p_0m_1}{1+p_0}\right)^2(1-p_0)^2<2.42.
+\]
+This proves the assertion.
+\end{proof}

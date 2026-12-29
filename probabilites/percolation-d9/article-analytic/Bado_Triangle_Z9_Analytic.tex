@@ -1,0 +1,143 @@
+% Compile with pdfLaTeX until the cross-references stabilise.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,textwidth=159mm,textheight=239mm,headheight=15pt,headsep=6mm,footskip=11mm,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage{tikz,fancyhdr}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{142F46}
+\definecolor{sea}{HTML}{00605E}
+\usepackage[unicode,colorlinks=true,citecolor=sea,linkcolor=sea,urlcolor=sea,
+pdfauthor={Idriss Olivier Bado},
+pdftitle={The critical triangle condition for nearest-neighbour bond percolation in nine dimensions}]{hyperref}
+\usepackage{bookmark}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\scshape The critical triangle in nine dimensions}
+\fancyhead[R]{\footnotesize\scshape I.\,O. Bado}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Gint}{\mathcal G}
+\newcommand{\Hint}{\mathcal H}
+\newcommand{\TV}{\mathbb T^9}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[1]
+\clubpenalty=5000
+\widowpenalty=5000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} The critical triangle condition for\\[4pt]
+nearest-neighbour bond percolation\\[4pt] in nine dimensions\par}
+\vspace{13pt}
+{\large Idriss Olivier Bado}\\[3pt]
+{\small Aix-Marseille University, Marseille, France}
+\end{center}
+\begin{abstract}
+We study independent nearest-neighbour bond percolation on
+$\mathbb Z^9$. We prove that the triangle diagram at criticality
+is less than $1.4$ and obtain the bounds $0.05925<p_c<0.05960$.
+The proof follows the reciprocal susceptibility and the Fourier
+transform of the two-point function divided by the susceptibility.
+A detour around a pivotal bond carries two marked vertices.
+Their displacement gives a shifted triangle diagram that controls
+the evolution of each Fourier mode of height at least $3/4$.
+A time-weighted eighth moment bounds the contribution of earlier
+values of the mode. In turn, the shrinking volume of the large
+modes controls this moment up to criticality. We derive the initial
+bounds from a three-state walk comparison, elementary cycle counts
+and a one-dimensional integral estimate for return probabilities.
+\end{abstract}
+\noindent{\small\textit{2020 Mathematics Subject Classification.} Primary 60K35, secondary 82B43.}\\
+{\small\textit{Keywords.} Bernoulli percolation, triangle condition, susceptibility, Fourier analysis.}
+
+\input{introduction}%
+\input{continuation}%
+\input{rate}%
+\input{marked-detours}%
+\input{shifted-triangle}%
+\input{large-modes}%
+\input{return-probabilities}%
+\input{walk-majorant}%
+\input{initial-estimates}%
+\section*{Use of artificial intelligence}
+ChatGPT (OpenAI) assisted with the literature search, the development
+and analysis of the proof, exploratory numerical checks and manuscript
+preparation. The numerical estimates in the proof follow from the
+formulas and inequalities given in the text.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{AN}
+M. Aizenman and C. M. Newman.
+Tree graph inequalities and critical behavior in percolation models.
+\emph{J. Stat. Phys.} \textbf{36} (1984), 107--143.
+
+\bibitem{BA}
+D. J. Barsky and M. Aizenman.
+Percolation critical exponents under the triangle condition.
+\emph{Ann. Probab.} \textbf{19} (1991), 1520--1536.
+
+\bibitem{BK}
+J. van den Berg and H. Kesten.
+Inequalities with applications to percolation and reliability.
+\emph{J. Appl. Probab.} \textbf{22} (1985), 556--569.
+
+\bibitem{DP}
+H. Duminil-Copin and R. Panis.
+An alternative approach for the mean-field behaviour of spread-out
+Bernoulli percolation in dimensions $d>6$.
+Preprint, \href{https://arxiv.org/abs/2410.03647v2}{arXiv:2410.03647v2} (2025).
+
+\bibitem{DT}
+H. Duminil-Copin and V. Tassion.
+A new proof of the sharpness of the phase transition for Bernoulli
+percolation and the Ising model.
+\emph{Comm. Math. Phys.} \textbf{343} (2016), 725--745.
+
+\bibitem{FH}
+R. Fitzner and R. van der Hofstad.
+Mean-field behavior for nearest-neighbor percolation in $d>10$.
+\emph{Electron. J. Probab.} \textbf{22} (2017), paper 43, 1--65.
+
+\bibitem{Graham}
+P. Graham.
+The triangle condition for nearest-neighbor bond percolation in ten
+dimensions. Preprint, 16 December 2026.
+\url{https://hexagonmath.org/pdf/2612.03135v1}.
+
+\bibitem{HS}
+T. Hara and G. Slade.
+Mean-field critical behaviour for percolation in high dimensions.
+\emph{Comm. Math. Phys.} \textbf{128} (1990), 333--391.
+
+\bibitem{Harris}
+T. E. Harris.
+A lower bound for the critical probability in a certain percolation process.
+\emph{Proc. Cambridge Philos. Soc.} \textbf{56} (1960), 13--20.
+
+\bibitem{Hutch}
+T. Hutchcroft.
+On the derivation of mean-field percolation critical exponents from
+the triangle condition.
+\emph{J. Stat. Phys.} \textbf{189} (2022), article 6.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,155 @@
+\section{A uniform estimate for the shifted triangle}\label{sec:shift}
+
+\begin{lemma}\label{lem:shift}
+Assume \eqref{eq:stop}. At every frequency $\theta$,
+\[
+ M_3(\theta)\le0.80\,\sigma(\theta)
+      +0.022\max_{0\le w\le v}e^{0.53(v-w)}(1-h(w,\theta)).
+\]
+\end{lemma}
+\begin{proof}
+Fix $\theta$ and $\delta=0.53$, put $W(x)=1-\cos(\theta\cdot x)$ and abbreviate
+$\sigma=\sigma(\theta)$ and $d_\delta(v)=\max_{0\le w\le v}e^{\delta(v-w)}(1-h(w,\theta))$.
+We estimate a sequence of diagrams with one marked displacement,
+\[
+ M_j=\sum_x W(x)\tau(x)\tau^{*(j-1)}(x),\qquad 3\le j\le9.
+\]
+If $X=T(k)$, $Y=T(k+\theta)$, reflection $k\mapsto-k-\theta$
+interchanges $X,Y$. Thus
+\[
+ M_j=\int X^{j-1}(X-Y)
+      =\tfrac12\int(X-Y)(X^{j-1}-Y^{j-1}).
+\]
+
+\paragraph{A signed multiplier.}
+In space, each differentiated factor of $M_j$ is tested against
+a nonnegative function. We can therefore apply \eqref{eq:spatial}
+before taking Fourier transforms. With $\mu=(1+c)\lambda-c$ we get
+\[
+ \dot M_j\le\alpha\int\mu
+ \big[X^2(X^{j-1}-Y^{j-1})+(j-1)X^j(X-Y)\big].
+\]
+The first summand differentiates the factor carrying $W$. Each other
+factor pairs with $W\tau$ convolved with $\tau^{*(j-2)}$.
+In both terms the shifts by $\theta$ and $-\theta$ give equal
+integrals by reflection.
+
+The bracket can have either sign. For $0<r<j+1$ the weighted
+arithmetic-geometric mean inequality gives
+\[
+ X^{j+1-r}(X^r-Y^r)-\frac{r}{j+1}(X^{j+1}-Y^{j+1})\ge0 .
+\]
+Apply this with $r=j-1$ and $r=1$. Replace $\mu$ by its upper
+bound one only on the two nonnegative remainders. The differences
+of powers alone integrate to zero, whereas by signed permutation
+symmetry
+\[
+ \int\mu(X^{j+1}-Y^{j+1})
+   =(1+c)\sigma\int\lambda X^{j+1}\le(1+c)\sigma I_{j+1}.
+\]
+To estimate the first unweighted integral, use the interchange of
+$X,Y$ to write it as
+$\tfrac12\int(X^2-Y^2)(X^{j-1}-Y^{j-1})$.
+For $X\ge Y\ge0$ we have
+\[
+ (X+Y)(X^{j-1}-Y^{j-1})\le\frac{2(j-1)}j(X^j-Y^j).
+\]
+Indeed for $X>Y$ division by $X-Y$ reduces this to
+$2\sum_{i=1}^{j-2}X^iY^{j-1-i}\le(j-2)(X^{j-1}+Y^{j-1})$,
+again by the weighted arithmetic-geometric mean inequality.
+Interchanging the variables on the other half gives an upper bound
+$2(j-1)M_{j+1}/j$ for the integral. The second unweighted integral
+including its coefficient is $(j-1)M_{j+1}$. Since $1+c<1.14$,
+\begin{equation}\label{eq:shiftode}
+ \dot M_j\le\alpha(a_j M_{j+1}+b_j\sigma I_{j+1}),\qquad
+ a_j=j+1-2/j,\quad b_j=1.14\,\frac{2(j-1)}{j+1}
+\end{equation}
+for $3\le j\le8$. Likewise $\dot I_j\le j\alpha I_{j+1}$ follows
+by testing \eqref{eq:spatial} against $j\tau^{*(j-1)}$.
+
+\paragraph{The initial marked moment.}
+Let $F,G,m,a$ be as in Proposition~\ref{prop:walk}. Averaging
+$W(gu)$ over the signed coordinate permutations $g$ gives an upper
+bound $\sigma |u|_2^2$. Indeed sign averaging gives one minus a
+product of cosines, which is bounded by the sum of one minus each
+cosine. Use $1-\cos(nz)\le n^2(1-\cos z)$ for integer $n$ and
+average the permutations. Since the walk sum is invariant under
+these symmetries, Parseval's identity and \eqref{walk:claim} give
+\begin{align*}
+ M_j(t_0)
+ &\le \sigma\sum_u |u|_2^2F(u)F^{*(j-1)}(u)
+   =\sigma(j-1)\int\widehat F^{j-2}|\nabla\widehat F|^2\\
+ &\le\sigma(j-1)1.07^2\int G^{j+2}|\nabla\lambda|^2
+   =\sigma L_j,\qquad
+ L_j=\frac{(j-1)1.07^2}{(j+1)a}\int\lambda G^{j+1}.
+\end{align*}
+The last equality follows by integrating the divergence of
+$G^{j+1}\nabla\lambda$ and using $\Delta_k\lambda=-\lambda$.
+The exponential moment of $F$ justifies the differentiations.
+Spatial domination also gives $I_j(t_0)\le\int G^j$.
+
+\paragraph{Integrating the inequalities.}
+Put $\alpha_0=68/81$, $\beta_0=\alpha_0/b$ and
+$U_8=U_9=0.000080$. Recursively set
+\[
+ U_j=\frac{90^{3-j}\int G^j+j\beta_0 U_{j+1}}{j-3},
+ \qquad j=7,6,5,4 .
+\]
+Then $\int_0^v H_j(w)\,\dd w\le U_j$ for $4\le j\le9$.
+For $j=8,9$ use \eqref{eq:stop} and $h\le1$. For lower indices
+integrate $\partial_v H_j\le-(j-3)H_j+j\beta_0 H_{j+1}$, using
+$y_0\ge90$ and dropping the nonnegative terminal value.
+
+Write $P_j=\prod_{\ell=3}^{j-1}a_\ell$, with $P_3=1$.
+Iterate \eqref{eq:shiftode} with $\alpha\le\alpha_0$.
+At level $j$ there are $j-3$ ordered time integrations before the
+initial value, giving the factor $(t-t_0)^{j-3}/(j-3)!$. For an
+inhomogeneous term inserted at time $u$ the same volume has $u$
+in place of $t_0$. Explicitly,
+\begin{align*}
+ M_3(t)\le{}&
+ \sum_{j=3}^8\frac{P_j\alpha_0^{j-3}}{(j-3)!}
+ \left[(t-t_0)^{j-3} M_j(t_0)
+  +\alpha_0 b_j\sigma\int_{t_0}^t(t-u)^{j-3}I_{j+1}(u)\,\dd u\right]\\
+ &+\frac{P_9\alpha_0^6}{5!}\int_{t_0}^t(t-u)^5 M_9(u)\,\dd u .
+\end{align*}
+Fourier inversion gives $\tau^{*8}(x)\le I_8$, whence at an earlier
+time $u$, writing $w=\log(y(u)/y_0)$,
+\[
+ M_9(u)\le I_8(u)y(u)(1-h(w,\theta))
+ \le I_8(u)y(u)e^{-\delta(v-w)}d_\delta(v).
+\]
+Use $t-u\le1/(b\,y(u))$ from \eqref{eq:time} and
+$\dd u=\dd w/(R\,y(u))$. In the last term the powers of $y$ give
+$I_8/y^5=H_8$. In each other integral they give $I_{j+1}/y^{j-2}=H_{j+1}$.
+Thus
+\[
+ M_3(t)\le
+ \sigma\sum_{j=3}^8\frac{P_j\beta_0^{j-3}}{(j-3)!}
+ \left[\frac{L_j}{90^{j-3}}+\beta_0 b_j U_{j+1}\right]
+ +d_\delta(v)\frac{P_9}{5!}\beta_0^6\Hint_\delta(v).
+\]
+This is where the weight on the past values of $H_8$ is used.
+
+For clarity, the following table gives upper bounds for $U_{j+1}$
+and for the two summands multiplying $\sigma$ after distributing the
+prefactor. They follow by inserting the bounds of
+Lemma~\ref{lem:integrals} in the preceding expressions, with
+$\beta_0<1.119$ and $a>1.052$. The entries are rounded upwards
+after evaluation.
+\[
+\begin{array}{@{}r|rrr@{}}
+ j & U_{j+1} & \text{initial term} & \text{integral term}\\
+ \hline
+ 3&0.029295&0.42445&0.03738\\
+ 4&0.001456&0.10095&0.00832\\
+ 5&0.000397&0.04795&0.00633\\
+ 6&0.000165&0.04080&0.00588\\
+ 7&0.000080&0.04506&0.00561\\
+ 8&0.000080&0.05614&0.01003
+\end{array}
+\]
+The last two columns sum to less than $0.80$ together. Finally,
+$P_9/5!=315$ and $315(1.119)^6\cdot0.000035<0.022$. This proves
+the lemma.
+\end{proof}

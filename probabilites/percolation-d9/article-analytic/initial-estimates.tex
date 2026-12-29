@@ -1,0 +1,545 @@
+\section{Initial estimates from simple detours}\label{sec:start}
+
+In this section we fix $p=p_0=1/17$ and write $y=y_0$ and
+$\tau=\tau_{p_0}$. Proposition~\ref{prop:walk} ensures that $y$ is finite.
+Let $e$ be a neighbour of the origin and let $H$ be the lattice with
+the edge $\{0,e\}$ removed. A \emph{detour} is a simple path $\gamma$
+from $0$ to $e$ in $H$. Write $n=n(\gamma)$ for its length and put
+\[
+ (B_0,L_0,Z_0)=
+ \sum_{\gamma}p^n\left(1,n,\binom n2\right).
+\]
+These sums are independent of the choice of $e$.
+
+\begin{proposition}\label{prop:start}
+The detour sums satisfy
+\[
+ B_0\le 0.004347,\qquad
+ L_0\le 0.01725,\qquad
+ Z_0\le 0.0409 .
+\]
+The initial susceptibility, rate and Fourier transform satisfy
+\begin{equation}\label{start:basic}
+ y_0\ge 90,\qquad R(t_0)\ge 0.780,\qquad
+ h(0,k)\le \frac{1}{1+93.5\,\sigma(k)} .
+\end{equation}
+\end{proposition}
+
+The proof uses the deletion, surplus and root identities of
+Graham~\cite[Appendices A--C]{Graham}. We give the details in degree
+eighteen. The factors $n$ and $\binom n2$ have a probabilistic meaning.
+Deleting the first cluster from an independent configuration marks a
+vertex of a detour. Estimating the size of the first cluster introduces
+a second vertex on the portion preceding that mark. To control Fourier
+modes we will also estimate the squared distance of a marked vertex
+from the origin.
+
+\subsection{Counting the detours}
+
+Set $Q=18$ and $b=Q-1$. For $0<x<p$, let $G_x(u)$ sum $x^n$ over
+nonbacktracking walks of length $n$ from $0$ to $u$, including the
+empty walk. The first three Fourier coefficients in the length
+variable are $1$, $Q\lambda$ and $(Q\lambda)^2-Q$. For $n\ge3$,
+extending a walk of length $n-1$ by one step gives the recurrence
+\[
+ g_n=Q\lambda g_{n-1}-b g_{n-2},
+ \qquad g_n=[x^n]\widehat G_x .
+\]
+Indeed a forbidden last reversal is obtained by taking a walk of
+length $n-2$ and appending a permissible step followed by its inverse.
+Consequently
+\begin{equation}\label{start:nbw}
+ \widehat G_x=\frac{1-x^2}{1+bx^2-Qx\lambda}.
+\end{equation}
+Let $A(x)=G_x(e)-x$. By symmetry $G_x(e)=\int\lambda\widehat G_x$.
+Expansion of \eqref{start:nbw} gives
+\begin{equation}\label{start:A}
+ A(x)=\sum_{i\ge1} f_i(x)q_i-x,\qquad
+ f_i(x)=\frac{1-x^2}{Qx}
+       \left(\frac{Qx}{1+bx^2}\right)^{2i}.
+\end{equation}
+
+Closing a detour by the edge from $e$ to $0$ produces a closed walk
+with no reversal even across the join of the last and first steps.
+Let $N_m$ count closed nonbacktracking walks of length $m$ rooted at
+zero, and $c_m$ those with this extra condition. For $m>0$ we have
+\begin{equation}\label{start:core}
+ c_m=N_m-(b-1)\sum_{1\le j<m/2}N_{m-2j}.
+\end{equation}
+To see this, strip matching first and reversed last steps until
+the remaining walk is cyclically nonbacktracking. The core is
+nonempty since an empty core would require an immediate reversal.
+For each core, a stripped portion of length $j>0$ on one side
+has $(b-1)b^{j-1}$ choices. Choose the step adjacent to the core
+first, avoiding its two incident steps, then extend without reversing.
+Translate the resulting walk to its prescribed root. Thus
+\[
+ \sum_{m\ge1}N_mx^m
+ =\frac{1-x^2}{1-bx^2}\sum_{m\ge1}c_mx^m .
+\]
+This proves \eqref{start:core} by inversion. Also
+$G_x(0)-1=Qx A(x)/(1+bx^2)$ by \eqref{start:nbw}.
+Specifying the last direction divides the cyclic count by $Q$, so
+\begin{equation}\label{start:cyclic}
+ \sum_{n\ge3}\frac{c_{n+1}}{Q}x^n=U(x)A(x),
+ \qquad U(x)=\frac{1-bx^2}{(1+bx^2)(1-x^2)} .
+\end{equation}
+
+\subsection{Removing walks made of two cycles}
+
+The series in \eqref{start:cyclic} includes closed walks with a repeated
+vertex other than the prescribed return. We can remove a useful family
+of these walks by counting two simple cycles meeting at just one vertex.
+One cycle will always be a square.
+
+Let $s_m$ be the number of oriented simple cycles of length $m$
+starting at zero. A cyclically nonbacktracking walk of length $m$
+which is not simple has two equal vertices at distinct cyclic indices.
+Cutting there gives two closed nonbacktracking walks of lengths
+$j$ and $m-j$, both at least four. For each $j$ the cut can start at
+$m$ indices. Counting both orders of the two indices, we obtain
+\[
+ \frac{s_m}{Q}\ge \ell_m:=
+ \frac{1}{Q}\left(c_m-\frac m2\sum_{j=4}^{m-4} N_j N_{m-j}\right).
+\]
+Indeed the two increment sequences and the starting index determine
+the original walk by translation. The walks after cutting need only
+be nonbacktracking away from the cut.
+
+For $m\in\{4,6,8,10,12\}$, fix a simple $m$-cycle. A square based at zero has successive
+vertices $0,u,u+w,w,0$ for perpendicular unit vectors $u,w$.
+By parity, at most $m/2$ neighbours of zero occur on the fixed
+cycle. Among the remaining neighbours choose $u,w$ in order.
+With $r_m=18-m/2$ this gives at least $r_m(r_m-2)$ choices,
+since after choosing $u$ we exclude at most $u$ and $-u$.
+There are at most $m/2-1$ possible nonzero vertices of the cycle
+at even indices, each ruling out at most two ordered pairs by the
+condition on $u+w$. We can therefore use
+\[
+ k_m=r_m(r_m-2)-(m-2)
+\]
+as a lower bound on the number of squares meeting the cycle only at
+zero. For $m=4$ use the sharper value $k_4=226$. The two forbidden
+neighbours then lie on distinct axes, leaving $16\cdot15-14$ ordered
+perpendicular pairs. None gives the diagonal of the first square.
+
+Concatenate the cycle and square at zero, choose any of the $m+4$
+starting indices, and translate back to the origin. The result has
+no reversal, even across the join, and has just one repeated vertex
+among its cyclic indices. The two visits to this vertex determine
+the two blocks. Their lengths distinguish the first block if $m>4$,
+and if $m=4$ there are two possible choices. By symmetry, specifying
+the last direction divides the count by $Q$. Thus the coefficient
+of $x^{m+3}$ in \eqref{start:cyclic} overcounts the simple detours by
+at least
+\[
+ d_{m+3}=\frac{(m+4)\ell_m k_m}{1+\mathbf1_{\{m=4\}}}.
+\]
+We use only the following five values.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$m$ & $N_m/Q$ & $c_m/Q$ & $\ell_m$ & $k_m$ & $d_{m+3}$\\
+\midrule
+ 4 & 16 & 16 & 16 & 226 & 14\,464\\
+ 6 & 1\,200 & 944 & 944 & 191 & 1\,803\,040\\
+ 8 & 121\,584 & 102\,128 & 83\,696 & 162 & 162\,705\,024\\
+10 & 14\,657\,440 & 12\,692\,640 & 9\,236\,640 & 135 & 17\,457\,249\,600\\
+12 & 2\,013\,576\,160 & 1\,777\,092\,320 & 1\,201\,378\,016 & 110 & 2\,114\,425\,308\,160\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first two columns of counts, integrate \eqref{start:nbw}
+and use \eqref{start:core}. More explicitly, put
+$r_i^*=Q^{2i}q_i$, the number of returns in $2i$ steps. The values of
+$r_0^*,\ldots,r_6^*$ are
+\[
+ 1,\quad18,\quad918,\quad73\,620,\quad7\,792\,470,\quad
+ 999\,283\,068,\quad147\,563\,170\,524 .
+\]
+Expanding the denominator in \eqref{start:nbw} gives
+$N_{2i}=b_i-b_{i-1}$ for $i\ge1$, with
+\[
+ b_i=\sum_{j=0}^i\binom{2i-j}{j}(-b)^j r_{i-j}^*.
+\]
+No enumeration of long simple paths is needed.
+
+\subsection{Three moments from a single expansion}
+
+Put $\mathcal M=\{4,6,8,10,12\}$ and $E(x)=\sum_{m\in\mathcal M}d_{m+3}x^{m+3}$. The detour
+generating function is bounded coefficient by coefficient by
+$U(x)A(x)-E(x)$. The required moments are therefore bounded by the
+first three coefficients of
+\[
+ U(p(1+z))A(p(1+z))-E(p(1+z))
+\]
+at $z=0$, with derivatives taken from the left. For $x=p(1+z)$,
+\[
+ U(x)f_i(x)=
+ \frac{1-bx^2}{Qx(1+bx^2)}
+       \left(\frac{Qx}{1+bx^2}\right)^{2i}.
+\]
+Expanding at zero through order two, the coefficient of $z^j$
+is $(68/81)P_j(i)$, where
+\[
+ P_0(t)=1,\qquad P_1(t)=\frac{16t}{9}-\frac{89}{72},\qquad
+ P_2(t)=\frac{128t^2}{81}-\frac{89t}{27}+\frac{1483}{1296}.
+\]
+The coefficients of $xU(x)$ in the same variable are
+\[
+ (u_0,u_1,u_2)=
+ \left(\frac{17}{324},\frac{629}{15552},-\frac{112489}{6718464}\right).
+\]
+On $1/Q\le x\le p$, the ratio raised to $2i$ is at most one,
+and derivatives of order at most two of $U(x)f_i(x)$ are bounded
+by a constant times $i^2$. Lemma~\ref{lem:returns} permits termwise
+differentiation up to the endpoint. Hence for $j=0,1,2$,
+\begin{equation}\label{start:moment}
+ \sum_{\gamma}\binom{n(\gamma)}{j}p^{n(\gamma)}
+ \le \frac{68}{81}\sum_{i\ge1}P_j(i)q_i-u_j-e_j,
+ \qquad e_j=\sum_{m\in\mathcal M}
+  \binom{m+3}{j}d_{m+3}p^{m+3}.
+\end{equation}
+
+We give the short arithmetic bounds explicitly. Include
+$P_3(t)=t(2t+1)$ for the displacement estimate below. Set
+$F_j=\sum_{i=1}^{16}P_j(i)q_i$ and $T_j=\sum_{i>16}P_j(i)q_i$.
+Each $P_j(t)t^{-9/2}$ is positive and convex for $t\ge16$.
+For the two polynomials with a negative coefficient this follows
+by differentiating twice and observing that the term of highest
+degree in $P_j$ alone dominates the negative contribution there.
+By Lemma~\ref{lem:returns} and the midpoint inequality on each
+interval $[i-1/2,i+1/2]$, with $a=33/2$,
+\[
+ T_j\le0.46\int_a^\infty P_j(t)t^{-9/2}\,\dd t
+ =0.46\,a^{-1/2}
+   \sum_{r=0}^{2}\frac{[t^r]P_j(t)}{7/2-r}\,a^{r-3}.
+\]
+Using $a^{-1/2}<0.2462$ and the first sixteen return probabilities
+in Section~\ref{sec:returns} gives the following bounds. For $F_j$
+use $q_1=1/18$ exactly and the upper endpoints of the tabulated
+intervals for $2\le i\le16$, where all four polynomials are positive.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$j$ & upper bound on $10^8 F_j$ & upper bound on $10^8 T_j$
+ & lower bound on $10^8 e_j$\\
+\midrule
+0 & 6\,773\,944 & 721 & 5\,770\\
+1 & 6\,899\,392 & 28\,691 & 46\,979\\
+2 & 2\,416\,180 & 669\,072 & 176\,373\\
+3 & 37\,678\,807 & 931\,808 & \multicolumn{1}{c}{--}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Substitution into \eqref{start:moment} gives
+\begin{equation}\label{start:fine}
+ B_0\le\overline B=0.004347,\qquad
+ L_0\le\overline L=0.01725,\qquad
+ Z_0\le\overline Z=0.0409 .
+\end{equation}
+
+\subsection{Cluster sizes under ordered deletion}
+
+Recall from Section~\ref{sec:rate} the quantities
+\[
+ K=C_H(0),\qquad V=\frac{\mathbb E|K|}{y},\qquad
+ M=\frac{\mathbb E[|K|\mathbf 1_{\{e\in K\}}]}{y},\qquad
+ V=\frac{1+pM}{1+p}.
+\]
+Put $W=2V-1$. If two distinct incident edges are deleted at a vertex,
+its expected cluster size is at most $Wy$. In a common configuration,
+a target lost on removing one incident edge cannot also be lost on
+removing the other separately. Otherwise every simple path from the
+vertex to the target would use both edges. The two single-deletion
+losses are thus disjoint and each is contained in the joint loss.
+This argument also gives a bound for each individual target. Further
+deletions can only decrease the connection probabilities.
+
+When the edges of a prescribed path are conditioned open, every
+vertex of its cluster is reachable from some path vertex without using
+any of the path edges. Indeed one can take the last departure from the
+path. The remaining edges have their original product law. For a
+detour in $H$, removing its edges leaves at least two missing incident
+edges at every path vertex, including the endpoints. The path union
+bound therefore gives
+\begin{equation}\label{start:M}
+ M\le \sum_\gamma p^n(n+1)W=W(B_0+L_0).
+\end{equation}
+
+For a graph $G$ write $f_G(u)=\mathbb E|C_G(u)|$. The deletion
+loss in \eqref{eq:delrate} is
+\[
+ D_{\rm del}=y^{-2}\mathbb E\!\left[
+ |K|\mathbf 1_{\{e\notin K\}}\big(f_H(e)-f_{H\setminus K}(e)\big)
+ \right].
+\]
+On $e\notin K$, choose a rooted open spanning tree of $K$ and
+delete the vertices of $K$ in parent-first order from an independent
+sample on $H$. If $A$ is the set already deleted just before removing
+$z$, then
+\begin{equation}\label{start:one}
+ f_{H\setminus A}(e)-f_{H\setminus(A\cup\{z\})}(e)
+ \le Wy\,\mathbb P_{H\setminus A}(e\leftrightarrow z).
+\end{equation}
+To prove this, reveal the cluster $F$ of $e$ with $A$ and $z$ absent.
+Upon restoring $z$, new sites are gained precisely when there is an
+open edge from $F$ to $z$. In that event the added sites are the
+cluster of $z$ in the graph off $A\cup F$. Conditional on $F$, the
+edges from $F$ to $z$ are independent of the edges of this latter
+graph. When contact is possible, $z$ lacks at least one edge to $F$
+in the latter graph and another to its deleted parent. At the root
+the missing edge $\{0,e\}$ replaces the parent edge and is distinct
+from any possible contact. This proves \eqref{start:one}.
+
+Each simple path witnessing the connection in \eqref{start:one}
+avoids the strict ancestors of $z$. Its reversal, appended to the
+tree path from $0$ to $z$, is a detour with a split at position
+$i$, where $0\le i<n$. For each such split the fresh suffix costs
+$p^{n-i}$. In the first sample retain only the condition that the
+prefix is open, of probability $p^i$. The conditional expectation
+of $|K|$ is at most $y(iW+V)$ by the last-departure bound. The last
+prefix vertex has at least one missing edge after removing the path
+edges, also for $i=0$. Each detour and split specify the two pieces
+uniquely. Summing \eqref{start:one} proves
+\begin{equation}\label{start:loss}
+ D_{\rm del}\le W\sum_\gamma p^n\sum_{i=0}^{n-1}(iW+V)
+            = W^2Z_0+WV L_0 .
+\end{equation}
+
+\subsection{Surplus edges and the initial rate}
+
+For $C=C(0)$ let $N_C$ be the number of open edges of $C$ and let
+$\Xi=N_C-|C|+1$ be its surplus. Count each edge in its positive
+coordinate direction. Translating its initial vertex to the origin,
+the sum over the original root counts the size of the cluster
+containing the edge. Conditional on the edge being open, that
+cluster is the union of the two endpoint clusters with the edge
+removed. The intersection has expected size $My$. Therefore
+\[
+ \mathbb E N_C=9py(2V-M),\qquad
+ \frac1y=\frac8{17}M+\frac{\mathbb E\Xi}{y}.
+\]
+The last equality uses $p=1/17$ and the formula for $V$.
+
+Each edge outside a spanning tree gives a distinct simple open cycle,
+so $\Xi$ is bounded by the number of such cycles in $C$. Count each
+cycle of length $n+1$ at each of its edges with weight $1/(n+1)$.
+Translate the marked edge as before. The other edges form a detour
+and the probability that the entire cycle is open is $p^{n+1}$.
+Given this event, deleting all the cycle edges in the last-departure
+bound gives an expected cluster size at most $(n+1)Wy$. Thus
+\begin{equation}\label{start:surplus}
+ \frac{\mathbb E\Xi}{y}\le9pWB_0,\qquad
+ \frac1y\le \frac{8M+9WB_0}{17}.
+\end{equation}
+All counts here are sums of nonnegative terms, so the exchanges of
+summation and expectation are valid by Tonelli's theorem.
+
+Set $s=\overline B+\overline L$ and
+\[
+ m_*=\frac{(1-p)s}{1+p-2ps},\qquad
+ V_*=\frac{1+pm_*}{1+p},\qquad W_*=2V_*-1 .
+\]
+Solving \eqref{start:M} gives $M\le m_*$, hence $V\le V_*$ and
+$W\le W_*$. The product $V(V-M)$ equals
+$[1-(1-p)M-pM^2]/(1+p)^2$ and decreases with $M$. Using
+\eqref{eq:delrate}, \eqref{start:loss} and \eqref{start:surplus}
+now gives, by rational substitution from \eqref{start:fine},
+\begin{align*}
+ y_0&\ge \frac{17}{8m_*+9W_*\overline B}>90.03,\\
+ R(t_0)&\ge(1-p)\left[V_*(V_*-m_*)-
+ W_*(W_*\overline Z+V_*\overline L)\right]>0.78004.
+\end{align*}
+
+\subsection{A squared displacement on a detour}
+
+For the Fourier bound we need
+\begin{equation}\label{start:distance}
+ D_*=\sum_\gamma p^n\sum_{u\in\gamma}|u|_2^2 <0.049 .
+\end{equation}
+Close each detour with the edge from $e$ to $0$, let $e$ vary over
+the $Q$ neighbours, and mark a vertex $u\ne0$ of the resulting
+oriented cycle. The two arcs from $0$ to $u$, taken in order starting
+with the arc following the orientation, are nonempty nonbacktracking
+walks. The ordered pair determines the cycle and its mark.
+No pair consisting of the same single step twice is obtained. With
+$G_p(u)=\lim_{x\uparrow p}G_x(u)$, this gives
+\[
+ QpD_*\le\sum_{u\ne0}|u|_2^2G_p(u)^2-Qp^2 .
+\]
+For $0<x<p$ write $\widehat G_x=a_x/(1-r_x\lambda)$ as in
+\eqref{start:nbw}, with $a_x=(1-x^2)/(1+bx^2)$ and
+$r_x=Qx/(1+bx^2)$. Parseval's identity and integration by parts
+on the torus yield
+\begin{align*}
+ \sum_u |u|_2^2G_x(u)^2
+ &=a_x^2r_x^2\int\frac{|\nabla\lambda|^2}{(1-r_x\lambda)^4}
+ =\frac{a_x^2r_x}{3}\int\frac{\lambda}{(1-r_x\lambda)^3}\\
+ &=\frac{a_x^2}{3}\sum_{i\ge1}i(2i+1)r_x^{2i}q_i .
+\end{align*}
+Indeed $\Delta\lambda=-\lambda$ and the integral of the divergence
+of $(1-r_x\lambda)^{-3}\nabla\lambda$ vanishes. As $x\uparrow p$,
+the left side increases and the series on the right increases because
+$r_x\uparrow1$. Also $a_x\to16/17$. The last
+row of the preceding moment table bounds the limiting sum. Therefore
+\[
+ D_*\le
+ \frac{1}{Qp}\left[
+ \frac{(16/17)^2}{3}\,\frac{37\,678\,807+931\,808}{10^8}
+ -Qp^2\right]<0.049 .
+\]
+
+\subsection{The equation at the origin}
+
+Delete the origin and consider the random clusters $A$ meeting its
+neighbour set. Write $s(A)$ for the number of neighbours in $A$ and
+$g(j)=1-(1-p)^j$. For $x\ne0$, write $s_x$ for the number of
+neighbours in the cluster of $x$, possibly zero. Define
+\[
+ \nu(x)=Qp(J*\tau-\tau)(x)\quad(x\ne0),\qquad \nu(0)=0 .
+\]
+The root equation of Graham~\cite[Appendix C]{Graham} here takes the form
+\begin{equation}\label{start:root}
+ \nu(x)=\mathbb E a(s_x)+
+ \mathbb E\sum_A p\,s(A)\big(g(s(A))-p\big)
+               \tau^{\setminus A}(0,x),
+ \quad x\ne0 ,
+\end{equation}
+where $a(j)=pj-g(j)-p^2(j-1)g(j)$. In this formula
+$\tau^{\setminus A}(0,x)$ is a connection probability in a fresh
+configuration with the sites of $A$ deleted, taken as zero for $x\in A$.
+
+For completeness, conditional on the partition off zero, the edges
+from zero hit distinct clusters independently, with hit probabilities
+$g(s(A))$. The conditional expected number of neighbours connected to
+$x$ in the restored graph is
+\[
+ s_x+g(s_x)\sum_{A\not\ni x}s(A)g(s(A)).
+\]
+Multiply by $p$, split $g(s(A))$ as $p+(g(s(A))-p)$ and subtract
+$Qp\,g(s_x)$. The terms involving only $s_x$ give $a(s_x)$ since
+$Qp=1+(Q-1)p^2$. For each remaining term one may expose the single
+cluster $A$ by rooting it at its first neighbour in a fixed ordering
+of the neighbours. Whether this is its first neighbour is determined
+by $A$ itself. Given $A$, the graph off $A\cup\{0\}$ and the edges
+at zero are fresh. If $x\notin A$, a simple path from $0$ to $x$
+cannot visit $A$, whose boundary edges off zero are closed. Hence
+the conditional mean of $\mathbf1_{\{x\notin A\}}g(s_x)$ is
+$\tau^{\setminus A}(0,x)$. This proves \eqref{start:root}.
+
+We use the bounds, for $0\le j\le Q$,
+\begin{equation}\label{start:pair}
+ a(j)\le\binom j2 p^2(1-p)^2,\qquad
+ pj(g(j)-p)\le 2\binom j2 p^2(1-p).
+\end{equation}
+For the first, $a(0)=a(1)=0$ and the second forward difference at
+$j$ is $(1-p)^j[p^2(1-p)^2+jp^4]$. It decreases with $j$ since
+$p\le1/2$. Summing twice gives the bound. The second follows for
+$j\ge1$ from $g(j)-p=(1-p)[1-(1-p)^{j-1}]$ and also holds at zero.
+
+\subsection{Fourier cost of two incident deletions}
+
+For a summable function $f$ define
+$\mathcal W_k(f)=\sum_x(1-\cos(k\cdot x))f(x)$.
+In the rest of the section let $h=h(0,k)$ and $\sigma=\sigma(k)$.
+The value of $\nu$ at the origin has no effect on this functional, so
+\begin{equation}\label{start:W}
+ \mathcal W_k(\nu)=Qpy\,\sigma h .
+\end{equation}
+An overline denotes averaging $k$ over signed coordinate permutations.
+For $\tau_u(x)=\tau(x-u)$ we have
+\[
+ y(1-h)\le \overline{\mathcal W_k(\tau_u)}
+     \le y\big(1-h+h\sigma|u|_2^2\big).
+\]
+Indeed $\mathcal W_k(\tau_u)=y(1-h\cos(k\cdot u))$ and $h\ge0$.
+Averaging signs turns the cosine into a product of cosines.
+Telescoping that product and using $1-\cos(jt)\le j^2(1-\cos t)$
+before permuting the axes gives the upper bound.
+
+Write $\tau_u^-$ for the connection function from $u$ after deleting
+two specified incident edges. For one of these edges $\{u,w\}$,
+let $\xi_w$ be the probability that $w$ reaches the target and $u$
+is disconnected from $w$ in the single-edge-deleted graph. Write
+$\zeta$ for the probability that both roots reach the target there.
+Restoring the edge gives
+\[
+ (1-p^2)\xi_w=\tau_w-p\tau_u-(1-p)\zeta .
+\]
+The loss from this deletion is $p\xi_w$. By the disjointness of
+the two single-deletion losses proved above,
+$\tau_u^-\le\tau_u-p\sum_w\xi_w$, with the sum over the two opposite
+endpoints. To bound $\zeta$, use a union bound over open simple
+detours from $u$ to $w$ and apply the last-departure bound at each
+of their vertices. The estimate for translates and the inequality
+$|u+v|_2^2\le2|u|_2^2+2|v|_2^2$ give
+\[
+ \overline{\mathcal W_k(\zeta)}
+ \le y\left[(B_0+L_0)(1-h)
+     +2h\sigma\big((B_0+L_0)|u|_2^2+D_*\big)\right].
+\]
+Use the lower estimate on the translates $\tau_w$ and the upper
+estimates on the remaining terms. We obtain
+\begin{equation}\label{start:two}
+ \overline{\mathcal W_k(\tau_u^-)}
+ \le y\left[c_0(1-h)+ h\sigma(d_0|u|_2^2+d_1)\right],
+\end{equation}
+where
+\[
+ c_0=1-\frac{2p}{1+p}+\frac{2p(B_0+L_0)}{1+p},
+ \quad d_0=1+\frac{2p^2}{1-p^2}+\frac{4p(B_0+L_0)}{1+p},
+ \quad d_1=\frac{4pD_*}{1+p}.
+\]
+
+\subsection{Summing over cycles through the origin}
+
+Apply \eqref{start:pair} in \eqref{start:root}. Each binomial
+coefficient counts unordered pairs of distinct neighbours connected
+off zero. For a fixed pair, take a union bound over all simple paths
+joining them off zero. Such a path $\pi$ has $n-1$ edges and $n$
+vertices for some $n\ge3$. Adding its two edges to the origin
+produces a simple cycle. We describe separately the two terms of
+\eqref{start:root} after applying $\mathcal W_k$ and averaging.
+
+For the first term the target $x$ must be in the cluster of $\pi$
+off zero. Conditional on $\pi$ being open, take the last vertex $u$
+of $\pi$ on a path to $x$. The suffix uses no edge of $\pi$ and
+avoids zero. At an interior $u$ the two incident path edges are
+therefore absent, and at an endpoint the missing edge to zero and
+one path edge are absent. The cost for each $u\in\pi$ is bounded
+by \eqref{start:two}. Thus the total contribution from $\pi$ is
+at most
+\[
+ p^{n-1}p^2(1-p)^2\,y
+ \left[n c_0(1-h)+h\sigma
+ \left(d_0\sum_{u\in\pi}|u|_2^2+n d_1\right)\right].
+\]
+For the second term the two neighbours belong to $A$. In the
+fresh graph with $A$ removed, the origin lacks both edges to them.
+The bound \eqref{start:two} at $u=0$ is independent of the rest
+of $A$, so the same path union bound gives at most
+\[
+ p^{n-1}2p^2(1-p)\,y\left[c_0(1-h)+h\sigma d_1\right].
+\]
+
+Each unoriented cycle through zero arises once from an unordered
+pair and its joining path. It arises twice from detours when the
+endpoint ranges over the $18$ neighbours, according to which edge
+at zero closes the cycle. The squared-distance sum is the same in
+both orientations. Thus the two prefactors after extracting $p^n y$
+and summing over a fixed detour family are
+$A_0=9p(1-p)^2$ and $A_1=18p(1-p)$. With $m=A_0L_0+A_1B_0$,
+\eqref{start:W} gives
+\[
+ Qp\sigma h\le m c_0(1-h)+(A_0d_0D_*+m d_1)h\sigma .
+\]
+Using $B_0\le0.004347$, $L_0\le0.01725$ and
+$D_*<0.049$ gives
+\[
+ \frac{Qp-A_0d_0D_*-m d_1}{m c_0}>93.5 .
+\]
+Rearranging proves the last assertion of
+Proposition~\ref{prop:start}.

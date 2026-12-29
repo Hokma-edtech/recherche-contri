@@ -1,0 +1,244 @@
+\section{Return probabilities and lattice integrals}\label{sec:returns}
+
+All the lattice integrals needed below can be bounded by the first
+sixteen return probabilities and a common analytic estimate on the
+remaining terms. We retain the leading constant in the decay estimate.
+
+\begin{lemma}\label{lem:returns}
+Let $q_i=\int\lambda^{2i}=J^{*2i}(0)$, with $q_0=1$. The odd moments
+of $\lambda$ vanish. For $i\ge12$,
+\begin{equation}\label{eq:ret-sharp}
+ q_i\le (0.4454+4/i^2)i^{-9/2}.
+\end{equation}
+In particular $q_i\le0.46\,i^{-9/2}$ for $i\ge16$.
+\end{lemma}
+
+\begin{proof}
+Adding $\pi$ to each coordinate changes the sign of $\lambda$.
+In a return walk each axis is used equally often in either direction.
+Thus for $\Phi(z)=\sum_{j\ge0}z^j/(j!)^2$,
+\[
+ a_i=(i!)^2[z^i]\Phi(z)^9,\qquad
+ q_i=18^{-2i}\binom{2i}{i}a_i .
+\]
+Equating coefficients in $\Phi(\Phi^9)'=9\Phi'\Phi^9$ gives
+\[
+ a_0=1,\qquad i a_i=\sum_{j=1}^i(10j-i)\binom ij^2 a_{i-j}.
+\]
+For instance $2a_2=8\cdot4a_1+18a_0=306$ and
+$q_2=6a_2/18^4$. The resulting integers and lower roundings
+$l_i=\lfloor10^{12}q_i\rfloor$ are as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$i$ & $a_i$ & $l_i$\\
+\midrule
+1 & 9 & 55555555555\\
+2 & 153 & 8744855967\\
+3 & 3681 & 2164515910\\
+4 & 111321 & 707123219\\
+5 & 3965409 & 279874594\\
+6 & 159700401 & 127558063\\
+7 & 7071121017 & 64747123\\
+8 & 337386574809 & 35755780\\
+9 & 17091486402849 & 21119794\\
+10 & 909016606157553 & 13174079\\
+11 & 50322658889918457 & 8594559\\
+12 & 2880377856928886769 & 5820242\\
+13 & 169569570177502573113 & 4067440\\
+14 & 10224662030381995585353 & 2919731\\
+15 & 629363959548197255942481 & 2144803\\
+16 & 39439533486823544576759769 & 1607474\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{A one-dimensional comparison.}
+Put
+\[
+ B(u)=\frac1\pi\int_0^\pi e^{u\cos t}\,\dd t
+      =\sum_{j\ge0}\frac{(u/2)^{2j}}{(j!)^2},\qquad
+ g(u)=\sqrt{2\pi u}\,e^{-u} B(u).
+\]
+The series gives $B''+B'/u=B$, hence
+$\mathcal Dg:=g''+2g'+g/(4u^2)=0$. Also $g(u)\to1$ as $u\to\infty$
+by the substitution $t=w/\sqrt u$ and dominated convergence, using
+$1-\cos t\ge2t^2/\pi^2$ on $[0,\pi]$. We claim
+\begin{equation}\label{eq:bessel}
+ g(u)\le z(u):=1+\frac1{8u}+\frac{2}{25u^2}+\frac1{8u^3}
+ \quad (u\ge3).
+\end{equation}
+At $u=3$, summing through $j=7$ in the series for $B$ and
+$B'(u)=\sum_{j\ge0}(u/2)^{2j+1}/(j!(j+1)!)$ gives
+$4.88079<B(3)<4.8808$ and $B'(3)<3.9534$.
+The tails are at most $21/20$ times their first terms by the ratio
+bound. Since $e^3>20.0854$ by the terms through degree thirteen,
+\[
+ g(3)<1.0551<z(3),\qquad
+ \frac{g'(3)}{g(3)}=\frac{B'(3)}{B(3)}-\frac56
+ <-0.0233<\frac{z'(3)}{z(3)} .
+\]
+Direct differentiation gives
+$u^5\mathcal Dz=-31u^2/800-u/4+49/32$, which changes sign once
+from positive to negative on $[3,\infty)$. Hence the function
+$e^{2u}(zg'-z'g)$ starts negative and first decreases and then
+increases, since its derivative is $-e^{2u}g\mathcal Dz$.
+It follows that $g/z$ cannot have a maximum larger than its two
+endpoint values, proving \eqref{eq:bessel}.
+
+\paragraph{Choice of exponential bound.}
+Set $u=(2i+9/2)/9$ and $x=1/(2u)=9/(4i+9)$. For $i\ge12$ we
+have $u\ge3$ and $0<x\le3/19$. The maximum of $s^{2i}e^{-9us}$
+for $s\ge0$ occurs at $s=1-x$. By symmetry and separation of the
+coordinates,
+\[
+ q_i\le 2(1-x)^{2i} e^{-2i} B(u)^9
+   =2\left(\frac9{4\pi i}\right)^{9/2}
+     \exp\left(9\left[\log g(u)+\frac12+
+                 \frac{\log(1-x)}{2x}\right]\right).
+\]
+We have $z(u)=1+x/4+0.32x^2+x^3$. Comparing the first three
+terms of the exponential series gives
+$\log z(u)\le x/4+(0.32-1/32)x^2+x^3$.
+Retaining four terms of the series for $\log(1-x)$ bounds the
+exponent by $w=9x^2(0.123+0.875x)<0.059$. Also
+\[
+ i^2 w=\frac{729}{16}(1-x)^2(0.123+0.875x)<8.44 ,
+\]
+since the expression increases up to $x=3/19$ on this interval.
+Now $2(9/(4\pi))^{9/2}<0.4454$ and
+$e^w-1\le w/(1-w/2)$ by the exponential series. As
+$0.4454\cdot8.44/(1-0.059/2)<4$, this proves \eqref{eq:ret-sharp}.
+For $i\ge17$ the second assertion follows immediately. For $i=16$
+the table gives $16^{9/2}q_{16}<262144\cdot1607475\cdot10^{-12}<0.422$.
+\end{proof}
+
+\subsection{The initial resolvent}
+
+\begin{lemma}\label{lem:integrals}
+Set
+\[
+ m=\frac{656}{94571},\qquad a=1.05248,\qquad
+ G(k)=\frac1{m+a(1-\lambda(k))}.
+\]
+Then $\int G^3<1.351$ and $\int\lambda^2G^4<0.487$.
+The following entries are strict upper bounds.
+\[
+\begin{array}{@{}c|rrrrrr@{}}
+ j&4&5&6&7&8&9\\
+ \hline
+ \int G^j&2.05&5.64&62&2000&100000&6240000\\
+ \int\lambda G^j&0.780&3.73&57&1950&99000&6200000
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+We give the intermediate estimates so that the calculation uses
+only a short polynomial expansion for each entry. Write $Y=m+a$,
+$\rho=a/Y$ and
+\[
+ T_k^*=\sum_{i\ge0}i^k q_i\rho^{2i} \quad(0\le k\le8),
+ \qquad 0^0=1.
+\]
+For each required pair $(j,d)$ let $c_{j,d,k}$ be the coefficients
+of the polynomial
+\[
+ \sum_{k=0}^{j-1} c_{j,d,k} X^k
+ =\prod_{\ell=1}^{j-1}\frac{2X+\ell-d}{\ell}.
+\]
+Expanding $G^j$ and dropping the odd powers after multiplication
+by $\lambda^d$ gives
+\begin{equation}\label{eq:momentpoly}
+ \int\lambda^dG^j=Y^{-j}\rho^{-d}
+       \sum_{k=0}^{j-1}c_{j,d,k} T_k^* .
+\end{equation}
+Indeed, the coefficient of $q_i$ before removing the common factors
+is $\binom{2i-d+j-1}{j-1}\rho^{2i-d}Y^{-j}$ for $2i\ge d$.
+The polynomial vanishes at $i=0$ when $d=1,2$.
+
+\paragraph{The common tail estimate.}
+We have $Y>1.05941$, $\rho^{-1}<1.0066$ and
+$0.98694<\rho^2<0.98695<e^{-L}$ for $L=0.01313$.
+For the last inequality use $-\log(1-t)\ge t+t^2/2$ with
+$t=0.01305$. Let $F_k$ denote the part of $T_k^*$ up to $i=16$.
+For $-2\le k\le8$ put
+\[
+ Z_k=\sum_{i\ge17}i^{\nu-1}e^{-Li},\qquad \nu=k-7/2.
+\]
+By \eqref{eq:ret-sharp},
+\[
+ T_k^*\le F_k+0.4454 Z_k+4 Z_{k-2}\qquad (0\le k\le8).
+\]
+For $\nu\le1/2$ the summand is convex as a function of its argument.
+Integrating over unit intervals centred at the integers gives
+\[
+ Z_k\le I_\nu:=\int_A^\infty t^{\nu-1}e^{-Lt}\,\dd t,\qquad A=33/2 .
+\]
+For $s=LA=0.216645$, subtracting the integral over $[0,A]$
+from the complete gamma integral gives
+\[
+ I_{1/2}=\sqrt{\pi/L}-2\sqrt A
+ \left(1-\frac{s}{3}+\frac{s^2}{10}-\frac{s^3}{42}+\cdots\right).
+\]
+Truncating the alternating series at degrees two and three gives
+$7.892<I_{1/2}<7.895$, using $3.14159<\pi<3.1416$.
+For negative $\nu$ use integration by parts in the form
+\[
+ I_\nu=\frac{A^\nu e^{-s}-L I_{\nu+1}}{-\nu},
+ \qquad 0.8052<e^{-s}<0.8053 .
+\]
+The bounds for $e^{-s}$ follow from the Taylor sums of degrees
+five and four. Thus each lower bound for $I_{\nu+1}$ yields an
+upper bound for $I_\nu$ and conversely.
+
+For $\nu\ge3/2$ the function $f(t)=t^{\nu-1}e^{-Lt}$ increases
+and then decreases. Thus $Z_k\le\int_{16}^\infty f+\max f$.
+Indeed, write each value as an integral over its positive levels.
+Above each level, the number of integers in the interval is at most
+its length plus one. If $t_*$ maximizes $f$, then
+$f(t_*+u)\ge f(t_*)e^{-Lu}$ for $u\ge0$. Consequently
+$\max f\le L\int_0^\infty f$. Subtracting a lower bound for the
+integral over $[0,16]$ now yields
+\[
+ Z_k\le(1+L)\frac{\Gamma(\nu)}{L^\nu}
+              -(1-16L)\frac{16^\nu}{\nu},
+\]
+where $\Gamma(\nu)$ is Euler's gamma function.
+
+\paragraph{Evaluation.}
+Use $q_0=1$ and $(l_i+1)10^{-12}$ for $1\le i\le16$ in the finite
+sums, replacing $\rho^2$ by $0.98695$. The resulting bounds and
+the tail estimates just obtained give the following upper limits.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$k$ & $F_k$ & $Z_k$ & $T_k^*$\\
+\midrule
+$-2$ & & $2.814\cdot10^{-8}$ &\\
+$-1$ & & $5.605\cdot10^{-7}$ &\\
+0 & 1.066624 & 0.00001165 & 1.06663\\
+1 & 0.08404 & 0.000258 & 0.08416\\
+2 & 0.1402 & 0.006356 & 0.1431\\
+3 & 0.38627 & 0.1893 & 0.4717\\
+4 & 1.939 & 7.895 & 5.481\\
+5 & 15.29 & 563.1 & 267\\
+6 & 156.2 & 67854 & 30411\\
+7 & 1837 & 12978000 & 5785000\\
+8 & 23430 & 3460300000 & 1541600000\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance $T_3^*<0.38627+0.4454\cdot0.1893+4\cdot0.000258
+<0.4717$. For the only negative coefficient in \eqref{eq:momentpoly},
+use $T_1^*>0.0839$ from the same finite sum with $l_i10^{-12}$
+and $0.98694$ in place of the upper bounds. In particular,
+\[
+ \int G^3=\frac{2T_2^*+3T_1^*+T_0^*}{Y^3}<1.351,\qquad
+ \int\lambda^2G^4=\frac{4T_3^*-T_1^*}{3Y^4\rho^2}<0.487 .
+\]
+For $d=0,1$ every coefficient is nonnegative. Applying
+\eqref{eq:momentpoly} with the last column and the bounds on
+$Y^{-1}$ and $\rho^{-1}$ gives the remaining entries.
+\end{proof}
