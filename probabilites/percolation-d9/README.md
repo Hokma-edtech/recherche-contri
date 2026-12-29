@@ -1,5 +1,38 @@
 # Nearest-neighbour percolation on Z^9
 
+## Research note 007 · 29 December 2026
+
+**The rate stays above three quarters through susceptibility 30,000.**
+Let $R=(1-p)\chi'(p)/(18\chi(p)^2)$ and $\chi(p[Y])=Y$.
+The [moment argument](moment_window.md) proves
+$$
+R(p)>3/4\qquad(1/17\le p\le p[30000]).
+$$
+If the critical triangle diverges, the first crossing after $1/17$ must satisfy
+$$
+0.05940787<p[30000]<p_*<\min(p_c,0.0595761),
+\qquad p_*-p[30000]<0.000002324.
+$$
+The starting point of the last interval is implicit. Excluding the
+crossing for unbounded susceptibility remains open here.
+
+- [Three-step path alternatives](geodesic_triples.md) give
+  $p_c>0.059410$ and $\chi(0.05940787)<29869$.
+- [Initial Fourier shape](initial_shape.md) estimates a marked detour
+  sum by a squared Fourier gradient.
+- [Two missing endpoints](spectral9_rate.md) and
+  [a third endpoint and the last attachment](spectral9_mixed.md) give
+  $dR\ge-1.900\,\Gamma\,dt$ up to the specified stopping conditions.
+- [The moment argument](moment_window.md) retains the integration kernel
+  between the eighth and fourth moments. It includes the twelve rate
+  bounds and the full reproduction commands.
+- [Excluding impossible contacts](contacts_rate9.md) is an independent
+  estimate with an additive term, outside the main chain of proof.
+
+The numerical certificates check finite inequalities in exact arithmetic.
+The written proofs have not been formally verified or peer reviewed.
+No claim of priority is made.
+
 ## Research note 006 · 29 December 2026
 
 **A sufficient rate and an interval where it holds.** Put
