@@ -89,16 +89,27 @@ degree is fixed by the dimension. Fitzner and van der Hofstad~\cite{FH}
 proved the infrared bound in dimensions $d\ge11$ using the
 nonbacktracking lace expansion.
 
-Our starting point is Graham's recent preprint~\cite{Graham} on
-dimension ten. Graham lists dimensions seven, eight and nine as
-the remaining nearest-neighbour cases. His argument follows the rate
-$R$ as clusters merge, estimates
-its decrease by a fourfold convolution and uses a polynomial
-inequality for Fourier moments. We use the merger argument, the
-decomposition at a joining bond and the initialization at the
-nonbacktracking parameter from that work. We give their proofs with the
-constants required here. The argument for dimension nine is independent
-of the conclusion in dimension ten.
+Qiu's preprint~\cite[Theorem~7.1]{Qiu} gives a computer-assisted
+argument for the triangle condition in dimensions nine and ten.
+The author learned of its nine-dimensional result only after completing the present manuscript.
+For $d=9$, Qiu obtains $D(p_c)\le1.39525$ and $p_c\le0.0599852$
+by controlling $\tau_p^{*3}(e_1)$ on a subcritical interval.
+Qiu's bound on $D(p_c)$ is sharper than ours, while
+Corollary~\ref{cor:pc} gives a smaller upper bound on $p_c$.
+
+Two further preprints cover dimension nine. Chen and Zhong~\cite{CZ}
+propose a computer-assisted proof for all $d>6$, with an upper bound
+of $1.374$ for $D(p_c)$ in dimension nine. Bai and
+Peres~\cite[Theorem~1.1]{BP} obtain two-sided estimates of order
+$(1+\|x\|_\infty)^{2-d}$ for $\tau_{p_c}(x)$ in dimensions seven
+through ten. These estimates imply the triangle condition.
+
+Our aim is to give an analytic proof in dimension nine with all
+numerical estimates derived in the text. We build on Graham's
+argument in dimension ten~\cite{Graham}. We use his cluster merger
+inequality, the decomposition at a joining bond and the choice of
+the nonbacktracking parameter as a starting point. We derive the
+estimates with the constants needed here.
 
 The main difficulty is that a bound on the \emph{total} error in the
 joining-bond decomposition gives poor information near frequency zero.
