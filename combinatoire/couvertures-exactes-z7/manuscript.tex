@@ -12,7 +12,7 @@
 \date{December 30, 2026}
 \begin{document}
 \begin{abstract}
-We consider the existence of a binary solution to the exact four-neighbour covering equation on the seven-dimensional integer lattice. We prove a finite-quotient obstruction: a periodic solution cannot have a cyclic Sylow 3-subgroup, or a Sylow 3-subgroup of type \(\Z/3^k\Z\times\Z/3\Z\) for any \(k\geq1\), even in the presence of a prime-to-3 factor. The argument classifies the order-\(3^k\) characters on the zero set of the Fourier multiplier and uses integrality of projected solutions. We also give an elementary projective-geometric proof of the known ternary Hamming-graph obstruction. We further exclude every pure abelian 3-group of rank at most two, establish a necessary condition for rank-two mixed projections, and prove a dilation reduction of periodic existence to the primes 2 and 3. We also establish a quantized top-layer projection in arbitrary rank. We prove an exact variance saturation identity, classify every nonconstant binary top layer as an affine hyperplane or its complement, and exclude a generator in the top elementary layer in arbitrary rank. We give an explicit integer-projection witness showing why the mixed case requires additional arguments. We also give an explicit bounded decomposition into components depending on at most two signed coarse-coordinate sums, valid without periodicity, and a maximal-frequency rigidity theorem on mod-three residue classes. We further obtain mixed parity obstructions by comparing characteristic-zero and characteristic-two Fourier supports, and a full coarse-line saturation identity for pure ternary tori. We exclude all rank-two 3-primary quotients with a single parity factor by a majority reduction and affine-plane matching argument, and show that a rank-two model with two elementary parity factors requires nonzero parity on its unique nonprimitive projected generator. We further prove half-fiber quantization for arbitrary elementary parity rank and exclude all rank-two 3-primary models with elementary parity rank at most two; in higher elementary parity rank we obtain two necessary independent parity characters. We additionally classify the degree-six part of the parity-fiber Walsh spectrum and all possible half-fibers when the 3-primary rank is two and the elementary parity rank is three. We also exclude every pure abelian 3-group, in arbitrary rank and exponent, using a full-line averaging contradiction on three inactive coordinates. A signed cyclotomic high-block congruence also excludes the first rank-three elementary parity code type when the unsigned minimal quotient is homocyclic of rank two. For the second code type in the same homocyclic case we exclude the all-half-filled socle cosets and establish translation invariance of the remaining signed socle parts. For arbitrary ternary rank we also prove parity-period descent along any two directions on which all nonintegral unsigned Fourier coefficients have generator images of order three. If the 2-primary part is nontrivial cyclic, exactly three generator images must lie outside its double, and in a minimal parity quotient the remaining four components have order at most two. The unrestricted lattice problem is not settled here.
+We consider the existence of a binary solution to the exact four-neighbour covering equation on the seven-dimensional integer lattice. We prove a finite-quotient obstruction: a periodic solution cannot have a cyclic Sylow 3-subgroup, or a Sylow 3-subgroup of type \(\Z/3^k\Z\times\Z/3\Z\) for any \(k\geq1\), even in the presence of a prime-to-3 factor. The argument classifies the order-\(3^k\) characters on the zero set of the Fourier multiplier and uses integrality of projected solutions. We also give an elementary projective-geometric proof of the known ternary Hamming-graph obstruction. We further exclude every pure abelian 3-group of rank at most two, establish a necessary condition for rank-two mixed projections, and prove a dilation reduction of periodic existence to the primes 2 and 3. We also establish a quantized top-layer projection in arbitrary rank. We prove an exact variance saturation identity, classify every nonconstant binary top layer as an affine hyperplane or its complement, and exclude a generator in the top elementary layer in arbitrary rank. We give an explicit integer-projection witness showing why the mixed case requires additional arguments. We also give an explicit bounded decomposition into components depending on at most two signed coarse-coordinate sums, valid without periodicity, and a maximal-frequency rigidity theorem on mod-three residue classes. We further obtain mixed parity obstructions by comparing characteristic-zero and characteristic-two Fourier supports, and a full coarse-line saturation identity for pure ternary tori. We exclude all rank-two 3-primary quotients with a single parity factor by a majority reduction and affine-plane matching argument, and show that a rank-two model with two elementary parity factors requires nonzero parity on its unique nonprimitive projected generator. We further prove half-fiber quantization for arbitrary elementary parity rank and exclude all rank-two 3-primary models with elementary parity rank at most two; in higher elementary parity rank we obtain two necessary independent parity characters. We additionally classify the degree-six part of the parity-fiber Walsh spectrum and all possible half-fibers when the 3-primary rank is two and the elementary parity rank is three. We also exclude every pure abelian 3-group, in arbitrary rank and exponent, using a full-line averaging contradiction on three inactive coordinates. A signed cyclotomic high-block congruence also excludes the first rank-three elementary parity code type when the unsigned minimal quotient is homocyclic of rank two. For the second code type in the same homocyclic case we exclude the all-half-filled socle cosets and establish translation invariance of the remaining signed socle parts. For arbitrary ternary rank we also prove parity-period descent along any two directions on which all nonintegral unsigned Fourier coefficients have generator images of order three. If the 2-primary part is nontrivial cyclic, exactly three generator images must lie outside its double, and in a minimal parity quotient the remaining four components have order at most two. A three-direction fractional-plane obstruction then excludes every cyclic Sylow 2-subgroup, in arbitrary ternary rank and exponent, even with additional prime-to-six factors. For elementary parity rank two only sign-code weights 3,3,4 or 3,3,6 can remain. The unrestricted lattice problem is not settled here.
 \end{abstract}
 \maketitle
 
@@ -1040,8 +1040,130 @@ For a cyclic group, the subgroup generated by the even components is \(2^tQ\) wh
 The surviving cyclic parity case now has just three primitive parity components and four components killed by two, after removing redundant parity periods. The argument does not control the order of the three primitive components, and does not exclude the elementary cyclic case of weight three at higher ternary rank. For noncyclic parity groups the safe-order-three criterion gives a period subgroup whenever two such indices are available. The unrestricted lattice case is unaffected.
 \end{remark}
 
+
+\section{Three safe directions exclude every cyclic parity group}
+The two-direction descent admits a stronger consequence: three safe indices
+are incompatible with the plane averages, regardless of the rank or exponent of either primary group.
+
+\begin{theorem}\label{threesafe}
+In every mixed binary solution, the set \(I_*\) of Theorem~\ref{safeorderthree}
+has cardinality at most two. Consequently no periodic solution can have a
+cyclic Sylow 2-subgroup, including the trivial group, even if the original
+finite quotient contains primes other than two and three.
+\end{theorem}
+\begin{proof}
+First work on \(P\times Q\) after the dilation reduction, with the notation
+\(g=\mathbb E_Q f\), \(r=g-\lfloor g\rfloor\), \(B_\chi,\mathcal O\)
+from the preceding sections. The function \(g\) cannot be binary, by
+Theorem~\ref{allpure}, so there is a point \(p\) with \(r(p)>0\).
+Suppose three distinct indices \(i,j,k\) belong to \(I_*\).
+The Fourier integrality argument of Theorem~\ref{safeorderthree} gives,
+for every \(l\in\{i,j,k\}\),
+\[
+ r(x+3a_l)=r(x),\qquad \sum_{t=0}^2r(x+ta_l)\in\mathbb Z_{\ge0}.
+\]
+Let \(K=\langle3a_i,3a_j,3a_k\rangle\) and \(u=\mathbb E_Kg\).
+Then \(0\le r\le u\le1\): on a coset where \(r>0\), the bounds
+on \(g\) force \(g=r\) everywhere, and elsewhere nonnegativity suffices.
+
+Consider the arrays
+\[
+ R_{abc}=r(p+aa_i+ba_j+ca_k),\qquad
+ U_{abc}=u(p+aa_i+ba_j+ca_k),\qquad a,b,c\in\{0,1,2\}.
+\]
+They retain multiplicities even when generators are dependent.
+Every coordinate line of \(R\) has nonnegative integral sum.
+Every coordinate plane of \(U\) has sum two. Indeed, for any two
+distinct indices \(l,l'\) in the triple, averaging over their nine
+ternary shifts and over \(K\) is the uniform average over
+\(K+\langle a_l,a_{l'}\rangle\). The map from two ternary scalars
+onto \((K+\langle a_l,a_{l'}\rangle)/K\) has equally sized fibers.
+Each nonconstant unsigned zero is nontrivial on at least one
+of the two generator images by Lemma~\ref{cyclo}; hence that
+subgroup average of \(g\) is its mean \(2/9\).
+
+In a coordinate plane containing a positive entry of \(R\), every
+nonempty row or column contains at least two positive entries
+(each entry is strictly less than one), and has sum at least one.
+The total sum is at most two since \(R\le U\). There are thus exactly
+two nonempty rows and two nonempty columns: one row alone would
+give a column with only one positive entry, and similarly for one
+column. The four intersections are positive, every nonempty row and
+column sums to one, and the plane sum of \(R\) is two. In particular
+\(U=R\) throughout this plane, so both arrays vanish outside the
+two-by-two rectangle.
+
+The point \((0,0,0)\) is positive. Permute the two nonzero labels
+on each axis so that its three coordinate lines have positive
+entries at labels 0 and 1 and vanish at label 2. Each of the
+three planes through this point is then positive on exactly
+the corresponding \(\{0,1\}^2\) rectangle, by the preceding
+paragraph. In the plane \(a=1\), the point \((1,0,0)\) is positive,
+and its two coordinate lines in the \(b,c\) directions have the
+same positive labels, as read from the planes \(c=0\) and \(b=0\).
+Thus the plane \(a=1\) also vanishes outside \(\{0,1\}^2\).
+The identical argument for \(b=1\) gives the same conclusion
+in that plane. It follows that in the plane \(c=2\), all entries
+of \(U\) vanish whenever \(a\in\{0,1\}\) or \(b\in\{0,1\}\).
+Only \(U_{222}\le1\) can remain, contradicting the plane sum two.
+This proves \(|I_*|\le2\).
+
+If \(Q\) is cyclic and nontrivial, Theorem~\ref{cyclicallrank}
+forces three odd parity components and the proof of
+Theorem~\ref{cyclicthreeeven} puts the four even indices in \(I_*\).
+This contradicts the first assertion. The trivial case is
+Theorem~\ref{allpure}. Finally dilation removes all other primes
+without increasing or changing the Sylow 2-subgroup of the
+resulting finite quotient (multiplication by an odd integer
+is invertible on that subgroup), so the same exclusion holds
+before the reduction.
+\end{proof}
+
+\begin{theorem}\label{paritysupportfive}
+For any mixed solution at least five generator images \(q_i\) are nonzero.
+If \(Q\) is elementary abelian, the union of the supports of all
+weight-three words of the parity sign code has size at least five.
+In particular, for elementary \(Q=C_2^2\), the three nonzero sign
+words must have weights \(3,3,4\) or \(3,3,6\).
+\end{theorem}
+\begin{proof}
+If \(q_i=0\), then a nonintegral unsigned coefficient cannot be at
+an order-three character annihilating \(a_i\): by
+Lemma~\ref{arbitraryparitycommon}, every common signed zero would
+be trivial since \(z_i=1\). It also cannot be at a higher-order
+character whose high triple contains \(i\), since the common high
+parity value would be one, again forcing the entire parity
+character to be trivial. (A nonintegral coefficient requires a
+nontrivial common signed zero, by the averaging argument of
+Theorem~\ref{arbitraryquant}.) Lemma~\ref{cyclo} therefore puts
+\(i\) in \(I_*\). Theorem~\ref{threesafe} gives the first assertion.
+
+For elementary \(Q\), Lemma~\ref{signcodecommon} implies that a
+nonintegral order-three coefficient has its unique annihilated
+index in a weight-three sign word, and a nonintegral higher-order
+coefficient has its high triple equal to such a word. Every index
+outside the union of these supports is therefore in \(I_*\).
+The union must have at least five elements. For rank two the
+sign code has precisely three nonzero words because the generators
+span \(Q\). There must be at least two weight-three words, and
+they cannot intersect in two positions, since their union would
+then have size four and their sum has even weight, so there is
+no third weight-three word. The two words intersect in zero or
+one position; their sum has weight six or four, respectively.
+\end{proof}
+
+\begin{remark}
+This is a finite-quotient obstruction, not a proof of periodicity.
+The local three-plane contradiction requires dyadic Fourier
+integrality in three directions. The proof does not yet provide
+these directions in every noncyclic 2-primary group. In particular
+rank-two 3-primary quotients with noncyclic non-elementary parity
+remain to be addressed. No exhaustive computational search or
+formal verification is used in this section.
+\end{remark}
+
 \section{Open directions}
-Theorem~\ref{allpure} excludes all pure 3-groups in arbitrary rank and exponent. The key remaining finite cases are mixed 2-primary and 3-primary factors. A direct approach to the aperiodic equation is also required; Theorem~\ref{dilation} gives a minimal-solution reduction, not a periodic reduction. For higher rank, Theorems~\ref{topaffine} and \ref{nolowtop} reduce the pure case to affine top-layer colorings and their compatibility across neighboring cosets; homocyclic minimal models must have all generators primitive. The all-primitive pure case is now closed by Theorem~\ref{allpure}. Theorems~\ref{twovariable} and~\ref{residueridge} give additional exact restrictions: the infinite lattice has a bounded two-variable decomposition, while the maximal ternary frequencies on each mod-three residue class are confined to one projective direction. Neither reduction yet provides a binary periodic model or rules out the remaining mixed groups. Theorem~\ref{ranktwoc2closed} closes all rank-at-most-two 3-primary cases with 2-primary order at most two, using the binary averaged weights of Theorem~\ref{ranktwoparitynew}; it also excludes the case of zero parity on the unique nonprimitive projected generator when the parity group is $C_2^2$. Theorem~\ref{coarsesaturation} imposes exact line sums at all ternary exponents. The explicit mixed witness remains an obstruction to relying only on the integer projection. Theorems~\ref{halfquant} and~\ref{ranktwoelementary} supersede the remaining two-parity-factor case in Theorem~\ref{ranktwoc2closed}; elementary parity rank at least three with the stated restrictions, non-elementary 2-primary factors, higher 3-primary rank, and unrestricted lattice configurations remain open. Theorem~\ref{crossclassification} further classifies the normalized unsigned socle restrictions in the surviving elementary parity case and forbids cross patterns in their active neighboring directions. Theorems~\ref{parityeven} and~\ref{parityrankthree} describe the half-filled parity sets, with only two surviving code types at elementary parity rank three; Theorem~\ref{typeoneclosed} excludes the first such type in a homocyclic unsigned quotient; Theorems~\ref{typetwonothree} and \ref{typetwoclosed} exclude the second homocyclic type, and Theorem~\ref{unequalrankthreeclosed} extends both exclusions to unequal cyclic exponents. Theorem~\ref{allelementaryranktwo} now excludes the entire case of 3-primary rank at most two with elementary 2-primary part, in every parity rank. Lemma~\ref{arbitraryparitycommon} identifies the common signed zeros at higher-order unsigned frequencies for arbitrary 2-primary exponent. Theorems~\ref{arbitraryquant} and \ref{cyclic2ranktwo} quantify the unsigned projection for arbitrary 2-primary exponent and exclude every cyclic 2-primary part in 3-primary rank at most two. Theorems~\ref{fractionallines} and~\ref{paritycodeobstruction} add arbitrary-rank mixed parity obstructions: in the absence of a sign word of weight three, nonintegral Fourier coefficients must occur at order-three frequencies annihilating at least two distinct indices. Theorems~\ref{twoprimitive} and~\ref{cyclicallrank} further force period descent along safe parity generators in the absence of a weight-three sign word, and exclude every cyclic parity pattern except weight three in arbitrary ternary rank. Theorems~\ref{safeorderthree} and~\ref{cyclicthreeeven} extend this descent to the surviving cyclic weight-three pattern, reducing its four even parity components to order at most two in a minimal parity quotient. Noncyclic non-elementary 2-primary parts, higher mixed 3-primary rank and unrestricted configurations remain open. Related classification of degree-three perfect colorings of Boolean cubes appears in \cite{KVdegree3}; no originality claim is made for the underlying Boolean Fourier methods. Any claim of originality of the finite-quotient obstruction requires further literature review.
+Theorem~\ref{allpure} excludes all pure 3-groups in arbitrary rank and exponent. The key remaining finite cases are mixed 2-primary and 3-primary factors. A direct approach to the aperiodic equation is also required; Theorem~\ref{dilation} gives a minimal-solution reduction, not a periodic reduction. For higher rank, Theorems~\ref{topaffine} and \ref{nolowtop} reduce the pure case to affine top-layer colorings and their compatibility across neighboring cosets; homocyclic minimal models must have all generators primitive. The all-primitive pure case is now closed by Theorem~\ref{allpure}. Theorems~\ref{twovariable} and~\ref{residueridge} give additional exact restrictions: the infinite lattice has a bounded two-variable decomposition, while the maximal ternary frequencies on each mod-three residue class are confined to one projective direction. Neither reduction yet provides a binary periodic model or rules out the remaining mixed groups. Theorem~\ref{ranktwoc2closed} closes all rank-at-most-two 3-primary cases with 2-primary order at most two, using the binary averaged weights of Theorem~\ref{ranktwoparitynew}; it also excludes the case of zero parity on the unique nonprimitive projected generator when the parity group is $C_2^2$. Theorem~\ref{coarsesaturation} imposes exact line sums at all ternary exponents. The explicit mixed witness remains an obstruction to relying only on the integer projection. Theorems~\ref{halfquant} and~\ref{ranktwoelementary} supersede the remaining two-parity-factor case in Theorem~\ref{ranktwoc2closed}; elementary parity rank at least three with the stated restrictions, non-elementary 2-primary factors, higher 3-primary rank, and unrestricted lattice configurations remain open. Theorem~\ref{crossclassification} further classifies the normalized unsigned socle restrictions in the surviving elementary parity case and forbids cross patterns in their active neighboring directions. Theorems~\ref{parityeven} and~\ref{parityrankthree} describe the half-filled parity sets, with only two surviving code types at elementary parity rank three; Theorem~\ref{typeoneclosed} excludes the first such type in a homocyclic unsigned quotient; Theorems~\ref{typetwonothree} and \ref{typetwoclosed} exclude the second homocyclic type, and Theorem~\ref{unequalrankthreeclosed} extends both exclusions to unequal cyclic exponents. Theorem~\ref{allelementaryranktwo} now excludes the entire case of 3-primary rank at most two with elementary 2-primary part, in every parity rank. Lemma~\ref{arbitraryparitycommon} identifies the common signed zeros at higher-order unsigned frequencies for arbitrary 2-primary exponent. Theorems~\ref{arbitraryquant} and \ref{cyclic2ranktwo} quantify the unsigned projection for arbitrary 2-primary exponent and exclude every cyclic 2-primary part in 3-primary rank at most two. Theorems~\ref{fractionallines} and~\ref{paritycodeobstruction} add arbitrary-rank mixed parity obstructions: in the absence of a sign word of weight three, nonintegral Fourier coefficients must occur at order-three frequencies annihilating at least two distinct indices. Theorems~\ref{twoprimitive} and~\ref{cyclicallrank} further force period descent along safe parity generators in the absence of a weight-three sign word, and exclude every cyclic parity pattern except weight three in arbitrary ternary rank. Theorems~\ref{safeorderthree} and~\ref{cyclicthreeeven} extend this descent to the surviving cyclic weight-three pattern, reducing its four even parity components to order at most two in a minimal parity quotient. Theorem~\ref{threesafe} now excludes the surviving cyclic pattern too, so every periodic solution must have noncyclic Sylow 2- and 3-subgroups. Theorem~\ref{paritysupportfive} forces at least five nonzero parity components and, for elementary parity, at least five indices covered by weight-three sign words. Noncyclic non-elementary 2-primary parts, higher mixed 3-primary rank with noncyclic parity, and unrestricted configurations remain open. Related classification of degree-three perfect colorings of Boolean cubes appears in \cite{KVdegree3}; no originality claim is made for the underlying Boolean Fourier methods. Any claim of originality of the finite-quotient obstruction requires further literature review.
 
 \section*{Research status and AI assistance}
 Working manuscript for author review. The author directs a research workflow using several ChatGPT (OpenAI) agents for literature monitoring and identification of open problems, sets research priorities and guides the investigations. The arguments in this draft grew out of exchanges with the agents, which contributed to mathematical derivations, proof checks, literature searches and manuscript drafting. No formal proof verification or journal submission has been performed.
