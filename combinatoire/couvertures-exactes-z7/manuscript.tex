@@ -11,7 +11,7 @@
 \date{December 30, 2026}
 \begin{document}
 \begin{abstract}
-We consider the existence of a binary solution to the exact four-neighbour covering equation on the seven-dimensional integer lattice. We prove a finite-quotient obstruction: a periodic solution cannot have a cyclic Sylow 3-subgroup, or a Sylow 3-subgroup of type \(\Z/3^k\Z\times\Z/3\Z\) for any \(k\geq1\), even in the presence of a prime-to-3 factor. The argument classifies the order-\(3^k\) characters on the zero set of the Fourier multiplier and uses integrality of projected solutions. We also give an elementary projective-geometric proof of the known ternary Hamming-graph obstruction. We further exclude every pure abelian 3-group of rank at most two, establish a necessary condition for rank-two mixed projections, and prove a dilation reduction of periodic existence to the primes 2 and 3. We also establish a quantized top-layer projection in arbitrary rank. We prove an exact variance saturation identity, classify every nonconstant binary top layer as an affine hyperplane or its complement, and exclude a generator in the top elementary layer in arbitrary rank. We give an explicit integer-projection witness showing why the mixed case requires additional arguments. The unrestricted lattice problem is not settled here.
+We consider the existence of a binary solution to the exact four-neighbour covering equation on the seven-dimensional integer lattice. We prove a finite-quotient obstruction: a periodic solution cannot have a cyclic Sylow 3-subgroup, or a Sylow 3-subgroup of type \(\Z/3^k\Z\times\Z/3\Z\) for any \(k\geq1\), even in the presence of a prime-to-3 factor. The argument classifies the order-\(3^k\) characters on the zero set of the Fourier multiplier and uses integrality of projected solutions. We also give an elementary projective-geometric proof of the known ternary Hamming-graph obstruction. We further exclude every pure abelian 3-group of rank at most two, establish a necessary condition for rank-two mixed projections, and prove a dilation reduction of periodic existence to the primes 2 and 3. We also establish a quantized top-layer projection in arbitrary rank. We prove an exact variance saturation identity, classify every nonconstant binary top layer as an affine hyperplane or its complement, and exclude a generator in the top elementary layer in arbitrary rank. We give an explicit integer-projection witness showing why the mixed case requires additional arguments. We also give an explicit bounded decomposition into components depending on at most two signed coarse-coordinate sums, valid without periodicity, and a maximal-frequency rigidity theorem on mod-three residue classes. The unrestricted lattice problem is not settled here.
 \end{abstract}
 \maketitle
 
@@ -271,6 +271,86 @@ For the last assertion, in the homocyclic case the restrictions to \(K\) of the 
 The equality also couples neighboring top layers. If two distinct cosets at displacement \(\pm a_i\) or \(\pm2a_i\) have positive weights, the containing triple has \(s_i=3\): a sum of 2 could only be \(1+1+0\), which is forbidden at a weight-one coset by applying \eqref{saturation} to that triple (or the parity argument for its two-point \(b_i\)-lines). Each nonempty restriction is then invariant under \(b_i\). If both cosets are nonconstant, their occupied sets, after alignment by the indicated translation, are disjoint hyperplanes or complements of hyperplanes. Distinct nonparallel affine hyperplanes over \(\F_3\), or their complements, cannot be disjoint. Hence their projective normals coincide. A full top layer cannot be adjacent in this sense to any other occupied layer. These statements use pure \(3\)-primary binarity and do not apply to general mixed integer projections.
 \end{remark}
 
+
+\section{A two-variable decomposition for the infinite lattice}
+The following necessary structure applies even to nonperiodic solutions. It uses the finite family of dilation multipliers rather than a periodicity assumption. General periodic decomposition theorems for configurations are due to Kari--Szabados and Herva--Kari; see \cite{HKdecomp}. We do not claim novelty for periodic decomposition as a method.
+
+\begin{theorem}\label{twovariable}
+Suppose a binary solution exists on $\Z^7$. Every solution is a finite sum of bounded real functions, each periodic in at least five independent directions, plus the constant $2/9$. More precisely, put $M=30030$. On each residue class modulo $2M$, each summand can be taken to depend on at most two signed sums of disjoint groups of coordinates, each group having at least two coordinates. For a uniformly recurrent solution obtained in Theorem~\ref{dilation}, the same assertion holds with $M=6$.
+
+For either choice of $M$, every such solution also satisfies
+\[
+ \prod_{i\in I}(T_{2Me_i}-I)f=0
+ \quad\text{for every }I\subseteq\{1,\ldots,7\},\quad |I|=6.
+\]
+\end{theorem}
+\begin{proof}
+For any solution, if $p\ge17$ is prime and $A_nf=4$, Frobenius gives $A_{np}f\equiv4\pmod p$ pointwise, while $0\le A_{np}f\le18$. Thus $A_{np}f=4$ without any recurrence assumption. Every positive integer congruent to one modulo $30030=2\cdot3\cdot5\cdot7\cdot11\cdot13$ has only prime factors at least 17. In the uniformly recurrent case Theorem~\ref{dilation} supplies the same identities for scales congruent to one modulo 6. In either case set $g=f-2/9$, and let $P_n(X)=4+\sum_i(X_i^n+X_i^{-n})$. All $P_{1+jM}$ annihilate $g$.
+
+We describe their common zero set in $(\mathbb C^*)^7$. It suffices to impose $0\le j\le14$: for a point $z$, the equations are exponential sums
+\[
+ 4+\sum_i \bigl[z_i(z_i^M)^j+z_i^{-1}(z_i^{-M})^j\bigr]=0.
+\]
+After grouping equal bases there are at most fifteen distinct bases, including 1. Vandermonde invertibility forces the coefficient of each base to vanish. In particular
+\[
+ 4+\sum_{i:z_i^M=1}(z_i+z_i^{-1})=0.
+\]
+Each term in this last sum is real and lies in $[-2,2]$; hence at least two coordinates have $z_i^M=1$. Coordinates with $z_i^M=-1$ also have $z_i^{2M}=1$. Partition all remaining coordinates into classes of the unordered pairs $\{z_i^M,z_i^{-M}\}$. In each class choose signs $\sigma_i\in\{1,-1\}$ so that all $z_i^{M\sigma_i}$ equal the same base $\lambda\ne\pm1$. Its coefficient is $\sum_i z_i^{\sigma_i}=0$. Thus each such class contains at least two coordinates. Since there are at most five remaining coordinates, at most two classes occur.
+
+This proves containment of the zero set in a finite union $\bigcup_H V(H)$, where $V(H)=\{z:z^v=1\text{ for all }v\in H\}$. The subgroups $H$ can be indexed by all the preceding choices of fixed coordinates, disjoint groups and signs. They are generated by $2Me_i$ in the fixed coordinates, and by $M(\sigma_i e_i-\sigma_j e_j)$ within each group (choose one reference $j$ per group). If there are $q$ groups then $\operatorname{rank}H=7-q\ge5$. This is an explicit containment, not a claim that every point of the containing union is a zero.
+
+For any choice of one $v_H\in H$ per subgroup, the Laurent polynomial $R=\prod_H(X^{v_H}-1)$ vanishes on the common zero set. The Laurent-polynomial Nullstellensatz implies that some power $R^N$ belongs to the ideal generated by $P_{1+jM}$, $0\le j\le14$. Thus $\prod_H(T_{v_H}-I)^N g=0$. For a bounded function $u$, $(T_v-I)^N u=0$ implies $(T_v-I)u=0$: on every orbit of $T_v$, the sequence is a polynomial of degree less than $N$ on the integers, and a bounded such polynomial is constant. Apply this observation successively to the commuting factors, taking the product of the remaining factors applied to $g$ as the bounded function $u$. We obtain
+\[
+ \prod_H(T_{v_H}-I)g=0
+ \quad\text{for every choice of }v_H\in H.
+\]
+The same argument applied directly to $\prod_{i\in I}(X_i^{2M}-1)$ proves the displayed six-direction identity, since every common zero has at least two coordinates with $z_i^M=1$ and every six-element set intersects them. The differences also kill the constant part.
+
+For completeness the product identities give a pointwise bounded decomposition. For a subgroup $H$ choose a translation-invariant mean on the bounded functions on $H$ (obtain one from Følner averages). Define $E_Hu(x)$ as the mean of $h\mapsto u(x+h)$. This is a bounded linear projection onto $H$-invariant functions; it commutes with every translation. Enumerate the finite family as $H_1,\ldots,H_s$. If $D$ is a product of one difference from each of $H_2,\ldots,H_s$, then $Dg$ is $H_1$-invariant by the preceding identities. Consequently $D(I-E_{H_1})g=0$. Decompose $g=E_{H_1}g+(I-E_{H_1})g$ and repeat on the remainder. This gives the asserted finite sum, each component bounded, real, invariant under its assigned subgroup, and annihilated by the original dilation multipliers because the projections commute with translations. No commutativity among the projections is needed.
+
+Finally on $y+2M\Z^7$ an $H$-invariant component is constant whenever the coarse-coordinate vectors have equal signed sums $\sum_{i\in J}\sigma_i x_i$ for each of its groups $J$. Indeed the kernel of the map to these $q$ signed sums is generated by the fixed coordinate vectors and the within-group signed differences; $2M$ times every such generator belongs to $H$. This proves the stated two-variable description.
+\end{proof}
+
+\begin{remark}
+The theorem gives an exact necessary decomposition even for an arbitrary, nonrecurrent solution; the modulus 12 in the recurrent case is far smaller than $60060$ in the general case. The individual bounded components are not asserted to be binary, integer-valued, or fully periodic. A binary solution cannot yet be extracted from a periodic approximation to the components. This is a reduction of the aperiodic problem, not a proof of periodic existence.
+\end{remark}
+
+\section{Rigidity on residue classes in pure ternary tori}
+We strengthen the top-layer classification by isolating the maximal-order directions on entire residue classes modulo three.
+
+\begin{theorem}\label{residueridge}
+Let $k\ge2$ and suppose a binary solution exists on the pure ternary torus $(\Z/3^k\Z)^7$. Write $x=y+3u$ with $y\in\{0,1,2\}^7$ and $u\in (\Z/3^{k-1}\Z)^7$. Choose one representative of each sign-pair of vectors $v\in\{0,\pm1\}^7$ with exactly three nonzero entries, and write $\ell_v(u)=v\cdot u$. For every $y$, the Fourier support of $F_y(u)=f(y+3u)$ lies in the union of the cyclic lines generated by these 140 vectors, together with zero.
+
+At most one of these lines can carry a character of maximal order $3^{k-1}$ for a given $y$. If such a line has direction $v$, then
+\[
+ F_y(u)=\phi_y(\ell_v(u))+R_y(u\bmod3)
+\]
+for a real function $\phi_y$ on $\Z/3^{k-1}\Z$ and a real function $R_y$ on $\F_3^7$. In particular, when $k\ge3$ no different line can carry a coarse-coordinate frequency of order at least nine on that residue class. If two neighboring residue classes modulo three both have maximal-order variation, their maximal-order directions are the same projective direction.
+\end{theorem}
+\begin{proof}
+A character of order three on the original torus restricts trivially to $3(\Z/3^k\Z)^7$. For a higher-order character in the support, Lemma~\ref{cyclo} says that exactly four coordinate values have order three and, after orienting the other three, their cubes coincide. Thus its restriction to the coarse-coordinate torus is a frequency $t v$ for one of the stated vectors. Fourier inversion gives
+\[
+ F_y(u)=c_y+\sum_v \phi_{y,v}(\ell_v(u)),
+\]
+where each univariate summand is real with mean zero. The nonzero frequencies on distinct lines do not overlap: two distinct sign-pair representatives are projectively distinct modulo three, so their linear forms give a surjection onto two copies of the cyclic ring, by a $2$ by $2$ minor which is a unit modulo three.
+
+Put $r=k-1$. If a univariate summand has maximal-order frequency, it is nonconstant on some coset of $3^{r-1}\Z/3^r\Z$. Distinct such directions would allow the corresponding two scalar cosets to be prescribed simultaneously by the surjection just noted. On that top elementary fiber the restriction of $F_y$ would then have nonzero Fourier coefficients in two projectively distinct directions. This contradicts Theorem~\ref{topaffine}, applied to the original torus: on every nonconstant top fiber a binary solution is an affine hyperplane indicator or its complement. Hence there is at most one maximal direction.
+
+Suppose it is $v$. Write $F_y(u)=\phi_{y,v}(\ell_v(u))+R(u)$, with $R$ invariant under all top shifts (it includes the constant). Choose a scalar $s$ on whose top coset $\phi_{y,v}$ varies. For every $u$ with $\ell_v(u)=s$, the top shifts allow the three values of $\phi_{y,v}$ on that scalar coset to be taken while $R$ is unchanged. Because $F_y$ is binary and those three values are not constant, their set must consist of two real numbers differing by one, and $R(u)$ must be the negative of the smaller. Thus $R$ is constant on the entire affine slice $\ell_v(u)=s$.
+
+We verify that any coarse frequency of order at least nine in a different direction $w$ cannot cancel with another frequency of $R$ on this slice. Its restriction to $\ker\ell_v$ has unchanged order, by surjectivity of $(\ell_v,\ell_w)$. If two distinct directions $w,w'$ give the same restricted frequency of order $3^j$, $j\ge2$, subtracting their frequencies gives a multiple of $v$. Dividing out $3^{r-j}$ and reducing modulo $3^j$ gives a relation
+\[
+ a v+b w+c w'=0\pmod{3^j}
+\]
+with $b,c$ units. The coefficient $a$ must be a unit too, since $w,w'$ are projectively distinct modulo three. Such a relation is impossible even modulo nine. To see this, reduce modulo three and orient the three vectors so their sum is zero modulo three. At each coordinate there are either zero entries, two opposite nonzero entries, or three equal nonzero entries. The total of nine nonzero entries forces an odd number of triple coordinates. Three triple coordinates would make the vectors identical, so there is exactly one triple coordinate and exactly three pair coordinates. The weight-three condition forces one coordinate for each pair. On the pair coordinates a putative relation modulo nine forces all three coefficients to be equal; the triple coordinate then forces three times that common unit to be zero modulo nine, a contradiction. Two different frequencies on the same line also cannot have the same restriction, by the same surjectivity. A frequency of order at least nine is therefore isolated on the slice, contradicting constancy if its coefficient is nonzero. All remaining frequencies of $R$ have order at most three, as asserted.
+
+For the final statement, suppose residue classes $y,y'$ differ by one signed coordinate step modulo three and carry distinct maximal directions $v,w$. In coarse coordinates the passage between representatives adds a fixed carry vector. By surjectivity of the two scalar forms, one can choose the coarse point so that both top fibers are nonconstant (the fixed carry only shifts the second prescribed scalar coset). These are adjacent occupied top fibers. The neighbor-compatibility remark following Theorem~\ref{nolowtop} forces their projective normals to coincide, a contradiction.
+\end{proof}
+
+\begin{remark}
+Every solution on a finite pure abelian 3-group of exponent $3^k$ pulls back to the universal torus in this theorem via the seven generator images. No rank or primitivity assumption is needed. The new restriction is on entire mod-three residue classes, rather than just individual top fibers. It does not yet exclude all high-rank groups, since the univariate functions and the low-order backgrounds may still vary between different residue classes.
+\end{remark}
+
 \section{Open directions}
 The key remaining finite cases include pure 3-groups of rank at least three with higher exponent, and mixed 2-primary and 3-primary factors (including \(C_9^2\times C_2\) with the generator restrictions above). A direct approach to the aperiodic equation is also required; Theorem~\ref{dilation} gives a minimal-solution reduction, not a periodic reduction. For higher rank, Theorems~\ref{topaffine} and \ref{nolowtop} reduce the pure case to affine top-layer colorings and their compatibility across neighboring cosets; homocyclic minimal models must have all generators primitive. The all-primitive case in higher rank remains open. The explicit mixed witness remains an obstruction to relying only on the integer projection. Any claim of originality of the finite-quotient obstruction requires further literature review.
 
@@ -281,5 +361,6 @@ Working manuscript for author review. ChatGPT (OpenAI) contributed to the deriva
 \bibitem{Bespalov} E. A. Bespalov, D. S. Krotov, A. A. Matiushev, A. A. Taranenko, K. V. Vorob'ev, Perfect 2-colorings of Hamming graphs, \emph{J. Combin. Des.} 29 (2021), 367--396. DOI: 10.1002/jcd.21771; arXiv:1911.13151.
 \bibitem{Hedayat} A. Hedayat, J. Stufken, G. Su, On the construction and existence of orthogonal arrays with three levels and indexes 1 and 2, \emph{Ann. Statist.} 25 (1997), 2044--2053. DOI: 10.1214/aos/1069362386.
 \bibitem{Omega} The Omega Institute, \emph{Williams Question 6 on two-step torus probabilities}, public research note, December 2026, \texttt{trureturing.org/research/williams-2026-torus-question-6/}. Related Frobenius argument for the distinct four-dimensional problem; not a peer-reviewed source.
+\bibitem{HKdecomp} P. Herva and J. Kari, On the periodic decompositions of multidimensional configurations, arXiv:2409.14948 (2024).
 \end{thebibliography}
 \end{document}
