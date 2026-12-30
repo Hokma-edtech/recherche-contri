@@ -11,7 +11,7 @@
 \date{December 30, 2026}
 \begin{document}
 \begin{abstract}
-We consider the existence of a binary solution to the exact four-neighbour covering equation on the seven-dimensional integer lattice. We prove a finite-quotient obstruction: a periodic solution cannot have a cyclic Sylow 3-subgroup, or a Sylow 3-subgroup of type \(\Z/3^k\Z\times\Z/3\Z\) for any \(k\geq1\), even in the presence of a prime-to-3 factor. The argument classifies the order-\(3^k\) characters on the zero set of the Fourier multiplier and uses integrality of projected solutions. We also give an elementary projective-geometric proof of the known ternary Hamming-graph obstruction. The unrestricted lattice problem is not settled here.
+We consider the existence of a binary solution to the exact four-neighbour covering equation on the seven-dimensional integer lattice. We prove a finite-quotient obstruction: a periodic solution cannot have a cyclic Sylow 3-subgroup, or a Sylow 3-subgroup of type \(\Z/3^k\Z\times\Z/3\Z\) for any \(k\geq1\), even in the presence of a prime-to-3 factor. The argument classifies the order-\(3^k\) characters on the zero set of the Fourier multiplier and uses integrality of projected solutions. We also give an elementary projective-geometric proof of the known ternary Hamming-graph obstruction. We further exclude the pure quotient \(C_9^2\) and prove a dilation reduction of periodic existence to the primes 2 and 3. We give an explicit integer-projection witness showing why the mixed case requires additional arguments. The unrestricted lattice problem is not settled here.
 \end{abstract}
 \maketitle
 
@@ -101,8 +101,68 @@ The union of the zero vector and all nonzero representatives of these seven proj
 
 The nonexistence of the corresponding \((14,4)\)-coloring of \(H(7,3)\) is already recorded in \cite{Bespalov}, based on the orthogonal-array obstruction of \cite{Hedayat}. The preceding argument is a self-contained alternative proof, not a claim of novelty for the nonexistence statement.
 
+
+\section{Dilation and reduction to the primes 2 and 3}
+For \(n\geq1\), put \(A_n=4I+\sum_i(T_{ne_i}+T_{-ne_i})\), where \(T_v f(x)=f(x+v)\).
+\begin{theorem}\label{dilation}
+On a finite quotient, every binary solution of \(A_1f=4\) satisfies \(A_nf=4\) whenever \(\gcd(n,6)=1\). On the infinite lattice, if a binary solution exists, a binary solution exists satisfying all these identities simultaneously. Consequently, the periodic existence problem reduces to quotients of order \(2^a3^b\).
+\end{theorem}
+\begin{proof}
+For a prime \(p\geq5\), commuting shifts and the Frobenius congruence give \(A_1^p\equiv A_p\pmod p\), since \(4^p\equiv4\). But \(A_1^pf=4\cdot18^{p-1}\), congruent to 4 modulo \(p\). The nonnegative integer \(A_pf(x)\) is therefore at least 4. On a finite group its average is \(18\mathbb E f=4\), so equality holds everywhere. Reapply the same argument to \(A_n\) and factor \(n\).
+ 
+For the infinite lattice take a minimal nonempty closed translation-invariant subset of the orbit closure of a solution in the compact binary configuration space. Every element is uniformly recurrent: the return set of each occurring finite pattern is syndetic, by compactness and minimality. For any element, \(A_pf-4\geq0\), and its sum on boxes \([-R,R]^7\) is \(O_p(R^6)\), by subtracting \(A_1f=4\) and cancelling translated box interiors. A positive value would recur syndetically and contribute \(\gg R^7\), a contradiction. The same argument applies inductively to \(A_n\) in place of \(A_1\) on this same minimal subshift. In fact \(p\geq17\) requires neither finiteness nor minimality, since \(0\leq A_pf\leq18\).
+
+For a finite quotient, choose \(n\) coprime to 6 divisible by the exponent of the prime-to-6 direct factor. The configuration \(x\mapsto f(nx)\) satisfies the original equation and descends to the image \(nG\), a group of order \(2^a3^b\).
+\end{proof}
+The Frobenius method has also been used in a public research note on Williams's Question 6 (see \cite{Omega}); no originality is asserted for the method itself. In the minimal solution of Theorem~\ref{dilation}, the occupied positions on each coordinate line, reduced modulo 6, form an independent subset of the cycle \(C_6\). Such a subset lies either in a parity class or in a single residue class modulo 3: if it contains both parities, their difference must be 3 modulo 6, leaving no other possible residue.
+
+\section{Exclusion of the pure quotient \(C_9^2\)}
+\begin{theorem}\label{nine}
+No binary solution exists on \(P=(\Z/9\Z)^2\), for any seven generating vectors. In particular no periodic solution has a quotient \(C_9^2\times Q\) with \(\gcd(|Q|,6)=1\).
+\end{theorem}
+\begin{proof}
+Write \(K=3P\), \(V=P/K=\F_3^2\), and identify \(K\) with \(V\) by \(3x\leftrightarrow \bar x\). The equation implies independence along each generator and \(\sum_P f=18\). No generator can be zero, since a point with \(f=1\) would then have a positive neighbour term. If no order-nine character is in the support, \(f\) descends to an elementary ternary quotient, already excluded above.
+
+For each projective direction \(\lambda\) of nonzero forms on \(V\), let \(c_\lambda\) count the generators whose reduction lies in \(\ker\lambda\), with multiplicity, and let \(z\) count generators in \(K\). The cyclotomic lemma shows that an order-three support direction requires \(c_\lambda=1\), and the reduction of any order-nine support frequency requires \(c_\lambda=4\). The latter is also the direction of its restriction to \(K\). There are four projective directions, and
+\[
+\sum_\lambda c_\lambda=7+3z.
+\]
+On each coset of \(K\), the restriction of \(f\) is a constant plus a sum of univariate functions in the order-nine support directions, by Fourier inversion. The coset mean, as a function on \(V\), has only the order-three support directions and the trivial frequency.
+
+If \(z\geq2\), no order-three direction is allowed, so every coset contains exactly two occupied points. Choose a generator \(a\in K\), nonzero. Every order-nine character annihilating \(a\) is forbidden by Lemma~\ref{cyclo}. Thus the restriction to each coset has zero Fourier coefficient at a nontrivial character of \(K\) annihilating \(a\). A sum of two cube roots of unity cannot be zero. Contradiction.
+
+Suppose \(z=0\). Since the nonzero reductions each belong to one projective kernel, at most one direction \(H\) can have \(c_H=4\). Hence on each coset the binary function is constant on the three-point fibers of \(H\) in \(K\). Write its occupied size as \(3w(v)\), where \(w(v)\in\{0,1,2,3\}\). For every generator \(a\) with \(H(\bar a)\ne0\), no two adjacent cosets \(v,v+\bar a\) can both be occupied: given an occupied point of the first, the three shifts \(a,4a,7a\) run through all \(H\)-values in the target. Independence for these shifts follows either from Theorem~\ref{dilation} (the scales 4 and 7 modulo 9 are represented by 13 and 7), or directly from Galois invariance of the rational Fourier equation under units modulo 9. Therefore the occupied cosets number at most three. Also \(H\) is a forbidden order-three direction (\(c_H=4\)), so the sum of \(w\) on each of its three fibers in \(V\) is \(6/3=2\). Consequently there are exactly three occupied cosets, with \(w=2\) at each. They are transversal to the parallel lines of \(\ker H\) and of \(\langle\bar a\rangle\), which are distinct. In coordinates given by these two partitions, they form the graph of a permutation of \(\F_3\), necessarily affine. Thus the occupied cosets form an affine line. Its normal \(J\) must be an allowed order-three direction, since its indicator has nonzero coefficient at \(J\); hence \(c_J=1\). Its unique generator is nonzero modulo 3, lies parallel to the occupied line, and is outside \(\ker H\) (the line is transversal to \(\ker H\)). This contradicts the preceding independence of occupied cosets.
+
+Suppose \(z=1\), and let \(a_0\) be the sole generator in \(K\). Each order-nine support direction consumes three of the six nonzero reductions in its kernel; there are at most two such directions. With one direction the restriction to each coset is a union of fibers in that direction. With two directions, the restriction is a sum of a constant and two univariate functions in independent coordinates. A real binary function of this additive form depends on at most one coordinate: if both summands take two distinct real values, their sums take at least three values. In either case a nonempty coset is a union of fibers in one of the high directions, or is full. Every high direction is nonzero on \(a_0\) under the identification \(K\simeq V\), because a character of order nine cannot annihilate a generator. Independence along \(a_0\) then allows at most one occupied fiber, and excludes a full coset. Thus \(w\) is binary and has six occupied cosets.
+
+If there is just one high direction, the earlier three-shift argument with a generator outside its kernel permits at most three occupied cosets, impossible. If there are two, their kernels account for all six nonzero reductions, three each. The other two projective directions are the only possible order-three directions. Since \(w\) is three times the coset mean, its Fourier support lies in these two directions and zero. By the same additive binary observation, it depends on just one of these two forms \(J\), and occupies two of its three fibers. Every line parallel to either high kernel has two occupied cosets, because \(J\) is nonzero on those kernels.
+
+Fix an occupied coset and a generator whose reduction lies in either high kernel. One of the two adjacent cosets in that direction is occupied. The three-shift argument, now applied with the fixed coset as target, shows its occupied fiber must have a normal annihilating that generator's reduction; otherwise the shifts sweep all values of that normal. Applying this to both distinct high kernels would force the normal to annihilate two independent vectors of \(V\), impossible. This completes the proof. The final assertion follows by dilation to the pure quotient.
+\end{proof}
+
+\section{An explicit obstruction to the integer-projection strategy}
+The preceding argument really uses binarity. For example, take in \(C_9^2\) the generators
+\[
+(3,0),(3,1),(3,2),(3,7),(1,1),(4,1),(7,4).
+\]
+They generate the group (the reductions of \((3,1)\) and \((1,1)\) are independent). With rows indexed by the first coordinate and columns by the second, both starting at zero, the following integer function takes values in \(\{0,1,2\}\):
+\[
+h=\begin{pmatrix}
+0&0&0&0&0&0&0&1&0\\
+0&1&1&0&1&0&0&1&0\\
+0&1&0&0&1&0&1&1&0\\
+1&2&1&1&1&1&1&1&1\\
+0&1&0&0&1&1&0&1&0\\
+1&1&0&0&1&0&0&1&0\\
+0&0&0&0&1&0&0&0&0\\
+0&1&0&0&1&0&0&1&1\\
+0&1&0&1&1&0&0&1&0
+\end{pmatrix}.
+\]
+Direct substitution at all 81 points gives \(4h+\sum_i(T_{a_i}+T_{-a_i})h=8\), and its sum is 36. Thus a projected integer equation with \(m=2\) can be solvable even though the pure binary equation is not. This is not an actual binary cover on \(C_9^2\times C_2\). For this particular \(h\), an exact modular-rank calculation rules out a lift for all \(2^7\) choices of the second components of the generators; see the accompanying verifier. Indeed the difference \(d=f(\cdot,0)-f(\cdot,1)\) would be supported on the 34 positions where \(h=1\), with values \(\pm1\), and satisfy the signed homogeneous equation. For every sign choice the restricted coefficient matrix has full column rank modulo 101, hence over \(\mathbb Q\). This proves non-liftability only for this witness, not for all projections.
+
 \section{Open directions}
-The key remaining finite cases include \(\Z/3^k\times\Z/3^\ell\) with \(k\geq\ell\geq2\), rank at least three with higher exponent, and integer-valued projections onto elementary abelian groups of rank at least three when \(m>1\). A direct approach to the aperiodic equation is also required; no periodic reduction is assumed. A preliminary question is whether the fiber-integrality argument can be extended to subgroups of rank two at the top of the 3-primary filtration. Any claim of originality of the finite-quotient obstruction requires further literature review.
+The key remaining finite cases include pure \(\Z/3^k\times\Z/3^\ell\) with \(k\geq\ell\geq2\) beyond \(C_9^2\), rank at least three with higher exponent, and mixed 2-primary and 3-primary factors (including \(C_9^2\times C_2\)). A direct approach to the aperiodic equation is also required; Theorem~\ref{dilation} gives a minimal-solution reduction, not a periodic reduction. A preliminary question is whether the fiber-integrality argument can be extended to subgroups of rank two at the top of the 3-primary filtration. Any claim of originality of the finite-quotient obstruction requires further literature review.
 
 \section*{Research status and AI assistance}
 Working manuscript for author review. ChatGPT (OpenAI) contributed to the derivations, checking the arguments, literature searches and manuscript drafting. No formal proof verification or journal submission has been performed.
@@ -110,5 +170,6 @@ Working manuscript for author review. ChatGPT (OpenAI) contributed to the deriva
 \begin{thebibliography}{9}
 \bibitem{Bespalov} E. A. Bespalov, D. S. Krotov, A. A. Matiushev, A. A. Taranenko, K. V. Vorob'ev, Perfect 2-colorings of Hamming graphs, \emph{J. Combin. Des.} 29 (2021), 367--396. DOI: 10.1002/jcd.21771; arXiv:1911.13151.
 \bibitem{Hedayat} A. Hedayat, J. Stufken, G. Su, On the construction and existence of orthogonal arrays with three levels and indexes 1 and 2, \emph{Ann. Statist.} 25 (1997), 2044--2053. DOI: 10.1214/aos/1069362386.
+\bibitem{Omega} The Omega Institute, \emph{Williams Question 6 on two-step torus probabilities}, public research note, December 2026, \texttt{trureturing.org/research/williams-2026-torus-question-6/}. Related Frobenius argument for the distinct four-dimensional problem; not a peer-reviewed source.
 \end{thebibliography}
 \end{document}
