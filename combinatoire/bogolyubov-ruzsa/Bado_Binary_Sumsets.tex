@@ -1,0 +1,208 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=30mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\lgd}{\log_2}
+\newcommand{\parts}{\mathcal P}
+\title[Polynomial supports and affine density in binary sumsets]{Polynomial supports in fourfold sumsets\\ and affine density in double sumsets}
+\author{Idriss Olivier Bado}
+\date{Research draft, 30 December 2026}
+\hypersetup{pdftitle={Polynomial supports in fourfold sumsets and affine density in double sumsets},pdfauthor={Idriss Olivier Bado}}
+\begin{document}
+\begin{abstract}
+Let $A\subseteq\F^n$ have density $\alpha>0$ and put $s=\lgd(1/\alpha)$.
+We prove that $4A$ contains the support of a polynomial over $\F$ of degree at most $4s/\lgd 3$ taking the value one at zero. The proof uses balanced partitions and a slice rank estimate after adjoining free coordinates. We also construct sets for which a fixed positive relative density of $2A$ in an affine subspace requires codimension of order $s\sqrt{\lgd s}$, even though $3A$ is the whole space. This gives a negative answer to the logarithmic-codimension version of the $99\%$ question for $A+A$. The existence of a linear subspace of codimension $O(s)$ in $4A$ remains unresolved.
+\end{abstract}
+\maketitle
+\section{Two questions about binary sumsets}
+For a nonempty subset $A$ of $G=\F^n$, let $kA$ denote the set of sums of $k$ elements of $A$, with repetitions allowed. We write $A^t$ for a Cartesian power. We ask whether $4A$ always contains a linear subspace of codimension at most $Cs$, where $C$ is absolute. This would imply the version with ten summands in Green's Problem~50 \cite{Green}, since $4A\subseteq 10A$. Hosseini, Kelley and Lovett \cite{HKL} obtain the upper bound $O((1+s)^3)$ for $4A$.
+
+The indicator of the common kernel of $d$ linear forms is the product of the $d$ affine linear polynomials obtained by adding one to each form. We first drop the factorization condition.
+\begin{thm}\label{pol}
+For every nonempty $A\subseteq\F^n$ there is a multilinear polynomial $Q$ over $\F$ satisfying
+\[
+ Q(0)=1,\qquad \supp Q\subseteq 4A,\qquad
+ \deg Q\leq \frac{4}{\lgd 3}\,\lgd\frac{2^n}{|A|}.
+\]
+\end{thm}
+
+A second approach asks for a large fraction of an affine subspace in $2A$. If $S=2A\cap (x+V)$ has size greater than $|V|/2$, then $S$ meets $S+v$ for every $v\in V$, giving $V\subseteq 4A$. The $99\%$ question appears in O'Donnell \cite[p.~7]{OD} and in the comments on Green's Problem~50 \cite[p.~25]{Green}. We use the codimension $O(s)$ formulation in \cite{OD}, allowing arbitrary translates. The expression $n-O(\log(1/\alpha))$ in the comments in \cite{Green} is read as a dimension bound.
+
+\begin{thm}\label{two}
+For $0<\delta\leq 1$ let $d_\delta(S)$ be the least codimension of an affine subspace $W$ with $|W\cap S|\geq\delta |W|$. There is a sequence of sets $A$ with $s\to\infty$ and $3A=G$ for which, for every fixed $\delta\in(0,1]$,
+\[
+ d_\delta(2A)=\left(\frac{1}{\lgd(1/\Phi(-1))}+o(1)\right)s\sqrt{\lgd s},
+\]
+where $\Phi$ is the standard normal distribution function.
+\end{thm}
+
+\section{A polynomial supported on the fourfold sumset}
+Degrees refer to multilinear representatives on the binary cube. Let $D$ be the minimum degree of a polynomial $P$ agreeing with the indicator of zero on $4A$.
+
+\begin{lem}\label{dual}
+There exists $Q$ with $Q(0)=1$, supported on $4A$, of degree at most $n-D$.
+\end{lem}
+\begin{proof}
+The restrictions to $4A$ of polynomials of degree less than $D$ form a linear space excluding the indicator of zero. Choose a linear functional killing this space and taking value one on that indicator. Represent it by a vector $Q$ indexed by $4A$ and extend by zero. With the dot product taken in $\F$, the orthogonal complement of the degree-$<D$ functions is exactly the space of functions of degree at most $n-D$. Indeed, the product of two monomials in these respective ranges omits some variable and has even sum over $G$. The dimensions sum to $2^n$ by binomial symmetry. This covers $D=0$ with the degree-$<0$ space interpreted as zero.
+\end{proof}
+
+\subsection*{A covering observation}
+A slice of a four-variable tensor is a product of a function of one slot with a function of the other three. Slice rank is the least number of slices in a sum representing the tensor. Balanced partitions also arise in the multicolored sum-free problem \cite{LS}. We give the rank argument in full.
+
+\begin{lem}\label{cover}
+If the support of a tensor on four finite ordered sets is an antichain for the product order, its support can be covered by at most its slice rank many vertices. A vertex specifies a slot and one value in that slot.
+\end{lem}
+\begin{proof}
+Take a decomposition of minimum length. In each slot, row reduce the span of the one-variable factors belonging to that slot, with columns in increasing order. Select every pivot as a vertex. If an entry of the support is uncovered, its four indices are nonpivots. At each such index $j$, there is a vector orthogonal to the corresponding span that equals one at $j$ and vanishes elsewhere except possibly at earlier pivots. Indeed, set all other free coordinates to zero and solve the reduced equations. Contracting the tensor with the four vectors gives zero by the slice decomposition. By the antichain hypothesis the only contributing entry is the chosen nonzero one, a contradiction.
+\end{proof}
+
+\subsection*{Free coordinates and partitions}
+Assume $n\geq1$. Let $t\geq1$, $m=nt$, $N=16m$, $B=A^t\subseteq\F^m$, and $\beta=|B|2^{-m}=2^{-st}$. Write $p:\F^N\to\F^m$ for projection onto the first $m$ coordinates. Set $E=B\times\F^{N-m}$.
+The product of $t$ copies of $P$ on the first $m$ coordinates, multiplied by $\prod_{j=m+1}^N(1+x_j)$, agrees with the indicator of zero on $4E$. Its degree is at most
+\[
+ D_t=tD+N-m=N-t(n-D).
+\]
+On $E^4$ let $T(x_1,x_2,x_3,x_4)=\one_{x_1+x_2+x_3+x_4=0}$. Substitution of the sum into this polynomial gives
+\begin{equation}\label{upper}
+ R:=\operatorname{slice\,rank}_{\F} T\leq4\sum_{j\leq D_t/4}\binom{N}{j}.
+\end{equation}
+Every monomial has some slot of degree at most $D_t/4$. Grouping by such a slot and its monomial gives the claimed slices.
+
+Let $\parts$ be the ordered partitions of $[N]$ into four sets of size $N/4$, identified with their four incidence vectors $v_i$. Choose a uniform invertible linear map $L$ on $\F^N$, then choose $g_1,g_2,g_3$ independently and uniformly on $\F^N$ and set $g_4=L\one+g_1+g_2+g_3$, where $\one$ is the all-ones vector. In slot $i$ retain the vectors $v_i$ of weight $N/4$ for which $x_i=Lv_i+g_i$ lies in $E$. These maps are injective. On the restricted grid the tensor is one precisely for partitions. In fact $\sum_i x_i=0$ says $\sum_i v_i=\one$, and the total of the four weights is $N$, so each coordinate occurs once. The support is an antichain if vectors are ordered by their binary integer values, since these four values have constant sum. Lemma~\ref{cover} supplies a cover of the surviving edges by at most $R$ vertices, since restriction cannot increase slice rank.
+
+\subsection*{Edges with a common projection}
+For $e\in\parts$ let $I_e$ indicate the event
+\[
+ p(x_1)=p(x_2)=p(x_3)=p(x_4)\in B.
+\]
+These edges all survive. For each fixed $e$, conditional on $L$, the first three $x_i$ are independent uniform vectors and $x_4=x_1+x_2+x_3$. Thus
+\[
+ q:=\Prob(I_e=1)=\beta\,2^{-2m}.
+\]
+In particular the tuple $(x_i)$ for this edge is independent of $L$.
+Write $Z=|\parts|^{-1}\sum_e I_e$, and write $Z_v$ for the same sum restricted to edges incident to vertex $v$, with the same denominator. By the cover and Cauchy--Schwarz, $Z^2\leq R\sum_v Z_v^2$ over the reals. Hence
+\begin{equation}\label{moment}
+ q^2\leq R\,\E\sum_v Z_v^2.
+\end{equation}
+
+Consider two partitions $e,f$ which agree in exactly one slot. The differences of their incidence vectors in the other three slots are nonzero and sum to zero. Any two of these differences are linearly independent over $\F$. Conditional on the images $(x_i)$ of $e$, their images under $L$ are therefore a uniformly chosen ordered pair of linearly independent vectors. If $I_e=1$, the event $I_f=1$ requires both images to lie in $\ker p$. Its conditional probability is at most
+\[
+ \frac{(2^{N-m}-1)(2^{N-m}-2)}{(2^N-1)(2^N-2)}
+ \leq 2^{-2m}.
+\]
+For partitions agreeing in at least two slots we use only $\E I_e I_f\leq q$.
+
+Put $C_1=\binom{N}{N/4}$ and $C_2=\binom{3N/4}{N/4}$. Two independent uniform partitions agree in a specified slot with probability $1/C_1$ and in two specified slots with probability $1/(C_1 C_2)$. Expanding the second moment counts each pair with multiplicity equal to the number of matching slots. By a union bound for the possible additional match,
+\[
+ \E\sum_v Z_v^2\leq
+ \frac{4q}{C_1}\left(2^{-2m}+\frac{3}{C_2}\right).
+\]
+Now $C_2=\binom{12m}{4m}\geq 3^{4m}\geq 2^{2m}$. Substituting in \eqref{moment} gives $R\geq\beta C_1/16$.
+
+\begin{proof}[Proof of Theorem~\ref{pol}]
+Let $H(u)=-u\lgd u-(1-u)\lgd(1-u)$ with the usual endpoint convention. The last lower bound and \eqref{upper}, using Stirling's formula and the binomial tail estimate, yield
+\[
+ NH(1/4)-st-O(\log N)
+ \leq N H\left(\frac14-\frac{t(n-D)}{4N}\right).
+\]
+Concavity and $H'(1/4)=\lgd 3$ imply
+\[
+ \frac{t(n-D)}4\lgd 3\leq st+O(\log N).
+\]
+Let $t$ tend to infinity with $A$ fixed and apply Lemma~\ref{dual}. The case $n=0$ follows from $Q=1$.
+\end{proof}
+
+\subsection*{What degree controls}
+If $Q$ has degree $d$, choose a monomial of degree $d$ with coefficient one. Fixing all variables outside that monomial leaves a polynomial with odd sum on the remaining $d$-cube. Thus at least $2^{n-d}$ points lie in its support, and these points project onto the entire complementary coordinate space. A low degree alone does not ensure a subspace of comparable codimension. On $\F^{2b}$ the polynomial $1+\sum_{i=1}^b x_i y_i$ equals one at zero. A linear space in its support is totally isotropic for the nondegenerate alternating polar form of $\sum_i x_i y_i$, so has dimension at most $b$. This example concerns the polynomial condition alone.
+
+\section{Affine density in Cartesian powers}
+
+For a nonempty $S\subseteq \F^b$ let
+\[
+ M_S(d)=\max_{\codim W=d}\frac{|S\cap W|}{|W|},\qquad 0\le d\le b,
+\]
+where $W$ ranges over affine subspaces. In particular, $d_1(S)$ is the least codimension of an affine subspace contained in $S$.
+
+\begin{prop}\label{tensor}
+For all integers $t\ge1$ and $0\le d\le bt$,
+\[
+ M_{S^t}(d)=
+ \max_{\substack{0\leq d_i\leq b\\\sum_i d_i=d}}
+ \prod_{i=1}^t M_S(d_i).
+\]
+If $h=d_1(S)>0$, it follows that
+\begin{equation}\label{decay}
+ M_{S^t}(d)\le (1-2^{-b})^{\max(0,t-\lfloor d/h\rfloor)}.
+\end{equation}
+\end{prop}
+\begin{proof}
+Take a uniform point of an affine subspace $W$ of codimension $d$ in $(\F^b)^t$. Let $r_i$ be the dimension of the projection of $W$ onto its first $i$ blocks, and $r_0=0$. Given any attainable values in the first $i-1$ blocks, the next block is uniform on an affine subspace of dimension $r_i-r_{i-1}$. Indeed, the fibers of the map from one projected space to the preceding one are translates of a fixed linear space, with equal numbers of completions. Set $d_i=b-r_i+r_{i-1}$. Then $\sum_i d_i=d$, and successive conditioning gives the product upper bound. Taking products of maximizers gives equality. At most $\lfloor d/h\rfloor$ blocks have $d_i\geq h$. Each remaining block misses at least one point of the conditional affine subspace, proving \eqref{decay}.
+\end{proof}
+
+For fixed $k$, suppose that for every nonempty $A$ some affine subspace of codimension at most $Cs$ has relative density at least a fixed $\delta>0$ in the sense that at least a $\delta$ fraction of its points belong to $kA$. Then $kA$ contains an entire affine subspace of codimension at most $Cs$. Indeed, if $h=d_1(kA)>Cs$, apply \eqref{decay} to $S=kA$ and use $k(A^t)=(kA)^t$. At codimension at most $Cts$ the bound tends exponentially to zero. The same argument allows the guaranteed fraction to be $2^{-o(s)}$ as $s\to\infty$. This implication concerns affine subspaces and does not force them to pass through zero.
+
+\subsection*{An exact computation for Hamming balls}
+Write $B_R^b=\{x\in\F^b:|x|\leq R\}$, where $|x|$ denotes Hamming weight. For $0\le R<b$,
+\[
+ M_{B_R^b}(d)=F_R(b-d),\qquad
+ F_R(m)=2^{-m}\sum_{j=0}^{\min(m,R)}\binom{m}{j}.
+\]
+Indeed, on any affine subspace of dimension $b-d$, some $b-d$ coordinate functions give a bijection onto the corresponding cube. The weight of a point dominates its weight on these free coordinates. Setting the remaining coordinates to zero attains equality. In particular $d_1(B_R^b)=b-R$.
+
+The sequence $F_R(m)$ is log-concave. For $m<R$ consecutive ratios are one, and for $m\geq R$,
+\[
+ \frac{F_R(m+1)}{F_R(m)}
+ =1-\frac12\,\frac{\binom{m}{R}}{\sum_{j=0}^R\binom{m}{j}}.
+\]
+Each quotient $\binom{m}{j}/\binom{m}{R}$ for $j<R$ decreases with $m$, proving the claim. The maximizing codimensions in Proposition~\ref{tensor} can therefore be taken to differ by at most one, by moving one unit from the larger of any two unequal entries differing by at least two to the smaller. In particular, if $h=b-R$, then
+\begin{equation}\label{last}
+ M_{(B_R^b)^t}(ht-j)=(1-2^{-R-1})^j,\qquad 0\leq j\leq t.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{two}]
+For large integers $b$ choose
+\[
+ r=\left\lfloor\frac{b-\sqrt b}{2}\right\rfloor,\quad R=2r,\quad
+ h=b-R,\quad t=2^b,\quad A=(B_r^b)^t.
+\]
+Splitting the support of a vector into pieces of size at most $r$ gives $2A=(B_R^b)^t$ and $3A=\F^{bt}$ since $3r\geq b$ for large $b$. The central limit theorem gives $2^{-b}|B_r^b|\to\Phi(-1)$, so
+\[
+ s=(\lgd(1/\Phi(-1))+o(1))\,t,\qquad
+ h=\sqrt b+O(1),\qquad \lgd s=b+O(1).
+\]
+For fixed $\delta>0$ with $\delta\leq1$, the integer
+\[
+ j_\delta=\left\lfloor\frac{\ln\delta}{\ln(1-2^{-R-1})}\right\rfloor
+\]
+is $O_\delta(2^R)=o(t)$. Since $M_S(d)$ is nondecreasing in $d$ by averaging over parallel halves, \eqref{last} gives $d_\delta(2A)=ht-j_\delta$ for all sufficiently large $b$. Substitution proves the theorem.
+\end{proof}
+
+The use of a Hamming ball for exact containment goes back to the Green--Ruzsa example discussed by Sanders \cite{Sanders}. Products of Hamming balls also occur in the obstruction to almost periodicity in \cite[Section~5]{HKL}. Here the estimate concerns the actual support $2A$ on every affine subspace. For the sets in Theorem~\ref{two}, every fixed $C$ satisfies
+\[
+ \max_{\codim W\le Cs}\frac{|2A\cap W|}{|W|}\longrightarrow 0,
+ \qquad 4A=G .
+\]
+Thus the sufficient condition based on covering more than half of a coset cannot hold at logarithmic codimension in general.
+
+\subsection*{Acknowledgement}
+ChatGPT (OpenAI) assisted with the mathematical arguments, literature searches, proof checks and drafting. This working manuscript has not undergone peer review.
+
+\begin{thebibliography}{9}
+\bibitem{Green} B. Green, \emph{100 open problems}, Problem 50, p.~25.
+\url{https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf}.
+\bibitem{HKL} K. Hosseini, Z. Kelley and S. Lovett, \emph{Improvements and barriers on the Bogolyubov--Ruzsa theorem}, 2026. \href{https://arxiv.org/abs/2612.03344}{arXiv:2612.03344}.
+\bibitem{LS} L. M. Lov\'asz and L. Sauermann, \emph{A lower bound for the $k$-multicolored sum-free problem in $\mathbb Z_m^n$}, 2018. \href{https://arxiv.org/abs/1804.08837}{arXiv:1804.08837}.
+\bibitem{OD} R. O'Donnell, \emph{Open problems in analysis of Boolean functions}, 2012, Subspaces in Sumsets. \href{https://arxiv.org/abs/1204.6447}{arXiv:1204.6447}.
+\bibitem{Sanders} T. Sanders, \emph{Green's sumset problem at density one half}, Acta Arith. \textbf{146} (2011), 91--101. \href{https://arxiv.org/abs/1003.5649}{arXiv:1003.5649}.
+\end{thebibliography}
+\end{document}
