@@ -273,7 +273,7 @@ The equality also couples neighboring top layers. If two distinct cosets at disp
 
 
 \section{A two-variable decomposition for the infinite lattice}
-The following necessary structure applies even to nonperiodic solutions. It uses the finite family of dilation multipliers rather than a periodicity assumption. General periodic decomposition theorems for configurations are due to Kari--Szabados and Herva--Kari; see \cite{HKdecomp}. We do not claim novelty for periodic decomposition as a method.
+The following necessary structure applies even to nonperiodic solutions. It uses the finite family of dilation multipliers rather than a periodicity assumption. The Frobenius, Vandermonde and Nullstellensatz steps follow the strategy of Williams, Theorem 5, pp.~8--10 \cite{Williams}; here we retain the nonconstant exponential groups to bound the number of free variables. General periodic decomposition theorems for configurations are due to Kari--Szabados and Herva--Kari; see \cite{HKdecomp}. We do not claim novelty for periodic decomposition as a method.
 
 \begin{theorem}\label{twovariable}
 Suppose a binary solution exists on $\Z^7$. Every solution is a finite sum of bounded real functions, each periodic in at least five independent directions, plus the constant $2/9$. More precisely, put $M=30030$. On each residue class modulo $2M$, each summand can be taken to depend on at most two signed sums of disjoint groups of coordinates, each group having at least two coordinates. For a uniformly recurrent solution obtained in Theorem~\ref{dilation}, the same assertion holds with $M=6$.
@@ -352,7 +352,7 @@ Every solution on a finite pure abelian 3-group of exponent $3^k$ pulls back to 
 \end{remark}
 
 \section{Open directions}
-The key remaining finite cases include pure 3-groups of rank at least three with higher exponent, and mixed 2-primary and 3-primary factors (including \(C_9^2\times C_2\) with the generator restrictions above). A direct approach to the aperiodic equation is also required; Theorem~\ref{dilation} gives a minimal-solution reduction, not a periodic reduction. For higher rank, Theorems~\ref{topaffine} and \ref{nolowtop} reduce the pure case to affine top-layer colorings and their compatibility across neighboring cosets; homocyclic minimal models must have all generators primitive. The all-primitive case in higher rank remains open. The explicit mixed witness remains an obstruction to relying only on the integer projection. Any claim of originality of the finite-quotient obstruction requires further literature review.
+The key remaining finite cases include pure 3-groups of rank at least three with higher exponent, and mixed 2-primary and 3-primary factors (including \(C_9^2\times C_2\) with the generator restrictions above). A direct approach to the aperiodic equation is also required; Theorem~\ref{dilation} gives a minimal-solution reduction, not a periodic reduction. For higher rank, Theorems~\ref{topaffine} and \ref{nolowtop} reduce the pure case to affine top-layer colorings and their compatibility across neighboring cosets; homocyclic minimal models must have all generators primitive. The all-primitive case in higher rank remains open. Theorems~\ref{twovariable} and~\ref{residueridge} give additional exact restrictions: the infinite lattice has a bounded two-variable decomposition, while the maximal ternary frequencies on each mod-three residue class are confined to one projective direction. Neither reduction yet provides a binary periodic model or rules out the remaining mixed groups. The explicit mixed witness remains an obstruction to relying only on the integer projection. Any claim of originality of the finite-quotient obstruction requires further literature review.
 
 \section*{Research status and AI assistance}
 Working manuscript for author review. ChatGPT (OpenAI) contributed to the derivations, checking the arguments, literature searches and manuscript drafting. No formal proof verification or journal submission has been performed.
@@ -362,5 +362,6 @@ Working manuscript for author review. ChatGPT (OpenAI) contributed to the deriva
 \bibitem{Hedayat} A. Hedayat, J. Stufken, G. Su, On the construction and existence of orthogonal arrays with three levels and indexes 1 and 2, \emph{Ann. Statist.} 25 (1997), 2044--2053. DOI: 10.1214/aos/1069362386.
 \bibitem{Omega} The Omega Institute, \emph{Williams Question 6 on two-step torus probabilities}, public research note, December 2026, \texttt{trureturing.org/research/williams-2026-torus-question-6/}. Related Frobenius argument for the distinct four-dimensional problem; not a peer-reviewed source.
 \bibitem{HKdecomp} P. Herva and J. Kari, On the periodic decompositions of multidimensional configurations, arXiv:2409.14948 (2024).
+\bibitem{Williams} K. Williams, On Two Questions of Gray and Johnson, arXiv:2612.19418v1 (2026), Theorem 5 and p.~10.
 \end{thebibliography}
 \end{document}
