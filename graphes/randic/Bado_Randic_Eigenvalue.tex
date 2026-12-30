@@ -1,0 +1,170 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[hmargin=24mm,vmargin=23mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\R}{R}
+\newcommand{\be}{\beta}
+\title[The Randi\'c index and the second eigenvalue]{A sharp lower bound for the squared Randi\'c index\\ in terms of the second adjacency eigenvalue}
+\author{Idriss Olivier Bado}
+\date{Research draft, 30 December 2026}
+\hypersetup{pdftitle={A sharp lower bound for the squared Randic index in terms of the second adjacency eigenvalue},pdfauthor={Idriss Olivier Bado}}
+\begin{document}
+\begin{abstract}
+For a connected simple graph of order $n\ge2$ we prove
+$R^2\ge n-1+C\lambda_2$, where $R$ is the Randi\'c index, $\lambda_2$ is the second largest adjacency eigenvalue and $C=(\sqrt2-3/4)/((\sqrt5-1)/2)$.
+The constant is best possible. Equality holds for stars of order at least three and for the four-vertex path. This implies the first inequality in Table~1 of Cazenave's list. The argument combines the negative square-energy bound with a sharp estimate for the Randi\'c index of a connected graph other than a star.
+\end{abstract}
+\maketitle
+
+\section{The inequality}
+Let $G$ be a connected simple graph with $n\ge2$ vertices, $m$ edges and degrees $d_v$. Write $\rho=\lambda_1\ge\lambda_2\ge\cdots\ge\lambda_n$ for its adjacency eigenvalues, with multiplicity, and put
+\[
+ R(G)=\sum_{uv\in E(G)}\frac1{\sqrt{d_ud_v}},\qquad
+ C=\frac{\sqrt2-3/4}{(\sqrt5-1)/2}.
+\]
+Each unordered edge is counted once. In particular $1<C<1.075$.
+\begin{thm}\label{sharp}
+For every such graph,
+\[
+ R(G)^2\ge n-1+C\lambda_2 .
+\]
+Equality holds exactly for $K_{1,n-1}$ with $n\ge3$ and for $P_4$. No larger constant works for all connected graphs.
+\end{thm}
+The first row of Table~1 in Cazenave \cite{Ca} asks whether the Laplacian rank is at most $R^2-\lambda_2$. This rank equals $n-1$ by connectivity. For $\lambda_2>0$ the theorem gives a strict improvement. For $\lambda_2\le0$ the classical bound $R\ge\sqrt{n-1}$ of Bollob\'as and Erd\H{o}s \cite{BE} suffices. Thus equality in the proposed inequality holds precisely for stars of order at least three.
+
+The spectral step uses the same two estimates as Maskrey's proof of $R>\lambda_2+1$, recorded in \cite[Theorem~33]{Ca}. We first isolate the range in which they suffice. The bound of Favaron, Mah\'eo and Sacl\'e \cite{FMS} is $\rho R\ge m$. Indeed, applying the Rayleigh principle to $(\sqrt{d_v})_v$ gives $\rho\ge m^{-1}\sum_{uv\in E}\sqrt{d_ud_v}$, and Cauchy's inequality gives the claim. By Liu, Tang and Zhang \cite[Theorem~1.2]{LTZ},
+\[
+ s^-=\sum_{\lambda_i<0}\lambda_i^2\ge n-1 .
+\]
+Since $\sum_i\lambda_i^2=2m$, for $t=\lambda_2\ge0$ we obtain
+\begin{equation}\label{spectral}
+ R^2=2\rho R-\rho^2+(R-\rho)^2
+ \ge 2m-\rho^2+(R-\rho)^2
+ \ge n-1+t^2+(R-\rho)^2.
+\end{equation}
+Thus $t>C$ gives strict inequality. To handle $0<t\le C$, it is enough to prove $R^2>n-1+C^2$ outside a short list of graphs.
+
+\section{A bound away from the star}
+Let $H_n$ be the star of order $n\ge3$ with one edge added between leaves. For $n\ge4$, let $B_n$ be the tree obtained by subdividing one edge of the star of order $n-1$. Set
+\[
+ \be=1-\frac1{\sqrt2},\qquad
+ F(n)=R(H_n)=\sqrt{n-1}+\frac12-\frac{2\be}{\sqrt{n-1}}.
+\]
+\begin{lem}\label{nonstar}
+If $G$ is connected of order $n\ge3$ and is not a star, then $R(G)\ge F(n)$, with equality exactly for $H_n$.
+\end{lem}
+\begin{proof}
+Suppose first that all degrees are at least two. The ratio of the larger endpoint degree of an edge to the smaller is at most $(n-1)/2$. As $\sqrt x/(1+x)$ is nonincreasing for $x\ge1$, we have
+\begin{equation}\label{mindeg}
+ R=\sum_{uv\in E}\frac{\sqrt{d_ud_v}}{d_u+d_v}
+ \left(\frac1{d_u}+\frac1{d_v}\right)
+ \ge \frac{n\sqrt{2(n-1)}}{n+1}.
+\end{equation}
+For $x=\sqrt{n-1}$ the right side minus $F(n)$ is
+\[
+ (\sqrt2-1)x-\frac12+\frac{2\be}{x}-\frac{\sqrt2\,x}{x^2+2}.
+\]
+It vanishes at $x=\sqrt2$ and its derivative is at least $\sqrt2-1-\be>0$ for $x\ge\sqrt2$. This settles the case of minimum degree at least two, including the base $n=3$.
+
+Now suppose $G$ has a leaf $v$ with neighbour $u$. Put $J=G-v$, $D=d_G(u)$, and for $r\ge2$ define
+\[
+ g_r=\sqrt r-\sqrt{r-1},\qquad h_r=\frac1{\sqrt{r-1}}-\frac1{\sqrt r}.
+\]
+Only edges incident to $u$ change their contribution. Direct subtraction gives
+\begin{equation}\label{leaf}
+ R(G)-R(J)=g_D+h_D\sum_{z\sim_J u}\left(1-\frac1{\sqrt{d_J(z)}}\right).
+\end{equation}
+Both $g_r$ and $h_r$ decrease. For $r\ge3$ we will use
+\begin{equation}\label{difference}
+ \frac{g_{r-1}-g_r}{h_r}
+ =\frac{2\sqrt{r(r-1)}}{(\sqrt r+\sqrt{r-2})(\sqrt{r-1}+\sqrt{r-2})}
+ >\frac12>\be .
+\end{equation}
+
+If $J$ is a star then $G=B_n$, since $G$ is not a star. In this case
+\[
+ R(B_n)=\sqrt{n-2}+\frac1{\sqrt2}-\frac{\be}{\sqrt{n-2}}.
+\]
+We have $R(B_4)=\sqrt2+1/2>F(4)$. For $n\ge5$,
+\[
+ R(B_n)-R(B_{n-1})=g_{n-2}+\be h_{n-2}
+ >g_{n-1}+2\be h_{n-1}=F(n)-F(n-1)
+\]
+by \eqref{difference}. This proves strictness for all $B_n$.
+
+Otherwise apply induction to $J$. There is at least one neighbour of $u$ in $J$ of degree at least two, since $J$ is connected and is not a star. If $D\le n-2$, the increment in \eqref{leaf} is at least $g_{n-2}+\be h_{n-2}>F(n)-F(n-1)$ by \eqref{difference}. If $D=n-1$, the vertex $u$ is universal in $J$, and an edge of $J$ avoiding $u$ supplies two neighbours of degree at least two. The increment is at least $g_{n-1}+2\be h_{n-1}=F(n)-F(n-1)$. Equality forces $J=H_{n-1}$ and attachment at a universal vertex, giving precisely $H_n$.
+\end{proof}
+
+\section{The short range of the spectrum}
+Since $C<1.075$, we have $C^2<1.16$. For $n\ge7$ and $x=\sqrt{n-1}$,
+\[
+ F(n)^2-(n-1)=x-4\be+\left(\frac12-\frac{2\be}{x}\right)^2
+ \ge F(7)^2-6>1.34.
+\]
+Indeed both terms are increasing for $x\ge\sqrt6$. We give the remaining degree estimates explicitly to avoid a computer enumeration.
+
+\begin{lem}\label{small}
+For graphs other than stars the following estimates hold.
+\begin{enumerate}
+\item At order five, $R>2.275$ except for $H_5$ and $B_5$.
+\item At order six, $R>2.5$ except for $H_6$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+For minimum degree at least two use \eqref{mindeg}. If deleting a leaf leaves a star, use the displayed value of $R(B_n)$, which gives $R(B_6)>2.56$. We retain the notation of \eqref{leaf}.
+
+At order five, $J$ is now one of $P_4,H_4,C_4,K_4-e,K_4$. There are two trees of order four including the excluded star, two unicyclic graphs, and one graph each with five and six edges. If $D=2$, \eqref{leaf} gives a gain of at least $g_2+\be h_2=1/2$ over $R(J)\ge F(4)>1.89$. If $D=4$ and $J=H_4$, we obtain $H_5$. Otherwise for $D=4$, $J$ is $K_4-e$ or $K_4$, giving
+\[
+ R(G)\ge 4/\sqrt6+1/3+g_4+2\be h_4>2.275.
+\]
+For $D=3$, attachment to $P_4$ gives $B_5$. Attachment to $H_4$ at a degree-two vertex gives
+\[
+ R(G)=F(4)+g_3+h_3\left(\be+1-1/\sqrt3\right)>2.30,
+\]
+since its old neighbours have degrees two and three. In the other cases $R(J)\ge4/\sqrt6+1/3$ and the gain is at least $g_3$.
+
+At order six, if $J\ne H_5$ then $R(J)\ge R(B_5)>2.269$ by the preceding part, and $g_D\ge g_5>0.236$. For $J=H_5$, attachment at the universal vertex gives $H_6$. Every other attachment has $D\le3$, so $R(G)\ge F(5)+g_3>2.5$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sharp}]
+Write $t=\lambda_2$. For $n=2$ we have $R=1$ and $t=-1$. Stars of order at least three have $t=0$ and $R=\sqrt{n-1}$. For every other graph of order at least three, Lemma~\ref{nonstar} gives $R>\sqrt{n-1}$, settling $t\le0$ strictly. For $t>C$ use \eqref{spectral}. When $0<t\le C$, the bounds above give
+\[
+ R^2>n-1+1.16>n-1+Ct
+\]
+for $n\ge7$ and for the graphs covered by Lemma~\ref{small} outside its exceptions.
+
+It remains to check those exceptions and orders three and four. Among $K_3,C_4,K_4-e,K_4$ the second eigenvalues are $-1,0,0,-1$, respectively. For $H_n$ with $4\le n\le6$, set $j=n-3$. The subspace constant on each of the three classes consisting of the hub, the two adjacent neighbours and the $j$ leaves gives the quotient matrix
+\[
+ \begin{pmatrix}0&2&j\\1&1&0\\1&0&0\end{pmatrix},
+ \qquad P_j(z)=z^3-z^2-(j+2)z+j.
+\]
+The remaining eigenvalues are $-1$ and $j-1$ zeros, by taking differences within classes. The cubic has one negative root and two positive roots. Indeed $P_j(0)>0$, while $P_j(1/2)<0$ for $j=1,2$ and $P_3(3/4)<0$. Hence $t<1/2$ for $H_4,H_5$ and $t<3/4$ for $H_6$. The values $F(4)^2-3>0.58$, $F(5)^2-4>0.87$ and $F(6)^2-5>1.12$ prove strictness.
+
+For $B_5$ the characteristic polynomial is $z(z^4-4z^2+2)$, by expansion at a leaf. Thus $t=\sqrt{2-\sqrt2}<0.8$ and $R(B_5)^2-4>1$. Finally $P_4$ has characteristic polynomial $z^4-3z^2+1$, so
+\[
+ t=\frac{\sqrt5-1}{2},\qquad
+ R(P_4)^2-3=(\sqrt2+1/2)^2-3=\sqrt2-3/4=Ct.
+\]
+This gives equality and proves optimality.
+\end{proof}
+
+\subsection*{Use of generative AI}
+ChatGPT (OpenAI) assisted with the literature search, mathematical derivations, proof checks, numerical verification and manuscript preparation.
+
+\begin{thebibliography}{9}
+\bibitem{BE} B. Bollob\'as and P. Erd\H{o}s, \emph{Graphs of extremal weights}, Ars Combin. \textbf{50} (1998), 225--233.
+\bibitem{Ca} T. Cazenave, \emph{Lemmas and conjectures in spectral graph theory}, 2026, \href{https://arxiv.org/abs/2611.03879v2}{arXiv:2611.03879v2}, Table 1, row 1, and Theorems 2 and 33.
+\bibitem{FMS} O. Favaron, M. Mah\'eo and J.-F. Sacl\'e, \emph{Some eigenvalue properties in graphs (conjectures of Graffiti II)}, Discrete Math. \textbf{111} (1993), 197--220.
+\bibitem{LTZ} Y. Liu, Q. Tang and S. Zhang, \emph{The positive and negative square-energy conjecture}, 2026, \href{https://arxiv.org/abs/2607.18031}{arXiv:2607.18031}, Theorem 1.2.
+\end{thebibliography}
+\end{document}
