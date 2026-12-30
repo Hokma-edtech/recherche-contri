@@ -1,0 +1,242 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[margin=29mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cG}{\mathcal G}
+\title[Negative correlation at a fixed edge count]{Negative edge correlations in random graphs\\ with a fixed number of edges}
+\author{Idriss Olivier Bado}
+\date{Research draft, 30 December 2026}
+\hypersetup{pdftitle={Negative edge correlations in random graphs with a fixed number of edges},pdfauthor={Idriss Olivier Bado}}
+\begin{document}
+\begin{abstract}
+Give each labelled graph with $n$ vertices and $m$ edges a weight that is a nonnegative, nonincreasing function of its number of components. We prove pairwise negative correlation of the edge indicators and determine all equality cases. In particular, the uniform connected model has strictly negative correlations for $n\le m<\binom n2$, answering a question of Tang and Zhang for every admissible excess. For the homogeneous random-cluster model conditioned on the edge count, we show that negative correlation holds for all $n,m$ exactly when $0<q\le1$ among positive parameters. The proof relates the two joint edge probabilities to pairs of vertices at finite distance at least three.
+\end{abstract}
+\maketitle
+\section{The fixed edge count}
+Write $N=\binom n2$ and let $\cG_{n,m}$ consist of the simple graphs on $[n]$ with $m$ edges. Isolated vertices count as components. Write $\kappa(G)$ for the number of components of $G$. Given
+\[
+ w(1)\ge w(2)\ge\cdots\ge w(n)\ge0,
+ \qquad Z_w=\sum_{G\in\cG_{n,m}}w(\kappa(G))>0,
+\]
+we take $\Prob(G)=w(\kappa(G))/Z_w$. Let $X_e$ denote the indicator of edge $e$. Permutation invariance gives $\E X_e=p=m/N$ for every edge.
+\begin{thm}\label{main}
+Let $n\ge3$ and $0<m<N$. For any distinct edges $e,f$ of $K_n$,
+\[
+ \Prob(X_e=X_f=1)\le p^2 .
+\]
+Equality holds precisely when $e,f$ are disjoint and the law is supported on spanning trees. At $m=0,N$ all indicators are deterministic.
+\end{thm}
+In particular, one may take $w(j)=\ind_{\{j\le K\}}$ whenever the resulting class is nonempty. The choice $K=1$ gives the following conclusion.
+\begin{cor}\label{connected}
+For every $0\le k\le N-n$, let $G$ be uniform among connected spanning subgraphs of $K_n$ with $n+k$ edges. Distinct edges have strictly negative covariance unless $n+k=N$, when the covariance is zero.
+\end{cor}
+Tang and Zhang \cite[Part III, Theorem 1.1]{TZ} prove negative correlation for each fixed excess $k$ and all sufficiently large $n$. Corollary~\ref{connected} answers their Question~3.1 in Part~III, including the range in which $k$ varies with $n$.
+
+For $m\le n-1$, the choice $K=n-m$ gives the uniform forest with $n-m$ components, since each edge can reduce the component count by at most one. Thus Theorem~\ref{main} also recovers the forest result of Schubr \cite{S}, who answered Question~3.4 of \cite[Part II]{TZ} by an edge exchange and tree enumeration.
+
+The choice $w(j)=q^j$ gives the homogeneous random-cluster measure conditioned on $m$ edges. The common edge weight cancels in this conditioning. The unconditioned model is studied in \cite{CR}. Conditioning on the number of edges does not in general preserve pairwise negative correlation.
+\begin{thm}\label{fk}
+For $q>0$, the law proportional to $q^{\kappa(G)}$ on $\cG_{n,m}$ has pairwise negative correlation for every $n,m$ if and only if $q\le1$. For every $q>1$ there are an integer $K\ge1$ and $c_q>0$ such that, for $m=Kn$ and all sufficiently large $n$,
+\[
+ \operatorname{Cov}(X_{12},X_{13})\ge c_q n^{-2}.
+\]
+\end{thm}
+
+\section{Comparing the two types of edge pairs}
+For $n=3$ the action of vertex permutations is transitive on pairs of distinct edges, so their joint probability is $m(m-1)/(N(N-1))$. Assume henceforth that $n\ge4$ and write
+\[
+ a=\E(X_{12}X_{13}),\qquad b=\E(X_{12}X_{34}).
+\]
+Counting the other occupied edges when $12$ is present, as in \cite[Part II]{TZ}, gives
+\[
+ 2(n-2)a+\binom{n-2}{2}b=(m-1)p .
+\]
+Equivalently,
+\begin{equation}\label{balance}
+ (N-1)(p^2-b)=p(1-p)-2(n-2)(b-a).
+\end{equation}
+Define $F=\{3\le\dist_G(1,2)<\infty\}$ and write $Q=\Prob(F)$. The restriction to finite distance will be important for sparse graphs.
+
+Expose the induced graph $H$ on $[n]\setminus\{1,2\}$, the edge indicator $X_{12}$, and all counts $t_v=X_{1v}+X_{2v}$ for $v\ge3$. On $F$, every nonzero count equals one. Let $r_1,\ldots,r_c$ count the vertices with $t_v=1$ in each of the components of $H$ with at least one such vertex. Some component must meet both neighbourhoods, so $\ell=\sum_i(r_i-1)\ge1$. Put
+\[
+ U=\frac{\sum_i r_i(r_i-1)}{2(2^\ell-1)}\quad\text{on }F,
+ \qquad U=0\quad\text{off }F.
+\]
+\begin{lem}\label{signs}
+For nonincreasing weights as in Theorem~\ref{main}, or for arbitrary strictly positive weights, one has
+\begin{equation}\label{identity}
+ (n-2)(n-3)(b-a)=
+ \E\left[\left(1-\frac{w(\kappa+1)}{w(\kappa)}\right)U\right],
+\end{equation}
+where $\kappa=\kappa(G)$ and the integrand is set to zero off $F$ or when $w(\kappa)=0$. Moreover $0<U\le1$ on $F$. In particular, for nonincreasing weights,
+\begin{equation}\label{gap}
+ 0\le(n-2)(n-3)(b-a)\le Q.
+\end{equation}
+\end{lem}
+\begin{proof}
+Let $\mathcal D$ denote the exposed data. For $v\ge3$ put $Y_v=X_{1v}-X_{2v}$, $s=\#\{v:t_v=1\}$ and $D=\sum_{v\ge3}Y_v$. Thus $D$ is the degree difference of vertices 1 and 2. Since $\sum_vY_v^2=s$ and $\E(Y_uY_v)=2(a-b)$ for distinct $u,v\ge3$, expansion gives
+\begin{equation}\label{moment}
+ \E(s-D^2)=2(n-2)(n-3)(b-a).
+\end{equation}
+
+For fixed data the remaining choices are the signs of the $s$ nonzero $Y_v$. Each assignment preserves the edge count. If $X_{12}=1$ or some $t_v=2$, vertices 1 and 2 are already joined. All assignments then have the same number of components, so the signs are independent and fair and $\E(D^2\mid\mathcal D)=s$.
+
+Otherwise $12$ is absent and every attachment is single. Let $h$ count the components of $H$ with no attachment, and define $r_i,c,\ell$ as above for the remaining components. Vertices 1 and 2 communicate exactly when some attached component receives both signs. The $2^c$ assignments constant on the attachments of each component therefore give $h+2$ components. All other assignments give $h+1$ components and realize $F$. If $\ell=s-c=0$, every assignment is of the first kind and again the conditional second moment is $s$.
+
+Suppose $\ell\ge1$. The unweighted mean of $D^2$ over all assignments is $s$. Over the $2^c$ assignments of the first kind it is $\sum_i r_i^2$, since the component signs are independent and fair under that average. With $A=w(h+1)$ and $B=w(h+2)$, subtraction gives
+\[
+ \E(s-D^2\mid\mathcal D)
+  =\frac{(A-B)\sum_i r_i(r_i-1)}{(2^\ell-1)A+B},
+ \qquad
+ \Prob(F\mid\mathcal D)=\frac{(2^\ell-1)A}{(2^\ell-1)A+B}.
+\]
+Here $A>0$ for data of positive probability. Combining these formulas with \eqref{moment} proves \eqref{identity}. Finally, writing $u_i=r_i-1$ gives
+\[
+ 0<\sum_i r_i(r_i-1)=\ell+\sum_i u_i^2
+ \le\ell+\ell^2\le 2(2^\ell-1),
+\]
+where the last bound uses the binomial expansion of $2^\ell$. This proves \eqref{gap} for nonincreasing weights.
+\end{proof}
+
+\section{Counting pairs at finite distance}
+For a fixed graph $G$, let $L(G)$ count unordered vertex pairs at finite distance at least three. Set $f(0)=f(1)=0$ and $f(r)=\binom{r-1}{2}$ for integers $r\ge2$.
+\begin{lem}\label{count}
+Every graph satisfies $L(G)\le f(n-\kappa(G))$. If $G$ is connected, $n\ge4$ and $m\ge n$, then $L(G)\le N-2n+2$.
+\end{lem}
+\begin{proof}
+In a connected component of order $v\ge2$ start with an edge, then add vertices one at a time, each with a neighbour in the connected set already built. Each addition produces at least two new pairs at distance at most two, using that neighbour and one of its old neighbours. This gives at least $2v-3$ close pairs. Hence at most $f(v-1)$ pairs contribute to $L(G)$. The successive differences of $f$ are nondecreasing and $f(0)=0$, so $f$ is superadditive. Summing over the components proves the first bound.
+
+For the second bound the graph contains a cycle. A cycle of length $v\ge4$ already has at least $2v-2$ close pairs, six for $v=4$ and $2v$ for $v\ge5$. For a triangle start with the triangle and an adjacent fourth vertex, giving six close pairs. Adding the remaining vertices as above gives at least $2n-2$ close pairs.
+\end{proof}
+\begin{prop}\label{distance}
+If $n\ge4$ and $0<m<N$, then
+\begin{equation}\label{needed}
+ Q\le g(p),\qquad g(p)=\frac{n-3}{2}p(1-p),
+\end{equation}
+with equality exactly for the uniform spanning tree law.
+\end{prop}
+\begin{proof}
+By symmetry $Q=\E L(G)/N$. We consider three ranges of $m$.
+
+\smallskip\noindent
+\emph{Fewer than $n-1$ edges.}
+Since $n-\kappa(G)\le m$, Lemma~\ref{count} gives $Q\le f(m)/N$. For $m=1$ this is zero. For $2\le m\le n-2$ we need
+\[
+ \frac{(m-1)(m-2)}{m}<(n-3)(1-m/N).
+\]
+The left side increases and the right side decreases. At $m=n-2$ the difference of the right and left sides is
+\[
+ 2(n-3)\left(\frac1{n-2}-\frac{n-2}{n(n-1)}\right)>0 .
+\]
+
+\smallskip\noindent
+\emph{Exactly $n-1$ edges.}
+For disconnected graphs,
+\[
+ \frac{L(G)}{N}\le \frac{f(n-2)}N
+ =\frac{(n-3)(n-4)}{n(n-1)}
+ <\frac{(n-3)(n-2)}{n^2}=g(2/n).
+\]
+Conditional on being connected, when this event has positive probability, $G$ is a uniform labelled tree. In the Pr\"ufer code the number of occurrences of a fixed vertex is binomial with parameters $n-2$ and $1/n$, and its degree is one plus this number. Consequently, under the tree law,
+\[
+ a_{\rm tree}=\frac{\E_{\rm tree}[\deg(1)(\deg(1)-1)]}{(n-1)(n-2)}=\frac3{n^2}.
+\]
+In a tree, the events that a specified third vertex is the middle of a two-edge path from 1 to 2 are mutually exclusive and exclude the edge $12$. The conditional probability of $F$ is therefore
+\[
+ 1-\frac2n-(n-2)\frac3{n^2}=\frac{(n-3)(n-2)}{n^2}.
+\]
+This also yields $b_{\rm tree}=4/n^2=p^2$ by \eqref{balance}.
+
+\smallskip\noindent
+\emph{At least $n$ edges.}
+For connected graphs use the second bound in Lemma~\ref{count}. For disconnected graphs use $L(G)\le f(n-2)$. Together these imply
+\begin{equation}\label{dense}
+ Q\le\frac{n-4}{n}.
+\end{equation}
+We also have $Q<1-p$. In a connected noncomplete graph at least one nonedge has distance two, and in a disconnected graph at least one nonedge has infinite distance.
+
+For $n\ge6$ put $p_0=2/(n-1)$ and $p_1=2/(n-3)$. We have $p\ge p_0$. If $p\ge p_1$, then $g(p)\ge1-p>Q$. On $[p_0,p_1)$ concavity gives $g(p)>(n-4)/n$ since
+\[
+ g(p_0)-\frac{n-4}{n}=\frac4{n(n-1)^2}>0,\qquad
+ g(p_1)-\frac{n-4}{n}=\frac{2(n-6)}{n(n-3)}\ge0.
+\]
+For $n=4$ use \eqref{dense} directly. For $n=5$ and $m=5,6$ we have $g(p)>1/5$. For $n=5$ and $m\ge7$, the event $F$ would force at least four missing edges, namely $12$ and at least one of $1v,2v$ for each other vertex. Thus $Q=0$ in this last case.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $n\ge4$, equations \eqref{balance} and \eqref{gap} give
+\[
+ \frac{p(1-p)-2Q/(n-3)}{N-1}
+ \le p^2-b\le\frac{p(1-p)}{N-1}\le p^2-a.
+\]
+Proposition~\ref{distance} proves the claim for disjoint edges, including equality. The last inequality gives strictness for adjacent edges. The case $n=3$ was settled above.
+\end{proof}
+
+\section{When the two joint probabilities coincide}
+The identity also detects exactly which changes of weight can affect the difference $b-a$.
+\begin{prop}\label{threshold}
+For $n\ge4$ and nonincreasing weights, one has $b>a$ if and only if there is a $j$ with $1\le j<n$ such that
+\[
+ w(j)>w(j+1),\qquad 3\le n-j\le m\le\binom{n-j}{2}.
+\]
+In particular, in the uniform connected model $a=b$ exactly when $m>\binom{n-1}{2}$.
+\end{prop}
+\begin{proof}
+By \eqref{identity} we need a graph on $F$ with $j$ components and a strict drop of $w$ at $j$. Write the component sizes as $t_i+1$, taking the component containing 1 and 2 first. Then $t_1\ge3$ and $\sum_i t_i=n-j\le m$. The first component lacks at least $t_1$ edges, since $12$ is absent and there is no common neighbour. Hence
+\[
+ m\le\binom{t_1}{2}+\sum_{i\ge2}\binom{t_i+1}{2}
+ \le\binom{\sum_i t_i}{2}.
+\]
+The last inequality follows from $\binom{x+y}{2}-\binom{x}{2}-\binom{y+1}{2}=(x-1)y$ for $x\ge1$.
+
+Conversely, put $r=n-j$. Take a clique on $r-1$ vertices other than 1 and 2, partition its vertices into two nonempty sets, and join 1 to the first set and 2 to the second. Leave $j-1$ isolated vertices. This gives $\binom r2$ edges and distance three between 1 and 2. Retaining a spanning tree of the large component and any $m-r$ further edges preserves finite distance at least three. The resulting graph contributes strictly to \eqref{identity}.
+\end{proof}
+
+\section{The random-cluster parameter}
+\begin{proof}[Proof of Theorem~\ref{fk}]
+Theorem~\ref{main} covers $0<q\le1$. Fix $q>1$. For $w(j)=q^j$, \eqref{identity} and the fixed edge count give the exact formula
+\begin{equation}\label{reverse}
+ (N-1)(a-p^2)=\binom{n-2}{2}(a-b)-p(1-p)
+ =\frac{q-1}{2}\E U-p(1-p).
+\end{equation}
+Choose a fixed positive integer $K$ such that $2q(5/8)^K<1$. Set $m=Kn$ and take $n$ large enough that $m<N$.
+
+With probability tending to one there is a component of order at least $n/2$. Indeed, otherwise we can accumulate whole components until their union first reaches size $n/4$. This gives a set of size between $n/4$ and $3n/4$ with no edge across its cut. Each such cut contains at least $3n^2/16$ potential edges. In the uniform $m$-edge model, sampling without replacement gives probability at most $(5/8)^m$ of missing a specified cut of this size or larger. Weighting by $q^\kappa$ increases any event probability by a factor at most $q^n$. A union bound over all subsets now gives at most
+\[
+ 2^n q^n(5/8)^m=\bigl(2q(5/8)^K\bigr)^n=o(1).
+\]
+By vertex symmetry it follows that $\Prob(1\leftrightarrow2)\ge1/4-o(1)$, where the event means that 1 and 2 lie in the same component.
+
+If $a>2p^2$, the asserted lower bound follows from $p=2K/(n-1)$. Otherwise the probability that 1 and 2 are at distance at most two is at most
+\[
+ p+(n-2)a\le p+2(n-2)p^2=o(1).
+\]
+Also $\E[\deg(1)+\deg(2)]=4K$. By Markov's inequality,
+\[
+ \Prob\bigl(F,\ \deg(1)+\deg(2)\le32K\bigr)\ge 1/16
+\]
+for all sufficiently large $n$ in this case. On this event $\ell\le32K$ and the numerator in the definition of $U$ is at least two. Hence
+\[
+ \E U\ge\frac{1}{16(2^{32K}-1)}.
+\]
+Since $p(1-p)=o(1)$, \eqref{reverse} bounds $(N-1)(a-p^2)$ below by a positive constant depending only on $q$ for all sufficiently large $n$. This proves the claim.
+\end{proof}
+
+\subsection*{Use of generative AI}
+ChatGPT (OpenAI) assisted with the literature search, mathematical derivations, proof checks, numerical verification and manuscript preparation.
+
+\begin{thebibliography}{9}
+\bibitem{CR} R. A. \c{C}i\c{c}eksiz and M. Ravichandran, \emph{Negative correlations for forests and the $q<1$ random cluster model}, preprint, 2026, \href{https://arxiv.org/abs/2610.00549}{arXiv:2610.00549}.
+\bibitem{S} S. Schubr, \emph{Uniform spanning forests of the complete graph with a prescribed number of components are pairwise negatively correlated}, Luminary Research Archive, LO-2026-0205, edition 1, 26 November 2026, \href{https://doi.org/10.5281/zenodo.24555123}{doi:10.5281/zenodo.24555123}.
+\bibitem{TZ} P. Tang and Z. Zhang, \emph{Pairwise negative correlation for uniform spanning subgraphs of the complete graph}, preprint, 2026, \href{https://arxiv.org/abs/2603.10738v2}{arXiv:2603.10738v2}, Part II, Question 3.4, p.~33, and Part III, Question 3.1, p.~59.
+\end{thebibliography}
+\end{document}
