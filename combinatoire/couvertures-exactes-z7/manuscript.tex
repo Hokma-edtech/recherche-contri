@@ -12,7 +12,7 @@
 \date{December 30, 2026}
 \begin{document}
 \begin{abstract}
-We consider the existence of a binary solution to the exact four-neighbour covering equation on the seven-dimensional integer lattice. We prove a finite-quotient obstruction: a periodic solution cannot have a cyclic Sylow 3-subgroup, or a Sylow 3-subgroup of type \(\Z/3^k\Z\times\Z/3\Z\) for any \(k\geq1\), even in the presence of a prime-to-3 factor. The argument classifies the order-\(3^k\) characters on the zero set of the Fourier multiplier and uses integrality of projected solutions. We also give an elementary projective-geometric proof of the known ternary Hamming-graph obstruction. We further exclude every pure abelian 3-group of rank at most two, establish a necessary condition for rank-two mixed projections, and prove a dilation reduction of periodic existence to the primes 2 and 3. We also establish a quantized top-layer projection in arbitrary rank. We prove an exact variance saturation identity, classify every nonconstant binary top layer as an affine hyperplane or its complement, and exclude a generator in the top elementary layer in arbitrary rank. We give an explicit integer-projection witness showing why the mixed case requires additional arguments. We also give an explicit bounded decomposition into components depending on at most two signed coarse-coordinate sums, valid without periodicity, and a maximal-frequency rigidity theorem on mod-three residue classes. The unrestricted lattice problem is not settled here.
+We consider the existence of a binary solution to the exact four-neighbour covering equation on the seven-dimensional integer lattice. We prove a finite-quotient obstruction: a periodic solution cannot have a cyclic Sylow 3-subgroup, or a Sylow 3-subgroup of type \(\Z/3^k\Z\times\Z/3\Z\) for any \(k\geq1\), even in the presence of a prime-to-3 factor. The argument classifies the order-\(3^k\) characters on the zero set of the Fourier multiplier and uses integrality of projected solutions. We also give an elementary projective-geometric proof of the known ternary Hamming-graph obstruction. We further exclude every pure abelian 3-group of rank at most two, establish a necessary condition for rank-two mixed projections, and prove a dilation reduction of periodic existence to the primes 2 and 3. We also establish a quantized top-layer projection in arbitrary rank. We prove an exact variance saturation identity, classify every nonconstant binary top layer as an affine hyperplane or its complement, and exclude a generator in the top elementary layer in arbitrary rank. We give an explicit integer-projection witness showing why the mixed case requires additional arguments. We also give an explicit bounded decomposition into components depending on at most two signed coarse-coordinate sums, valid without periodicity, and a maximal-frequency rigidity theorem on mod-three residue classes. We further obtain mixed parity obstructions by comparing characteristic-zero and characteristic-two Fourier supports, and a full coarse-line saturation identity for pure ternary tori. The unrestricted lattice problem is not settled here.
 \end{abstract}
 \maketitle
 
@@ -352,8 +352,89 @@ For the final statement, suppose residue classes $y,y'$ differ by one signed coo
 Every solution on a finite pure abelian 3-group of exponent $3^k$ pulls back to the universal torus in this theorem via the seven generator images. No rank or primitivity assumption is needed. The new restriction is on entire mod-three residue classes, rather than just individual top fibers. It does not yet exclude all high-rank groups, since the univariate functions and the low-order backgrounds may still vary between different residue classes.
 \end{remark}
 
+
+\section{A characteristic-two compatibility obstruction for mixed quotients}
+We now use the binary lift itself, rather than only its integer projection. All assertions below concern finite groups; no new claim of bibliographical priority is made.
+
+\begin{lemma}\label{modtwocommon}
+Let $P$ be a finite abelian 3-group and $Q$ an elementary abelian 2-group. For a binary solution on $P\times Q$ with generators $(a_i,q_i)$, put
+\[
+h_\psi(p)=\sum_{q\in Q}\psi(q)f(p,q),\qquad
+M_\psi(\chi)=4+\sum_i\psi(q_i)(\chi(a_i)+\chi(a_i)^{-1}).
+\]
+For every nontrivial $\psi\in\widehat Q$, the characteristic-zero Fourier support of $h_\psi$ is contained in the zero set of $M_\psi$; for the trivial $\psi$ this holds away from the trivial $\chi$. Over characteristic two all $h_\psi$ have the same reduction. Its Fourier support is contained in the intersection of the corresponding characteristic-zero allowed sets (viewing characters via reduction of odd-order roots of unity).
+\end{lemma}
+\begin{proof}
+The signed equation follows by summing the original equation against $\psi$; its right hand side is zero for nontrivial $\psi$. The reductions agree pointwise since $1=-1$ in characteristic two. Let $N$ be the exponent of $P$, choose a primitive $N$th root $\zeta$, and reduce the unnormalized Fourier coefficients in $\mathbb Z[\zeta]$ at a prime over 2. The reduction of $\zeta$ has order $N$: for odd $N$, $X^N-1$ is square-free modulo 2 and its cyclotomic factors have disjoint roots, with their roots of the indicated orders. Thus the reduced characters give the invertible Fourier transform over a finite extension of $\mathbb F_2$ (since $|P|$ is odd). Any coefficient zero in characteristic zero stays zero upon reduction. The assertion follows, without inferring vanishing of a complex coefficient merely from a modular zero.
+\end{proof}
+
+\begin{theorem}\label{mixedparitynew}
+For $Q=C_2$, if six generators have nonzero parity component, every binary solution on $P\times Q$ is independent of the parity coordinate. If $Q$ has rank at least two, then every parity fiber has an even number of occupied points.
+\end{theorem}
+\begin{proof}
+For $Q=C_2$ write $h=f(\cdot,0)+f(\cdot,1)$ and $d=f(\cdot,0)-f(\cdot,1)$. A common zero of the unsigned and signed multipliers requires
+\[
+\sum_{i:q_i=1}(\chi(a_i)+\chi(a_i)^{-1})=0,\qquad
+\sum_{i:q_i=0}(\chi(a_i)+\chi(a_i)^{-1})=-4.
+\]
+If six generators are odd, the latter sum has only one term in $[-2,2]$, impossible. The trivial character is not allowed for $d$ since $18-4\cdot6\ne0$. Lemma~\ref{modtwocommon} forces $h$ even everywhere, and hence $f(\cdot,0)=f(\cdot,1)$ by binarity.
+
+For general $Q$ of rank at least two, a common zero for a nontrivial $\chi$ would, by Walsh inversion on $Q$ in characteristic zero, require
+\[
+\sum_{i:q_i=t}(\chi(a_i)+\chi(a_i)^{-1})=
+\begin{cases}-4&t=0,\\0&t\ne0.\end{cases}
+\]
+The first sum needs at least two indices. For each represented nonzero $t$, the sum of $2r_t$ roots of unity of 3-power order can vanish only if $3\mid r_t$, by reduction modulo $1-\zeta$ for a primitive root of the order of $\chi$. Because the $q_i$ generate $Q$, at least two nonzero values must be represented. This requires at least $2+3+3=8$ indices, more than seven. The trivial $\chi$ is forbidden for every nontrivial $\psi$ since $18-4b(\psi)\ne0$. Lemma~\ref{modtwocommon} now implies $h_1\equiv0\pmod2$ pointwise. In rank two a binary function on the four parity points with even weight is necessarily affine as a function to $\mathbb F_2$; this statement is fiberwise and does not imply global parity independence.
+\end{proof}
+
+\begin{theorem}\label{ranktwoparitynew}
+Let $P$ have rank at most two, $Q=C_2$, and suppose a binary solution exists. In the minimal period quotient of the unsigned projection $h=f(\cdot,0)+f(\cdot,1)$, write $a_0$ for the unique nonprimitive projected generator from Theorem~\ref{ranktwo} and Remark~\ref{mixedstructure}. Then there are exactly three odd generators, $a_0$ is even (the parity refers to its original generator), and at least one higher-order character in the Fourier support of $h$ has its three maximal-order generator images precisely at the three odd indices. Moreover, writing $E_0$ for the average of $h$ along the original $a_0$ orbit, the function $w=(3/2)E_0h$ descends to the rank-two elementary ternary quotient and is binary of mean $2/3$. Its support there consists of two parallel affine lines.
+\end{theorem}
+\begin{proof}
+The previous elementary parity restriction and Theorem~\ref{mixedparitynew} leave only three odd indices, denoted $J$: parity independence would give a forbidden pure rank-two cover. Work with the minimal period quotient of $h$, which by Theorem~\ref{ranktwo} has rank two, has a unique nonprimitive generator $a_0$ of order three, and whose allowed order-three support directions number at most two. These facts are about the projected $h$, and we do not assume $f$ descends through the same period quotient.
+
+A common unsigned and signed zero must satisfy that the three root-pairs at the indices in $J$ sum to zero. At order three this is equivalent to exactly one of those indices having character value one. At higher order Lemma~\ref{cyclo} gives four low (order-three) values and three high values, the latter forming one cyclotomic triple up to inversion. A subcollection of the high pairs can occur in a vanishing sum of three pairs only if it contains the full triple: in the coefficient blocks modulo $3^{k-1}$ each nonzero residue block must have equal coefficients at its three exponents, and the low pairs contribute only to the zero block. With no high pairs the sum would be $-3$, not zero. Thus the common higher-order zeros have high indices exactly $J$.
+
+If $a_0$ is odd, no higher-order frequency of $h$ is common because $a_0$ has order three in its period quotient. Lemma~\ref{modtwocommon} implies that $h\bmod2$ is constant on each mod-three residue class of that quotient. Since $h$ takes only the values $0,1,2$, on each such class either it is identically one or it takes only even values. Along each $a_0$ orbit (of effective length three for $h$), at most one entry can equal two in the even case: two consecutive occupied double fibers would violate independence, regardless of the parity shift. Thus $g=E_0h$ takes values $0,2/3,1$. Its Fourier support consists of the constant and order-three characters, because higher-order supported characters are nontrivial on the projected $a_0$ by Lemma~\ref{cyclo}, whereas order-three characters annihilate $a_0$. In particular $3g$ factors through the elementary rank-two quotient and is a constant plus at most two real functions of independent scalar forms. Such a sum with values in $\{0,2,3\}$ cannot have two nonconstant summands: two distinct choices from each summand would give either four distinct sums or three equally spaced sums. Hence it depends on at most one form. Its mean is $4/3$, so its three scalar values must sum to four, and the only option in $\{0,2,3\}$ is $0,2,2$. This excludes $g=1$, hence $h$ is everywhere even and the solution would descend to the pure rank-two group, a contradiction.
+
+It follows that $a_0$ is even. Every nonconstant order-three character in the support of $h$ annihilates precisely the index $a_0$; since $a_0\notin J$, none is common. Unless some higher-order supported character has high set $J$, Lemma~\ref{modtwocommon} again makes $h$ everywhere even. This proves the stated necessary spectral condition.
+
+In the remaining case the modular Fourier support of $h$ consists only of higher-order common characters, all nontrivial on the projected $a_0$. Thus on every three-point effective orbit the sum of the three values of $h$ is even (averaging in characteristic two kills each such character). An entry two forces both other entries to be zero by independence. If none is two, the number of ones is even, hence zero or two. Consequently $E_0h\in\{0,2/3\}$ and $w$ is binary. The averaging argument above again gives at most two independent order-three Fourier directions on the rank-two elementary quotient. Binary additivity forces $w$ to depend on one form, and its mean $2/3$ gives exactly two parallel lines. This leaves the even-$a_0$ case open; the signs of the difference function $d$ on singly occupied fibers still need control.
+\end{proof}
+
+\section{Saturation on full coarse coordinate lines in pure ternary tori}
+The top-layer saturation can also be applied at a different scale, using whole residue classes of a coordinate rather than just three-point top lines. This gives a restriction on the projection onto the fixed torus $\mathbb F_3^7$ at every higher exponent.
+
+\begin{theorem}\label{coarsesaturation}
+Let $f$ be a binary solution on $G=(\mathbb Z/3^k\mathbb Z)^7$, $k\ge2$, put $q=3^{k-1}$ and $g=E_{3G}f$. Let $E_i$ average over $\langle3e_i\rangle$, and define
+\[
+ n_i=E_if,\quad N_i=\sum_{j=-1}^1 T_{je_i}n_i,\quad
+ s_i=\sum_{j=-1}^1 T_{je_i}g.
+\]
+Then $N_i=s_i$ pointwise for each $i$, and $n_i$ takes only the values zero and $s_i$ on each mod-three residue class. In particular $s_i\in q^{-1}\mathbb Z$ and $3g\in q^{-1}\mathbb Z$. On any residue class with $0<g<1/9$, exactly four coordinate directions have $s_i=1$, and the other three have $s_i=g$. The restriction of $f$ to this class is invariant in the former four coarse-coordinate directions, and on each coarse line in the latter three directions it has exactly $qg$ occupied points.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{cyclo} shows that each higher-order supported character is trivial on exactly four of the coarse coordinate subgroups; order-three characters and the constant are trivial on all seven. Hence $\sum_i n_i=4f+3g$. Independence at all scales coprime to three follows from Theorem~\ref{dilation}, since an arbitrary unit modulo $3^k$ has an odd representative. Thus on a full coordinate line the occupied points, if any, are confined to one residue class modulo three. In particular the three summands of $N_i$ have disjoint supports. Conditional expectation over $3G$ sends $N_i$ to $s_i$.
+
+Use normalized averages, denoted by brackets. The disjointness and the projection identity $E_i^2=E_i=E_i^*$ give
+\[
+\sum_i\langle N_i^2\rangle
+=3\sum_i\langle n_i^2\rangle
+=3\langle f(4f+3g)\rangle
+=12\langle g\rangle+9\langle g^2\rangle .
+\]
+Since $g$ is mod-three periodic and satisfies $A_1g=4$, putting $D_i=\langle g T_{e_i}g\rangle$ gives $\sum_i D_i=2\langle g\rangle-2\langle g^2\rangle$ and
+\[
+\sum_i\langle s_i^2\rangle=21\langle g^2\rangle+6\sum_iD_i
+=12\langle g\rangle+9\langle g^2\rangle .
+\]
+Subtracting yields $\sum_i\langle(N_i-s_i)^2\rangle=0$. Consequently $N_i=s_i$ everywhere. Each $n_i$ is either zero or $s_i$ by disjointness; $N_i$ is a sum of multiples of $1/q$, at most one nonzero, and so is $s_i$. The identity $\sum_i s_i=4+3g$ follows from $A_1g=4$.
+
+Fix a residue class of positive density $g$. Since the average of $n_i$ on it is $g$, one has $g\le s_i\le1$. If $s_i<1$, some nonempty coarse line has mean $s_i<1$ and hence an unoccupied point. There $\sum_i n_i=3g$, which implies $s_i\le3g$. If $0<g<1/9$ and at most three of the $s_i$ were one, their sum would be at most $3+12g<4+3g$, impossible. Five or more ones would also contradict the sum, since every remaining $s_i\ge g$. Thus exactly four are one and the other three sum to $3g$, so each equals $g$. For a direction of weight one, each coarse line is full or empty; for a direction of weight $g$, $n_i$ is bounded above by its own mean and is therefore constant on the residue class. This proves the last assertion.
+\end{proof}
+
 \section{Open directions}
-The key remaining finite cases include pure 3-groups of rank at least three with higher exponent, and mixed 2-primary and 3-primary factors (including \(C_9^2\times C_2\) with the generator restrictions above). A direct approach to the aperiodic equation is also required; Theorem~\ref{dilation} gives a minimal-solution reduction, not a periodic reduction. For higher rank, Theorems~\ref{topaffine} and \ref{nolowtop} reduce the pure case to affine top-layer colorings and their compatibility across neighboring cosets; homocyclic minimal models must have all generators primitive. The all-primitive case in higher rank remains open. Theorems~\ref{twovariable} and~\ref{residueridge} give additional exact restrictions: the infinite lattice has a bounded two-variable decomposition, while the maximal ternary frequencies on each mod-three residue class are confined to one projective direction. Neither reduction yet provides a binary periodic model or rules out the remaining mixed groups. The explicit mixed witness remains an obstruction to relying only on the integer projection. Any claim of originality of the finite-quotient obstruction requires further literature review.
+The key remaining finite cases include pure 3-groups of rank at least three with higher exponent, and mixed 2-primary and 3-primary factors (including \(C_9^2\times C_2\) with the generator restrictions above). A direct approach to the aperiodic equation is also required; Theorem~\ref{dilation} gives a minimal-solution reduction, not a periodic reduction. For higher rank, Theorems~\ref{topaffine} and \ref{nolowtop} reduce the pure case to affine top-layer colorings and their compatibility across neighboring cosets; homocyclic minimal models must have all generators primitive. The all-primitive case in higher rank remains open. Theorems~\ref{twovariable} and~\ref{residueridge} give additional exact restrictions: the infinite lattice has a bounded two-variable decomposition, while the maximal ternary frequencies on each mod-three residue class are confined to one projective direction. Neither reduction yet provides a binary periodic model or rules out the remaining mixed groups. Theorem~\ref{ranktwoparitynew} excludes six odd indices and an odd nonprimitive generator for a rank-two projection with a single parity factor; the remaining three-odd-index case has binary averaged weights. Theorem~\ref{coarsesaturation} imposes exact line sums at all ternary exponents. The explicit mixed witness remains an obstruction to relying only on the integer projection. Any claim of originality of the finite-quotient obstruction requires further literature review.
 
 \section*{Research status and AI assistance}
 Working manuscript for author review. ChatGPT (OpenAI) contributed to the derivations, checking the arguments, literature searches and manuscript drafting. No formal proof verification or journal submission has been performed.
