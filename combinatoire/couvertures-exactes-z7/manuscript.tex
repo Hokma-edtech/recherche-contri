@@ -1,0 +1,114 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\title{Cyclotomic obstructions for exact four-neighbour coverings of the seven-dimensional lattice}
+\author{Idriss Olivier Bado}
+\address{Aix-Marseille University, Marseille, France}
+\date{December 30, 2026}
+\begin{document}
+\begin{abstract}
+We consider the existence of a binary solution to the exact four-neighbour covering equation on the seven-dimensional integer lattice. We prove a finite-quotient obstruction: a periodic solution cannot have a cyclic Sylow 3-subgroup, or a Sylow 3-subgroup of type \(\Z/3^k\Z\times\Z/3\Z\) for any \(k\geq1\), even in the presence of a prime-to-3 factor. The argument classifies the order-\(3^k\) characters on the zero set of the Fourier multiplier and uses integrality of projected solutions. We also give an elementary projective-geometric proof of the known ternary Hamming-graph obstruction. The unrestricted lattice problem is not settled here.
+\end{abstract}
+\maketitle
+
+\section{The equation and projection}
+Let \(e_1,\ldots,e_7\) denote the standard generators of \(\Z^7\).
+We study
+\begin{equation}\label{eq}
+4f(x)+\sum_{i=1}^7(f(x+e_i)+f(x-e_i))=4,\qquad f(x)\in\{0,1\}.
+\end{equation}
+For a periodic solution let \(G=\Z^7/L=P\times Q\), where \(P\) is the Sylow 3-subgroup, \(3\nmid m=|Q|\), and write \(a_i\) for the images of \(e_i\) in \(P\). The integer-valued projection \(h(p)=\sum_{q\in Q}f(p,q)\) satisfies
+\[
+4h(p)+\sum_i(h(p+a_i)+h(p-a_i))=4m,\qquad \mathbb E h=2m/9.
+\]
+For a nontrivial character \(\chi\) in its Fourier support,
+\[
+M(\chi):=4+\sum_i(\chi(a_i)+\chi(a_i)^{-1})=0.
+\]
+All multiplicities are retained, including repeated generators.
+
+\begin{lemma}\label{cyclo}
+For a character of order \(3\), \(M(\chi)=0\) iff exactly one of the seven values \(\chi(a_i)\) is 1. For a character of order \(3^k\), \(k\geq2\), \(M(\chi)=0\) iff four of the values have order exactly 3 and the other three, up to individual inversion, are
+\[
+\zeta^u,\quad \zeta^{u+3^{k-1}},\quad \zeta^{u+2\cdot3^{k-1}},\qquad 3\nmid u,
+\]
+where \(\zeta\) is primitive of order \(3^k\).
+\end{lemma}
+\begin{proof}
+At order 3, the multiplier is \(3z-3\) when \(z\) values are 1.
+At order \(3^k\), put \(N=3^k\), \(d=N/3\), and write \(M(\chi)=C(\zeta)\), where \(C\) has nonnegative integer coefficients \(c_j\), degree less than \(N\), \(c_0=4+2z\), \(c_j=c_{N-j}\), and total coefficient sum 18. The minimal polynomial \(1+X^d+X^{2d}\) divides \(C\). Thus \(c_r=c_{r+d}=c_{r+2d}\) for \(0\leq r<d\). The block \(r=0\) consumes \(12+6z\) units. Since the \(a_i\) generate \(P\), a unit exponent occurs; its residue class modulo \(d\) is nonzero and distinct from its negative (as \(d\) is odd). The corresponding two blocks consume at least six further units. Consequently \(z=0\), the zero block has coefficients 4, the two nonzero blocks have coefficients 1, and all remaining coefficients vanish. This is exactly the asserted pattern; the converse follows by summing the two geometric triples.
+\end{proof}
+
+\begin{lemma}\label{fiber}
+Suppose an integer-valued function on a finite abelian 3-group has mean \(2m/9\), \(3\nmid m\), and Fourier support contained in the trivial character and the zeros of \(M\). If \(\chi\) has order \(3^k\), \(k\geq2\), and \(M(\chi)=0\), then the sum of the function on each fiber of \(\chi^3\) is constant, equal to \(2m|P|/(9\cdot 3^{k-1})\).
+\end{lemma}
+\begin{proof}
+Every nontrivial proper power \(\chi^{3j}\) has at least four generator values equal to 1 by Lemma~\ref{cyclo}, so cannot be a zero of \(M\). The pushforward along \(\chi^3\) therefore has only trivial Fourier support.
+\end{proof}
+
+\begin{lemma}\label{int}
+If an integer-valued function on an elementary abelian 3-group has total sum not divisible by 3, none of its Fourier coefficients can vanish.
+\end{lemma}
+\begin{proof}
+For a nontrivial character, aggregate the integer values by its three possible values. A vanishing Fourier coefficient asserts \(A+B\omega+C\omega^2=0\) for integers \(A,B,C\). The minimal polynomial of \(\omega\) gives \(A=B=C\), contradicting the total sum hypothesis. The trivial coefficient is also nonzero.
+\end{proof}
+
+\section{The thin rank-two obstruction}
+\begin{theorem}\label{main}
+No periodic solution of \eqref{eq} has cyclic Sylow 3-subgroup or Sylow 3-subgroup isomorphic to \(\Z/3^k\Z\times\Z/3\Z\), for any \(k\geq1\).
+\end{theorem}
+\begin{proof}
+We work with \(h\) as above. If the maximum order of a character in its Fourier support is \(3^t\), \(h\) descends as an integer-valued function to \(P/3^tP\), with the same mean and projected generators. The constant case is impossible since \(2m/9\) is not an integer. In the cyclic case we may therefore suppose \(P=\Z/3^t\Z\) and that a full-order character belongs to the support. For \(t=1\) integrality of the total fails. For \(t\geq2\), Lemma~\ref{fiber} forces the fiber sum \(2m/3\), again impossible.
+
+In the rank-two case we similarly reduce to \(P=\Z/3^t\Z\times\Z/3\Z\) with a full-order character in the support. If \(t=1\), then the total is \(2m\); by Lemma~\ref{int}, each nonzero character must be a zero of \(M\). The four projective character classes would each annihilate exactly one generator. But each nonzero generator is counted once among the four classes and each zero generator four times, so the total is \(7+3z\geq7\), not 4.
+
+Let \(t\geq2\), \(d=3^{t-1}\). By an invertible change of coordinates on \(P\), take a full-order character in the support to be \(\chi(x,y)=\exp(2\pi i x/3^t)\). Lemma~\ref{cyclo} gives exactly four generators with first coordinates \(\pm d\); call these the low generators. The other three have unit first coordinates. Lemma~\ref{fiber} shows that on each coset of the subgroup
+\[
+K=d(\Z/3^t\Z)\times\Z/3\Z\simeq\F_3^2
+\]
+the sum of \(h\) is \(2m\). By Lemma~\ref{int}, every character of \(K\) has a nonzero coefficient in the restriction of \(h\) to every coset. In particular each character of \(K\) must be the restriction of at least one ambient Fourier-support character (otherwise the restriction expansion has a zero coefficient everywhere).
+
+If a low generator has second coordinate \(v\ne0\), write it as \((du,v)\) with \(u\in\{\pm1\}\). Choose a nonzero character \(\eta(s,y)=\omega^{a s+b y}\) of \(K\) with \(a\ne0\) and \(au+bv=0\) in \(\F_3\). Every ambient extension of \(\eta\) has order \(3^t\) since its first-coordinate frequency is a unit. Every such extension annihilates the chosen low generator. By Lemma~\ref{cyclo}, no such extension is a zero of \(M\). This contradicts the restriction requirement.
+
+If all low generators have second coordinate zero, choose \(\eta(s,y)=\omega^y\). Every extension of this character is nontrivial and annihilates all four low generators; its order is at most \(3^{t-1}\). Neither case of Lemma~\ref{cyclo} permits four trivial generator values. This again contradicts the restriction requirement.
+\end{proof}
+
+\begin{remark}
+Summing \eqref{eq} implies \(9\mid |G|\). The theorem excludes both possible abelian Sylow 3-groups of order 9, so \(27\mid |G|\). It also excludes both non-elementary abelian Sylow 3-groups of order 27. The case \(\F_3^3\) with a nontrivial prime-to-3 part is not excluded by the next theorem.
+\end{remark}
+
+\section{A projective proof of the known ternary obstruction}
+\begin{theorem}
+There is no binary solution on any elementary abelian 3-quotient of \(\Z^7\).
+\end{theorem}
+\begin{proof}
+Pull back to \(V=\F_3^7\) through the generator map. The adjacency eigenvalue of a character of Hamming weight \(w\) is \(14-3w\), hence every nonconstant Fourier character of \(f\) has weight 6. Averaging over any two coordinate directions kills every such character and leaves the mean \(2/9\). Thus every coordinate 2-plane has exactly two points of the support. Independence means every coordinate line contains at most one support point.
+
+Set \(g_i(x)=1-\sum_{t\in\F_3}f(x+te_i)\). This is the binary indicator of an empty \(i\)-line and is independent of coordinate \(i\). On any line in another direction \(j\), \(g_i\) has sum one, because the corresponding 2-plane contains two points on distinct \(i\)-lines. Its support in the remaining six coordinates is the graph of a quasigroup of five variables of order 3: each coordinate line contains one graph point.
+
+Every quasigroup of order 3 is affine. To see this for a function of several variables, each one-variable restriction is a permutation of \(\F_3\), hence affine, so the unique reduced polynomial is separately of degree at most one. Each two-variable restriction is a Latin square of order 3. Such a polynomial is \(a+bx+cy+dxy\), and the coefficient of \(x\) must be nonzero for all \(y\); therefore \(d=0\). Applying this to all pairs and all choices of remaining variables eliminates every monomial of degree at least two. The linear coefficients are nonzero because each one-variable restriction is a permutation.
+
+It follows that \(g_i=\mathbf1_{H_i}\) for an affine hyperplane with normal \(n_i\) having zero coordinate exactly at \(i\). All seven projective normals are distinct. Adding the definitions and using \eqref{eq} yields \(\sum_i g_i=3-3f\). Thus every point is on zero or precisely three of these hyperplanes.
+
+For any distinct \(i,j\), \(K_{ij}=H_i\cap H_j\) is a nonempty affine codimension-two space. Each point of \(K_{ij}\) belongs to exactly one of the other five hyperplanes. Restrictions of those five hyperplanes to \(K_{ij}\) partition it, and each is empty, full, or an affine hyperplane of relative size \(1/3\). A full restriction would force all others to be empty; all five normals would then lie in the two-dimensional span of \(n_i,n_j\), which has just four projective points, a contradiction. Thus exactly three restrictions have relative size \(1/3\), and two are empty. An empty restriction is possible only when its normal is in the span of \(n_i,n_j\). Hence the line through each pair of projective normals contains all four of its points among the seven normals.
+
+The union of the zero vector and all nonzero representatives of these seven projective points is closed under scalar multiplication and addition: sums of independent representatives belong to their projective line, and sums of dependent ones are already present. Therefore it is a vector subspace. Its cardinality is \(1+2\cdot7=15\), not a power of 3. Contradiction.
+\end{proof}
+
+The nonexistence of the corresponding \((14,4)\)-coloring of \(H(7,3)\) is already recorded in \cite{Bespalov}, based on the orthogonal-array obstruction of \cite{Hedayat}. The preceding argument is a self-contained alternative proof, not a claim of novelty for the nonexistence statement.
+
+\section{Open directions}
+The key remaining finite cases include \(\Z/3^k\times\Z/3^\ell\) with \(k\geq\ell\geq2\), rank at least three with higher exponent, and integer-valued projections onto elementary abelian groups of rank at least three when \(m>1\). A direct approach to the aperiodic equation is also required; no periodic reduction is assumed. A preliminary question is whether the fiber-integrality argument can be extended to subgroups of rank two at the top of the 3-primary filtration. Any claim of originality of the finite-quotient obstruction requires further literature review.
+
+\section*{Research status and AI assistance}
+Working manuscript for author review. ChatGPT (OpenAI) contributed to the derivations, checking the arguments, literature searches and manuscript drafting. No formal proof verification or journal submission has been performed.
+
+\begin{thebibliography}{9}
+\bibitem{Bespalov} E. A. Bespalov, D. S. Krotov, A. A. Matiushev, A. A. Taranenko, K. V. Vorob'ev, Perfect 2-colorings of Hamming graphs, \emph{J. Combin. Des.} 29 (2021), 367--396. DOI: 10.1002/jcd.21771; arXiv:1911.13151.
+\bibitem{Hedayat} A. Hedayat, J. Stufken, G. Su, On the construction and existence of orthogonal arrays with three levels and indexes 1 and 2, \emph{Ann. Statist.} 25 (1997), 2044--2053. DOI: 10.1214/aos/1069362386.
+\end{thebibliography}
+\end{document}
