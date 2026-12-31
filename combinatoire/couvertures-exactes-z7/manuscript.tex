@@ -3736,8 +3736,139 @@ did not identify a complete solution of the independent
 four-cover question; no priority claim is made.
 \end{remark}
 
+
+\section{Fractional periods and the one-zero residual case}
+\label{sec:onezero972partial}
+\begin{lemma}\label{fractionalnogeneratorperiod}
+In any mixed binary solution let \(r=g-\lfloor g\rfloor\) be
+the fractional part of the unsigned projection. No generator
+\(a_i\) is a period of \(r\).
+In particular, in Theorem~\ref{signedsafedesc} no generator
+can have zero image in \(P/K\).
+\end{lemma}
+\begin{proof}
+If \(r(p+a_i)=r(p)\), then \(g(p+a_i)-g(p)\) is integer-valued.
+Consequently \((\chi(a_i)-1)B_\chi\) belongs to the ring of
+integers \(\mathcal O=\mathbb Z[\zeta_{\exp P}]\).
+Also \(|Q|B_\chi\in\mathcal O\). If \(\chi(a_i)\ne1\),
+the number \(1-\chi(a_i)\) has norm a power of three in this
+cyclotomic field: its order is a nontrivial power of three
+and the value of the corresponding cyclotomic polynomial at
+one is three. Hence it is invertible modulo the power of
+two \(|Q|\) in \(\mathcal O\) (for example by its integral
+multiplication matrix, whose determinant is odd).
+It follows that \(B_\chi\in\mathcal O\).
+Thus every nonintegral \(B_\chi\) annihilates \(a_i\),
+contrary to Theorem~\ref{fractionallines}.
+For elementary parity, the half indicator is twice the
+fractional part, so the last assertion follows immediately.
+\end{proof}
+
+\begin{remark}
+This general lemma also gives a shorter final contradiction
+in Theorem~\ref{twozerocyclicbase}, as soon as the zero
+generator image has been forced. The modular Fourier twisting
+argument there is independent of this simplification.
+\end{remark}
+
+\begin{theorem}\label{onezeropartialpartition}
+At order \(972\), consider the residual type \((3,3,6)\)
+with \(P=C_9\times C_3^3\) and \(Q=C_2^2\).
+Let \(K=3P\), so the signed quotient is \(P_0=P/K\).
+There are precisely three generators of actual order nine
+(the high indices), including the unique zero-parity index,
+and four of actual order three (the low indices).
+Call a \(K\)-coset partial if the unsigned projection takes
+both values zero and one on it and has no half point.
+There is at least one partial coset. Every partial coset
+has the following properties.
+\begin{enumerate}
+\item All six neighbouring cosets under the three high
+indices are empty, even if they are counted with
+multiplicity.
+\item No neighbour under any index can be a half coset.
+\item For each low index \(i\), the three cosets
+\(C,C+a_i,C-a_i\) are distinct. In the three-by-three
+array over these cosets the full points form a transversal
+of the three \(a_i\)-lines. In particular their full-point
+counts are nonnegative integers summing to three,
+and at least two of the cosets are partial.
+\end{enumerate}
+These are necessary conditions on the remaining unsigned
+data, not a binary descent or a nonexistence assertion.
+\end{theorem}
+\begin{proof}
+Corollary~\ref{order972fullunsigned} gives \(K=3P\) and
+excludes every nonzero unsigned period. Thus some
+unsigned support character is nontrivial on \(K\).
+Such a character has order nine, and on this particular
+group a generator value has order nine exactly when
+the generator itself has order nine. Lemma~\ref{cyclo}
+therefore gives precisely three high and four low
+indices. No generator is zero in \(P_0\), by
+Lemma~\ref{fractionalnogeneratorperiod}, so each low
+generator has actual order three and a nonzero image
+in \(P_0\). The zero-parity generator has actual order
+nine by Theorem~\ref{primitivepurelineclosed}.
+
+Every \(K\)-coset is either wholly half-filled or
+has only integral unsigned values, by
+Theorem~\ref{signedsafedesc} and half quantization.
+Since the unsigned projection is not \(K\)-periodic,
+a partial coset exists.
+For any high index, the three admissible scales
+\(1,4,7\) modulo nine, each replaced by an odd
+positive representative coprime to six, send any
+full point in a partial coset to all three points
+of the forward neighbouring \(K\)-coset.
+The parity step remains fixed. Independence under
+these dilations rules out any occupied point there,
+since the initial point has a full parity fibre.
+The negative shifts give the same assertion backward.
+For any index a full point also forbids a neighbouring
+half coset by ordinary independence: its neighbour
+would have a nonempty parity fibre. This proves (1)
+and (2).
+
+For a low index \(i\), all unsigned order-nine
+support characters take a primitive cube-root value
+on \(a_i\), by Lemma~\ref{cyclo}. The sum
+\[
+ L_i(p)=g(p-a_i)+g(p)+g(p+a_i)
+\]
+therefore has only characters of order at most three
+and is invariant under \(K=3P\).
+On the array through a partial coset none of the three
+cosets is half-filled by (2), so all its values are
+binary. Every \(a_i\)-line in the array contains at
+most one full point, since the three positions are
+pairwise adjacent and a full parity fibre forbids
+another full fibre. The cosets are distinct by the
+nonzero order-three image in \(P_0\). The sum \(L_i\)
+equals one on at least one line (there is a full point
+in the partial coset), and by its \(K\)-invariance
+equals one on all three lines. Thus the full-point
+counts sum to three, each line contains exactly one,
+and since the central count is one or two, at least
+one other coset has count one or two. This is (3).
+\end{proof}
+
+\begin{remark}
+The low-direction transversals and high-direction empty
+neighbours constrain the missing integral part of the
+unsigned projection, rather than merely the half graph.
+They provide a finite local consistency test for the
+remaining order-972 case. No exhaustive test of these
+conditions, or exclusion of the \((3,3,6)\) type, is
+claimed here. The argument identifying a single fixed
+high triple uses the thin exponent-nine group; for
+\(P=C_9^2\times C_3\) different order-nine characters
+can have different high triples, so it does not directly
+extend to that group.
+\end{remark}
+
 \section{Open directions}
-Theorem~\ref{order648closed} now excludes the entire order-648 case by an exact computer-assisted enumeration, including signed cancellation. Corollary~\ref{minorder972} raises the smallest possible period index to 972. Theorem~\ref{signedsafedesc} begins the next attack by giving genuine periods of the signed spectrum and half indicator, not necessarily of the full binary configuration. Corollary~\ref{order972fullunsigned} excludes the entire thin exponent-27 group at order 972, forces a full unsigned period quotient in the two remaining groups, and fixes the signed period subgroup to have order three. Theorem~\ref{twosafequotient81} reduces the two-safe half graph to an active-coset graph of at most nine vertices at order 972. Theorem~\ref{twozeroelementarybase} also excludes the two-zero parity type (3,3,4) whenever the plane-coset quotient is elementary of order nine. Theorem~\ref{twozerocyclicbase} excludes the cyclic plane-coset quotient of order nine as well, by dilated half-fibre transport and the modular Fourier mask. Thus only the one-zero type remains at order 972. The general mixed and infinite cases remain open.
+Theorem~\ref{order648closed} now excludes the entire order-648 case by an exact computer-assisted enumeration, including signed cancellation. Corollary~\ref{minorder972} raises the smallest possible period index to 972. Theorem~\ref{signedsafedesc} begins the next attack by giving genuine periods of the signed spectrum and half indicator, not necessarily of the full binary configuration. Corollary~\ref{order972fullunsigned} excludes the entire thin exponent-27 group at order 972, forces a full unsigned period quotient in the two remaining groups, and fixes the signed period subgroup to have order three. Theorem~\ref{twosafequotient81} reduces the two-safe half graph to an active-coset graph of at most nine vertices at order 972. Theorem~\ref{twozeroelementarybase} also excludes the two-zero parity type (3,3,4) whenever the plane-coset quotient is elementary of order nine. Theorem~\ref{twozerocyclicbase} excludes the cyclic plane-coset quotient of order nine as well, by dilated half-fibre transport and the modular Fourier mask. Thus only the one-zero type remains at order 972. Theorem~\ref{onezeropartialpartition} constrains the missing unsigned integral part in the thin exponent-nine case by low-direction transversals and high-direction empty neighbours. The general mixed and infinite cases remain open.
 Theorem~\ref{allpure} excludes all pure 3-groups in arbitrary rank and exponent. The key remaining finite cases are mixed 2-primary and 3-primary factors. A direct approach to the aperiodic equation is also required; Theorem~\ref{dilation} gives a minimal-solution reduction, not a periodic reduction. For higher rank, Theorems~\ref{topaffine} and \ref{nolowtop} reduce the pure case to affine top-layer colorings and their compatibility across neighboring cosets; homocyclic minimal models must have all generators primitive. The all-primitive pure case is now closed by Theorem~\ref{allpure}. Theorems~\ref{twovariable} and~\ref{residueridge} give additional exact restrictions: the infinite lattice has a bounded two-variable decomposition, while the maximal ternary frequencies on each mod-three residue class are confined to one projective direction. Neither reduction yet provides a binary periodic model or rules out the remaining mixed groups. Theorem~\ref{ranktwoc2closed} closes all rank-at-most-two 3-primary cases with 2-primary order at most two, using the binary averaged weights of Theorem~\ref{ranktwoparitynew}; it also excludes the case of zero parity on the unique nonprimitive projected generator when the parity group is $C_2^2$. Theorem~\ref{coarsesaturation} imposes exact line sums at all ternary exponents. The explicit mixed witness remains an obstruction to relying only on the integer projection. Theorems~\ref{halfquant} and~\ref{ranktwoelementary} supersede the remaining two-parity-factor case in Theorem~\ref{ranktwoc2closed}; elementary parity rank at least three with the stated restrictions, non-elementary 2-primary factors, higher 3-primary rank, and unrestricted lattice configurations remain open. Theorem~\ref{crossclassification} further classifies the normalized unsigned socle restrictions in the surviving elementary parity case and forbids cross patterns in their active neighboring directions. Theorems~\ref{parityeven} and~\ref{parityrankthree} describe the half-filled parity sets, with only two surviving code types at elementary parity rank three; Theorem~\ref{typeoneclosed} excludes the first such type in a homocyclic unsigned quotient; Theorems~\ref{typetwonothree} and \ref{typetwoclosed} exclude the second homocyclic type, and Theorem~\ref{unequalrankthreeclosed} extends both exclusions to unequal cyclic exponents. Theorem~\ref{allelementaryranktwo} now excludes the entire case of 3-primary rank at most two with elementary 2-primary part, in every parity rank. Lemma~\ref{arbitraryparitycommon} identifies the common signed zeros at higher-order unsigned frequencies for arbitrary 2-primary exponent. Theorems~\ref{arbitraryquant} and \ref{cyclic2ranktwo} quantify the unsigned projection for arbitrary 2-primary exponent and exclude every cyclic 2-primary part in 3-primary rank at most two. Theorems~\ref{fractionallines} and~\ref{paritycodeobstruction} add arbitrary-rank mixed parity obstructions: in the absence of a sign word of weight three, nonintegral Fourier coefficients must occur at order-three frequencies annihilating at least two distinct indices. Theorems~\ref{twoprimitive} and~\ref{cyclicallrank} further force period descent along safe parity generators in the absence of a weight-three sign word, and exclude every cyclic parity pattern except weight three in arbitrary ternary rank. Theorems~\ref{safeorderthree} and~\ref{cyclicthreeeven} extend this descent to the surviving cyclic weight-three pattern, reducing its four even parity components to order at most two in a minimal parity quotient. Theorem~\ref{threesafe} now excludes the surviving cyclic pattern too, so every periodic solution must have noncyclic Sylow 2- and 3-subgroups. Theorem~\ref{paritysupportfive} forces at least five nonzero parity components and, for elementary parity, at least five indices covered by weight-three sign words. Theorem~\ref{liftedmatching} excludes a zero exceptional parity component in every rank-two ternary model, including arbitrary non-elementary parity, and imposes nonconstant slice densities in the remaining rank-two parity case. Theorem~\ref{bothranktwo} excludes arbitrary exponents when both primary ranks are at most two. Remark~\ref{conditionalvariance} gives a conditional averaged-density obstruction for larger parity rank. Theorem~\ref{coarsesignallrank} reduces the signed coarse slice densities in ternary rank two to the nine-element ternary quotient and identifies their elementary parity spectrum. Theorems~\ref{elementaryrankthree} and \ref{thinrankthreegeometry} exclude the Sylow 3-subgroup of order 27 and restrict the thin rank-three groups to two high restriction directions and at most two distinct high reductions. Remaining finite cases include rank-two ternary groups with non-elementary parity rank at least three, and ternary rank at least three with noncyclic parity. Unrestricted configurations remain open. Theorem~\ref{twozeroparity} excludes two zero-parity directions of actual ternary order three and in particular the elementary ternary type $(3,3,4)$ with $Q=C_2^2$. Theorem~\ref{onezeroparity} gives an exact cube-root-valued two-function problem, and Theorem~\ref{onezeroclosed} closes all elementary mixed groups with a zero parity generator, in particular every $C_3^d\times C_2^2$ quotient. Theorem~\ref{primitivepurelineclosed} extends the cubic obstruction to arbitrary primary exponents whenever a zero-parity generator has order three in the actual ternary group (even if it is nonprimitive). Theorem~\ref{thinzerohigh} additionally excludes a zero high parity component in the thin rank-three geometry, and Corollary~\ref{minorder648} rules out the entire order-324 case: a possible index must be divisible by 648 or 972. Non-elementary ternary groups with no such generator and mixed parity patterns with no zero component remain to be addressed. Related classification of degree-three perfect colorings of Boolean cubes appears in \cite{KVdegree3}; no originality claim is made for the underlying Boolean Fourier methods. Any claim of originality of the finite-quotient obstruction requires further literature review.
 
 \section*{Research status and AI assistance}
