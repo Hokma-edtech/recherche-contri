@@ -4725,7 +4725,236 @@ not a nonexistence theorem. The genuine quarter-integral
 patterns in the previous screen and the remaining rank-two
 case are not settled here. No originality claim is made.
  
+
+\section{Discrete saturated rectangles in ternary rank two}
+\begin{theorem}\label{ranktwoexceptioneven}
+Suppose the unsigned projection \(g=\E_Q f\) has full period
+quotient \(P\) of rank two, and
+\(Q=C_{2^m}\times C_2^r\), \(m\ge2\).
+In the rank-two geometry of Theorem~\ref{cyclic2ranktwo},
+the exceptional parity component \(q_0\) cannot be the
+nonzero involution in \(2Q\).
+In particular, for \(P=C_9^2\) and \(Q=C_4\times C_2^r\)
+every solution would require \(q_0\notin 2Q\).
+\end{theorem}
+\begin{proof}
+Let \(K=P[3]\), \(W=2Q\), and assume \(q_0\in W\) has order
+two. The earlier rank-two geometry gives the two primitive
+triples \(A,B\), the exceptional \(a_0\in K\), and two
+independent socle normals, each nontrivial on \(a_0\).
+Select \(a\in A,b\in B\), interchanging the triples if
+necessary, so that \(q_a\) has maximal order \(2^m\);
+such a primitive index exists because the \(q_i\) generate
+\(Q\) and \(q_0\) has order two. Each cross-triple pair
+generates \(P\), with orders \(3^s,3^t\) in the appropriate
+order: in the homocyclic geometry its reductions are
+independent, and in the unequal-exponent geometry the
+higher triple has unit first coordinate while the lower
+triple has unit second coordinate and first coordinate of
+order three. In particular
+\[
+ U=\langle 3^{s-1}a\rangle,\qquad
+ V=\langle 3^{t-1}b\rangle,\qquad K=U\oplus V,
+ \qquad |U|=|V|=3.
+\]
+Both projections of \(a_0\) to \(K/U,K/V\) are nonzero
+by the two socle normals. The two high sign words also
+imply \(q_b\ne0\).
+
+Set \(\rho(C)=\E_{p\in C}g(p)\) for a \(K\)-coset \(C\).
+By Theorem~\ref{coarsesignallrank}, for every \(W\)-coset
+\(\gamma\),
+\[
+ \E_{p\in C,q\in\gamma}f(p,q)=\rho(C).
+\]
+Indeed all nontrivial sign frequencies of this average
+require a negative exceptional index, impossible when
+\(q_0\in W\). The function \(\rho\) depends only on the
+image of \(C\) in \(P/3P\). On every three-point line there
+in the direction of either \(a\) or \(b\), its sum is \(2/3\):
+all nonconstant unsigned order-three frequencies are
+nontrivial on both primitive generators.
+
+Moreover \(w=3\rho\) equals
+\(g(p)+g(p+a_0)+g(p+2a_0)\), because both averaging
+operators preserve the order-three frequencies and kill
+the higher-order support. Pairwise independence of these
+three fibres gives \(0\le w\le3/2\).
+At every order-three unsigned frequency \(\chi\), the
+distinguished index in Lemma~\ref{arbitraryparitycommon}
+is \(0\). All nontrivial common signed characters are
+nontrivial on \(q_0\), hence take value \(-1\) there.
+Averaging \(F_\chi\) over \(\{0,q_0\}\) therefore gives
+\(2B_\chi\in\mathcal O\), as in Theorem~\ref{arbitraryquant}.
+Fourier inversion on the odd-order group applied to the
+three-term sum proves \(2w\in\mathbb Z\), so
+\[
+ \rho(C)\in\{0,1/6,1/3,1/2\}.
+\]
+
+For \(C,\gamma\), let \(\mathcal U(C,\gamma)\) be the set of
+\(U\)-cosets in \(C\) containing an occupied point for at
+least one parity \(q\in\gamma\), and put
+\(u(C,\gamma)=|\mathcal U(C,\gamma)|/3\).
+Write \(W_b=2\langle q_b\rangle\subseteq W\).
+For \(q\in Q\), let \(\mathcal V(C,q)\) be the set of
+\(V\)-cosets in \(C\) containing an occupied point at
+some parity in \(q+W_b\), and put
+\[
+ v_*(C,q)=|\mathcal V(C,q)|/3,\qquad
+ v(C,\gamma)=\E_{q\in\gamma}v_*(C,q).
+\]
+These definitions are saturated projections, not averages
+of individual indicator functions. Since \(K=U\oplus V\),
+the occupied set for each \(q\in\gamma\) is contained in
+the Cartesian rectangle of these two projection sets.
+Averaging its cardinality yields
+\(\rho(C)\le u(C,\gamma)v(C,\gamma)\).
+Furthermore
+\[
+\begin{split}
+ u(C,\gamma)+u(C\pm a,\gamma\pm q_a)&\le1,\\
+ v(C,\gamma)+v(C\pm b,\gamma\pm q_b)&\le1 .
+\end{split}
+\]
+For the first inequality, translate the second projection
+by \(\mp a\). An intersection would give two occupied
+points at ternary difference \(\pm a+U\) and parity
+difference \(\pm q_a+W\). Since \(W=2\langle q_a\rangle\),
+the Chinese remainder theorem realizes this difference as
+a unit dilation of the original generator. This is forbidden
+by Theorem~\ref{dilation}. For the second inequality the
+same reasoning with \(V,W_b\) applies pointwise to
+\(v_*(C,q),v_*(C\pm b,q\pm q_b)\); average over \(\gamma\).
+
+Every positive coarse cell has a positive neighbour in
+each of the two coarse line directions: the line sum is
+\(2/3\) and every entry is at most \(1/2\).
+Thus at every positive \(C\) and every \(\gamma\),
+\(u(C,\gamma)\le2/3\) and \(v(C,\gamma)<1\), by
+discreteness of \(u\) and positivity of the projections
+at the indicated neighbours. Call a coarse cell high
+if \(\rho\ge1/3\). Every \(a\)-line contains a high cell,
+since otherwise its sum is at most \(1/2\).
+At a high cell the product bound forces \(u=2/3\) for
+every \(\gamma\). Two high cells in an \(a\)-line would
+violate the first disjointness inequality, so the high
+cell is unique. Every other positive cell in that line
+has \(u=1/3\), by disjointness from the high cell.
+It follows from the product bound that \(v\ge1/2\) at
+every positive cell. A positive \(b\)-neighbour then
+forces \(v=1/2\) by the second disjointness inequality.
+In particular every high cell has \(\rho=1/3\), and
+the two other cells of its \(a\)-line must both have
+\(\rho=1/6\) to attain the line sum. All cells are thus
+positive, and each \(b\)-line also has exactly one high
+cell.
+
+We now have equality \(\rho=uv\) for every \(C,\gamma\).
+The pointwise rectangle bound is a sum of nonnegative
+deficits, so equality implies that for every \(C,q\)
+the occupied set is the entire rectangle
+\(\mathcal U(C,q+W)\times\mathcal V(C,q)\) in the
+two quotient coordinates (with any fixed origin in \(C\)).
+At a high cell the first projection has size two and
+is identical for \(q\) and \(q+q_0\), since \(q_0\in W\).
+Consequently it intersects its translate by either sign
+of the nonzero \(K/U\) projection of \(a_0\).
+Independence for \((\pm a_0,q_0)\) forces
+\(\mathcal V(C,q)\) and the translates of
+\(\mathcal V(C,q+q_0)\) by both signs of the
+\(K/V\) projection of \(a_0\) to be disjoint.
+Their sizes sum to at most three. Averaging over any
+\(\gamma\) gives equality, since \(v(C,\gamma)=1/2\).
+Hence both disjointness relations are complementary
+at every \(q\). Comparing them makes the second projection
+invariant under a nonzero translation in a three-point
+set. Both projections \(\mathcal V(C,q)\) and
+\(\mathcal V(C,q+q_0)\) are therefore empty or full,
+and have complementary sizes.
+
+If \(q_b\) has order at least four, then the nonzero
+involution \(q_0\) of cyclic \(W\) lies in \(W_b\).
+By definition \(\mathcal V(C,q)=\mathcal V(C,q+q_0)\),
+contradicting the complementary empty/full conclusion.
+Otherwise \(q_b\) has order two. At each low cell
+choose its \(b\)-neighbour in the unique high residue
+of its coarse \(b\)-line. The pointwise disjointness
+of the second projections across this edge is again
+complementary, since the two averaged proportions are
+both \(1/2\). It follows that the second projection at
+every low cell, for every \(q\), is also empty or full.
+The exact rectangle description now makes every
+\(f(\cdot,q)\) invariant under \(U\): the first projection
+specifies \(U\)-cosets and the second is either empty or
+all of \(C/V\). In particular \(g\) has the nontrivial
+period \(U\), a contradiction.
+
+For \(P=C_9^2\) the unsigned period quotient is full:
+a proper quotient has order at most 27, excluded by
+the earlier integer-projection obstructions
+(Theorems~\ref{main}, \ref{elementaryrankthree}).
+For \(Q=C_4\times C_2^r\) the only nonzero element of
+\(2Q\) is an involution, and \(q_0=0\) is excluded by
+Theorem~\ref{liftedmatching}. This gives the last assertion.
+\end{proof}
+
+\paragraph{The next rank-two case.}
+For \(P=C_9^2\), \(Q=C_4\times C_2^2\), the preceding
+theorem leaves \(q_0\notin2Q\). If \(q_0\) has order four,
+the unique square sign word \(D\) contains index \(0\).
+By Proposition~\ref{ranktwoquarterpartition}, every
+higher-order unsigned coefficient of \(2g\) is algebraic
+integral. Let \(H=4g\), which is integral by
+Theorem~\ref{arbitraryquant}. Odd-order Fourier inversion
+modulo two (using the integral orbit projectors as in
+Lemma~\ref{binaryspectralmask}) shows that \(H\bmod2\)
+is constant on each \(K\)-coset. If this constant is odd,
+all nine values of \(H\) there are either one or three.
+The sum on each \(a_0\)-line is \(4w\), with \(w=3\rho\)
+as above, since this line sum is determined by the
+order-three frequencies. At most one entry on the line
+can be three by independence, so \(4w\in\{3,5\}\).
+On even cosets it belongs to \(\{0,2,4,6\}\).
+Thus for a genuinely quarter-integral projection,
+the three-by-three array of \(4w\) on \(P/3P\), with the
+primitive directions as axes, has entries in
+\(\{0,2,3,4,5,6\}\), row and column sums eight and at
+least one odd entry. In particular it cannot have
+a coarse value \(w=1/4\).
+An elementary enumeration of all triples from this
+six-element set summing to eight, then all ordered
+triples of such rows, retaining the column conditions
+and at least one odd entry, gives 81 labelled arrays.
+There are five representatives under independent row
+and column permutations:
+\[
+\begin{pmatrix}0&2&6\\3&3&2\\5&3&0\end{pmatrix},\
+\begin{pmatrix}0&3&5\\3&2&3\\5&3&0\end{pmatrix},\
+\begin{pmatrix}0&3&5\\3&5&0\\5&0&3\end{pmatrix},\
+\begin{pmatrix}2&2&4\\3&3&2\\3&3&2\end{pmatrix},\
+\begin{pmatrix}2&3&3\\3&2&3\\3&3&2\end{pmatrix}.
+\]
+These counts were checked with an exact short Python
+enumeration on 31 December 2026. They are a necessary
+coarse classification only, not binary lifts. In
+particular the signed slice densities need not be
+independent of parity cosets when \(q_0\notin2Q\);
+the preceding rectangle proof cannot be repeated
+without addressing this issue.
+
+The theorem above is analytic, conditional on the
+previous rank-two structural results in this draft.
+No novelty or independent verification claim is made.
+A fresh literature search recovered Williams's
+11 December 2026 preprint and the separate refutation
+of its Question 6, but no matching resolution of the
+seven-dimensional covering question. Direct access
+to the primary arXiv page failed; an abstract mirror
+was accessible.
+
 \section{Open directions}
+Theorem~\ref{ranktwoexceptioneven} excludes a nonzero exceptional involution in the even parity subgroup for full unsigned rank-two models with cyclic even subgroup. The order-1296 rank-two case now requires $q_0\notin2Q$; the order-four exceptional case has a five-array coarse reduction for genuine quarter-integral projections. The remaining cases and the aperiodic problem are open. 
 Theorem~\ref{order81complexhalf} excludes every half-integral projection at ternary order 81 in the elementary and thin geometries for parity exponent dividing eight. Genuine quarter-integral projections and the homocyclic rank-two geometry remain open. 
 Theorem~\ref{paritymultiplicity} bounds repeated unoriented parity components and improves exponent-eight quantization in the zero-free cases. Proposition~\ref{ranktwoquarterpartition} localizes possible quarter-integral coefficients in the rank-two case. The orientation-relaxed census reduces the remaining order-1296 parity patterns, without closing that order. Theorem~\ref{order81elementaryall} excludes every elementary parity group at ternary order 81 by a uniform sign-word rank certificate. 
 Theorem~\ref{order648closed} now excludes the entire order-648 case by an exact computer-assisted enumeration, including signed cancellation. Corollary~\ref{minorder972} raises the smallest possible period index to 972. Theorem~\ref{signedsafedesc} begins the next attack by giving genuine periods of the signed spectrum and half indicator, not necessarily of the full binary configuration. Corollary~\ref{order972fullunsigned} excludes the entire thin exponent-27 group at order 972, forces a full unsigned period quotient in the two remaining groups, and fixes the signed period subgroup to have order three. Theorem~\ref{twosafequotient81} reduces the two-safe half graph to an active-coset graph of at most nine vertices at order 972. Theorem~\ref{twozeroelementarybase} also excludes the two-zero parity type (3,3,4) whenever the plane-coset quotient is elementary of order nine. Theorem~\ref{twozerocyclicbase} excludes the cyclic plane-coset quotient of order nine as well, by dilated half-fibre transport and the modular Fourier mask. Thus only the one-zero type remains at order 972. Theorems~\ref{onezeropartialpartition} and~\ref{partialcubegeneral} use low-direction transversals and a partial-cube contradiction to exclude the thin exponent-nine case completely (Corollary~\ref{order972thinclosed}). Corollary~\ref{order972twosocleslopes} reduces the last order-972 group to two projective socle restrictions, and Theorem~\ref{order972twosocleclosed} excludes it via a conditional average and the same partial-cube argument. Corollary~\ref{order972closed} therefore closes order 972. Corollary~\ref{minorder1296} raises the minimum index to 1296, and Theorem~\ref{thin9highsignnecessary} starts the next order by imposing a high-triple sign word for arbitrary parity exponent. Larger mixed quotients remain open. The general mixed and infinite cases remain open.
