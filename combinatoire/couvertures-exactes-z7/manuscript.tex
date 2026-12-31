@@ -6174,7 +6174,145 @@ its originality and independent verification remain
 to be established.
 \end{remark}
 
+
+\section{Exclusion of the exceptional weight-24 singleton mask}
+\begin{theorem}\label{singletonexception24}
+Under the hypotheses of Theorem~\ref{singletonbinarylift},
+the exceptional weight-24 mask in elementary geometry 1
+cannot admit a binary lift. Only the weight-36 exceptional
+mask in elementary geometry 4, with its 36 scalar witnesses,
+remains in the singleton square-sign case.
+\end{theorem}
+\begin{proof}
+Retain the notation \(w=2q_j\), \(E\), \(h\) and \(B\)
+of the proof of Theorem~\ref{singletonbinarylift}.
+The weight-24 mask has eight \(a_j\)-lines, with \(j=0\)
+in the zero-based normalization. All six scalar witnesses
+have \(h=0\) off \(R\) by the active-line check in that proof.
+For each \(t\in E\), the indicator
+\(b_t={\bf1}_{B(\cdot,t)\ne0}\) is constant on these lines and
+supported on \(R\). The Fourier congruence proved in the
+two-support case of Theorem~\ref{singletonbinarylift}
+applies to each \(t\) without a support-size assumption:
+\[
+ \widehat b_t(\chi)\equiv\widehat R(\chi)\pmod2
+\]
+for every order-three unsigned zero annihilating \(a_j\).
+Indeed \(b_t\) is the parity of the occupation of its
+four-point \(q_j\)-orbit, and the average over those
+four translates kills every nontrivial common parity
+frequency at such a \(\chi\). Since \(b_t-R\) has integer
+values, the congruence at the two primitive cube roots
+implies that its three character-fiber sums agree
+modulo two. Hence \(R+b_t\) in characteristic two is
+orthogonal to each two-fiber indicator in the binary
+basis of Theorem~\ref{quartersingletonscreen}.
+Testing all \(2^8\) unions of the eight active lines
+shows that the only such orthogonal vector is zero.
+Consequently \(b_t=R\) for every \(t\): every \(q_j\)-orbit
+above \(R\) contains exactly one occupied point.
+
+The signed linear system on the 27 \(a_j\)-lines,
+restricted to the eight active lines, is now computed
+for all 64 sign words on the other six indices. Its
+nonzero rational kernels occur precisely at the six
+singleton words, each of dimension two. Each has a
+basis with entries in \(\{0,\pm1\}\) and with two
+distinct free coordinates giving its two coefficients.
+These facts are checked by exact rational nullspaces.
+
+Write the unnormalized Walsh coefficients of \(B\) as
+\(X_s(p)=\sum_{t\in E}B(p,t)\eta_s(t)\), where
+\(\eta_s\) is the restriction to \(E\) of the character
+with \(\psi(q_j)=i\) and sign word \(s\).
+The four available words are distinct and sum to zero
+in \(\mathbb F_2^6\), so at most three of them are
+singletons. This bounds the number of globally active
+coefficients by three, not necessarily two.
+At any one point of \(R\), all four \(B\)-values are
+Gaussian units. The exact Gaussian quadruple table of
+Theorem~\ref{singletonbinarylift} excludes exactly three
+nonzero Walsh coefficients at a point. If one is
+nonzero it is four times a Gaussian unit; if two
+are nonzero, Fourier inversion shows that their
+sum and difference are four times Gaussian units.
+The two resulting units must be distinct and not opposite,
+so the two unnormalized coefficients are of the form
+\(\pm2\pm2i\). Therefore every free coordinate in
+each active kernel belongs to the nine-element set
+\[
+ \{0,\pm4,\pm4i,2+2i,2-2i,-2+2i,-2-2i\}.
+\]
+There is at least one active coefficient, since otherwise
+\(h=0\) everywhere and elementary parity descent is
+excluded. Enumerate one, two or three distinct singleton
+words and all nonzero vectors in their two-dimensional
+kernels with the stated free coordinates. For each
+active line require every relative signed sum of the
+selected vectors to be four times a Gaussian unit.
+These signs are necessary: for three distinct characters
+of \(E=C_2^2\), the two relative characters are independent,
+so all four relative sign pairs occur. For two, both signs
+occur. For three also reject a point with three nonzero
+coefficients. This is a finite necessary screen and
+does not assume all chosen words can extend to a full
+parity code.
+
+Let \(\sigma=\psi_s^2\), the common square sign with
+negative index \(j\), and \(\phi_{st}=\psi_s\psi_t\)
+for distinct active words, with negative indices \(j,s,t\)
+(where singleton words are identified with their indices).
+Since there are at most three active words globally,
+distinct unordered pairs have distinct products on \(E\).
+Squaring the inverse Walsh expansion
+\(B(p,t)=\frac14\sum_s X_s(p)\eta_s(t)\) yields
+the following prescribed values on \(R\):
+\[
+ 4U_\sigma=\frac1{16}\sum_s X_s^2,\qquad
+ 4U_{\phi_{st}}=\frac18 X_sX_t.
+\]
+Indeed the single occupied point in each four-point orbit
+has its \(q_j\)-position sign given by \(B^2\).
+All these values are integers, because at a point the
+only possibilities are one coefficient of modulus four
+or two of the displayed perpendicular-unit form.
+For each of these sign characters, \(4U\) vanishes at
+\(H=0,4\); at \(H=2\) it is integer because the eight
+occupied points are four \(w\)-pairs of equal sign.
+The signed multiplier therefore gives an integer linear
+system for the unknown values on \(H=2\), with known
+values on \(R\) and zero on \(H=0,4\).
+
+The script \texttt{check\_order81\_quarter\_exception24.py}
+implements the preceding finite checks, using integer
+pairs for Gaussian integers and rank comparison over
+\(\mathbb F_{101}\) for necessary modular consistency.
+There are 1920 Gaussian candidates, including 768
+with three globally active words. Testing each against
+the six scalar witnesses gives 11520 systems of
+candidate/witness constraints: 3456 fail the square-sign
+test and the remaining 8064 fail at least one pair-sign
+test. In particular all 4608 triple/witness combinations
+fail a pair-sign test. No candidate survives. Since every
+binary lift would yield one of the tested candidates
+and an integer solution of all of its signed systems,
+this excludes the weight-24 orbit.
+\end{proof}
+
+\begin{remark}
+The local implementation of these checks was executed
+on 31 December 2026 and gave the counts above. The
+consolidated repository script remains to be independently
+rerun. This proof relies on the earlier singleton screen,
+Fourier congruence, and elementary parity exclusions.
+It does not treat the weight-36 orbit, whose order-four
+kernels include weight-four words, or other square-sign
+patterns. No novelty or formal verification claim is made.
+\end{remark}
+
 \section{Open directions}
+Theorem~\ref{singletonexception24} excludes the weight-24 exceptional singleton orbit at $Q=C_4\times C_2^2$; only the weight-36 orbit and its 36 scalar witnesses remain in that singleton case. The weight-three square-sign patterns and unrestricted problem remain open.
+
 Theorem~\ref{singletonbinarylift} excludes 20 of the 22 singleton-square-sign scalar mask orbits for $Q=C_4\times C_2^2$; 42 scalar witnesses on two exceptional masks remain. The other square-sign cases and the unrestricted problem remain open.
 
 Theorem~\ref{quartersingletonscreen} gives an exact scalar screen for a singleton square sign in the remaining order-1296 geometries: 22 labelled mask orbits survive out of 141. Their binary lifts and the other quarter-integral patterns remain open.
