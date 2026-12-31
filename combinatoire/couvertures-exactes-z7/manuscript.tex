@@ -2922,8 +2922,330 @@ signed cancellation at all empty vertices. No assertion
 of their nonexistence or realizability is made.
 \end{remark}
 
+
+\section{A computer-assisted exclusion of order 648}
+\label{sec:close648}
+The remaining elementary parity case of order 648 can be closed
+by a finite binary linear-space enumeration followed by an exact
+test of fibre transport and signed cancellation. This is not a
+claim of a purely analytic proof.
+
+\begin{lemma}\label{binaryspectralmask}
+Let \(P\) be an abelian 3-group of exponent dividing nine,
+\(Q\) elementary abelian of order a power of two, and
+\(H=2\mathbb E_Q f\) as in Theorem~\ref{halfquant}.
+Put \(R=\{p:H(p)=1\}\) and \(r=\mathbf1_R\), viewed over
+\(\mathbb F_2\). Let \(\mathcal Z\) be the nontrivial
+characters of \(P\) for which the unsigned multiplier vanishes.
+Then \(r\) belongs to the following binary linear space.
+For one representative of each rational Galois orbit in
+\(\mathcal Z\), choose the exponent map
+\(\ell:P\longrightarrow C_{3^k}\) of that character (\(k=1,2\)).
+Include the \(2\cdot3^{k-1}\) functions
+\[
+ \mathbf1_{\{\ell=t\}}+\mathbf1_{\{\ell=t+j3^{k-1}\}},
+ \quad 0\le t<3^{k-1},\quad j=1,2 .
+\]
+The indicated functions together form a basis of the space.
+Also \(0<|R|\le4|P|/9\), and the graph induced on \(R\) by
+the generator steps is 4-regular, with multiplicities.
+\end{lemma}
+\begin{proof}
+The unsigned Fourier support of \(H\) is contained in
+\(\{1\}\cup\mathcal Z\), and \(H\bmod2=r\).
+For a rational orbit of a character of order \(3^k\),
+the rational Fourier projector has matrix entries equal
+to Ramanujan sums divided by \(|P|\). These entries are
+in \(\mathbb Z_{(2)}\), since \(|P|\) is odd.
+The corresponding component of \(H\) is a
+\(\mathbb Z_{(2)}\)-valued function of \(\ell\), whose three
+values on each residue class modulo \(3^{k-1}\) sum to zero:
+averaging them kills exactly the primitive frequencies.
+Its reduction modulo two is therefore a sum of the displayed
+basis functions. The constant component is \(4/9\), which
+reduces to zero. Conversely each displayed function, as a
+binary function, has spectral support in the indicated orbit
+over a splitting field of characteristic two. Distinct orbits
+are disjoint because the group order is odd and character
+orthogonality holds in that field. Within each orbit the
+functions are independent on the disjoint triples. This
+proves the basis assertion without inferring the characteristic
+zero zero set from the possibly larger zero set of the
+multiplier in characteristic two.
+The set \(R\) is nonempty, since otherwise \(g=H/2\) would be
+a binary pure ternary solution, excluded by Theorem~\ref{allpure}.
+The bound is the total mass of \(H\). At a half-filled point
+every adjacent fibre is either empty or half-filled by
+independence, since a full fibre would intersect its occupied
+set after translation. The projected equation
+\(4H(p)+\sum_i(H(p+a_i)+H(p-a_i))=8\)
+therefore gives exactly four half-filled steps.
+\end{proof}
+
+\begin{theorem}\label{order648closed}
+There is no binary solution on a finite abelian quotient
+of order 648.
+\end{theorem}
+\begin{proof}
+The cyclic and non-elementary parity cases have already been
+excluded (Theorems~\ref{threesafe} and~\ref{order648c4c2closed}).
+It remains to consider \(Q=C_2^3\) with \(|P|=81\).
+The rank-at-most-two ternary groups are excluded by
+Theorem~\ref{allelementaryranktwo}.
+Thus \(P=C_3^4\) or \(C_9\times C_3^2\).
+We detail the exhaustive certificates for the remaining cases.
+
+\emph{Normalizations.}
+In the elementary case the seven generator images are distinct
+nonzero projective points by
+Theorem~\ref{order648elementarycomponents}. For every generator
+there exists a projective character annihilating that generator
+alone among the seven, by the integrality argument in that theorem.
+Choose four independent generator images as the coordinate basis.
+There are then \(\binom{36}{3}=7140\) possibilities for the other
+three projective points. Number the 40 projective representatives
+lexicographically from 0, normalizing the first nonzero coordinate
+to 1. An exact enumeration leaves 2336 sets satisfying the
+tangent condition, all equivalent by explicit invertible
+coordinate changes to the following five sets:
+\[
+\begin{array}{c|r}
+ (0,1,2,4,5,13,14)&80\\
+ (0,1,2,4,5,13,16)&504\\
+ (0,1,2,4,5,13,25)&1200\\
+ (0,1,2,4,13,22,36)&72\\
+ (0,1,4,8,13,17,24)&480.
+\end{array}
+\]
+The right column counts normalized sets reached by the
+breadth-first enumeration. The script
+\texttt{check\_order648\_projective.py} verifies this coverage
+by coordinate swaps, sign changes and invertible single-basis
+replacements. It is enough that every removed set is reached
+by such explicit transformations; no abstract classification
+of projective point configurations is assumed.
+Orientations and permutations are harmless in the unsigned
+equation, and all parity labels will be tested subsequently.
+
+For the thin group Theorem~\ref{thinrankthreegeometry} gives
+the four low vectors \((3,y_i)\) with distinct projective
+directions \(y_i\), and the high vectors \((1+3j,z_j)\)
+with at most two distinct \(z_j\).
+The unique nonzero form \(\beta_*\) of that theorem takes
+values 0 or 1 on the four oriented low vectors.
+Make it the first coordinate of \(\mathbb F_3^2\) and make
+the kernel representative \((0,1)\). Thus the four \(y_i\)
+may be taken as \((1,0),(0,1),(1,1),(1,2)\).
+Multiplication of the first coordinate of \(P\) by 4
+cyclically permutes the three high first coordinates and
+fixes the low first coordinates. The shear
+\(y\mapsto y-(x\bmod3)v\) translates the three high second
+coordinates by \(-v\) and fixes the low ones.
+Using these operations, two equal high second coordinates
+can be placed at \(j=0,1\) and made zero. The case of all
+three equal is included. Hence it suffices to take
+\[
+ (3,1,0),(3,0,1),(3,1,1),(3,1,2),
+ (1,0,0),(4,0,0),(7,y,z),\qquad (y,z)\in\mathbb F_3^2.
+\]
+These are nine lists. In both ternary families the 14
+signed steps are distinct and nonzero, so the half graph
+can be represented by ordinary adjacency bit masks.
+
+\emph{Binary spectral enumeration.}
+For each of these fourteen lists we enumerate every nonzero
+word of the basis space of Lemma~\ref{binaryspectralmask}.
+In the elementary family the zero test is that exactly one
+generator is annihilated. In the thin family the character
+\((u,b,c)\) has exponent \(ux+3(by+cz)\bmod9\). In the polynomial
+\(4+\sum_i(X^{\ell(a_i)}+X^{-\ell(a_i)})\) with exponents
+reduced modulo 9 the zero test at a primitive ninth root is
+equality of coefficients at \(t,t+3,t+6\) for \(0\le t<3\).
+This test also works when \(3\mid u\), since evaluation
+uses that same primitive ninth root and the exponents then
+are multiples of three. For order-three characters the
+basis uses \(\ell/3\); for order-nine characters it uses
+\(\ell\). Rational orbits are identified by unit multiples
+of the character. All calculations are exact.
+
+Retain words of weight at most 36, and then words whose
+induced graph is 4-regular. The results (thin rows grouped
+only when their counts agree) are:
+\[
+\begin{array}{l|r|r|r|r}
+ \text{list}&\dim&\text{weight}\le36&4\text{-regular}&
+       2\text{ components}\\\hline
+ \text{elementary 1}&20&215622&621&81\\
+ \text{elementary 2}&18&56790&252&27\\
+ \text{elementary 3}&22&928512&783&0\\
+ \text{elementary 4}&28&56414844&31356&405\\
+ \text{elementary 5}&16&14022&162&0\\
+ \text{thin }(0,0)&28&56414844&31356&405\\
+ \text{thin }(0,z),\ z\ne0&22&743211&6291&162\\
+ \text{thin }(y,z),\ y\ne0&16&11205&180&0
+\end{array}
+\]
+Each grouped row gives the count per list.
+Every other surviving graph is connected: no graph has
+three or more components. The enumeration uses Gray-code
+traversal of the binary basis and bit masks of 81 points;
+the code independently checks basis independence by binary
+elimination and the counts by assertions.
+Theorem~\ref{order648elementarycomponents} now excludes
+all patterns II, III and IV, and all connected graphs
+in pattern I.
+
+\emph{Exact signed lifting of pattern I.}
+Its parity generator multiset is
+\((1,1,1,2,2,4,6)\), using binary encoding of \(Q\).
+In a two-component graph one component must carry the
+affine Walsh character 1 by
+Theorem~\ref{order648elementarycomponents}.
+The other must be non-affine, since two affine components
+would span at most two parity directions and yield a
+forbidden smaller quotient. Its Walsh support is
+\(\{2,3,6,7\}\), so the xor sum of its four occupied
+parity points is 2 (the unique \(t\) with \(\psi(t)=-1\)
+for those four characters).
+For each two-component graph enumerate all 420 distinct
+permutations of the parity multiset and both assignments
+of the affine component. A common parity translation
+makes the affine starting fibre \(\{0,2,4,6\}\).
+For the other component enumerate every four-subset of
+\(Q\) with xor sum 2.
+On every half edge with index \(i\) the fibre at the
+destination is forced to be the complement of the
+source fibre translated by \(q_i\). Propagate these
+equalities along each connected component and reject
+all conflicts. This exhausts the possible half fibres.
+At every non-half point the original equation then
+requires that the sum of the incident translated
+half-fibre indicators be constant as a function of
+the parity variable, because both the central term
+and the remaining empty or full fibres are constant.
+This is checked directly on all eight parity points,
+without a Fourier approximation or any guess for the
+full fibres. The numbers surviving transport are:
+\[
+\begin{array}{l|r|r}
+ \text{list}&\text{transport consistent}&
+               \text{also signed cancellation}\\\hline
+ \text{elementary 1}&2592&0\\
+ \text{elementary 2}&864&0\\
+ \text{elementary 3}&0&0\\
+ \text{elementary 4}&15552&0\\
+ \text{elementary 5}&0&0\\
+ \text{thin }(0,0)&15552&0\\
+ \text{thin }(0,z),\ z\ne0&0&0\\
+ \text{thin }(y,z),\ y\ne0&0&0
+\end{array}
+\]
+The reproducible integer certificate is
+\texttt{check\_order648\_half\_graphs.cpp}; the two
+enumerations were run on 31 December 2026.
+The signed test is only a necessary condition, but its
+failure in every case suffices for nonexistence.
+This finishes the order-648 obstruction.
+\end{proof}
+
+\begin{corollary}\label{minorder972}
+If a full-rank period lattice of a binary solution has index \(N\),
+then \(972\mid N\) or \(1296\mid N\). In particular \(N\ge972\).
+\end{corollary}
+\begin{proof}
+Corollary~\ref{minorder648} requires \(v_2(N)\ge2\) and
+\(v_3(N)\ge4\), with \((v_2(N),v_3(N))\ne(2,4)\).
+If the valuations are \((3,4)\), Theorem~\ref{dilation}
+removes all other primary factors and gives a solution
+of order 648, just excluded. Thus either \(v_3(N)\ge5\)
+or \(v_2(N)\ge4\). This gives the stated alternative,
+not a construction at index 972.
+\end{proof}
+
+\section{Descent of the signed spectrum along safe directions}
+\label{sec:signedsafedesc}
+We begin the next case, order 972, by separating the
+periods of the half fibres from those of the full fibres.
+\begin{theorem}\label{signedsafedesc}
+For elementary parity \(Q=C_2^r\), let \(I_*\) be the safe set
+of Theorem~\ref{safeorderthree}, and
+\(K=\langle3a_i:i\in I_*\rangle\).
+Every nonconstant parity Fourier coefficient function
+\(U_\psi(p)=\sum_q\psi(q)f(p,q)\), \(\psi\ne1\), and the
+half indicator \(r=\mathbf1_{\{g=1/2\}}\), descend to \(P/K\).
+No assertion is made that the unsigned full-fibre indicator
+descends. On a half point the projected half graph still
+has four half steps, with multiplicities retained, and its
+half fibres satisfy the same transport and signed cancellation
+as on the original group.
+\end{theorem}
+\begin{proof}
+For a safe index \(i\), Fourier integrality gives
+\(g(p+3a_i)-g(p)\in\mathbb Z\) and
+\(\sum_{j=0}^2g(p+ja_i)\in\mathbb Z\), by the argument
+in Theorem~\ref{safeorderthree} (these two identities do
+not need a second safe index).
+By half quantization, \(r\) is invariant under \(3a_i\);
+a three-term line of \(r\) has an even number of ones.
+If \(r(p)=1\), there is a second half point \(p+na_i\)
+with \(n=1\) or 2. Its fibre is complementary to the
+fibre at \(p\) translated by \(q_i\), using a dilation
+scale congruent to \(n\) modulo \(\exp P\) and odd.
+Exactly the same fibre is complementary to the fibre
+at \(p+3a_i\) translated by \(q_i\), using a scale
+congruent to \(n-3\) and odd. Both scales can be chosen
+positive and coprime to six; elementary parity ensures
+the parity step remains \(q_i\). Hence the fibres at
+\(p\) and \(p+3a_i\) are identical. At every integral
+point all nontrivial parity Fourier coefficients vanish.
+Thus each \(U_\psi\) and \(r\) is invariant under \(3a_i\)
+for every safe index. The half-graph degree and the
+signed equations descend since these quantities depend
+only on \(r\) and on the nontrivial parity coefficients.
+\end{proof}
+
+\begin{corollary}\label{order972signeddesc}
+At order 972 a hypothetical solution must have
+\(Q=C_2^2\) and \(P=C_9\times C_3^3\), \(P=C_9^2\times C_3\),
+or \(P=C_{27}\times C_3^2\) with a smaller unsigned period quotient.
+Its signed spectrum and half indicator descend to a
+ternary quotient of order at most 81.
+For \(P=C_9\times C_3^3\) this quotient is elementary.
+\end{corollary}
+\begin{proof}
+The cyclic parity case, ternary rank at most two and
+the pure elementary ternary group with \(Q=C_2^2\)
+are excluded by the preceding theorems.
+For \(P=C_{27}\times C_3^2\), the minimal unsigned period
+quotient has order at least 81. If it is the actual group,
+Theorem~\ref{thinzerohigh} excludes zero parity indices
+both high and low, contradicting Theorem~\ref{paritysupportfive}.
+If it is smaller, it has order 81 and is
+\(C_9\times C_3^2\) (a rank-at-most-two quotient of this particular thin group is excluded by Theorem~\ref{main}).
+In that situation the low projected generators need not have
+order three in the actual group; however their first
+coordinates in the actual \(C_{27}\) factor are congruent
+to \(\pm3\) modulo 9 and hence have order nine.
+Thus this smaller-unsigned-quotient case is not excluded
+by that argument and is retained.
+For every remaining \(P\), the two weight-three sign words
+cover at most six indices. A generator at a zero parity
+index must have order at least nine by
+Theorem~\ref{primitivepurelineclosed}. It is safe:
+at a nonintegral common signed zero its parity character
+is nontrivial on the unique annihilated index at order three,
+or on every high index at higher order, by
+Lemma~\ref{signcodecommon}. A zero parity component can
+be neither. Hence \(3a_i\ne0\) is a period of the signed
+spectrum and half indicator by Theorem~\ref{signedsafedesc},
+reducing their ternary group to order at most 81.
+If \(P=C_9\times C_3^3\), this nonzero \(3a_i\) generates
+\(3P\), so the quotient is elementary.
+\end{proof}
+
+
 \section{Open directions}
-Theorem~\ref{order648c4c2closed} now excludes the non-elementary parity case at order 648, superseding the preceding necessary census. Theorem~\ref{order648elementarycomponents} forces multiple half-components in each of the four remaining elementary parity patterns; their signed cancellation and the general mixed and infinite cases remain open.
+Theorem~\ref{order648closed} now excludes the entire order-648 case by an exact computer-assisted enumeration, including signed cancellation. Corollary~\ref{minorder972} raises the smallest possible period index to 972. Theorem~\ref{signedsafedesc} begins the next attack by giving genuine periods of the signed spectrum and half indicator, not necessarily of the full binary configuration. The general mixed and infinite cases remain open.
 Theorem~\ref{allpure} excludes all pure 3-groups in arbitrary rank and exponent. The key remaining finite cases are mixed 2-primary and 3-primary factors. A direct approach to the aperiodic equation is also required; Theorem~\ref{dilation} gives a minimal-solution reduction, not a periodic reduction. For higher rank, Theorems~\ref{topaffine} and \ref{nolowtop} reduce the pure case to affine top-layer colorings and their compatibility across neighboring cosets; homocyclic minimal models must have all generators primitive. The all-primitive pure case is now closed by Theorem~\ref{allpure}. Theorems~\ref{twovariable} and~\ref{residueridge} give additional exact restrictions: the infinite lattice has a bounded two-variable decomposition, while the maximal ternary frequencies on each mod-three residue class are confined to one projective direction. Neither reduction yet provides a binary periodic model or rules out the remaining mixed groups. Theorem~\ref{ranktwoc2closed} closes all rank-at-most-two 3-primary cases with 2-primary order at most two, using the binary averaged weights of Theorem~\ref{ranktwoparitynew}; it also excludes the case of zero parity on the unique nonprimitive projected generator when the parity group is $C_2^2$. Theorem~\ref{coarsesaturation} imposes exact line sums at all ternary exponents. The explicit mixed witness remains an obstruction to relying only on the integer projection. Theorems~\ref{halfquant} and~\ref{ranktwoelementary} supersede the remaining two-parity-factor case in Theorem~\ref{ranktwoc2closed}; elementary parity rank at least three with the stated restrictions, non-elementary 2-primary factors, higher 3-primary rank, and unrestricted lattice configurations remain open. Theorem~\ref{crossclassification} further classifies the normalized unsigned socle restrictions in the surviving elementary parity case and forbids cross patterns in their active neighboring directions. Theorems~\ref{parityeven} and~\ref{parityrankthree} describe the half-filled parity sets, with only two surviving code types at elementary parity rank three; Theorem~\ref{typeoneclosed} excludes the first such type in a homocyclic unsigned quotient; Theorems~\ref{typetwonothree} and \ref{typetwoclosed} exclude the second homocyclic type, and Theorem~\ref{unequalrankthreeclosed} extends both exclusions to unequal cyclic exponents. Theorem~\ref{allelementaryranktwo} now excludes the entire case of 3-primary rank at most two with elementary 2-primary part, in every parity rank. Lemma~\ref{arbitraryparitycommon} identifies the common signed zeros at higher-order unsigned frequencies for arbitrary 2-primary exponent. Theorems~\ref{arbitraryquant} and \ref{cyclic2ranktwo} quantify the unsigned projection for arbitrary 2-primary exponent and exclude every cyclic 2-primary part in 3-primary rank at most two. Theorems~\ref{fractionallines} and~\ref{paritycodeobstruction} add arbitrary-rank mixed parity obstructions: in the absence of a sign word of weight three, nonintegral Fourier coefficients must occur at order-three frequencies annihilating at least two distinct indices. Theorems~\ref{twoprimitive} and~\ref{cyclicallrank} further force period descent along safe parity generators in the absence of a weight-three sign word, and exclude every cyclic parity pattern except weight three in arbitrary ternary rank. Theorems~\ref{safeorderthree} and~\ref{cyclicthreeeven} extend this descent to the surviving cyclic weight-three pattern, reducing its four even parity components to order at most two in a minimal parity quotient. Theorem~\ref{threesafe} now excludes the surviving cyclic pattern too, so every periodic solution must have noncyclic Sylow 2- and 3-subgroups. Theorem~\ref{paritysupportfive} forces at least five nonzero parity components and, for elementary parity, at least five indices covered by weight-three sign words. Theorem~\ref{liftedmatching} excludes a zero exceptional parity component in every rank-two ternary model, including arbitrary non-elementary parity, and imposes nonconstant slice densities in the remaining rank-two parity case. Theorem~\ref{bothranktwo} excludes arbitrary exponents when both primary ranks are at most two. Remark~\ref{conditionalvariance} gives a conditional averaged-density obstruction for larger parity rank. Theorem~\ref{coarsesignallrank} reduces the signed coarse slice densities in ternary rank two to the nine-element ternary quotient and identifies their elementary parity spectrum. Theorems~\ref{elementaryrankthree} and \ref{thinrankthreegeometry} exclude the Sylow 3-subgroup of order 27 and restrict the thin rank-three groups to two high restriction directions and at most two distinct high reductions. Remaining finite cases include rank-two ternary groups with non-elementary parity rank at least three, and ternary rank at least three with noncyclic parity. Unrestricted configurations remain open. Theorem~\ref{twozeroparity} excludes two zero-parity directions of actual ternary order three and in particular the elementary ternary type $(3,3,4)$ with $Q=C_2^2$. Theorem~\ref{onezeroparity} gives an exact cube-root-valued two-function problem, and Theorem~\ref{onezeroclosed} closes all elementary mixed groups with a zero parity generator, in particular every $C_3^d\times C_2^2$ quotient. Theorem~\ref{primitivepurelineclosed} extends the cubic obstruction to arbitrary primary exponents whenever a zero-parity generator has order three in the actual ternary group (even if it is nonprimitive). Theorem~\ref{thinzerohigh} additionally excludes a zero high parity component in the thin rank-three geometry, and Corollary~\ref{minorder648} rules out the entire order-324 case: a possible index must be divisible by 648 or 972. Non-elementary ternary groups with no such generator and mixed parity patterns with no zero component remain to be addressed. Related classification of degree-three perfect colorings of Boolean cubes appears in \cite{KVdegree3}; no originality claim is made for the underlying Boolean Fourier methods. Any claim of originality of the finite-quotient obstruction requires further literature review.
 
 \section*{Research status and AI assistance}
