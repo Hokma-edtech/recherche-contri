@@ -5371,7 +5371,243 @@ deduction from earlier draft lemmas, without
 a new exhaustive binary-lift search or a
 formal proof check.
 
+
+\section{Coarse sign-level rectangles at ternary rank two}
+\begin{theorem}\label{ranktwoinvolutionclosed}
+Let \(P=C_9^2,\ Q=C_4\times C_2^2\). In the rank-two
+geometry of Theorem~\ref{cyclic2ranktwo}, no solution can
+have an exceptional parity component \(q_0\) of order two.
+More generally, put \(K=3P,\ W=2Q,\ \rho(C)=\E_{p\in C}g(p)\)
+for a \(K\)-coset. Suppose \(3\rho\) is half-integral and
+\(q_0\notin W\). If the sign code has a word \(S\) of weight
+three containing index zero, require that some primitive
+index outside \(S\) have parity component of order four.
+If there is no such word \(S\), require merely that some
+primitive parity component have order four.
+Under these conditions there is no solution.
+\end{theorem}
+\begin{proof}
+The unsigned period quotient is full by the earlier
+rank-two obstructions. Choose the normalized ternary
+coordinates of Theorem~\ref{ranktwoquartercross}, which
+depend only on the two independent supported order-nine
+unsigned characters, not on quarter-integrality. In these
+coordinates the two primitive triples have generators
+\((1+3j,3\alpha_j)\) and \((3\beta_j,1+3j)\), \(j=0,1,2\),
+with \(\alpha_j,\beta_j\ne0\bmod3\), and
+\(a_0=(3u,3v)\) with \(u,v\ne0\bmod3\).
+Write \(D(C,\gamma)=\E_{p\in C,q\in\gamma}f(p,q)\) for
+\(\gamma\in Q/W\), identifying a parity coset with its
+preimage in \(Q\) when averaging.
+
+The sign code has dimension three. It contains the
+disjoint high triples \(A,B\); the words vanishing at
+index zero are exactly their span, because \(q_0\notin W\).
+In the other affine coset of this span, choose a word
+whose restrictions to both triples have weights
+\(r,s\in\{0,1\}\) (by complementing independently).
+The four weights in that coset are
+\(1+r+s,\ 1+(3-r)+s,\ 1+r+(3-s),\
+1+(3-r)+(3-s)\).
+There is at most one word of weight three, denoted \(S\)
+if present. By Theorem~\ref{coarsesignallrank}, \(D\)
+is independent of \(\gamma\) if \(S\) is absent,
+and otherwise depends on \(\gamma\) only through
+its sign under \(S\). Denote the resulting two arrays
+by \(D_+,D_-\). Each array has every row and column
+sum \(2/3\), because the nonconstant ternary modes
+of each sign component have both axial characters
+nontrivial (the multiplier calculation of that theorem).
+The same assertion holds for the single array if \(S\)
+is absent.
+
+We next prove the extra quantization \(6D\in\Z\).
+Average \(f\) over \(W\), so only sign parity characters
+remain. For any such signed Fourier frequency of
+ternary order nine with both coordinates units, the
+normalized trace from the ninth-root field to the
+cube-root field kills all six primitive generator
+contributions, leaving
+\(4+z_0(\chi(a_0)+\chi(a_0)^{-1})\ne0\)
+where \(z_0=\pm1\). Thus no such frequency occurs.
+If just one coordinate is a unit, then
+\(\chi(a_0)\ne1\). Consequently averaging over
+\(\langle a_0\rangle\) kills every higher ternary
+frequency, just as averaging over \(K\) does, and
+preserves all order-three and constant modes.
+For every \(p,q\), therefore,
+\[
+ 3D(p+K,q+W)=\sum_{j=0}^2
+      \E_{w\in W} f(p+ja_0,q+w)\in\tfrac12\Z.
+\]
+This proof uses only the signed zero multiplier, not
+the common-zero condition at unsigned frequencies.
+
+Choose primitive indices \(a,b\) in opposite triples,
+with \(q_a\) of order four. If \(S\) exists choose both
+outside \(S\), possible by the hypothesis and because
+\(S\) has only two primitive indices. Thus shifts by
+either \(q_a\) or \(q_b\) preserve the sign level
+under consideration. Set \(U=\langle3a\rangle\),
+\(V=\langle3b\rangle\) in the ternary group, so
+\(K=U\oplus V\) and both summands have order three.
+As in Theorem~\ref{ranktwoexceptioneven}, saturate
+the first projection (onto \(C/U\)) over the parity
+coset \(\gamma\), with relative size \(u(C,\gamma)\).
+Saturate the second projection (onto \(C/V\)) at
+\(q+W_b\), \(W_b=2\langle q_b\rangle\subset W\),
+with relative size \(v_*(C,q)\), and put
+\(v(C,\gamma)=\E_{q\in\gamma}v_*(C,q)\).
+The rectangle containment and independent CRT
+dilations prove, precisely as in that theorem,
+\[
+ \begin{split}
+ D(C,\gamma)&\le u(C,\gamma)v(C,\gamma),\\
+ u(C,\gamma)+u(C\pm a,\gamma\pm q_a)&\le1,\\
+ v_*(C,q)+v_*(C\pm b,q\pm q_b)&\le1.
+ \end{split}
+\]
+In particular the last inequality holds for \(v\)
+after averaging in the corresponding \(W\)-cosets.
+Here \(u\) is a multiple of \(1/3\) and \(v\) a
+multiple of \(1/6\); both lie between zero and one.
+All inequalities below concern a fixed sign level
+and hold for every parity coset within that level,
+not just for their average.
+
+For one of these arrays put \(M=6D\). It is a
+nonnegative integer \(3\)-by-\(3\) matrix with row
+and column sums four. If a positive cell has a
+positive neighbour in the \(a\)-direction, then
+\(u\le2/3\); a positive neighbour in the
+\(b\)-direction gives \(v\le5/6\). A cell of value
+three has both such neighbours; its product bound
+forces \(u=2/3,\ v\ge5/6\). Its positive
+\(b\)-neighbour necessarily has value one and
+\(v\le1/6\). The product bound there requires
+\(u\ge1\), impossible because its \(a\)-line has
+another positive cell. Thus value three cannot occur.
+A cell of value two also has both positive neighbours
+and necessarily \(u=2/3\) (since \(u\le1/3\) and
+\(v\le5/6\) give \(uv<1/3\)). Two such cells in
+the same \(a\)-line are impossible by the first
+projection disjointness. Each \(a\)-line therefore
+is either a permutation of \((4,0,0)\) or of
+\((2,1,1)\): in the absence of a four at least
+one two is needed to attain four. If any row
+contains a four, its column contains zeros in both
+other rows, forcing those rows also to have a four.
+Hence there are just two types:
+\[
+ M=4\Pi\quad\hbox{or}\quad M=\mathbf 1+\Pi,
+\]
+where \(\Pi\) is a permutation matrix and \(\mathbf 1\)
+is the all-ones matrix. In the second case each
+positive low cell has \(u=1/3\) by adjacency to its
+unique high cell in the \(a\)-line. Consequently
+\(v\ge1/2\) everywhere; the second projection
+disjointness makes \(v=1/2\) everywhere. Equality
+holds in the rectangle bound at every cell and
+parity coset. Since it is the average of pointwise
+nonnegative deficits, each occupied slice is the
+entire rectangle in the two projected coordinates.
+
+As before, \(\rho\le1/2\) by pairwise disjointness
+of the three unsigned fibres on every \(a_0\)-line
+and equality of their line mean to \(\rho\).
+If \(S\) is absent, \(D=\rho\) rules out the
+permutation type \(4\Pi\). If \(S\) exists,
+\(\rho=(D_++D_-)/2\); the half-integrality of
+\(3\rho\) makes the entries of \(M_+\) and \(M_-\)
+congruent modulo two. Thus either both are of the
+all-positive type with the \emph{same} high
+permutation, or both are of the permutation type.
+In the latter case their positive cells are disjoint
+by \(\rho\le1/2\). At a point in a positive
+sign-level cell, all primitive steps preserving
+that sign go to empty sign-level cells.
+The exceptional steps change sign in the same
+coarse cell and likewise go to empty slices.
+For each of the two remaining primitive indices
+(the negative primitive entries of \(S\)),
+at most one of the two coarse neighbours belongs
+to the opposite sign's permutation support.
+Hence every point of this positive sign-level cell
+has at most two occupied neighbours in the original
+equation, regardless of its own value. The equation
+forces it to be occupied, contradicting its density
+\(2/3\). This rules out the permutation type.
+
+It remains to handle the all-positive type, whose
+high cells are now independent of parity coset,
+including when \(S\) is absent. At a high cell
+the two first projections at \(q+W\) and
+\(q+q_0+W\) have size two in a three-point set.
+They intersect after translation by either sign
+of the projection of \(a_0\). By the exact
+rectangle description and dilated independence,
+the second projections at \(q\) and \(q+q_0\)
+are disjoint after translation by either sign of
+the nonzero \(K/V\) coordinate of \(a_0\).
+For these two tests the parity shift can be held
+fixed at \(q_0\) by choosing a scalar prime to six
+with ternary residue \(1\) or \(-1\) modulo three
+and parity residue \(1\) modulo the order of \(q_0\).
+Their sizes sum to at most three. Averaging over
+\(q\in\gamma\) gives equality, because \(v=1/2\)
+in both parity cosets. Both disjointness tests are
+therefore complementary for each \(q\). Comparing
+them forces each second projection to be invariant
+under a nonzero translation in a three-point set;
+it is empty or full. Each low cell has a high
+\(b\)-neighbour. The pointwise second-projection
+disjointness across that edge is likewise
+complementary by averaging, so the second projection
+is empty or full there too. All slices are thus
+invariant under \(U\), contradicting the full
+unsigned period quotient. (If \(W_b=W\), already
+\(v=1/2\) is impossible by discreteness.)
+
+Finally, when \(q_0\) has order two outside \(W\),
+every nontrivial parity character common to an
+order-three unsigned frequency takes value \(-1\)
+on \(q_0\), by Lemma~\ref{arbitraryparitycommon}.
+Averaging over \(\{0,q_0\}\) and odd-order Fourier
+inversion as in Theorem~\ref{ranktwoexceptioneven}
+give \(3\rho\in\frac12\Z\).
+The nonzero square sign word of the exponent-four
+parity group vanishes at index zero and is therefore
+\(A,B\), or \(A\cup B\). At least three primitive
+indices have order-four parity, and at least one
+is outside \(S\) if \(S\) exists. The hypotheses
+are proved. The case \(q_0\in W\) was already
+excluded by Theorems~\ref{liftedmatching} and
+\ref{ranktwoexceptioneven}.
+\end{proof}
+
+\begin{remark}
+At order 1296, Theorems~\ref{ranktwoquarteroddclosed}
+and \ref{ranktwoinvolutionclosed} leave in ternary
+rank two only a half-integral projection with
+\(q_0\) of order four. Write \(D_0\) for the square
+sign word (the indices of order-four parity).
+If the unique weight-three sign word \(S\) containing
+zero exists, then \(D_0=S\) is necessary: both
+belong to the same affine coset of \(\langle A,B\rangle\),
+and adding a nonzero word in that span introduces
+a primitive index outside \(S\). If no such \(S\)
+exists, then \(D_0=\{0\}\) is necessary.
+Indeed \(3\rho\) is half-integral for any half-integral
+\(g\), so all other possibilities satisfy the new
+rectangle theorem. The two cases just described are
+not yet excluded. This is a classical proof using
+earlier draft lemmas, with no new computational
+certificate or claim of originality.
+\end{remark}
+
 \section{Open directions}
+Theorem~\ref{ranktwoinvolutionclosed} excludes every exceptional involution at order 1296 in ternary rank two and restricts the exceptional order-four half-integral case to two square-sign patterns described above. Earlier paragraphs concerning the involution case are historical reductions, superseded by this theorem.
+
 Theorem~\ref{ranktwoquarteroddclosed} now closes genuine quarter-integrality when the order-1296 rank-two model has exceptional parity component of order four. The earlier scalar checkerboard reduction is used to complete this subcase, not the entire order-1296 problem. 
 Theorems~\ref{ranktwoquartercross} and~\ref{ranktwoquarteroddmode} reduce the genuinely quarter-integral rank-two case with exceptional order-four parity to one coarse cross array and a scalar signed checkerboard problem. They do not assert nonexistence for that case. 
 Theorem~\ref{ranktwoexceptioneven} excludes a nonzero exceptional involution in the even parity subgroup for full unsigned rank-two models with cyclic even subgroup. The order-1296 rank-two case now requires $q_0\notin2Q$; the order-four exceptional case has a five-array coarse reduction for genuine quarter-integral projections. The remaining cases and the aperiodic problem are open. 
