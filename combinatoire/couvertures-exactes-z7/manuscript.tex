@@ -6393,7 +6393,112 @@ depend on the preceding draft lemmas; no novelty claim
 or formal verification is made.
 \end{remark}
 
+
+\section{Completion of the singleton square-sign case}
+\begin{theorem}\label{singletonallclosed}
+Under the hypotheses of Theorem~\ref{singletonbinarylift}, no
+genuinely quarter-integral projection admits a binary lift when
+the square sign has weight one and \(Q=C_4\times C_2^2\).
+\end{theorem}
+\begin{proof}
+It suffices, by Theorem~\ref{singletonexception24} and
+Proposition~\ref{singletonexception36single}, to treat the last
+weight-36 mask with at least two active order-four modes.
+Keep the notation \(B\), \(E\), and the twelve active lines of
+the preceding section.  At a line and a point \(t\in E\),
+the real and imaginary parts of \(B\) are in
+\(\{-1,0,1\}\), with disjoint supports.  The support of \(B\)
+has even size on each line, and odd size on each of the four
+specified blocks for each \(t\).  These are necessary constraints
+independent of the choice of scalar witness.
+
+Let \(J\) be the set of globally nonzero order-four words.
+It is a subset of the 15 admissible words and of one of the
+1005 affine planes of the preceding section.  Include every
+subset of size at least two, not only the intersection of a
+plane with the admissible words.  There are 90, 204, and 9
+distinct such sets of sizes two, three, and four respectively.
+
+For each \(s\in J\), let \(K_s\) be the real signed kernel on the
+twelve lines computed in the preceding section. Both real and
+imaginary arrays of \(B\) lie in the real row space spanned by
+the arrays
+\[
+   (v(k)(-1)^{\langle s',t\rangle})_{k,t},
+   \qquad v\text{ in a rational basis of }K_s,
+\]
+where \(s'\) is the corresponding index in the four Walsh
+characters of \(E\). One may assign the words of \(J\) to the
+first \(|J|\) Walsh indices in any fixed order: any permutation
+of the four characters is affine on \(\mathbb F_2^2\). Its
+linear part relabels \(t\), and its translation multiplies the
+entire array at each \(t\) by a common sign. Both operations
+preserve the disjointness and parity constraints and preserve
+which labelled modes are nonzero.
+
+Write \(M\) for the rational matrix having these spanning
+arrays as rows, \(d=\dim \operatorname{rowspan}M\leq8\), and
+choose pivot columns \(I\) so \(M_I\) is invertible.  Any
+ternary-valued array in this row space has the form
+\[
+       y=x M_I^{-1}M,\qquad x\in\{-1,0,1\}^{d}.
+\]
+Conversely each such vector that is ternary-valued is an
+admissible real array for this necessary screen. In particular,
+this enumeration does not require the real or imaginary parts
+of the unnormalized Walsh coefficients to be even.
+
+Encode the support of \(y\) as a 48-bit mask \(m\) and its
+nonzero Walsh modes as a \(|J|\)-bit mask \(a\).
+Define the binary syndrome \(\ell(m)\) by the 12 line
+parities followed by the 16 block-column parities.
+For real and imaginary support/mode masks \((m,a),(n,b)\),
+the necessary conditions are exactly
+\[
+ m\mathbin{\&}n=0,\qquad
+ a\mathbin{|}b=2^{|J|}-1,\qquad
+ \ell(m)+\ell(n)=(0^{12},1^{16})
+ \quad\text{in }\mathbb F_2^{28}.
+\]
+The first condition expresses Gaussian-unit values; the
+second ensures that precisely \(J\) is globally active.
+
+The companion script
+\texttt{check\_order81\_quarter\_exception36\_multi.py}
+reconstructs the signed kernels from the normalized elementary
+geometry 4 and its exceptional mask (integer encoding
+2264148313671740948725), then performs the indicated exhaustive
+enumeration. Clearing denominators in \(M_I^{-1}M\) makes
+every membership and parity test integral.  The counts,
+including the zero real array separately for each set \(J\), are
+\[
+\begin{array}{c|r|r|r}
+ |J|&\text{sets}&\text{real arrays}&
+ \text{compatible ordered real/imaginary pairs}\\\hline
+ 2&90&954&0\\
+ 3&204&3372&0\\
+ 4&9&225&0
+\end{array}
+\]
+Thus even this necessary screen has no solution. This excludes
+the last singleton mask for all 36 scalar witnesses at once,
+and completes the claimed case.
+\end{proof}
+\begin{remark}
+Two local implementations (one using vectorized integer
+arithmetic after rational elimination and one using integer
+loops) agreed on the counts on 31 December 2026. The
+consolidated repository script still requires an independent
+rerun. The proof uses the prior mask classification, block
+parity and sign-code restrictions; it is computer-assisted,
+not a formal verification or an originality claim. Square
+signs of other weights, higher parity ranks and the general
+lattice problem are not excluded by this theorem.
+\end{remark}
+
 \section{Open directions}
+Theorem~\ref{singletonallclosed} supersedes the earlier singleton reductions: the weight-one square-sign case for $Q=C_4\times C_2^2$ is entirely excluded, including all 36 witnesses of the last exceptional mask. Other square-sign patterns at order 1296 remain open.
+
 Proposition~\ref{singletonexception36single} excludes empty and single-mode order-four spectra in the last weight-36 singleton mask and reduces the parity-code screen to 1005 affine planes with at least two admissible words. The multi-mode lifts and other square-sign patterns remain open.
 
 Theorem~\ref{singletonexception24} excludes the weight-24 exceptional singleton orbit at $Q=C_4\times C_2^2$; only the weight-36 orbit and its 36 scalar witnesses remain in that singleton case. The weight-three square-sign patterns and unrestricted problem remain open.
