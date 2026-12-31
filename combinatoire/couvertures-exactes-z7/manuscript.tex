@@ -12,6 +12,7 @@
 \author{Idriss Olivier Bado}
 \address{Aix-Marseille University, Marseille, France}
 \date{December 31, 2026. Working draft}
+\setlength{\emergencystretch}{3em}
 \begin{document}
 \begin{abstract}
 We study independent exact four-neighbour covers of the
@@ -23,10 +24,10 @@ on Fourier support, and finite computer-assisted exclusions.
 At order 1296, differences between averages over opposite
 cosets of an order-four character turn out to be integral.
 This reduces the last cases to one computation on fourteen
-ternary configurations. We also exclude every finite abelian
-3-group, prove obstructions in mixed primary rank, and give
-structural restrictions without periodicity. We exclude order 1944 by analyzing differences of signed Fourier coefficients.
-For elementary parity the quotient by the periods of the
+ternary configurations. We exclude all pure ternary quotients and analyze differences
+of signed Fourier coefficients to rule out order 1944.
+Whenever the unsigned projection is half-integral, the quotient
+of the ternary group by the periods of the
 half-filled fibres must have at least three cyclic factors of
 order divisible by nine. In particular we also exclude order 2916. The existence question on
 the full lattice remains open in this work.
@@ -963,7 +964,7 @@ These obstructions constrain arbitrary 3-primary rank, unlike Theorem~\ref{cycli
 \end{remark}
 
 \paragraph{Additional prior-work check (30 December 2026).}
-A public research repository, \texttt{blakestone-x/math}, contains three related notes dated 22 December 2026, under \texttt{Independent-Exact-Lattice-Covers}, at commit \texttt{3defdc9ed77c9d898c863bb8d5c95f53280afa66}. The note \texttt{cyclic-primary-obstruction-4393/theorem.md} proves a general cyclic-primary obstruction which already excludes the cyclic 3-primary case of our problem; no priority is claimed for that case. Its proof uses cyclotomic blocks and divisibility of integer projected counts. The note \texttt{prime-power-denominator-obstruction-4383/theorem.md} gives an unrestricted-lattice necessary denominator bound which does not exclude \((m,r)=(7,4)\). The note \texttt{even-denominator-spectral-triple-4416/theorem.md} addresses an even-denominator regime, including \((11,10)\), but not the odd denominator nine here. The public notes are not asserted to have been peer reviewed. These comparisons do not establish novelty of our remaining results.
+A public research repository, \texttt{blakestone-x/math}, contains three related notes dated 22 December 2026, under \texttt{Independent-Exact-Lattice-Covers}, at commit \texttt{3defdc9ed77c9d898c86\allowbreak{}3bb8d5c95f53280afa66}. The note \texttt{cyclic-primary-obstruction-4393/\allowbreak{}theorem.md} proves a general cyclic-primary obstruction which already excludes the cyclic 3-primary case of our problem; no priority is claimed for that case. Its proof uses cyclotomic blocks and divisibility of integer projected counts. The note \texttt{prime-power-denominator-obstruction-4383/\allowbreak{}theorem.md} gives an unrestricted-lattice necessary denominator bound which does not exclude \((m,r)=(7,4)\). The note \texttt{even-denominator-spectral-triple-4416/\allowbreak{}theorem.md} addresses an even-denominator regime, including \((11,10)\), but not the odd denominator nine here. The public notes are not asserted to have been peer reviewed. These comparisons do not establish novelty of our remaining results.
 
 \section{Two safe directions and descent of the parity exponent}
 The fractional-line argument admits a stronger two-direction version. This closes the cyclic parity patterns of weights two and four in every ternary rank, without bounding the exponent of the cyclic parity group.
@@ -1083,10 +1084,10 @@ Let \(K=\langle3a_i,3a_j,3a_k\rangle\) and \(u=\mathbb E_Kg\).
 Then \(0\le r\le u\le1\): on a coset where \(r>0\), the bounds
 on \(g\) force \(g=r\) everywhere, and elsewhere nonnegativity suffices.
 
-Consider the arrays
+For \(a,b,c\in\{0,1,2\}\) consider the arrays
 \[
  R_{abc}=r(p+aa_i+ba_j+ca_k),\qquad
- U_{abc}=u(p+aa_i+ba_j+ca_k),\qquad a,b,c\in\{0,1,2\}.
+ U_{abc}=u(p+aa_i+ba_j+ca_k).
 \]
 They retain multiplicities even when generators are dependent.
 Every coordinate line of \(R\) has nonnegative integral sum.
@@ -1408,9 +1409,9 @@ Then $d$ factors through $(P/3P)\times Q$ in its ternary argument. Furthermore, 
 The identification of the coarse ternary generator images in the first paragraph of the proof of Theorem~\ref{bothranktwo} used only the two unsigned socle normals, so it remains valid here. Choose an orientation for each generator in $A$ (respectively $B$) giving the same image as $a$ (respectively $b$) in $P/H$. For $\psi\in\widehat Q$, write $z_0=\psi(q_0)$ and let $c_A,c_B$ be the sums of the three correspondingly oriented values of $\psi(q_i)$ in the two triples. The Fourier multiplier for $d$ at a ternary character $\theta$ and $\psi$ is
 \[
  c+c_A z+\overline{c_A}z^{-1}+c_B w+\overline{c_B}w^{-1},
- \quad c=4+z_0+z_0^{-1},\quad
- z=\theta(a+H),\quad w=\theta(b+H).
+ \qquad c=4+z_0+z_0^{-1},
 \]
+where \(z=\theta(a+H)\) and \(w=\theta(b+H)\).
 Here $c$ is real and at least two, and $c_A,c_B$ are nonzero: a sum of three roots of unity of $2$-power order cannot vanish. Indeed in the signed basis $1,\omega,\ldots,\omega^{2^{j-1}-1}$ of the field of a primitive $2^j$-th root, vanishing would require each basis class to contain an even number of terms. The trivial parity character gives the same assertion directly.
 
 If both $z,w$ have order at least nine, the normalized trace to the parity cyclotomic field kills the four nonconstant terms and leaves $c$, impossible. If just one has order at least nine, say $z$, take the normalized trace to the compositum of the parity field and the field of $w$ (which has order at most three). The trace kills the two terms involving $z$ by the ternary cyclotomic trace formula and linear disjointness of the two primary fields. Consequently a zero multiplier would force $c_Az+\overline{c_A}z^{-1}=0$. This implies $z^2=-\overline{c_A}/c_A$ in the parity cyclotomic field. Linear disjointness then gives $z^2\in\mathbb Q$, impossible for $z$ of order at least nine. The other case is symmetric. Thus $z,w$ both have order dividing three whenever the multiplier vanishes. Since the coarse images of $a,b$ generate $P/H$, $\theta$ has order dividing three. Fourier inversion proves the first assertion (and $H\subseteq3P$ by the isomorphism $P/3P\simeq P'/3P'$).
@@ -1698,7 +1699,7 @@ The rank-three tangent-line obstruction does not extend simply to
 \(P=C_3^4\). In fact take the following seven generators of
 \(\F_3^4\):
 \[
- (0,1,2,1),\ (1,0,1,2),\ (1,0,2,1),\
+ (0,1,2,1),\ (1,0,1,2),\ (1,0,2,1),
  (1,1,0,2),\ (1,1,1,0),\ (1,1,1,2),\ (1,2,2,2).
 \]
 The following 81 digits, in lexicographic order on \(\{0,1,2\}^4\),
@@ -1737,10 +1738,10 @@ abelian 3-group and \(Q\) a finite abelian 2-group. If \(q_i=0\) and
 \(3a_i=0\), then \(a_i\ne0\). There exist a linear form \(u_i:P/3P\to
 \F_3\) and a constant \(c_i\in\F_3\) such that
 \[
- u_i(a_i)=0,\qquad u_i(a_l)\ne0\ (l\ne i),\qquad
+ u_i(a_i)=0,\quad u_i(a_l)\ne0\ (l\ne i),\qquad
  \sum_{t=0}^2 f(p+ta_i,q)=\mathbf1_{\{u_i(p)\ne c_i\}}
- \quad(p\in P,\ q\in Q).
 \]
+for all \(p\in P\) and \(q\in Q\).
 Here the forms on the quotient are also viewed as forms on \(P\).
 \end{lemma}
 \begin{proof}
@@ -2412,8 +2413,8 @@ modulo the 168 elements of \(\mathrm{GL}(3,2)\), leaves four
 possibilities under these necessary tests:
 \[
 \begin{array}{c|c}
-\text{Generator multiset representative}&
-\text{Weights of the seven nontrivial characters}\\ \hline
+\text{Generator multiset}&
+\text{Nontrivial character weights}\\ \hline
 (1,1,1,2,2,4,6)&(2,3,3,3,5,6,6)\\
 (1,1,2,2,3,4,4)&(2,3,3,4,5,5,6)\\
 (1,1,2,2,4,4,7)&(3,3,3,4,4,4,7)\\
@@ -2421,7 +2422,7 @@ possibilities under these necessary tests:
 \end{array}
 \]
 The enumeration uses only binary dot products and linear span,
-and is reproduced by \texttt{check\_cubic\_parity.py} in the
+and is reproduced by \texttt{check\_\allowbreak{}cubic\_\allowbreak{}parity.py} in the
 research directory. This is a necessary census, not a covering
 construction or a proof of exclusion of any of these four
 types. The non-elementary group \(C_4\times C_2\) is not covered
@@ -2559,7 +2560,7 @@ impossible by the earlier divisibility bounds and
 Corollary~\ref{minorder648}.
 
 All tests involve integer counts. The reproducible enumeration
-in \texttt{check\_order648\_c4c2.py} runs through the 1716
+in \texttt{check\_\allowbreak{}order648\_\allowbreak{}c4c2.py} runs through the 1716
 multisets of seven nonzero parity elements, retains those
 generating \(Q\), and canonicalizes by all automorphisms and
 individual inversion. There are 93 canonical multisets.
@@ -3036,7 +3037,7 @@ coordinate changes to the following five sets:
 \]
 The right column counts normalized sets reached by the
 breadth-first enumeration. The script
-\texttt{check\_order648\_projective.py} verifies this coverage
+\texttt{check\_\allowbreak{}order648\_\allowbreak{}projective.py} verifies this coverage
 by coordinate swaps, sign changes and invertible single-basis
 replacements. It is enough that every removed set is reached
 by such explicit transformations; no abstract classification
@@ -3158,7 +3159,7 @@ full fibres. The numbers surviving transport are:
 \end{array}
 \]
 The reproducible integer certificate is
-\texttt{check\_order648\_half\_graphs.cpp}; the two
+\texttt{check\_\allowbreak{}order648\_\allowbreak{}half\_\allowbreak{}graphs.cpp}; the two
 enumerations were run on 31 December 2026.
 The signed test is only a necessary condition, but its
 failure in every case suffices for nonexistence.
@@ -3170,8 +3171,9 @@ If a full-rank period lattice of a binary solution has index \(N\),
 then \(972\mid N\) or \(1296\mid N\). In particular \(N\ge972\).
 \end{corollary}
 \begin{proof}
-Corollary~\ref{minorder648} requires \(v_2(N)\ge2\) and
-\(v_3(N)\ge4\), with \((v_2(N),v_3(N))\ne(2,4)\).
+By Corollary~\ref{minorder648} the valuations satisfy
+\(v_2(N)\ge2\) and \(v_3(N)\ge4\). They cannot both attain
+these lower bounds.
 If the valuations are \((3,4)\), Theorem~\ref{dilation}
 removes all other primary factors and gives a solution
 of order 648, just excluded. Thus either \(v_3(N)\ge5\)
@@ -3892,14 +3894,11 @@ Let \(P,Q\) be finite abelian 3- and elementary 2-groups,
 respectively, and suppose a binary solution exists on \(P\times Q\).
 Write \(g=\E_Q f\) and let \(K\le P\) be a subgroup of periods of
 the half indicator \(r=\mathbf1_{\{g=1/2\}}\).
-If there exist three distinct indices \(i,j,k\) such that
-\[
- 3a_l\in K,\qquad
- \operatorname{ord}\chi(a_l)=3
- \quad\text{for every unsigned support character \(\chi\)
- nontrivial on \(K\)},\qquad l\in\{i,j,k\},
-\]
-then \(g\) is \(K\)-periodic.
+Suppose there exist three distinct indices \(i,j,k\) such that
+for every \(l\in\{i,j,k\}\) one has \(3a_l\in K\) and
+\(\operatorname{ord}\chi(a_l)=3\) for every unsigned support
+character \(\chi\) nontrivial on \(K\).
+Then \(g\) is \(K\)-periodic.
 In particular, for a full unsigned period quotient and a nonzero
 signed period subgroup \(K\), there can be at most two such indices.
 \end{theorem}
@@ -4376,7 +4375,7 @@ their admissible words:
 \]
 There are no graphs with more than two components or with
 admissible word span of dimension greater than two.
-The certificate \texttt{check\_order81\_sign\_rank.cpp}
+The certificate \texttt{check\_\allowbreak{}order81\_\allowbreak{}sign\_\allowbreak{}rank.cpp}
 reuses the verified normalization and binary mask generation,
 checks the degree and component counts, tests the cycle
 conditions on all edges, checks all exterior rows, and performs
@@ -4548,7 +4547,7 @@ remaining pattern, the unsigned projection satisfies
 distinguished-index averaging proof; all these orders
 are powers of two.
 
-The Python certificate \texttt{check\_order1296\_parity\_screen.py}
+The Python certificate \texttt{check\_\allowbreak{}order1296\_\allowbreak{}parity\_\allowbreak{}screen.py}
 uses signed integer coordinate vectors in
 \(\mathbb Z[\zeta_D]\) with \(D=\exp Q\), where
 \(\zeta_D^{D/2}=-1\). It was executed on 31 December 2026
@@ -4667,7 +4666,7 @@ and \(\xi^4=-1\). The interior equations are satisfied by
 transport and degree four. No binary lift is inferred from
 passing these necessary tests.
 
-The certificate \texttt{check\_order81\_complex\_rank.cpp}
+The certificate \texttt{check\_\allowbreak{}order81\_\allowbreak{}complex\_\allowbreak{}rank.cpp}
 enumerates the same 78192 masks, retaining the least mask
 in each translation orbit. For each retained mask form the
 subgroup \(D_R\le(\mathbb Z/8\mathbb Z)^7\) generated by all
@@ -5895,7 +5894,7 @@ Lemma~\ref{quarteroneorbit}, \(H=3\) is impossible there.
 The normalized geometries from
 Theorem~\ref{order81elementaryall} apply independently
 of the parity exponent. The certificate
-\texttt{check\_order81\_quarter\_singleton.py} generates
+\texttt{check\_\allowbreak{}order81\_\allowbreak{}quarter\_\allowbreak{}singleton.py} generates
 the above binary basis directly by ternary dot products.
 It enumerates its nonzero words, retaining a least
 integer mask among the translates containing the origin
@@ -6170,7 +6169,7 @@ also impossible, and all regular masks are excluded.
 
 \begin{remark}
 The reproducible script
-\texttt{check\_order81\_quarter\_singleton\_lifts.py}
+\texttt{check\_\allowbreak{}order81\_\allowbreak{}quarter\_\allowbreak{}singleton\_\allowbreak{}lifts.py}
 uses the preceding geometry generator and exhaustive
 interval branching, exact rational nullspaces (SymPy),
 and modular elimination. A local implementation of
@@ -6238,7 +6237,10 @@ distinct free coordinates giving its two coefficients.
 These facts are checked by exact rational nullspaces.
 
 Write the unnormalized Walsh coefficients of \(B\) as
-\(X_s(p)=\sum_{t\in E}B(p,t)\eta_s(t)\), where
+\[
+ X_s(p)=\sum_{t\in E}B(p,t)\eta_s(t),
+\]
+where
 \(\eta_s\) is the restriction to \(E\) of the character
 with \(\psi(q_j)=i\) and sign word \(s\).
 The four available words are distinct and sum to zero
@@ -6299,7 +6301,7 @@ The signed multiplier therefore gives an integer linear
 system for the unknown values on \(H=2\), with known
 values on \(R\) and zero on \(H=0,4\).
 
-The script \texttt{check\_order81\_quarter\_exception24.py}
+The script \texttt{check\_\allowbreak{}order81\_\allowbreak{}quarter\_\allowbreak{}exception24.py}
 implements the preceding finite checks, using integer
 pairs for Gaussian integers and rank comparison over
 \(\mathbb F_{101}\) for necessary modular consistency.
@@ -6401,7 +6403,7 @@ zero, one, two, three or four words in the above
 two categories, leaving 1005 affine planes in this
 necessary screen. It does not exclude their binary lifts.
 The companion script
-\texttt{check\_order81\_quarter\_exception36\_single.py}
+\texttt{check\_\allowbreak{}order81\_\allowbreak{}quarter\_\allowbreak{}exception36\_\allowbreak{}single.py}
 records these exact finite checks. Local calculations
 were run on 31 December 2026; the consolidated script
 has not been independently rerun. All exclusions here
@@ -6480,7 +6482,7 @@ The first condition expresses Gaussian-unit values; the
 second ensures that precisely \(J\) is globally active.
 
 The companion script
-\texttt{check\_order81\_quarter\_exception36\_multi.py}
+\texttt{check\_\allowbreak{}order81\_\allowbreak{}quarter\_\allowbreak{}exception36\_\allowbreak{}multi.py}
 reconstructs the signed kernels from the normalized elementary
 geometry 4 and its exceptional mask (integer encoding
 2264148313671740948725), then performs the indicated exhaustive
@@ -6553,7 +6555,7 @@ the line. This proves the claim.
 \end{proof}
 
 The companion script
-\texttt{check\_order81\_quarter\_triple\_scalar.py}
+\texttt{check\_\allowbreak{}order81\_\allowbreak{}quarter\_\allowbreak{}triple\_\allowbreak{}scalar.py}
 enumerates the nonzero masks in this space for each
 of the 35 distinguished triples \(D\), using the five
 normalized elementary geometries and quotienting by
@@ -6820,7 +6822,7 @@ Theorem~\ref{dilation} and the Chinese remainder theorem allow
 both signs of the parity shift for each fixed ternary shift,
 and the two shifts differ by \(2q_j\), whose image under \(\psi\) is \(-1\).
 
-The script \texttt{check\_order1296\_triple.py}
+The script \texttt{check\_\allowbreak{}order1296\_\allowbreak{}triple.py}
 uses the geometry routine from the singleton computation. It enumerates by binary elimination all nonzero masks of weight
 at most 36 satisfying the reduced system, up to translation
 separately for each geometry and each of the 35 triples.
@@ -7578,6 +7580,203 @@ The alternative \(2916\mid N\) requires an additional factor
 two or three beyond \(2^2 3^6\).
 \end{proof}
 
+
+\section{Half-integral projections for arbitrary parity groups}
+\begin{theorem}\label{halfperiodall}
+The conclusion of Theorem~\ref{halfperiodrank} holds for every
+finite abelian 2-group \(Q\) provided \(2g\) is integral.
+In particular, for any ternary group \(P\) of order 81 or 243
+and any \(Q\), a binary solution would require \(2g\) to be
+nonintegral somewhere.
+\end{theorem}
+\begin{proof}
+Keep \(R,L,T,b_i,\widetilde H\) from Theorem~\ref{halfperiodrank}.
+For a nontrivial parity character \(\psi\) put
+\[
+ z_i=\psi(q_i),\qquad u=\E_{R,q} f(\cdot,q)\overline{\psi(q)}.
+\]
+The support and transport assertions at the start of that proof
+hold without change except for the phase. From a point with
+\(u(x)\ne0\) a positive neighbor in direction \(b_i\) has
+\(u(x+b_i)=-\overline{z_i}u(x)\). By Theorem~\ref{dilation},
+one may use the same ternary step and the opposite parity step.
+Thus such a neighbor requires \(z_i\) real. Each support point
+has precisely four outgoing steps of positive mass, counted
+with multiplicity, by the projected equation with right side eight.
+
+Suppose \(T\) has rank at most two. The argument in
+Theorem~\ref{halfperiodrank} eliminating signs at every supported
+unsigned frequency of order greater than three applies to all
+real characters. For a nonreal character occurring at such a
+frequency, Lemma~\ref{arbitraryparitycommon} gives four ones
+and three nonreal values up to inversion of the same root.
+At \emph{every} frequency of this \(u\), the normalized
+rational trace of the multiplier gives
+\[
+              4+\sum_{i:z_i=1}\lambda_i=0,\qquad
+              \lambda_i\in\{2,-1,0\}.
+\]
+Indeed any nonreal root of unity of 2-power order has trace
+zero and the two cyclotomic fields are linearly disjoint.
+Thus on every positive index the ternary value has order three.
+Consequently \(u\) is invariant under all corresponding \(3b_i\)
+and its sum along three successive positions of each such
+direction is zero.
+
+Average \(\widetilde H\) over the subgroup generated by these
+\(3b_i\) and descend \(u\) to that quotient. As in
+Lemma~\ref{signedlowquotient}, a support position has mass one,
+and each positive neighbor has mass one and a nonzero coefficient.
+On each of the four selected lines meeting the support there
+are exactly two support positions, by the zero line sum and
+the sign change. Their coordinate planes have mass four.
+The three-dimensional rectangle contradiction of
+Theorem~\ref{threelowelementary} again applies. This eliminates
+the nonreal characters at high unsigned frequencies as well.
+The odd-denominator argument of Theorem~\ref{halfperiodrank}
+now forces \(T=0\).
+
+It remains to handle a nonreal character occurring at a
+nonconstant unsigned frequency of the elementary group \(L\).
+We retain the original averages over \(R\). Call an index
+positive, negative or nonreal according to its value \(z_i\).
+Write \(k\) for the number of nonreal indices and \(d\) for the
+number of positive indices minus the number of negative ones.
+Let \(j\) be the unique index where the unsigned frequency is
+trivial, and put \(s_j=1,-1,0\) according to these three types.
+Taking the rational trace gives
+\[
+                        4-d+3s_j=0.
+\]
+If \(k=1\), conjugate the parity roots alone in the signed
+multiplier at any frequency \(\xi\) of \(u\). Subtracting gives
+\((z_i-\overline{z_i})(\xi(b_i)-\xi(b_i)^{-1})=0\)
+at the unique nonreal index \(i\).
+Thus \(u\) is invariant in this direction, contrary to the
+absence of positive neighbors along a nonreal index.
+
+If \(k=2\), then \(d\) is odd and at most five, so \(d=1\).
+There are three positives and two negatives. For any positive
+index \(i\), the Fourier support of
+\(U_i(x)=\sum_{t=0}^2 u(x+tb_i)\) is trivial at \(b_i\).
+The trace equation at these frequencies has initial contribution
+\(4+2=6\). The two remaining positives and two negatives must
+therefore contribute \(-1,-1,-2,-2\), respectively.
+It follows that \(U_i\) is constant in both negative directions.
+As in Lemma~\ref{signedlowquotient}, \(U_i\ne0\) would require
+the corresponding line mass to equal one. Three such masses
+along a negative direction sum to four. Thus \(U_i=0\).
+The three positive directions give the rectangle contradiction.
+
+Finally, if \(k\ge3\), no real line can contain three support
+positions. Otherwise each position has two further outgoing
+positive-mass steps. In each other real direction the plane of
+mass four permits at most one such step from the three positions.
+There are at most three other real directions, insufficient
+for six steps. Since every support position needs four steps,
+exactly four real directions would be necessary, each giving
+one other support point. Three of them already give the
+rectangle contradiction. These counts use sampled coordinates
+with multiplicity, including if directions are dependent.
+
+We have eliminated the nontrivial parity characters at every
+nonconstant frequency of the unsigned support. The constant
+coefficient \(B_1\) is integral independently of the signed
+spectrum there. The final inversion of Theorem~\ref{halfperiodrank}
+gives the contradiction. For the last assertion note that
+three cyclic factors of order at least nine require
+\(|P|\ge729\).
+\end{proof}
+
+\section{The triple case for a cyclic factor of order four}
+\begin{theorem}\label{quartertripleallr}
+Let \(P=C_3^4\) or \(C_9\times C_3^2\), and
+\(Q=C_4\times C_2^r\) with arbitrary \(r\ge0\).
+The negative set of the nontrivial square sign must be a
+singleton in any binary solution. In particular this excludes
+the triple case at order 2592 for \(Q=C_4\times C_2^3\).
+\end{theorem}
+\begin{proof}
+By Theorems~\ref{arbitraryquant} and~\ref{halfperiodall},
+\(4g\) is integral and \(2g\) is not. The two-translate argument
+in Section~\ref{sec:closing1296} gives an occurring order-four
+character \(\psi\) whose square sign has weight one or three.
+Suppose it has weight three. Write \(D\) for its negative set,
+\(E\) for the four remaining indices, and
+\[
+       W=\langle q_i:i\in E\rangle,\qquad
+       2Q=\{0,w\},\qquad m=|W|.
+\]
+We have \(\psi|_W=1\), \(\psi(w)=-1\), and \(2q_i=w\)
+for every \(i\in D\). In particular \(w\notin W\).
+As \(W\) is generated by four involutions, \(m\mid16\).
+There is no need to assume \(W=\ker\psi\).
+
+For each \(q\in Q\) form
+\[
+ C_q(p)=\E_{t\in W}\bigl(f(p,q+t)-f(p,q+w+t)\bigr).
+\]
+Some \(C_q\) is nonzero by the occurrence of \(\psi\).
+Every parity frequency contributing to a difference has
+order four, with imaginary values on \(D\) and real values
+on \(E\). After averaging over \(W\) those real values are
+all one. Therefore at every ternary frequency contributing to
+\(C_q\), all four ternary values on \(E\) are primitive cube
+roots, by the first equation in \eqref{eq:triple1296}.
+At such a frequency \(\chi\), every order-four character
+\(\eta\) occurring in \(F_\chi\) must already be trivial on
+\(W\). Indeed, the coefficient of \(1\) in the multiplier
+over the odd cyclotomic field gives
+\(4-\sum_{i\in E}\eta(q_i)=0\). Hence
+\(F_\chi(q)-F_\chi(q+w)\) is constant on \(W\)-cosets.
+The proof of Lemma~\ref{integraldifference1296} gives
+\(C_q\in\{-1,0,1\}\) for every \(q\).
+For the second equation in \eqref{eq:triple1296} the signs
+may now vary with the parity character. To reduce modulo two
+without dividing any Fourier coefficients, note that for
+each ternary frequency in the support, the unsigned operator
+\(\sum_{i\in D}(T_{a_i}-T_{-a_i})\) has eigenvalue divisible by
+two in \(\mathbb Z[\zeta_9]\), by subtracting the corresponding
+signed identity. Fourier inversion with odd denominator 81
+therefore makes its value on the integer array \(C_q\) even.
+The binary masks satisfy exactly the same necessary equations
+as in the order-1296 computation.
+
+Next consider the layer masses
+\[
+ Y_q(p)=\E_{t\in W}\bigl(f(p,q+t)+f(p,q+w+t)\bigr).
+\]
+Their parity frequencies are signs trivial on \(W\), so their
+negative sets lie in \(D\). Any occurring sign must have weight
+divisible by three, by reduction of the multiplier modulo a
+prime above three. Consequently \(Y_q\) depends on \(q\)
+only through \(\psi^2(q)\), since the generators determine a
+character. Label the two values \(Y_0,Y_1\), putting a chosen
+nonzero \(C_q\) in layer zero. Then \(T_c=8Y_c\) is an integer
+between zero and 16. Indeed if the two counts in \(C_q\)
+are \(a,b\) then \(a-b\) is divisible by \(m\). For \(m=16\)
+this makes \(a+b\) even, and for \(m\mid8\) integrality is
+immediate.
+
+We obtain exactly four times the normalization of the arrays
+in the proof of Theorem~\ref{order1296closed}. The right side
+of each equation is 64, each layer mass is 288, and on
+\(S=\operatorname{supp}C_q\) we have \(T_0=8\).
+The same empty boundary conditions hold. Along \(E\) the two
+opposite signs exclude the two \(W\)-cosets in \(Y_q\).
+Along \(D\) the two parity shifts differ by \(w\), excluding
+both cosets in the neighboring layer. The independence of
+\(Y_q\) from the choice of representative within a layer is
+essential here.
+
+Running \texttt{check\_\allowbreak{}order1296\_\allowbreak{}triple.py} with
+\texttt{-{}-scale 4} tests all 4605 mask orbits on this finer
+integer grid. The same ten orbits survive interval propagation.
+The quotient argument is homogeneous under scaling, giving
+\(MB(z)\le320\) and \(MB(z)\ge448\) on the scaled arrays.
+No orbit survives.
+\end{proof}
+
 \section{Open directions}
 Theorem~\ref{order1296closed} completes the order-1296 analysis,
 including both elementary geometries for which the scalar search
@@ -7585,7 +7784,12 @@ in Proposition~\ref{quartertriplescalar} was unfinished.
 Theorem~\ref{order1944closed} also eliminates the last group
 in Corollary~\ref{residual1944}. The smallest index left by
 Corollary~\ref{order2916closed} is 2592. At that order the parity
-group has order 32 and cannot be elementary or cyclic.
+group has order 32 and cannot be elementary or cyclic. By
+Theorem~\ref{halfperiodall} the unsigned projection must take
+a value outside \(\{0,1/2,1\}\). Theorem~\ref{quartertripleallr}
+leaves only a singleton square sign in the two higher-rank
+ternary cases with \(Q=C_4\times C_2^3\). Other 2-groups,
+the rank-two ternary case and this singleton case require further work.
 No result here establishes a periodicity theorem for an arbitrary
 solution or excludes every aperiodic cover.
 
