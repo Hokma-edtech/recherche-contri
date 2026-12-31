@@ -5196,7 +5196,183 @@ analytical consequences of the preceding draft
 lemmas; no additional exhaustive search or originality
 claim is used.
 
+
+\begin{theorem}\label{ranktwoquarteroddclosed}
+For \(P=C_9^2\) and \(Q=C_4\times C_2^2\), the
+genuinely quarter-integral case with exceptional
+parity component \(q_0\) of order four is impossible.
+\end{theorem}
+\begin{proof}
+Use Theorems~\ref{ranktwoquartercross} and
+\ref{ranktwoquarteroddmode}, write \(w_2=2q_0\),
+and denote the signs of the coarse checkerboard by
+\(\sigma(C)\in\{-1,1\}\) on its four odd cosets.
+The order-four part of the parity Fourier expansion
+gives, for a function \(h:Q\to\{-1,0,1\}\),
+\[
+ f(p,q)-f(p,q+w_2)=\sigma(C)h(q)
+ \quad(p\in C,\ C\text{ odd}),\qquad
+ h(q+w_2)=-h(q).
+\]
+This follows by summing the scalar checkerboards;
+each value of \(h\) is a difference of two binary
+values, evaluated on a positive-sign coset.
+The function is nonzero: if it vanished, all
+parity fibres would be invariant under \(2Q\),
+including the other cosets by
+Theorem~\ref{ranktwoquartercross}.
+The solution would descend to elementary parity,
+which by Theorem~\ref{halfquant} cannot have a
+genuinely quarter-integral unsigned projection.
+
+Let \(T=\{q:h(q)=1\}\), so the negative set is
+\(T+w_2\). For a positive-sign coset the points
+\(q\in T\) are occupied at every ternary position,
+whereas \(q+w_2\) is unoccupied. The other unordered
+\(w_2\)-pairs have equal binary values in the two
+positions, and thus contribute even fibre cardinality.
+The cardinality of each odd fibre is \(|Q|/4=4\).
+Hence \(|T|\) is positive and even, and \(|T|\le4\).
+
+For any \(q\in T\) and any primitive index \(i\),
+neither \(q+q_i\) nor \(q-q_i\) belongs to \(T+w_2\).
+Indeed for each sign of the primitive shift there
+is a positive-sign odd coset whose shifted coset
+is negative-sign and odd. Occupied points at both
+ends would violate independence.
+Also \(h(q+q_0)=h(q-q_0)=0\): the two shifts stay in
+the same positive-sign odd coset, so cannot have
+positive \(h\); a negative value at either would,
+by antisymmetry under \(w_2\), give a positive
+value at the other. Thus \(T\) meets each
+\(\langle q_0\rangle\)-coset at most once.
+
+For each order-four character in the Fourier
+support of \(h\), Theorem~\ref{ranktwoquarteroddmode}
+gives \(c_A+c_B=4\), with both sums real. Consequently
+\[
+ \sum_{i\in A\cup B}\bigl(h(q+q_i)+h(q-q_i)\bigr)
+ =8h(q).
+\]
+In particular every \(q\in T\) has exactly eight
+primitive signed steps into \(T\), counted with
+multiplicity, since all other such steps have value
+zero rather than minus one. All primitive \(q_i\)
+are nonzero by the two high sign words of
+Theorem~\ref{cyclic2ranktwo}.
+If \(|T|=2\), there is only one other point of \(T\)
+to reach, and Theorem~\ref{paritymultiplicity} bounds
+the number of indices with that unoriented difference
+by three. Even allowing two steps per index gives
+degree at most six, a contradiction. Thus \(|T|=4\);
+it is a section of the four cosets of
+\(\langle q_0\rangle\) in \(Q\).
+All four occupied points of each odd fibre are
+already accounted for by the active \(w_2\)-pairs:
+the fibre is exactly \(T\) on a positive-sign coset
+and \(T+w_2\) on a negative-sign coset, independent
+of the fine ternary position.
+
+If a primitive \(q_i\) has order four, its two
+opposite shifts differ by \(w_2\). Neither can land
+in \(T\), since the other would land in the prohibited
+\(T+w_2\). Hence all eight steps into \(T\) arise
+from exactly four order-two indices at each vertex.
+An order-two primitive component cannot equal \(w_2\),
+which always shifts \(T\) into its prohibited
+translate. Thus every order-two primitive component
+has nonzero image in \(Q/\langle q_0\rangle\).
+
+Let \(d\) on this four-element quotient record the
+cyclic-coordinate parity (in \(Q=C_4\times C_2^2\))
+of the selected representative in \(T\).
+For a primitive order-two \(q_i\) and \(q\in T\),
+the shift stays in that parity class. If the target
+representative has the same parity, the shifted
+point must belong to \(T\) or \(T+w_2\), the two
+members of that parity in its \(\langle q_0\rangle\)
+coset. Only the former is allowed. Otherwise neither
+is reached. If \(d\) were nonconstant, one level set
+would have size at most two. A singleton cannot
+supply any primitive steps into \(T\) at its
+representative. With size two, all four contributing
+order-two indices at one representative must equal
+the same difference to the other representative,
+contrary to Theorem~\ref{paritymultiplicity}.
+It follows that \(d\) is constant. All order-two
+primitive indices now contribute at every point
+of \(T\), so there are exactly four of them; the
+other two primitive indices have order four.
+They lie in the same triple: some order-four
+Fourier mode of \(h\) is nonzero, and for that
+mode one triple sum is three, making all its
+parity values one. No order-four component in
+\(C_4\times C_2^2\) can be annihilated by an
+order-four character. Thus the other triple has
+two order-four and one order-two index.
+
+The union \(T\cup(T+w_2)\) is the entire selected
+cyclic-coordinate parity class of size eight.
+Each of the four order-two primitive shifts
+preserves \(T\) and its translate. At every odd
+coset and for every parity in this class, all
+covering requirements are already met by the
+odd-coset part of the configuration: occupied
+points require no occupied neighbours, and an
+unoccupied point in this class has four occupied
+neighbours, one in the other odd coset for each
+order-two primitive index. (Each primitive
+direction has exactly one of its two steps into
+the other odd coset.) Therefore no step from
+these points into a stripe coset can reach an
+occupied point. Apply this to the triple having
+two order-four and one order-two component.
+Its three outward steps from a fixed odd coset
+reach the same value-two stripe coset. The
+order-two shift forbids every parity in the
+selected parity class there; either order-four
+shift forbids the complementary parity class.
+For each shift the ternary translation is a
+bijection of the two socle cosets. Thus the
+stripe coset would be empty at every parity,
+contrary to its positive unsigned density.
+\end{proof}
+
+\paragraph{Rank-two status after the closure.}
+At order 1296 the rank-two case now requires
+\(q_0\notin 2Q\). If \(q_0\) has order four, the
+projection is necessarily half-integral, by
+Theorem~\ref{ranktwoquarteroddclosed}.
+If \(q_0\) has order two outside \(2Q\), its square
+sign word does not contain index zero, so
+Proposition~\ref{ranktwoquarterpartition} allows a
+genuine quarter-integral projection only in the
+high triple \(A\) or \(B\) matching that square
+word; its order-three coefficients are
+half-integral. In that event the odd mask of
+\(4g\) has nonconstant socle frequencies on at
+most one of the two independent axes and has
+zero mean on each exceptional three-point line
+modulo two. The latter follows by summing the
+odd-order Fourier projectors over the line:
+the surviving order-three and constant
+coefficients of \(4g\) are even, and all
+higher-order coefficients are killed by the
+line sum. Thus on each socle coset the odd mask
+is either empty or a union of two parallel
+three-point stripes in the allowed direction.
+This is a necessary condition for the next
+case, not an exclusion of it.
+The half-integral rank-two problem and the
+quarter-integral patterns in the elementary
+and thin rank-three ternary geometries remain
+open. The new closure above is a classical
+deduction from earlier draft lemmas, without
+a new exhaustive binary-lift search or a
+formal proof check.
+
 \section{Open directions}
+Theorem~\ref{ranktwoquarteroddclosed} now closes genuine quarter-integrality when the order-1296 rank-two model has exceptional parity component of order four. The earlier scalar checkerboard reduction is used to complete this subcase, not the entire order-1296 problem. 
 Theorems~\ref{ranktwoquartercross} and~\ref{ranktwoquarteroddmode} reduce the genuinely quarter-integral rank-two case with exceptional order-four parity to one coarse cross array and a scalar signed checkerboard problem. They do not assert nonexistence for that case. 
 Theorem~\ref{ranktwoexceptioneven} excludes a nonzero exceptional involution in the even parity subgroup for full unsigned rank-two models with cyclic even subgroup. The order-1296 rank-two case now requires $q_0\notin2Q$; the order-four exceptional case has a five-array coarse reduction for genuine quarter-integral projections. The remaining cases and the aperiodic problem are open. 
 Theorem~\ref{order81complexhalf} excludes every half-integral projection at ternary order 81 in the elementary and thin geometries for parity exponent dividing eight. Genuine quarter-integral projections and the homocyclic rank-two geometry remain open. 
