@@ -18,7 +18,7 @@
 We study independent exact four-neighbour covers of the
 seven-dimensional integer lattice. For any full-rank period
 lattice of index \(N\), we obtain the necessary condition
-\(2592\mid N\), \(3888\mid N\), \(5832\mid N\), or \(8748\mid N\).
+\(3888\mid N\), \(5184\mid N\), \(5832\mid N\), or \(8748\mid N\).
 The proof combines a dilation argument, cyclotomic restrictions
 on Fourier support, and finite computer-assisted exclusions.
 At order 1296, differences between averages over opposite
@@ -29,7 +29,10 @@ of signed Fourier coefficients to rule out order 1944.
 Whenever the unsigned projection is half-integral, the quotient
 of the ternary group by the periods of the
 half-filled fibres must have at least three cyclic factors of
-order divisible by nine. In particular we also exclude order 2916. The existence question on
+order divisible by nine. This excludes order 2916. At order 2592 we isolate
+differences of coset means by parity translations. A joint
+argument for two characters and an averaging argument on two
+coordinate directions close the remaining cases. The existence question on
 the full lattice remains open in this work.
 \end{abstract}
 \maketitle
@@ -8856,16 +8859,475 @@ Theorems~\ref{main}, \ref{bothranktwo}, \ref{allelementaryranktwo}
 and~\ref{ranktwo2592cyclic}.
 \end{proof}
 
+\section{Separating order-four characters at order 2592}
+\label{sec:2592separation}
+We now take \(P=C_3^4\) or \(C_9\times C_3^2\), and
+\(|Q|=32\). By Theorems~\ref{order2592noeighth}
+and~\ref{halfperiodall}, \(H=4g\) is integral but \(2g\) is not.
+By Theorem~\ref{order2592mixed}, the only parity characters
+that can occur with order four at a distinguished index of
+an unsigned zero have order four themselves. By
+Lemma~\ref{signcodecommon} their lists of values, up to
+inversion at each position, are
+\[
+ (i,-1,1,1,1,1,1),\qquad (i,i,i,1,1,1,1).
+\]
+We call them singleton and triple characters, respectively.
+The names describe the support of their square signs.
+We shall eliminate triple characters even at frequencies
+which are not unsigned zeros.
+
+\begin{lemma}\label{fold2592}
+Let \(\psi\) be a triple character, \(D\) its three imaginary
+positions and \(E\) the complement. Suppose
+\[
+ \langle q_i:i\in E\rangle\ \le W\le\ker\psi,\qquad
+ 2q_i\equiv w\pmod W\quad(i\in D),\qquad 2w\in W .
+\]
+Define
+\[
+ C^W(p,q)=\E_{t\in W}\big(f(p,q+t)-f(p,q+w+t)\big).
+\]
+If \(C^W\) is integral, then \(\psi\) is absent from the
+entire Fourier support of \(f\).
+\end{lemma}
+\begin{proof}
+In \(Q/W\) the subgroup of doubles consists of zero and the
+image of \(w\), since the generators span and \(\psi(w)=-1\).
+The characters retained in the difference are therefore
+imaginary on all of \(D\) and trivial on \(E\). The corresponding
+sum of the two coset means retains only signs trivial on \(E\),
+hence only the constant and possibly \(\psi^2\) by the
+weight condition modulo three. Also \(|W|\mid8\).
+If \(\psi\) occurs, some difference is nonzero.
+
+These are precisely the hypotheses used after the integrality
+step in the proof of Theorem~\ref{quartertripleallr}. In
+particular the signed shift identities on \(D\) agree modulo
+two, the nonzero entries of the difference force a full and
+an empty coset, and the shifts by \(q_i,-q_i\) on \(D\) differ
+by \(w\) modulo \(W\). Hence the same two arrays, eight times
+the sums of opposite means, obey the same equations, masses
+and empty boundary conditions. The exclusion with scale four
+in that proof applies unchanged. This argument uses binary
+values before averaging over \(W\).
+\end{proof}
+
+We describe how to verify integrality. Keep a list of possible
+nonconstant parity characters, closed under odd powers. In
+calculations we represent each cyclic subgroup by one generator.
+Galois automorphisms fixing the ternary roots allow all odd
+powers, and taking an odd power preserves the tests for values
+\(1,-1\) at a displacement.
+
+For a fixed triple character \(\psi\), form four lists from
+the current list. For each \(j\in D\), take those passing the
+orientation-relaxed common test of
+Proposition~\ref{order2592ranktwoscreen} at \(j\). For the
+fourth list take all \(\eta\) with
+\[
+ 4+2\sum_{i\in D}r(\eta(q_i))-\sum_{i\in E}r(\eta(q_i))=0,
+ \qquad r(z)=\mathbf1_{\{z=1\}}-\mathbf1_{\{z=-1\}}.
+\]
+At any ternary frequency of \(C^W\), one of these lists
+contains every nonconstant character of \(F_\chi\).
+Indeed a contributing character is imaginary on \(D\) and
+trivial on \(E\). Separating \(1,i\) over the odd cyclotomic
+field gives
+\[
+ 4+\sum_{i\in E}(u_i+u_i^{-1})=0,\qquad
+ \sum_{i\in D}\epsilon_i(u_i-u_i^{-1})=0,\quad
+ u_i=\chi(a_i),\quad \epsilon_i=\pm1.
+\]
+All four \(E\)-values have order three by rational trace.
+If \(\chi\) has order three, either all three \(D\)-values
+are one or exactly one is one. In the former case the
+normalized trace of the multiplier for any occurring
+\(\eta\) gives the fourth list. In the latter case \(\chi\)
+is an unsigned zero. For order nine the thin geometry forces
+the high triple to be \(D\). Write each \(u_i^{\epsilon_i}\)
+there as \(\zeta_9^{b_i}\). The second identity says that the
+signed multiplicities of the exponents \(b_i\) against
+\(-b_i\) are constant in each residue class modulo three,
+by \(\Phi_9\). They cannot all vanish with three terms.
+Thus the three exponents, after individual inversions,
+form one full primitive block, giving an unsigned zero again.
+Every common character at this high triple passes the test
+at each of its indices.
+
+For each of the four lists separately seek a displacement \(b\in Q\)
+such that every listed \(\eta\) satisfies
+\[
+ \eta(b)=
+ \begin{cases}
+ -1& \eta|_W=1,\ \eta(w)=-1,\\
+  1& \text{otherwise}.
+ \end{cases}
+\]
+If all four tests succeed, at each relevant \(\chi\) the
+unnormalized ternary coefficient of \(C^W(\cdot,q)\) equals
+\(F_\chi(q)-F_\chi(q+b)\) for a suitable \(b\).
+It is an algebraic integer. Odd-order inversion and dyadicity
+then prove integrality. We may delete the tested character
+and its inverse by Lemma~\ref{fold2592}. We try both
+\(W=\ker\psi\) and \(W=\langle q_i:i\in E\rangle\), checking
+the hypotheses on the doubles in each case.
+
+\begin{lemma}\label{joint2592}
+Let \(\psi,\phi\) be triple characters jointly mapping \(Q\)
+onto \(C_4^2\). Suppose at least one of
+\(\psi\phi,\psi\phi^{-1}\) is absent from the spectrum.
+For each of the four lists for each character, suppose some
+displacement takes value \(-1\) on the listed members of
+\(\{\psi^{\pm1},\phi^{\pm1}\}\) and one on the rest of
+that list. Then neither character occurs.
+\end{lemma}
+\begin{proof}
+Let \(C_\psi(p,x)\) be the difference of the means on
+\(\psi=i^x\) and \(\psi=i^{x+2}\), and define \(C_\phi(p,y)\)
+similarly. Their sum at any pair \((x,y)\) is integral.
+Indeed lift that pair to \(q\in Q\). At every frequency of
+either summand use the specified displacement for a list
+containing the parity support there, as above. The difference
+of the \(F_\chi\) values now selects twice the contributions
+of both characters and their inverses, precisely the coefficient
+of the sum. Inverting on \(P\) gives the assertion.
+
+Replacing \(x\) by \(x+2\) reverses the first difference.
+Since surjectivity allows independent choices of \(x,y\), at any
+\(p\) either all differences are integers or all
+are \(\pm1/2\). In the latter case \(H(p)\ge1\), since the
+sum of the four row means is at least one. If \(H(p)=1\),
+the conditional means on the sixteen joint cells, viewed as
+a matrix with entries in \([0,1]\), have sum four. In each
+opposite row pair the means must be \(0,1/2\) in some order.
+The same holds for columns. The four remaining cells must
+therefore be full, forming a product of two consecutive
+rows and two consecutive columns. The first Fourier coefficient
+of a consecutive pair in \(C_4\) is nonzero, so both product
+frequencies occur, a contradiction. We have proved
+\(g\ge1/2\) at every point with nonintegral differences.
+
+Let \(R\) be the set of those points and use the four indices
+\(E\) of \(\psi\). Every frequency of \(C_\psi\) has order
+three on each \(a_i\), \(i\in E\). Thus \(R\) is periodic
+under \(K=\langle3a_i:i\in E\rangle\), and reduction of the
+three-term sums of \(2C_\psi\) modulo two gives even counts
+of \(R\) on such lines. Consider \(u=\E_Kg\) on \(P/K\).
+It is at least \(1/2\) on the image of \(R\). On a plane
+sampled with multiplicities in two distinct directions of
+\(E\), the nine entries of \(u\) sum to two, since averaging
+over \(K\) and the two directions annihilates every nonconstant
+unsigned zero by Lemma~\ref{cyclo}.
+
+If \(R\ne\varnothing\), sample a three-dimensional array
+through a marked point using three of these directions.
+Every coordinate plane containing a mark must have at least
+four marks by even row and column counts. The plane sum
+forces exactly a two-by-two rectangle, with values \(1/2\)
+there and zero elsewhere. Relabel each axis so its two marked
+positions through the origin are 0 and 1. The planes at
+coordinate 0 give the same rectangle on each pair of axes.
+The planes at coordinate 1 must then have these same marks
+on their intersections, fixing their rectangles as well.
+In the plane at third coordinate 2, the rows and columns
+numbered 0 and 1 consequently vanish. The only remaining
+entry is at most one, contradicting the plane sum two.
+Thus both differences are integral, and taking the two kernels
+separately in Lemma~\ref{fold2592} proves the result.
+\end{proof}
+
+\subsection*{The two plates of the mixed pattern}
+Use coordinates \((x,y,z)\) on \(C_4^2\times C_2\) such that
+the parity components, in some order, are
+\[
+\begin{gathered}
+ q_j=(1,2,0),\qquad q_s=q_t=(0,1,0),\\
+ q_v=(2,2,0),\quad q_l=(0,0,1)\quad(l\in I),\quad |I|=3.
+\end{gathered}
+\]
+The directions are oriented as displayed. We will use only
+the following restriction on the parity spectrum. At fixed
+\(z\), the possible frequency pairs in \((x,y)\) are
+\[
+ (0,0),\ (2,2),\ (\pm1,0),\ (0,\pm1),\ (\pm1,\pm1).
+\]
+Indeed the signs with pairs \((2,0),(0,2)\) have weights
+\(1,2\), or \(4,5\) with the additional \(z\)-sign, all
+impossible modulo three. For \((\pm1,2)\) or \((2,\pm1)\)
+the sum of the seven costs \(1-\operatorname{Re}\psi(q_i)\)
+is respectively seven or four, increasing by six with the
+additional sign. Again reduction modulo three excludes them.
+
+Write \(f_z(p,x,y)=f(p,(x,y,z))\). For each \(z\) decompose
+the plate according to the displayed pairs. We write
+\[
+ f_z(p,x,y)=c_z(p)+d_z(p)(-1)^{x+y}
+              +A_z(p,x)+B_z(p,y)+L_z(p,x,y).
+\]
+The last three terms change sign under a shift by two in
+\(x\) alone, \(y\) alone, and either coordinate, respectively.
+More precisely \(A_z\) is independent of \(y\) and \(B_z\)
+is independent of \(x\). Put
+\(D_X=2A_z, D_Y=2B_z, M_z=2L_z\).
+The first two are differences of opposite row means and opposite
+column means. Subtracting the translates by \((2,0),(0,2),(2,2)\)
+gives the three integer-valued functions
+\[
+                D_X+M_z,\qquad D_Y+M_z,\qquad D_X+D_Y.
+\]
+In particular \(D_X,D_Y,M_z\) are half-integral and congruent
+modulo integers. Their common fractional support \(S_z\) depends
+only on \(p\), since this congruence holds for every \(x,y\).
+
+To identify \(S_z\), use unnormalized ternary Fourier sums.
+For a character \(\chi\) write \(u_i=\chi(a_i)\),
+\(U_i=u_i+u_i^{-1}\) and \(R=\sum_{l\in I}U_l\).
+The \(X\)-modes, with either choice of the additional sign
+on \(z\), require \(u_j=1\) by separation of the coefficient
+of \(i\) over the odd cyclotomic field. Thus \(D_X\) is
+invariant under \(a_j\).
+
+Reduce the Fourier coefficients of \(2D_X\) modulo a prime
+over two in the odd cyclotomic field. This gives the Fourier
+transform of \(\mathbf1_{S_z}\), and the same transform comes
+from \(2D_Y\) and \(2M_z\). At any frequency where it is nonzero
+all three types of modes must therefore be possible.
+The coefficients of \(1\) in their respective multipliers
+give, for some \(\epsilon,\eta,\tau\in\{1,-1\}\),
+\[
+ \begin{aligned}
+ 4+\epsilon R+U_s+U_t-U_v&=0,\\
+ 2+\eta R-U_v&=0,\\
+ 4+\tau R+U_v&=0.
+ \end{aligned}
+\]
+Here the three signs specify whether each mode carries the
+additional factor \((-1)^z\). The last two identities require
+\(\eta=\tau\), \(U_v=-1\), and \(\eta R=-3\).
+Since \(U_s+U_t\ge-4\), the first requires \(\epsilon=\eta\)
+and \(U_s+U_t=-2\). The coefficient of \(i\) for the
+\(Y\)-mode then gives \(u_s+u_t=-1\), so these two values
+are inverse primitive cube roots.
+
+In particular the sign on the \(X\)-mode at this frequency is
+unique. Its coefficient at one plate is therefore plus or minus
+its coefficient at the other plate, giving identical reductions.
+Fourier inversion in characteristic two is valid since \(|P|\)
+is odd. We obtain \(S_0=S_1=S\), and the binary indicator
+of \(S\) is invariant under \(a_j,3a_s,a_s+a_t\) and has
+even sum on every three-term string in direction \(a_s\).
+
+We show \(S=\varnothing\). At a point of \(S\), in each plate
+the two opposite row counts differ by two, for both row pairs.
+Call the larger row in each pair the chosen row. These choices
+are unchanged under both \(a_j\)-steps since \(D_X\) is invariant.
+The two chosen rows have different parity, so one is obtained
+from the other by a unit shift of the row index. Independence
+between a chosen row at \(p\) and the other chosen row at
+the corresponding \(j\)-neighbor shows their sizes sum to at
+most four. Both sizes are at least two, so each is two and
+the other rows are empty. Now each column has at most two
+entries, and opposite column counts also differ by two.
+The plate is exactly the product of two adjacent rows and
+two adjacent columns. Thus \(g(p)=1/4\).
+
+Off \(S\), \(D_X=0\). Indeed a nonzero integral difference
+would give a full row, the same full row at both \(j\)-neighbors,
+and an empty opposite row. Both adjacent rows at \(p\) would
+be empty by independence. This contradicts the absence of
+frequency \((2,0)\) in the plate.
+
+Let \(p\in S\) and let a neighbor in direction \(s\) or \(t\)
+be outside \(S\). For this fixed ternary step the two parity
+shifts by \((0,1,0)\) and \((0,-1,0)\) are both available by
+Theorem~\ref{dilation}. They cover all four columns on each
+chosen row of the rectangle. The neighboring plate therefore
+has two adjacent empty rows. Since \(D_X=0\) there, it is
+empty. This holds on both plates.
+
+On a coset of \(\langle a_s,a_t\rangle\) meeting \(S\), the
+indicator factors through the quotient by
+\(\langle3a_s,a_s+a_t\rangle\), cyclic of order dividing
+three. Its even three-term sum and nonvanishing imply the
+quotient has order three and precisely two positions are active.
+The third consists of neighbors of active points and is empty.
+Thus \(g\) has mean \(1/6\) on the coset. But the mean must
+be \(2/9\) on every such coset, since no nonconstant unsigned
+zero annihilates two generator indices by Lemma~\ref{cyclo}.
+This contradiction proves the claim.
+
+It follows that both \(M_z\) are integral. At any ternary
+frequency, including those not contributing to the former
+mask, the mixed modes have at most one possible sign on \(z\).
+Indeed \(4+\tau R+U_v=0\) cannot hold for both signs since
+\(U_v\ge-2\). Consequently the Fourier coefficients of
+\((M_0+M_1)/2\) either vanish or coincide with those of
+\(M_0\). Odd-order inversion and dyadicity make this average
+integral. It is exactly the difference of the averages over
+\(W=\langle(2,2,0),(0,0,1)\rangle\) and its translate by
+\((2,0,0)\). This conclusion uses the spectral separation
+of the two signs, since integrality on each plate alone would
+not suffice.
+
+Here \(D=\{j,s,t\}\), and twice each of its parity
+generators is \((2,0,0)\) modulo \(W\). Lemma~\ref{fold2592}
+therefore eliminates both untwisted mixed characters with
+pairs \((1,\pm1)\), together with their inverses. The only
+remaining possible singleton position is \(j\).
+
+\section{The period index 2592}
+\begin{theorem}\label{order2592closed}
+There is no binary solution on any quotient of order 2592.
+\end{theorem}
+\begin{proof}
+Theorems~\ref{main}, \ref{ranktwo2592cyclic} and
+\ref{ranktwo2592square}, with the preceding rank restrictions,
+leave \(P=C_3^4\) and \(C_9\times C_3^2\).
+The cyclic and elementary parity cases are excluded by
+Theorems~\ref{threesafe} and~\ref{halfperiodall}, using
+Theorem~\ref{arbitraryquant} in the elementary case.
+We detail the final census to distinguish the tests on the
+whole spectrum from those used only above unsigned zeros.
+
+Let \(d=\exp Q\), and for a nontrivial parity character
+let \(n_h\) count its unoriented phases \(h\), \(0\le h\le d/2\),
+as in Proposition~\ref{order2592ranktwoscreen}. Any character
+occurring at any ternary frequency satisfies
+\[
+\begin{gathered}
+ n_0+2n_{d/2}\ge4,\qquad 2+n_0-n_{d/2}\equiv0\pmod3,\\
+ n_h-n_{d/2-h}\equiv0\pmod3\quad(0<h<d/4).
+\end{gathered}
+\]
+The inequality is the normalized rational trace bound.
+An index with parity value \(1\) contributes at least \(-1\),
+one with value \(-1\) at least \(-2\), and other indices
+have trace zero. To get the congruences, send \(\zeta_9\)
+to one and reduce coefficients in the integral power basis
+of \(\zeta_d\) modulo three. This gives a homomorphism to
+\(\F_3[T]/(T^{d/2}+1)\) by coprimality of the conductors.
+The constant coefficient is \(4+2(n_0-n_{d/2})\).
+Paired phases \(h,d/2-h\) contribute opposite basis
+differences and phase \(d/4\) contributes zero.
+These tests are invariant under all odd powers.
+
+Enumerate generating multisets of seven nonzero unoriented
+elements of \(Q\) of multiplicity at most three, as in
+Proposition~\ref{order2592allparityscreen}. Use the preceding
+conditions to retain a list of possible nonconstant parity
+characters. They must generate the dual, since otherwise
+their common kernel contains an involution and descent gives
+order 1296. With these characters apply the marked-index
+test of Proposition~\ref{order2592ranktwoscreen}. Require at
+least five marks and, for exactly five, parity orders at most
+two at both unmarked indices. Require some passing test of
+order at least four at its distinguished index, since otherwise
+\(2g\) would be integral. We do not use the subgroup
+refinement of Proposition~\ref{order2592allparityscreen} here.
+
+Identify multisets under automorphisms of \(Q\). The program
+lists all generating images of the cyclic basis of the
+prescribed respective orders and acts on the unoriented
+multisets. This exhausts the automorphisms since every
+surjective endomorphism here is invertible. All tests are
+unchanged by permutation, inversion of individual generators
+and automorphism of \(Q\).
+
+Next remove the characters passing a distinguished test
+with value of order at least eight from the entire list.
+Such a character has four ones and three equal unoriented
+primitive phases. Order sixteen is impossible by the
+multiplicity and nonvanishing bounds. For order eight the
+first two frequency identities in
+Theorem~\ref{order2592noeighth} show that \emph{every}
+ternary frequency of this parity character is an unsigned
+zero with a distinguished position in that triple. Thus
+deletion follows from that theorem. A mixed eighth-root
+character is retained in the interference lists.
+Theorem~\ref{order2592mixed} excludes it only for the
+purpose of providing a distinguished value of order four.
+
+Iterate the displacement test of Section~\ref{sec:2592separation},
+deleting one triple character up to inversion at a time until
+no further individual deletion succeeds. Record the surviving
+triple characters and the possible singleton positions.
+The two certificates are
+\texttt{check\_\allowbreak{}order2592\_\allowbreak{}orbits.cpp}
+and \texttt{check\_\allowbreak{}order2592\_\allowbreak{}modes.py}.
+Compile the first with C++17 and pass its standard output to
+the second using Python 3 with assertions enabled. The integer
+calculations give
+\[
+\begin{array}{c|r|r|rrrrr}
+ Q &\text{multisets}&\text{orbits}&
+ \text{none}&\text{one}&\text{two}&\text{pair}&\text{plates}\\\hline
+ C_{16}\times C_2&128&8&8&0&0&0&0\\
+ C_8\times C_4&2752&63&46&11&0&6&0\\
+ C_8\times C_2^2&9024&65&65&0&0&0&0\\
+ C_4^2\times C_2&60768&179&103&69&1&5&1\\
+ C_4\times C_2^3&244160&52&28&24&0&0&0\\\hline
+ \text{total}&316832&367&250&104&1&11&1
+\end{array}
+\]
+
+In the first three outcome columns there is no remaining
+triple, and the labels count distinct singleton positions.
+With none, \(2g\) is integral by the two-translate argument.
+With one, apply Theorem~\ref{singletonallr}. In the sole
+case with two positions the certificate checks that neither
+admits a common test with value \(-1\). At a distinguished
+index \(j\) admitting order four, all nonconstant characters
+in \(F_\chi\) then have value \(\pm i\) there, so
+\(F_\chi(q)+F_\chi(q+2q_j)=2B_\chi\). At any other
+distinguished index use \(q_j\) in place of \(2q_j\).
+Again \(2g\) is integral, a contradiction.
+
+In the pair column there are exactly two remaining triples
+up to inversion and no singleton. The certificate checks
+that the two characters generate a group of order sixteen,
+that at least one of their two products with either choice of
+inverse fails the whole-spectrum conditions, and that the
+displacements of Lemma~\ref{joint2592} exist. That lemma
+eliminates both, reducing to the first column.
+
+The last orbit has representatives
+\[
+ (0,0,1)^{[3]},\quad (0,1,0)^{[2]},\quad(1,0,0),\quad(2,2,0),
+\]
+where brackets indicate multiplicities. The change
+\((x,y,z)\mapsto(x,2x+y,z)\) gives exactly the two plates
+in Section~\ref{sec:2592separation}. Their analysis eliminates
+the remaining triples and leaves at most one singleton position.
+Theorem~\ref{singletonallr} completes the proof.
+\end{proof}
+
+\begin{corollary}\label{minorder3888}
+Every full-rank period index \(N\) satisfies
+\[
+ 3888\mid N,\qquad 5184\mid N,\qquad
+ 5832\mid N\qquad\text{or}\qquad 8748\mid N.
+\]
+In particular \(N\ge3888\).
+\end{corollary}
+\begin{proof}
+By Corollary~\ref{order2916closed} only the alternative
+\(2592\mid N\) needs attention. By Theorem~\ref{dilation}
+the part of \(N\) supported on two and three must still
+admit a solution. It cannot equal \(2592=2^5 3^4\)
+by Theorem~\ref{order2592closed}. It is therefore divisible
+by \(5184\) or by \(7776\), the latter a multiple of \(3888\).
+\end{proof}
+
 \section{Open directions}
-At order 2592 the parity group has order 32. The preceding
-results dispose of ternary rank two and of the common
-singleton case. For \(P=C_3^4\) and \(C_9\times C_3^2\)
-one still has to address simultaneous order-four characters
-with distinct square signs or with a triple of imaginary
-positions. Theorem~\ref{order2592noeighth} ensures that
-\(4g\) is integral throughout this analysis.
-No result here establishes a periodicity theorem for an arbitrary
-solution or excludes every aperiodic cover.
+The smallest remaining index is \(3888=16\cdot243\).
+At that order \(Q\) is noncyclic and \(2g\) cannot be
+integral by Theorems~\ref{threesafe} and~\ref{halfperiodall},
+since a ternary group of order \(3^5\) cannot have three
+cyclic factors of order divisible by nine even after passage
+to a quotient. These necessary conditions do not establish
+existence at any index. The question on the full lattice,
+including the aperiodic case, remains unresolved here.
 
 \section*{Earlier progress notes}
 The following entries record the successive stages of the argument
