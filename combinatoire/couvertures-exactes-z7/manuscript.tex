@@ -9319,15 +9319,123 @@ by Theorem~\ref{order2592closed}. It is therefore divisible
 by \(5184\) or by \(7776\), the latter a multiple of \(3888\).
 \end{proof}
 
+\section{A single triple of imaginary positions at order 3888}
+\begin{proposition}\label{order3888triple}
+Suppose there is a solution with \(|P|=243\) and \(|Q|=16\).
+All \(q_i\) are nonzero, \(4g\) is integral and \(2g\) is not.
+Up to automorphisms of \(Q\), permutations and individual
+inversions, at most twelve parity multisets remain.
+In each there is a unique character \(\psi\) up to inversion
+that can provide a value of order at least four at a
+distinguished index of an unsigned zero. It has order four,
+is imaginary at three positions \(D\) and trivial at the
+four remaining positions \(E\). Furthermore, it occurs and
+\(\ker\psi=\langle q_i:i\in E\rangle\). Its layer means satisfy
+\[
+ X_b(p)-X_{b+2}(p)\in\{-1,0,1\},\qquad
+ X_b(p)=\E_{q:\psi(q)=i^b}f(p,q).
+\]
+\end{proposition}
+\begin{proof}
+First suppose \(q_0=0\) and let \(K=\langle3a_0\rangle\).
+As in Lemma~\ref{order1944zero}, \(K\ne0\) and \(g\)
+cannot be \(K\)-periodic. Otherwise the partition of the
+parity group over three consecutive sites gives a period
+of \(f\), reducing the order to at most 1296, impossible
+by Corollary~\ref{minorder3888}. For ternary rank at least
+three the rest of the proof of Lemma~\ref{order1944zero}
+applies verbatim after its rank reduction. The elementary
+and thin cases are excluded by the same generator and
+period arguments, and the proof for \(3P\) elementary of
+rank at most two uses only the fractional part of \(g\),
+the unsigned geometry and binary values on a varying
+coset of periods of that fractional part.
+For rank two, Theorem~\ref{cyclic2ranktwo} places index
+zero outside both primitive triples. The exceptional
+generator has order three in the full unsigned period
+quotient by Remark~\ref{mixedstructure}, so \(g\) is
+\(K\)-periodic after all. Rank one is excluded by
+Theorem~\ref{main}.
+
+Theorem~\ref{halfperiodall} forbids integral \(2g\), since
+\(3^5\) is too small for three factors divisible by nine.
+The parity group cannot be cyclic or elementary. A common
+character of order eight giving a distinguished value of
+order at least four must kill at least four indices by
+Lemmas~\ref{arbitraryparitycommon} and~\ref{signcodecommon}.
+Its kernel has only one nonzero element, contrary to
+Theorem~\ref{paritymultiplicity}. Four successive translates
+therefore suffice in Theorem~\ref{arbitraryquant}.
+
+Apply the whole-spectrum, generation, marked-index and
+automorphism tests of Theorem~\ref{order2592closed} to the
+three parity groups below, requiring a passing distinguished
+test of order at least four. Descent by an involution now
+gives the excluded order 1944. For each index \(j\) let
+\(L_j\) be its list of possible common characters other than
+the constant. If for every \(j\) there is some \(b_j\)
+on which all of \(L_j\) have value \(-1\), the sum of two
+translates by \(0,b_j\) makes \(2B_\chi\) integral for
+each unsigned zero with that distinguished index.
+This would make \(2g\) integral. The counts are
+\[
+ \begin{array}{c|r|r|r|r}
+ Q&\text{multisets}&\text{orbits}&\text{two translates}
+       &\text{remaining}\\\hline
+ C_8\times C_2&24&3&0&3\\
+ C_4^2&48&2&0&2\\
+ C_4\times C_2^2&720&10&3&7
+ \end{array}
+\]
+In each remaining orbit the lists give just the stated
+\(\psi\) up to inversion with distinguished value of order
+four. The program also verifies the assertion on its kernel.
+If this character did not occur, two successive translates
+at each distinguished index would suffice.
+
+For integrality of the opposite differences we extend
+the four lists in Section~\ref{sec:2592separation}.
+At any contributing frequency the four \(u_i\) on \(E\)
+still have order three, and the three oriented roots \(v_i\)
+on \(D\) satisfy \(\sum_{i\in D}(v_i-v_i^{-1})=0\).
+If they all have order dividing three use the previous
+lists. Otherwise let the largest order be \(3^h\).
+The differences of multiplicities at opposite exponents
+are constant on each residue class modulo \(3^{h-1}\)
+by the cyclotomic polynomial. If some class of units has
+nonzero difference, all three terms are needed to supply
+its three exponents up to inversion, giving an unsigned
+zero. Otherwise the terms of largest order cancel in a pair
+and the remaining root equals one. This last case requires
+three extra lists, one for each possible remaining index
+\(j\in D\). The normalized trace requires
+\[
+          4+2r(\eta(q_j))-\sum_{i\in E}r(\eta(q_i))=0,
+\]
+since the higher-order pair contributes zero. These
+arguments include frequencies of order 27 and higher.
+
+For each of the seven lists the certificate finds a
+displacement taking value \(-1\) on \(\psi\) and one
+on every other listed character up to inversion.
+The difference of two translates thus selects precisely
+the opposite-layer difference at each contributing frequency.
+Odd-order inversion and dyadicity prove the stated
+integrality. The calculation is reproduced by
+\texttt{check\_\allowbreak{}order3888\_\allowbreak{}reduction.py}
+using the functions in the preceding parity certificate.
+\end{proof}
+
 \section{Open directions}
-The smallest remaining index is \(3888=16\cdot243\).
-At that order \(Q\) is noncyclic and \(2g\) cannot be
-integral by Theorems~\ref{threesafe} and~\ref{halfperiodall},
-since a ternary group of order \(3^5\) cannot have three
-cyclic factors of order divisible by nine even after passage
-to a quotient. These necessary conditions do not establish
-existence at any index. The question on the full lattice,
-including the aperiodic case, remains unresolved here.
+The smallest index left by these arguments is \(3888\).
+Proposition~\ref{order3888triple} reduces it to twelve
+parity multisets. Any surviving case must have a nonzero
+integral opposite-layer difference, hence a full layer
+and an empty opposite layer at some ternary site.
+The exclusion for ternary order 81 used the list of fourteen
+geometries and cannot be transferred directly to order 243.
+The existence question on the full lattice, including
+aperiodic configurations, remains open in this work.
 
 \section*{Earlier progress notes}
 The following entries record the successive stages of the argument
