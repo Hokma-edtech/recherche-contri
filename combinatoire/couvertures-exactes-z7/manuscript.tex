@@ -4396,8 +4396,181 @@ larger ternary orders, and the aperiodic problem remain open.
 No novelty or independent verification claim is made.
 \end{remark}
 
+
+\section{Parity multiplicities and an orientation-relaxed screen at order 1296}
+
+\begin{theorem}\label{paritymultiplicity}
+In any mixed binary solution, no nonzero unoriented parity value
+\(\{q,-q\}\subset Q\) occurs at four or more generator indices.
+Consequently, if \(Q=C_{2^s}\times C_2\), \(s\ge3\), and all seven
+parity components are nonzero, then \(2^{s-1}g\) is integral.
+In particular, in the remaining zero-free cases at order \(1296\)
+with \(Q=C_8\times C_2\), the projection is quarter-integral.
+\end{theorem}
+\begin{proof}
+Let \(J\) contain four indices with \(q_i=\pm q\), for some
+nonzero \(q\). For an unsigned zero of order three with unique
+annihilated index \(j\in J\), suppose a nontrivial common signed
+zero \(\psi\) exists. Put \(c=\operatorname{Re}\psi(q)\).
+Taking real parts in Lemma~\ref{arbitraryparitycommon} gives
+\[
+ 4+2c=\sum_{i\ne j}\operatorname{Re}\psi(q_i)
+ \le 3c+3.
+\]
+Thus \(c=1\), so \(\psi(q_j)=1\), which by that lemma makes
+\(\psi\) trivial, a contradiction. For an unsigned zero of
+higher order whose high triple meets \(J\), a nontrivial
+common signed zero would be nontrivial on all four indices
+in \(J\); its nontrivial index set must instead equal the
+high triple of size three. This too is impossible.
+A nonintegral unsigned coefficient requires a nontrivial
+common signed zero. Consequently every index in \(J\) is
+in the safe set \(I_*\) of Theorem~\ref{safeorderthree},
+contradicting Theorem~\ref{threesafe}.
+
+Now assume \(Q=C_{2^s}\times C_2\) and no \(q_i\) is zero.
+A parity character of order \(2^s\) has kernel of size two.
+For an unsigned zero of order at least nine, a common signed
+zero of that order would annihilate all four low indices.
+For an unsigned zero of order three, a common signed zero
+with \(\psi(q_j)\) of order \(2^s\) at its unique annihilated
+index \(j\) would likewise annihilate four indices, by the
+order-at-least-eight part of Lemma~\ref{arbitraryparitycommon}.
+In either case the four nonzero parity values would equal
+the unique nonzero kernel element, already excluded.
+For each nontrivial unsigned frequency choose the distinguished
+index \(j\) as in Theorem~\ref{arbitraryquant}. Every nontrivial
+common signed frequency now has \(\psi(q_j)\ne1\) of order
+dividing \(2^{s-1}\). Summing \(F_\chi\) over \(2^{s-1}\)
+successive translates by \(q_j\) shows that \(2^{s-1}B_\chi\)
+is algebraic integral. The trivial and zero coefficients have
+the same property. Odd-order Fourier inversion proves the
+asserted quantization.
+\end{proof}
+
+\begin{remark}
+The real-part test also gives a useful orientation-independent
+necessary equality. With \(d_i=1-\operatorname{Re}\psi(q_i)\),
+a common signed zero at an unsigned order-three character
+annihilating \(a_j\) requires \(\sum_i d_i=3d_j>0\).
+There are at most three possible distinguished indices
+for any given nontrivial \(\psi\). This test does not replace
+the imaginary-part condition.
+\end{remark}
+
+\begin{proposition}\label{ranktwoquarterpartition}
+In the rank-two ternary geometry of
+Theorem~\ref{cyclic2ranktwo}, suppose \(Q=C_4\times C_2^2\).
+Write \(A,B\) for the disjoint high triples and \(0\) for
+the exceptional index. Let \(D\) be the negative set of
+the unique nontrivial character of \(Q\) which is a square
+of an order-four character.
+The coefficients for which \(2B_\chi\notin\mathcal O\)
+can occur in at most one of the following three classes:
+\begin{enumerate}
+\item higher-order unsigned characters of high triple \(A\),
+only if \(D=A\);
+\item higher-order unsigned characters of high triple \(B\),
+only if \(D=B\);
+\item order-three unsigned characters, only if
+\(0\in D\) and \(|D|\in\{1,3\}\).
+\end{enumerate}
+In particular, if none of the three conditions holds then
+\(2g\) is integral.
+\end{proposition}
+\begin{proof}
+The averaging argument of Theorem~\ref{arbitraryquant},
+with just two translates at the distinguished index,
+proves \(2B_\chi\in\mathcal O\) unless a common signed
+character has order-four value there. Such a character
+must have order four and its square has the fixed negative
+set \(D\). For a higher-order unsigned character,
+Lemma~\ref{signcodecommon} requires \(D\) to equal its
+high triple, which is either \(A\) or \(B\).
+For an order-three unsigned character its distinguished
+index is \(0\), and the case \(s=t=2\) of that lemma
+gives exactly the indicated necessary condition.
+The three possibilities are mutually exclusive because
+the triples are disjoint and do not contain \(0\).
+For the final assertion apply odd-order Fourier inversion
+as before.
+\end{proof}
+
+\paragraph{A finite necessary screen.}
+For \(P=C_3^4\) or \(C_9\times C_3^2\), the preceding
+obstructions exclude zero parity components (Theorems
+\ref{primitivepurelineclosed} and \ref{thinzerohigh}).
+For each of the three remaining non-elementary parity groups
+of order sixteen, enumerate multisets of seven nonzero
+unoriented parity values. Retain only those generating \(Q\);
+this is equivalent to spanning \(Q/2Q\). This enumeration
+does not quotient by parity automorphisms.
+
+For each nontrivial \(\psi\), test every possible order-three
+distinguished index \(j\) with \(\psi(q_j)\ne1\) by the exact
+cyclotomic equality of Lemma~\ref{arbitraryparitycommon},
+allowing all orientations of the other six values. This is
+a relaxation: orientations need not be simultaneously
+realizable by the ternary generators. For the thin ternary
+group also distinguish every multiset choice of the three
+high indices, up to permutations of identical unoriented
+values. Require a nontrivial character trivial on the four
+low indices and with equal nontrivial high values up to
+inversion; the existence of such a character is necessary
+by Theorem~\ref{thin9highsignnecessary}. For each index let
+\(d_j\) be the maximum order of the distinguished character
+value allowed by these tests, including high characters
+when relevant, and one when there is no such character.
+Every index with \(d_j=1\) belongs to \(I_*\). Discard a
+pattern with three or more such indices by
+Theorem~\ref{threesafe}, or a pattern with two or more
+if one has \(2q_j\ne0\): Theorem~\ref{safeorderthree} then
+gives a nontrivial parity period and descent to order at
+most 648, excluded by the preceding results. On every
+remaining pattern, the unsigned projection satisfies
+\(d g\in\mathbb Z\) for \(d=\max_j d_j\), by the same
+distinguished-index averaging proof; all these orders
+are powers of two.
+
+The Python certificate \texttt{check\_order1296\_parity\_screen.py}
+uses signed integer coordinate vectors in
+\(\mathbb Z[\zeta_D]\) with \(D=\exp Q\), where
+\(\zeta_D^{D/2}=-1\). It was executed on 31 December 2026
+using only the standard library. The counts are:
+\[
+\begin{array}{c|r|r|r|r|r}
+ P,Q &\text{initial}&\text{no high}&\text{safe}&
+ \text{period}&\text{remaining}\\\hline
+ C_3^4,\ C_8\times C_2&5881&0&5304&217&360\\
+ C_3^4,\ C_4^2&5517&0&4713&132&672\\
+ C_3^4,\ C_4\times C_2^2&16024&0&9330&1152&5542\\
+ C_9\times C_3^2,\ C_8\times C_2&77865&74195&2588&380&702\\
+ C_9\times C_3^2,\ C_4^2&74625&70785&2496&108&1236\\
+ C_9\times C_3^2,\ C_4\times C_2^2&254998&230870&8160&1872&14096
+\end{array}
+\]
+Among these remaining patterns the counts with quantization
+bound \(d=2\) and \(d=4\), respectively, are
+\[
+ (272,88),\ (552,120),\ (4726,816),\
+ (526,176),\ (996,240),\ (12128,1968).
+\]
+No surviving pattern requires denominator eight, in agreement
+with Theorem~\ref{paritymultiplicity}. These are counts of
+necessary parity patterns, not counts of ternary geometries,
+binary solutions, or orbits under all automorphisms.
+Neither the remaining half-integral cases with complex
+parity characters nor the genuinely quarter-integral cases
+are excluded by this screen. The rank-two case is not
+included in the census. The analytic results are conditional
+on the preceding structural lemmas of this draft. A fresh
+literature search found Williams's December 2026 preprint
+and the distinct torus-probability refutation, but no matching
+resolution; access to the primary arXiv PDF failed in this
+session. No novelty claim is made.
+
 \section{Open directions}
-Theorem~\ref{order81elementaryall} excludes every elementary parity group at ternary order 81 by a uniform sign-word rank certificate. 
+Theorem~\ref{paritymultiplicity} bounds repeated unoriented parity components and improves exponent-eight quantization in the zero-free cases. Proposition~\ref{ranktwoquarterpartition} localizes possible quarter-integral coefficients in the rank-two case. The orientation-relaxed census reduces the remaining order-1296 parity patterns, without closing that order. Theorem~\ref{order81elementaryall} excludes every elementary parity group at ternary order 81 by a uniform sign-word rank certificate. 
 Theorem~\ref{order648closed} now excludes the entire order-648 case by an exact computer-assisted enumeration, including signed cancellation. Corollary~\ref{minorder972} raises the smallest possible period index to 972. Theorem~\ref{signedsafedesc} begins the next attack by giving genuine periods of the signed spectrum and half indicator, not necessarily of the full binary configuration. Corollary~\ref{order972fullunsigned} excludes the entire thin exponent-27 group at order 972, forces a full unsigned period quotient in the two remaining groups, and fixes the signed period subgroup to have order three. Theorem~\ref{twosafequotient81} reduces the two-safe half graph to an active-coset graph of at most nine vertices at order 972. Theorem~\ref{twozeroelementarybase} also excludes the two-zero parity type (3,3,4) whenever the plane-coset quotient is elementary of order nine. Theorem~\ref{twozerocyclicbase} excludes the cyclic plane-coset quotient of order nine as well, by dilated half-fibre transport and the modular Fourier mask. Thus only the one-zero type remains at order 972. Theorems~\ref{onezeropartialpartition} and~\ref{partialcubegeneral} use low-direction transversals and a partial-cube contradiction to exclude the thin exponent-nine case completely (Corollary~\ref{order972thinclosed}). Corollary~\ref{order972twosocleslopes} reduces the last order-972 group to two projective socle restrictions, and Theorem~\ref{order972twosocleclosed} excludes it via a conditional average and the same partial-cube argument. Corollary~\ref{order972closed} therefore closes order 972. Corollary~\ref{minorder1296} raises the minimum index to 1296, and Theorem~\ref{thin9highsignnecessary} starts the next order by imposing a high-triple sign word for arbitrary parity exponent. Larger mixed quotients remain open. The general mixed and infinite cases remain open.
 Theorem~\ref{allpure} excludes all pure 3-groups in arbitrary rank and exponent. The key remaining finite cases are mixed 2-primary and 3-primary factors. A direct approach to the aperiodic equation is also required; Theorem~\ref{dilation} gives a minimal-solution reduction, not a periodic reduction. For higher rank, Theorems~\ref{topaffine} and \ref{nolowtop} reduce the pure case to affine top-layer colorings and their compatibility across neighboring cosets; homocyclic minimal models must have all generators primitive. The all-primitive pure case is now closed by Theorem~\ref{allpure}. Theorems~\ref{twovariable} and~\ref{residueridge} give additional exact restrictions: the infinite lattice has a bounded two-variable decomposition, while the maximal ternary frequencies on each mod-three residue class are confined to one projective direction. Neither reduction yet provides a binary periodic model or rules out the remaining mixed groups. Theorem~\ref{ranktwoc2closed} closes all rank-at-most-two 3-primary cases with 2-primary order at most two, using the binary averaged weights of Theorem~\ref{ranktwoparitynew}; it also excludes the case of zero parity on the unique nonprimitive projected generator when the parity group is $C_2^2$. Theorem~\ref{coarsesaturation} imposes exact line sums at all ternary exponents. The explicit mixed witness remains an obstruction to relying only on the integer projection. Theorems~\ref{halfquant} and~\ref{ranktwoelementary} supersede the remaining two-parity-factor case in Theorem~\ref{ranktwoc2closed}; elementary parity rank at least three with the stated restrictions, non-elementary 2-primary factors, higher 3-primary rank, and unrestricted lattice configurations remain open. Theorem~\ref{crossclassification} further classifies the normalized unsigned socle restrictions in the surviving elementary parity case and forbids cross patterns in their active neighboring directions. Theorems~\ref{parityeven} and~\ref{parityrankthree} describe the half-filled parity sets, with only two surviving code types at elementary parity rank three; Theorem~\ref{typeoneclosed} excludes the first such type in a homocyclic unsigned quotient; Theorems~\ref{typetwonothree} and \ref{typetwoclosed} exclude the second homocyclic type, and Theorem~\ref{unequalrankthreeclosed} extends both exclusions to unequal cyclic exponents. Theorem~\ref{allelementaryranktwo} now excludes the entire case of 3-primary rank at most two with elementary 2-primary part, in every parity rank. Lemma~\ref{arbitraryparitycommon} identifies the common signed zeros at higher-order unsigned frequencies for arbitrary 2-primary exponent. Theorems~\ref{arbitraryquant} and \ref{cyclic2ranktwo} quantify the unsigned projection for arbitrary 2-primary exponent and exclude every cyclic 2-primary part in 3-primary rank at most two. Theorems~\ref{fractionallines} and~\ref{paritycodeobstruction} add arbitrary-rank mixed parity obstructions: in the absence of a sign word of weight three, nonintegral Fourier coefficients must occur at order-three frequencies annihilating at least two distinct indices. Theorems~\ref{twoprimitive} and~\ref{cyclicallrank} further force period descent along safe parity generators in the absence of a weight-three sign word, and exclude every cyclic parity pattern except weight three in arbitrary ternary rank. Theorems~\ref{safeorderthree} and~\ref{cyclicthreeeven} extend this descent to the surviving cyclic weight-three pattern, reducing its four even parity components to order at most two in a minimal parity quotient. Theorem~\ref{threesafe} now excludes the surviving cyclic pattern too, so every periodic solution must have noncyclic Sylow 2- and 3-subgroups. Theorem~\ref{paritysupportfive} forces at least five nonzero parity components and, for elementary parity, at least five indices covered by weight-three sign words. Theorem~\ref{liftedmatching} excludes a zero exceptional parity component in every rank-two ternary model, including arbitrary non-elementary parity, and imposes nonconstant slice densities in the remaining rank-two parity case. Theorem~\ref{bothranktwo} excludes arbitrary exponents when both primary ranks are at most two. Remark~\ref{conditionalvariance} gives a conditional averaged-density obstruction for larger parity rank. Theorem~\ref{coarsesignallrank} reduces the signed coarse slice densities in ternary rank two to the nine-element ternary quotient and identifies their elementary parity spectrum. Theorems~\ref{elementaryrankthree} and \ref{thinrankthreegeometry} exclude the Sylow 3-subgroup of order 27 and restrict the thin rank-three groups to two high restriction directions and at most two distinct high reductions. Remaining finite cases include rank-two ternary groups with non-elementary parity rank at least three, and ternary rank at least three with noncyclic parity. Unrestricted configurations remain open. Theorem~\ref{twozeroparity} excludes two zero-parity directions of actual ternary order three and in particular the elementary ternary type $(3,3,4)$ with $Q=C_2^2$. Theorem~\ref{onezeroparity} gives an exact cube-root-valued two-function problem, and Theorem~\ref{onezeroclosed} closes all elementary mixed groups with a zero parity generator, in particular every $C_3^d\times C_2^2$ quotient. Theorem~\ref{primitivepurelineclosed} extends the cubic obstruction to arbitrary primary exponents whenever a zero-parity generator has order three in the actual ternary group (even if it is nonprimitive). Theorem~\ref{thinzerohigh} additionally excludes a zero high parity component in the thin rank-three geometry, and Corollary~\ref{minorder648} rules out the entire order-324 case: a possible index must be divisible by 648 or 972. Non-elementary ternary groups with no such generator and mixed parity patterns with no zero component remain to be addressed. Related classification of degree-three perfect colorings of Boolean cubes appears in \cite{KVdegree3}; no originality claim is made for the underlying Boolean Fourier methods. Any claim of originality of the finite-quotient obstruction requires further literature review.
 
