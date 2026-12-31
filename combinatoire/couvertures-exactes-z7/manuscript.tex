@@ -6496,7 +6496,93 @@ signs of other weights, higher parity ranks and the general
 lattice problem are not excluded by this theorem.
 \end{remark}
 
+
+\section{First scalar screen for a weight-three square sign}
+\begin{proposition}\label{quartertriplescalar}
+Suppose \(P=C_3^4\) and \(Q=C_4\times C_2^r\).
+Let \(D\) be the negative index set of the nontrivial
+square sign and suppose \(|D|=3\). Write \(H=4g\) and
+\(R=H\bmod2\). If \(H\) is not even everywhere, \(R\)
+belongs to the direct sum of the three binary Fourier
+spaces corresponding to order-three unsigned zeros
+annihilating respectively the indices \(j\in D\).
+Writing \(R=\sum_{j\in D}R_j\) in these spaces over
+\(\mathbb F_2\), a vertex with \(H(p)=3\) must have
+\(R_j(p)=1\) for all \(j\in D\).
+\end{proposition}
+\begin{proof}
+The proof of Theorem~\ref{quartersingletonscreen} using
+two-translate averaging and Lemma~\ref{signcodecommon}
+applies: there are no higher-order unsigned frequencies
+on this elementary group, and a quarter-integral
+coefficient can occur only when its annihilated index
+belongs to \(D\). Reduction of the rational orbit
+projectors modulo two gives the asserted mask space.
+The directness follows from the disjoint character
+orbits in the Fourier transform over characteristic two.
+
+For every direction \(i\notin D\) the mask has even
+sum on each three-point \(a_i\)-line, since every
+constituent exponent map is nontrivial there.
+At an odd point this forces exactly one other odd
+point in each of these four lines. If \(H(p)=3\),
+the equation permits only four units of neighboring
+mass, so each of those four odd neighbors has \(H=1\)
+and every other neighbor has \(H=0\). In particular
+all six neighbors in the three directions \(j\in D\)
+are even. The line sum of \(R\) in direction \(j\),
+modulo two, equals \(R_j(p)\), because the other two
+components have even sum and \(R_j\) is constant on
+the line. This proves the claim.
+\end{proof}
+
+The companion script
+\texttt{check\_order81\_quarter\_triple\_scalar.py}
+enumerates the nonzero masks in this space for each
+of the 35 distinguished triples \(D\), using the five
+normalized elementary geometries and quotienting by
+translations separately for each \(D\). Thus the counts
+are labelled mask orbits, not distinct configurations
+modulo generator permutations. It writes \(H=R+2T\),
+allowing \(H=3\) (unlike the singleton case), and applies
+the exact bounds
+\[
+0\le T(p)\le
+\min\left(
+\left\lfloor\frac{4-R(p)}2\right\rfloor,
+\left\lfloor\frac{16-4R(p)-\sum_{i,\epsilon}R(p+\epsilon a_i)}8\right\rfloor
+\right).
+\]
+It then propagates all projected linear equations, the
+edge inequalities and the mass \(\sum_p H(p)=72\) using
+the interval formulas in Theorem~\ref{quartersingletonscreen}.
+The initial interval screen is complete for the five
+geometries as a necessary test. Full integer branching,
+stopping at the first verified scalar witness for each
+mask, was completed locally for geometries 1--3 only:
+\[
+\begin{array}{c|r|r|r}
+\text{geometry}&\text{labelled mask orbits}&
+ \text{interval survivors}&\text{scalar survivors}\\\hline
+1&1451&392&63\\
+2&563&202&7\\
+3&1621&624&116\\
+4&3753&1807&\text{not completed}\\
+5&377&158&\text{not completed}
+\end{array}
+\]
+The full run was interrupted during geometry 4 by
+the execution time limit. No counts of complete
+scalar witnesses or binary lifts are claimed for
+geometries 4 and 5. The thin exponent-nine group
+requires a separate treatment of the higher-order
+orbits when \(D\) is a high triple. None of the surviving
+scalar masks is asserted to lift. These are preliminary
+necessary computations, with no novelty claim.
+
 \section{Open directions}
+Proposition~\ref{quartertriplescalar} starts the weight-three case in elementary ternary rank four. The interval screen is complete, but full scalar branching for geometries 4 and 5 and all binary lifts remain open. The thin case and groups with multiple square signs are not addressed here.
+
 Theorem~\ref{singletonallclosed} supersedes the earlier singleton reductions: the weight-one square-sign case for $Q=C_4\times C_2^2$ is entirely excluded, including all 36 witnesses of the last exceptional mask. Other square-sign patterns at order 1296 remain open.
 
 Proposition~\ref{singletonexception36single} excludes empty and single-mode order-four spectra in the last weight-36 singleton mask and reduces the parity-code screen to 1005 affine planes with at least two admissible words. The multi-mode lifts and other square-sign patterns remain open.
