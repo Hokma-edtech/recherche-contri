@@ -17,7 +17,7 @@
 We study independent exact four-neighbour covers of the
 seven-dimensional integer lattice. For any full-rank period
 lattice of index \(N\), we obtain the necessary condition
-\(2592\mid N\) or \(2916\mid N\).
+\(2592\mid N\), \(3888\mid N\), \(5832\mid N\), or \(8748\mid N\).
 The proof combines a dilation argument, cyclotomic restrictions
 on Fourier support, and finite computer-assisted exclusions.
 At order 1296, differences between averages over opposite
@@ -26,9 +26,9 @@ This reduces the last cases to one computation on fourteen
 ternary configurations. We also exclude every finite abelian
 3-group, prove obstructions in mixed primary rank, and give
 structural restrictions without periodicity. We exclude order 1944 by analyzing differences of signed Fourier coefficients.
-For elementary parity in any rank we show that at least five
-generators have order greater than three in the minimal period
-quotient of the unsigned projection. The existence question on
+For elementary parity the quotient by the periods of the
+half-filled fibres must have at least three cyclic factors of
+order divisible by nine. In particular we also exclude order 2916. The existence question on
 the full lattice remains open in this work.
 \end{abstract}
 \maketitle
@@ -7419,7 +7419,7 @@ a contradiction.
 \begin{corollary}\label{minorder2592}
 Every full-rank period lattice of index \(N\) satisfies
 \[
-    2592\mid N\qquad\text{or}\qquad2916\mid N .
+    2592\mid N,\qquad 2916\mid N\qquad\text{or}\qquad3888\mid N .
 \]
 In particular \(N\ge2592\).
 \end{corollary}
@@ -7428,8 +7428,154 @@ Corollary~\ref{minorder1944} leaves one other possibility,
 \(1944=2^3 3^5\mid N\). By Theorems~\ref{dilation}
 and~\ref{order1944closed}, at least one of these two valuations
 must be larger. Increasing the first gives divisibility by
-\(2^4 3^5\), which is divisible by \(2592\), and increasing
+\(2^4 3^5\), which equals \(3888\), and increasing
 the second gives divisibility by \(2916\).
+\end{proof}
+
+
+\section{The period group of the half-filled fibres}
+\begin{theorem}\label{halfperiodrank}
+Let \(P\) be any finite abelian 3-group and \(Q\) any elementary
+abelian 2-group. For a binary solution define
+\[
+  r=\mathbf1_{\{g=1/2\}},\qquad R=\operatorname{Per}(r),
+  \qquad L=P/R,\qquad T=3L.
+\]
+Then \(T\) has rank at least three.
+\end{theorem}
+\begin{proof}
+Put \(b_i=a_i+R\), \(\widetilde H=\E_R(2g)\) and, for each
+nontrivial sign \(\psi\), put
+\(u=\E_{R,q} f(\cdot,q)\psi(q)\), with both averages viewed
+on \(L\). Write \(A\) for the negative set of \(\psi\).
+On an \(R\)-coset either every fibre is half-filled or every
+fibre is empty or full. In the second case \(\widetilde H\)
+cannot equal one since \(|R|\) is odd. Thus the level set
+\(\{\widetilde H=1\}\) is exactly the induced half indicator,
+and \(\widetilde H\) has no nonzero period on \(L\).
+
+The signed argument survives this averaging. If \(u(x)\ne0\)
+then every original fibre above \(x\) is half-filled. A neighbor
+of \(x\) with positive average cannot have any full lift, by
+independence. Hence all its lifts are half-filled by the definition
+of \(R\), and the pointwise complementary identities average to
+\(u(x+b_i)=-\psi(q_i)u(x)\). In particular this neighbor is in
+the support. These properties persist upon further descent
+by any subgroup of periods of \(u\), averaging \(\widetilde H\)
+over that subgroup as in Lemma~\ref{signedlowquotient}.
+Thus for \(|A|=3\) we may use that lemma on \(L\), including
+its single-line conclusion on any positive index \(j\) with
+\(3b_j=0\). Explicitly,
+\[
+ u(x)\ne0\ \Longrightarrow\
+ s_j(x)=\sum_{t=0}^2\widetilde H(x+tb_j)=2.
+\]
+The unsigned multiplier gives \(T\)-periodicity of \(s_j\) and
+sum four on each string of length three in every other direction.
+
+Suppose \(T\) has rank at most two. The restrictions to \(T\)
+of frequencies of \(\widetilde H\) generate \(\widehat T\),
+since their common annihilator is trivial. Call an index low
+when \(3b_i=0\). For a nontrivial restriction \(\lambda\)
+coming from a supported character, its nontrivial values on
+the \(3b_i\) occur on exactly three indices. Moreover each of
+these three values has the full order of \(\lambda\), by
+Lemma~\ref{cyclo}.
+
+We claim that at every supported frequency of \(\widetilde H\)
+of order greater than three, all nontrivial signed coefficients
+at this frequency vanish. By Lemma~\ref{arbitraryparitycommon}
+only the sign with negative set its high triple could occur.
+If there are at least three low indices they are outside this
+triple, so Lemma~\ref{signedlowquotient} in the averaged form
+above proves the claim. This includes ranks zero and one,
+since in rank one a generating restriction can be chosen
+from the support and its four low positions are low on \(L\).
+
+Otherwise \(T\) has rank two. Choose two supported restrictions
+\(\lambda,\mu\) generating \(\widehat T\) by choosing a basis
+modulo \(3\widehat T\). Their triples \(A,B\) cover all but the
+low indices, so \(|A\cap B|\le1\). The generated cyclic subgroups
+form a direct sum, since evaluating a relation at an index in
+\(A\setminus B\) detects the entire \(\lambda\)-component and
+similarly for \(B\setminus A\). A restriction with both components
+nontrivial must be nontrivial at every index of the symmetric
+difference, hence at least four indices. It cannot belong to the
+unsigned support. The supported nontrivial restrictions therefore
+have triple \(A\) or \(B\).
+
+For the sign with negative set \(A\), repeat the difference
+argument of Theorem~\ref{order1944closed} on \(L\).
+There is a low index \(j\) outside \(A\cup B\). For
+\(h\in\ker\lambda\le T\), \(v_h=u(\cdot+h)-u\) vanishes wherever
+\(s_j\ne2\), so has a zero on every three-term string along
+each index of \(A\). The frequencies of \(v_h\) have nontrivial
+\(\mu\)-component on \(T\). This time define
+\(J=\{i:\operatorname{ord}\chi(b_i)>3\}\).
+The normalized trace still gives zero for every term in \(J\),
+irrespective of its order. If only the \(\mu\)-component is
+present, \(J=B\) and the three values on \(B\) have the full
+order of \(\chi\), because the restriction of \(\chi\) to
+\(3L\) has order \(\operatorname{ord}(\chi)/3\) and the three
+\(\mu\)-values are primitive. Thus Lemma~\ref{signedhigh}
+applies to this triple exactly as before. If both components
+are present, \(A\mathbin{\triangle} B\subseteq J\subseteq A\cup B\).
+Consequently in the disjoint case \(v_h\) is additive on the
+three \(A\)-coordinates, and in the intersecting case \(v_h\)
+is invariant in the common direction, by the same trace bounds.
+In both cases \(v_h=0\). The four indices outside \(A\) are
+low modulo \(\ker\lambda\), so the averaged form of
+Lemma~\ref{signedlowquotient} gives \(u=0\).
+Interchanging the two triples proves the claim.
+
+For every character of \(L\) of order greater than three, the
+unnormalized coefficient \(B_\chi\) of \(g\) on \(P\) at its
+pullback is now an algebraic integer. Indeed it either vanishes
+or coincides with the coefficient of \(f(\cdot,q)\) for each
+\(q\), since averaging over \(R\) preserves all these frequencies.
+Put \(\widetilde g=\widetilde H/2\). Inverting on \(P\) after
+averaging over \(R\) gives
+\[
+  |P|\bigl(\widetilde g(x+t)-\widetilde g(x)\bigr)
+                         \in\mathbb Z\qquad(t\in T).
+\]
+Here the order-three frequencies cancel and the left side is
+a rational algebraic integer. This only gives an odd denominator
+for the difference. That suffices, since \(\widetilde g\) equals
+\(1/2\) on half cosets and has odd denominator everywhere else.
+Thus \(T\) preserves the half indicator and must be trivial.
+
+Now all seven indices are low on \(L\). The same signed lemma
+eliminates every weight-three sign. At any supported nonconstant
+unsigned frequency only such signs can occur by
+Lemma~\ref{arbitraryparitycommon}. Also \(B_1=2|P|/9\) is integral.
+Fourier inversion gives \(|P|\widetilde g(x)\in\mathbb Z\)
+everywhere. No half coset is possible, so \(g\) is binary
+on \(P\), contradicting Theorem~\ref{allpure}.
+\end{proof}
+
+\begin{corollary}\label{order2916closed}
+There is no solution at order \(2916=4\cdot729\).
+Every full-rank period index satisfies
+\[
+                 2592\mid N,\quad 3888\mid N,\quad 5832\mid N\quad\text{or}\quad8748\mid N.
+\]
+\end{corollary}
+\begin{proof}
+At order 2916 the parity group must be \(C_2^2\) by
+Theorem~\ref{threesafe}. By Theorem~\ref{halfperiodrank}
+the group \(3P\) must have rank at least three. For
+\(|P|=3^6\) this forces \(P=C_9^3\).
+By Theorem~\ref{paritysupportfive} the two weight-three
+sign words cover at most six indices. An index \(i\) outside
+both has \(q_i=0\), since these words correspond to independent
+characters. It is safe and \(3a_i\) is a period of the half
+indicator by Theorem~\ref{signedsafedesc}. Yet \(3a_i\ne0\)
+by Theorem~\ref{primitivepurelineclosed}. This makes \(3(P/R)\)
+a proper quotient of \(C_3^3\), a contradiction.
+Finally apply Theorem~\ref{dilation} and Corollary~\ref{minorder2592}.
+The alternative \(2916\mid N\) requires an additional factor
+two or three beyond \(2^2 3^6\).
 \end{proof}
 
 \section{Open directions}
@@ -7438,7 +7584,8 @@ including both elementary geometries for which the scalar search
 in Proposition~\ref{quartertriplescalar} was unfinished.
 Theorem~\ref{order1944closed} also eliminates the last group
 in Corollary~\ref{residual1944}. The smallest index left by
-Corollary~\ref{minorder2592} is 2592.
+Corollary~\ref{order2916closed} is 2592. At that order the parity
+group has order 32 and cannot be elementary or cyclic.
 No result here establishes a periodicity theorem for an arbitrary
 solution or excludes every aperiodic cover.
 
