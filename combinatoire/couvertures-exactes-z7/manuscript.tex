@@ -3423,8 +3423,202 @@ a new exhaustive search. No priority claim is made.
 \end{remark}
 
 
+
+\section{Exclusion of the two-zero parity type over an elementary plane-coset quotient}
+\label{sec:elementarybase972}
+
+\begin{lemma}\label{duplicatedhalfstep}
+Under the hypotheses of Lemma~\ref{binaryspectralmask},
+suppose the half indicator descends to \(P_0=P/K\).
+If two distinct generator indices have equal or opposite
+images in \(P_0\), then along either image \(a\) one has
+\[
+ r(x-a)+r(x)+r(x+a)\equiv0\pmod2
+ \qquad(x\in P_0).
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{binaryspectralmask}, the binary Fourier
+support of \(r\), over a splitting field of characteristic
+two, is contained in the reduction of the nontrivial
+unsigned zero set. Since \(r\) descends to \(P_0\), this
+support contains only characters trivial on \(K\);
+orthogonality holds since \(|P|\) is odd. For such a
+character, the two generator values agree up to inversion.
+If the character has order three, neither value is one,
+as otherwise two indices would be annihilated in violation
+of Lemma~\ref{cyclo}. If its order is higher, the two
+values cannot be among the three high values, which are
+pairwise distinct up to inversion by the same lemma.
+Thus in either case the common value has order three.
+The multiplier \(1+X^a+X^{-a}\) is zero there, also
+after reduction in characteristic two. Fourier inversion
+proves the assertion.
+\end{proof}
+
+\begin{theorem}\label{twozeroelementarybase}
+Suppose \(Q=C_2^2\), \(P\) has exponent dividing nine,
+and the sign-code type is \((3,3,4)\).
+Use \(P_0=P/K\) and the safe directions of
+Theorem~\ref{twosafequotient81}, taking the two zero parity
+indices as the safe pair. Let \(D\) be their generated
+subgroup in \(P_0\). Then
+\[
+ P_0/D\not\simeq C_3^2.
+\]
+In particular the entire \((3,3,4)\) sign-code type
+is impossible for \(P=C_9\times C_3^3\) at order 972.
+\end{theorem}
+\begin{proof}
+The two zero parity indices are safe by the proof of
+Theorem~\ref{paritysupportfive}. Assume \(V=P_0/D=C_3^2\).
+By Theorem~\ref{twosafequotient81}, each active coset
+of \(D\) contains a half rectangle, and two active
+cosets differing by a generator step are connected.
+Each rectangle carries one nontrivial Walsh mode.
+The only possible modes are the two weight-three
+characters, say \(\psi,\phi\), since a sign word
+of weight four cannot occur in the full spectrum.
+Both must occur; otherwise the full binary function
+has a nonzero parity period and descends to a cyclic
+parity quotient. Thus the active cosets in \(V\) carry
+two labels, and adjacent active cosets always have
+the same label.
+
+For a label \(\lambda\in\{\psi,\phi\}\), let
+\(U_\lambda\) denote its descended signed coefficient
+function on \(P_0\). On a rectangle of that label
+it takes two opposite nonzero values in a
+checkerboard pattern, because the two safe steps
+have parity component zero; elsewhere it vanishes.
+In particular its support in each active plane has
+size four. It satisfies the signed equation
+\[
+ 4U_\lambda(x)+\sum_i\lambda(q_i)
+ \bigl(U_\lambda(x+a_i)+U_\lambda(x-a_i)\bigr)=0.
+\]
+The following cancellation observation will be useful.
+Suppose at a target \(D\)-coset outside the support of a
+mode the only incoming contributions come from one
+source rectangle, via the generators in a specified
+nonzero projective direction of \(V\). Orient those
+generators to have the same image in that direction;
+this is possible since \(V\) is elementary ternary.
+There must be at least two such generators: a single
+nonzero translated rectangle cannot cancel. If there
+are exactly two, cancellation forces their images
+in \(P_0\) to agree after orientation. Indeed the
+translated supports must coincide; their relative
+translation belongs to \(D\), and a four-element
+subset of the group \(D=C_3^2\) has no nonzero
+translation period (a nonzero period has order
+three). This gives a duplicated step to which
+Lemma~\ref{duplicatedhalfstep} applies.
+
+First suppose a label occurs at only one \(D\)-coset.
+For every nonzero projective direction in \(V\) used
+by the generators, apply the observation at the
+corresponding neighboring coset. There are at least
+two directions since the generators span \(V\).
+Only five generator indices remain after the two
+safe generators, whose images in \(V\) are zero.
+Thus some used direction has exactly two generators.
+They give a duplicated step. But a half point in the
+single labelled coset has no half neighbor in either
+sign of that step: any such neighbor would carry the
+same label, which occurs nowhere else. Its three-term
+half line sum is therefore one, contradicting
+Lemma~\ref{duplicatedhalfstep}.
+
+Both labels consequently occupy at least two cosets.
+Choose two independent directions of \(V\) among the
+generator images as coordinate directions. Along each
+row or column of the resulting \(3\)-by-\(3\) array,
+any two active cosets are adjacent, since both signs
+of a coordinate step are available. Hence each row
+and each column contains at most one label.
+The row sets of the labels are disjoint, as are
+their column sets. Each label needs at least two
+positions. Since the total number of rows and of
+columns is three, the only possible allocations,
+up to exchanging the labels or coordinates, are
+one row and two columns for \(\psi\), and two rows
+and one column for \(\phi\). Each of the two
+resulting rectangles in the base array must be
+filled. Thus the active cosets are exactly a
+horizontal pair and a vertical pair, with disjoint
+row sets and disjoint column sets.
+Their cross differences realize both diagonal
+projective directions of \(V\): fixing the vertical
+pair's unused column and horizontal pair's row,
+the two remaining column values give the two
+nonzero horizontal differences, and the two
+remaining row values give the two nonzero vertical
+differences. Any diagonal generator would therefore
+connect the labels, which is forbidden. The only
+nonzero generator directions in \(V\) are the
+horizontal and vertical ones.
+
+For the mode on the horizontal pair, consider a
+target coset one vertical step from one of its
+two source cosets. Only vertical generators can
+contribute to its signed equation, and all those
+contributions come from that single source: the
+two sources have distinct columns. By the
+cancellation observation there must be at least
+two vertical generators. Symmetrically the mode
+on the vertical pair requires at least two
+horizontal generators. Among at most five indices,
+at least one of these two classes consists of
+exactly two generators, hence gives a duplicated
+step. In the mode supported transversely to that
+direction, neither signed neighbor of any half
+point in that direction can be half. (Its own
+pair lies along the other axis, and an adjacent
+opposite label is forbidden.) Again the
+three-term half line sum is one. This contradicts
+Lemma~\ref{duplicatedhalfstep}, and proves the
+claimed exclusion.
+
+For \(P=C_9\times C_3^3\) at order 972,
+Corollary~\ref{order972fullunsigned} gives
+\(|K|=3\), with \(K=3P\). Hence \(P_0=C_3^4\)
+and \(P_0/D=C_3^2\), exactly the case just excluded.
+\end{proof}
+
+\begin{corollary}\label{order972twozeroresidual}
+At order 972, the sign-code type \((3,3,4)\)
+can remain only for \(P=C_9^2\times C_3\),
+and then the quotient \(P_0/D\) must be cyclic of
+order nine. Equivalently, the plane \(D\) in
+\(P_0[3]\), where \(P_0=C_9\times C_3^2\),
+does not contain \(3P_0\).
+\end{corollary}
+\begin{proof}
+The preceding results leave precisely the two
+ternary groups of Corollary~\ref{order972fullunsigned}.
+For the non-elementary signed quotient, \(K\)
+is an order-three subgroup of \(3P\) and
+\(P_0=C_9\times C_3^2\). The quotient by the
+order-nine subgroup \(D\) has order nine, so
+Theorem~\ref{twozeroelementarybase} forces it
+to be cyclic. It is elementary exactly when
+\(3P_0\subseteq D\).
+\end{proof}
+
+\begin{remark}
+The proof uses cancellation of signed functions on the
+plane-coset quotient, not a claimed binary descent to
+that quotient. It is analytic; the duplicated-step
+argument uses the exact modular support containment
+already proved in Lemma~\ref{binaryspectralmask}.
+The cyclic plane-coset quotient of order nine and
+the one-zero type \((3,3,6)\) are not excluded here.
+\end{remark}
+
+
 \section{Open directions}
-Theorem~\ref{order648closed} now excludes the entire order-648 case by an exact computer-assisted enumeration, including signed cancellation. Corollary~\ref{minorder972} raises the smallest possible period index to 972. Theorem~\ref{signedsafedesc} begins the next attack by giving genuine periods of the signed spectrum and half indicator, not necessarily of the full binary configuration. Corollary~\ref{order972fullunsigned} excludes the entire thin exponent-27 group at order 972, forces a full unsigned period quotient in the two remaining groups, and fixes the signed period subgroup to have order three. Theorem~\ref{twosafequotient81} reduces the two-safe half graph to an active-coset graph of at most nine vertices at order 972. The general mixed and infinite cases remain open.
+Theorem~\ref{order648closed} now excludes the entire order-648 case by an exact computer-assisted enumeration, including signed cancellation. Corollary~\ref{minorder972} raises the smallest possible period index to 972. Theorem~\ref{signedsafedesc} begins the next attack by giving genuine periods of the signed spectrum and half indicator, not necessarily of the full binary configuration. Corollary~\ref{order972fullunsigned} excludes the entire thin exponent-27 group at order 972, forces a full unsigned period quotient in the two remaining groups, and fixes the signed period subgroup to have order three. Theorem~\ref{twosafequotient81} reduces the two-safe half graph to an active-coset graph of at most nine vertices at order 972. Theorem~\ref{twozeroelementarybase} also excludes the two-zero parity type (3,3,4) whenever the plane-coset quotient is elementary of order nine; for order 972 its only remaining instance has cyclic plane-coset quotient of order nine. The one-zero type remains open. The general mixed and infinite cases remain open.
 Theorem~\ref{allpure} excludes all pure 3-groups in arbitrary rank and exponent. The key remaining finite cases are mixed 2-primary and 3-primary factors. A direct approach to the aperiodic equation is also required; Theorem~\ref{dilation} gives a minimal-solution reduction, not a periodic reduction. For higher rank, Theorems~\ref{topaffine} and \ref{nolowtop} reduce the pure case to affine top-layer colorings and their compatibility across neighboring cosets; homocyclic minimal models must have all generators primitive. The all-primitive pure case is now closed by Theorem~\ref{allpure}. Theorems~\ref{twovariable} and~\ref{residueridge} give additional exact restrictions: the infinite lattice has a bounded two-variable decomposition, while the maximal ternary frequencies on each mod-three residue class are confined to one projective direction. Neither reduction yet provides a binary periodic model or rules out the remaining mixed groups. Theorem~\ref{ranktwoc2closed} closes all rank-at-most-two 3-primary cases with 2-primary order at most two, using the binary averaged weights of Theorem~\ref{ranktwoparitynew}; it also excludes the case of zero parity on the unique nonprimitive projected generator when the parity group is $C_2^2$. Theorem~\ref{coarsesaturation} imposes exact line sums at all ternary exponents. The explicit mixed witness remains an obstruction to relying only on the integer projection. Theorems~\ref{halfquant} and~\ref{ranktwoelementary} supersede the remaining two-parity-factor case in Theorem~\ref{ranktwoc2closed}; elementary parity rank at least three with the stated restrictions, non-elementary 2-primary factors, higher 3-primary rank, and unrestricted lattice configurations remain open. Theorem~\ref{crossclassification} further classifies the normalized unsigned socle restrictions in the surviving elementary parity case and forbids cross patterns in their active neighboring directions. Theorems~\ref{parityeven} and~\ref{parityrankthree} describe the half-filled parity sets, with only two surviving code types at elementary parity rank three; Theorem~\ref{typeoneclosed} excludes the first such type in a homocyclic unsigned quotient; Theorems~\ref{typetwonothree} and \ref{typetwoclosed} exclude the second homocyclic type, and Theorem~\ref{unequalrankthreeclosed} extends both exclusions to unequal cyclic exponents. Theorem~\ref{allelementaryranktwo} now excludes the entire case of 3-primary rank at most two with elementary 2-primary part, in every parity rank. Lemma~\ref{arbitraryparitycommon} identifies the common signed zeros at higher-order unsigned frequencies for arbitrary 2-primary exponent. Theorems~\ref{arbitraryquant} and \ref{cyclic2ranktwo} quantify the unsigned projection for arbitrary 2-primary exponent and exclude every cyclic 2-primary part in 3-primary rank at most two. Theorems~\ref{fractionallines} and~\ref{paritycodeobstruction} add arbitrary-rank mixed parity obstructions: in the absence of a sign word of weight three, nonintegral Fourier coefficients must occur at order-three frequencies annihilating at least two distinct indices. Theorems~\ref{twoprimitive} and~\ref{cyclicallrank} further force period descent along safe parity generators in the absence of a weight-three sign word, and exclude every cyclic parity pattern except weight three in arbitrary ternary rank. Theorems~\ref{safeorderthree} and~\ref{cyclicthreeeven} extend this descent to the surviving cyclic weight-three pattern, reducing its four even parity components to order at most two in a minimal parity quotient. Theorem~\ref{threesafe} now excludes the surviving cyclic pattern too, so every periodic solution must have noncyclic Sylow 2- and 3-subgroups. Theorem~\ref{paritysupportfive} forces at least five nonzero parity components and, for elementary parity, at least five indices covered by weight-three sign words. Theorem~\ref{liftedmatching} excludes a zero exceptional parity component in every rank-two ternary model, including arbitrary non-elementary parity, and imposes nonconstant slice densities in the remaining rank-two parity case. Theorem~\ref{bothranktwo} excludes arbitrary exponents when both primary ranks are at most two. Remark~\ref{conditionalvariance} gives a conditional averaged-density obstruction for larger parity rank. Theorem~\ref{coarsesignallrank} reduces the signed coarse slice densities in ternary rank two to the nine-element ternary quotient and identifies their elementary parity spectrum. Theorems~\ref{elementaryrankthree} and \ref{thinrankthreegeometry} exclude the Sylow 3-subgroup of order 27 and restrict the thin rank-three groups to two high restriction directions and at most two distinct high reductions. Remaining finite cases include rank-two ternary groups with non-elementary parity rank at least three, and ternary rank at least three with noncyclic parity. Unrestricted configurations remain open. Theorem~\ref{twozeroparity} excludes two zero-parity directions of actual ternary order three and in particular the elementary ternary type $(3,3,4)$ with $Q=C_2^2$. Theorem~\ref{onezeroparity} gives an exact cube-root-valued two-function problem, and Theorem~\ref{onezeroclosed} closes all elementary mixed groups with a zero parity generator, in particular every $C_3^d\times C_2^2$ quotient. Theorem~\ref{primitivepurelineclosed} extends the cubic obstruction to arbitrary primary exponents whenever a zero-parity generator has order three in the actual ternary group (even if it is nonprimitive). Theorem~\ref{thinzerohigh} additionally excludes a zero high parity component in the thin rank-three geometry, and Corollary~\ref{minorder648} rules out the entire order-324 case: a possible index must be divisible by 648 or 972. Non-elementary ternary groups with no such generator and mixed parity patterns with no zero component remain to be addressed. Related classification of degree-three perfect colorings of Boolean cubes appears in \cite{KVdegree3}; no originality claim is made for the underlying Boolean Fourier methods. Any claim of originality of the finite-quotient obstruction requires further literature review.
 
 \section*{Research status and AI assistance}
