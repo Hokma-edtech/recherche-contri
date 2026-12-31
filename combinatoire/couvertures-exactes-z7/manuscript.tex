@@ -8018,22 +8018,852 @@ instead of their orientation-relaxed union \(S_j\).
 No claim of bibliographical priority is made.
 \end{remark}
 
+\section{Exclusion of eighths at order 2592}
+\begin{theorem}\label{order2592noeighth}
+Suppose \(|P|=81\) and \(|Q|=32\) in the primary decomposition
+of a binary solution. Then \(4g\) is integral.
+More precisely, an occurring common character at an unsigned
+zero cannot have order at least eight on its distinguished index.
+\end{theorem}
+\begin{proof}
+By Theorems~\ref{main}, \ref{threesafe} and \ref{bothranktwo}
+it suffices to consider \(P=C_3^4,C_9\times C_3^2,C_9^2\),
+and \(Q=C_{16}\times C_2,C_8\times C_4,C_8\times C_2^2\),
+with only the last parity group relevant to \(C_9^2\).
+The other noncyclic parity groups have exponent at most four.
+When \(P\ne C_9^2\), the seven parity values are nonzero by
+Theorems~\ref{primitivepurelineclosed} and~\ref{thinzerohigh}.
+An order-sixteen value on the distinguished index is impossible,
+since four values would belong to a kernel of order two, contrary
+to Theorem~\ref{paritymultiplicity}.
+
+Suppose some occurring common character \(\psi\) has order eight
+on the distinguished index. Lemmas~\ref{arbitraryparitycommon}
+and~\ref{signcodecommon} imply that \(\psi\) has order eight.
+After orienting generators, its values are a fixed primitive
+eighth root \(\xi\) on a triple \(D\) and one on the other
+four indices \(E\). In each of the three parity groups all
+order-eight characters have the same fourth power.
+Let \(K=\ker\psi\), of order four. The \(q_i\), \(i\in E\),
+generate \(K\). For the first two ternary types this follows
+from nonvanishing and the multiplicity bound.
+For \(C_9^2\), use the disjoint primitive triples \(A,B\) and the
+remaining index \(0\) of Theorem~\ref{cyclic2ranktwo}.
+If \(E\) meets both triples, their two sign characters already
+map these four generators onto \(C_2^2\). Otherwise \(E\)
+is one triple together with \(0\). The corresponding sign is
+negative on that triple and trivial at \(q_0\ne0\), where the
+nonvanishing follows from Theorem~\ref{primitivepurelineclosed}.
+This again gives at least two distinct nonzero elements of \(K\).
+
+Put \(X_b(p)=\E_{q:\psi(q)=\xi^b} f(p,q)\), for
+\(b\in\mathbb Z/8\), and \(C_b=X_b-X_{b+4}\). At least one
+difference is nonzero by occurrence of \(\psi\).
+Every ternary frequency \(\chi\) of such a difference occurs with
+an odd power of \(\psi\). Independence of \(1,\xi^u,\xi^{-u}\)
+over \(\mathbb Q(\zeta_9)\) for odd \(u\) gives
+\[
+ 4+\sum_{i\in E}(\chi(a_i)+\chi(a_i)^{-1})=0,\qquad
+ \sum_{i\in D}\chi(a_i)=\sum_{i\in D}\chi(a_i)^{-1}=0.
+\]
+Thus \(\chi\) is an unsigned zero and every value on \(E\)
+has order three, by the normalized rational trace of the
+first equality. Choose its distinguished index \(j\in D\).
+In \(F_\chi(q)-F_\chi(q+4q_j)\) only characters of order
+eight at \(q_j\) survive. They have the same fourth power
+as \(\psi\), hence are trivial on \(E\) by the common-zero
+classification. The difference is constant on \(K\)-cosets.
+Its average on \(\psi(q)=\xi^b\) gives the unnormalized
+coefficient of \(C_b\), an algebraic integer.
+Odd-order inversion and dyadicity now give
+\(C_b\in\{-1,0,1\}\).
+
+Translate so \(C_0\ne0\) and write \(S=\operatorname{supp} C_0\).
+The preceding frequency identities imply
+\[
+ C_0(p)+C_0(p+a_i)+C_0(p-a_i)=0\quad(i\in E),\qquad
+ \sum_{i\in D}C_0(p\pm a_i)=0
+\]
+with both choices of sign. Modulo two these are binary equations
+for \(\mathbf1_S\). For fixed \(D\) we check all four relative
+orientations on \(D\), since simultaneous reversal interchanges
+the last two equations.
+
+Let \(T_b=2(X_b+X_{b+4})\), \(b\in\mathbb Z/4\).
+These are integers between zero and four, since the two counts
+over opposite layers differ by a multiple of four.
+Each \(X_b\) has mass 18. Indeed summing over \(P\) gives
+a circulant system on the eight layer masses with diagonal
+12 and off-diagonal row sum six, so its constant solution
+is unique. Write \(U=T_0,V=T_2,W=T_1+T_3\). Then \(U,V,W\)
+have masses \(72,72,144\) respectively. Denote by \(M_E,M_D\)
+the sums of both shifts along the indicated indices.
+Average the original and dilated equations with scales congruent
+to one modulo \(\exp P\) and respectively one and three modulo
+eight. The resulting equations are
+\[
+ \begin{aligned}
+  2(4I+M_E)U+M_D W&=32,\\
+  2(4I+M_E)V+M_D W&=32,\\
+  (4I+M_E)W+M_D(U+V)&=32 .
+ \end{aligned}
+\]
+On \(S\), one entire layer is occupied and the opposite one is
+empty, so \(U=2\) and \(|S|\le36\).
+At an \(E\)-neighbor outside \(S\), the two adjacent signs on
+that line are opposite, hence \(U=0\). At every \(D\)-neighbor
+of \(S\), \(W=0\), since the four odd scales modulo eight
+are separately available for each fixed ternary step.
+
+Besides the fourteen geometries of Theorem~\ref{order81elementaryall}
+we need ten rank-two lists. For \(P=C_9^2\) the unsigned period
+quotient is full. Select two supported order-nine characters
+corresponding to the two independent socle normals, and use
+their exponent maps as coordinates. The resulting coordinate
+map is invertible modulo three, hence modulo nine.
+Unit scalings send the exceptional generator to \((3,3)\).
+Orient the two triples to have their respective primitive
+coordinates in \(1,4,7\), occurring once each by Lemma~\ref{cyclo}.
+Their other coordinates are three or six. Multiplication by four
+cycles the primitive values and fixes both three and six.
+Thus the numbers \(k,l\) of sixes in the two triples, with
+\(0\le k\le l\le3\) after swapping, suffice to cover every case.
+
+The certificate
+\texttt{check\_\allowbreak{}order2592\_\allowbreak{}eighth.py}
+enumerates the nonempty binary masks of weight at most 36 up to
+translation, separately for each geometry and each triple.
+It then adds the prescribed entries of \(U,W\) to the displayed
+linear system and the three mass equations, and tests consistency
+by Gaussian elimination over \(\mathbb F_{11}\). The results are
+\[
+\begin{array}{c|r|r}
+ P&\text{orbits}&\text{consistent modulo 11}\\\hline
+ C_3^4&1871&3\\
+ C_9\times C_3^2&985&0\\
+ C_9^2&690&0
+\end{array}
+\]
+In the three remaining cases the arrays \(U+V,W\) satisfy twice
+the two-layer equations in Theorem~\ref{order1296closed}.
+The same quotient test applies. Explicitly, \(\langle a_i:i\in D\rangle\)
+has order nine. On its cosets write \(A',B'\) for the sums of
+\(U+V,W\), respectively, and \(M\) for the induced \(E\)-shift sum.
+Then \(A'+B'=32\) and \(MB'=96+2B'\le160\).
+In each case the test finds a coset \(z\) from which every other
+coset not forced empty in \(W\) occurs at least twice among the
+eight shifts. This gives
+\(MB'(z)\ge2(144-B'(z))\ge224\), impossible.
+Thus no such occurring common character exists.
+Four successive translates at each distinguished index now
+give \(4B_\chi\) integral, and odd-order inversion gives
+\(4g\) integral, as in Theorem~\ref{arbitraryquant}.
+\end{proof}
+
+\begin{corollary}\label{order2592quarteronly}
+Any binary solution at order 2592 would have a genuinely
+quarter-integral projection. In the parity screen of
+Proposition~\ref{order2592ranktwoscreen} this improves the
+denominator bound for the 176 and 160 patterns in the last
+column without removing them on that basis alone.
+\end{corollary}
+\begin{proof}
+Apply Theorems~\ref{order2592noeighth} and~\ref{halfperiodall}.
+In fact every orientation-relaxed triple test at a distinguished
+value of order at least eight also passes at order four after
+taking a suitable power of the parity character.
+\end{proof}
+
+\section{Mixed eighth-root phases at order 2592}
+\begin{theorem}\label{order2592mixed}
+At order 2592 no occurring common parity character of order
+greater than four takes a value of order four at a distinguished
+index of an unsigned zero.
+\end{theorem}
+\begin{proof}
+By Lemmas~\ref{arbitraryparitycommon} and~\ref{signcodecommon}
+this could only occur at an unsigned zero of order three.
+The four trivial parity values exclude a character of order
+sixteen as in Theorem~\ref{order2592noeighth}. Let \(\psi\) be
+a remaining character of order eight. Orient and label the
+three nontrivial indices so that, for a primitive eighth root
+\(\xi\),
+\[
+ \psi(q_j)=\xi^2,\qquad
+ \psi(q_a)=\xi,\qquad \psi(q_b)=\xi^3.
+\]
+Indeed the pair outside the distinguished index \(j\) must be
+opposite after the orientation of Lemma~\ref{signcodecommon}.
+Write \(E\) for the other four indices. As in
+Theorem~\ref{order2592noeighth}, they generate \(K=\ker\psi\).
+
+Define \(X_s(p)=\E_{q:\psi(q)=\xi^s}f(p,q)\) and
+\(C_s=X_s-X_{s+4}\). Some \(C_s\) is nonzero. A ternary
+frequency \(\chi\) of any \(C_s\) occurs with an odd power of
+\(\psi\). The constant and imaginary-unit components of the
+multiplier over \(\mathbb Q(\zeta_9)\) give
+\[
+ 4+\sum_{l\in E}(\chi(a_l)+\chi(a_l)^{-1})=0,
+ \qquad \chi(a_j)-\chi(a_j)^{-1}=0.
+\]
+The primitive eighth roots contribute to neither component.
+Hence the four values on \(E\) have order three by the rational
+trace, and \(\chi(a_j)=1\) by odd order. In particular
+\(C_s(p+a_j)=C_s(p)\).
+
+We show that \(C_s\) is integral. Fix such a frequency \(\chi\).
+Any character \(\eta\) surviving in
+\(F_\chi(q)-F_\chi(q+4q_a)\) has \(\eta(q_a)\) of order at
+least eight. An order-sixteen character requires
+\(Q=C_{16}\times C_2\). In these coordinates the first components
+at \(a,b\) are odd, that at \(j\) is twice an odd number, and
+those on \(E\) are divisible by four, since
+\(\psi(x,y)=\xi^{ux+4vy}\) with \(u\) odd.
+An order-sixteen character therefore has primitive eighth-root
+value at \(j\), primitive sixteenth-root values at \(a,b\) and
+values of order at most four elsewhere. The two terms at \(j\)
+cannot cancel in the cyclotomic basis of sixteenth roots over
+\(\mathbb Q(\zeta_9)\), since they belong to distinct basis
+classes unused elsewhere.
+
+For an order-eight \(\eta\), the fourth power is the same as
+for \(\psi\), so its values at \(a,b\) are primitive eighth
+roots. Taking the normalized rational trace gives
+\[
+        4+2\operatorname{Re}\eta(q_j)
+               -\sum_{l\in E}\operatorname{Re}\eta(q_l)=0 .
+\]
+For \(Q=C_{16}\times C_2\) or \(C_8\times C_2^2\),
+\(\eta(q_j)\) is imaginary since the first coordinate at \(j\)
+is twice an odd number. For \(Q=C_8\times C_4\) choose coordinates
+with \(\psi(x,y)=\xi^x\), possible since the first coefficient
+of the exponent map is odd. Then
+\(\eta(x,y)=\xi^{ux+2vy}\) with \(u\) odd.
+If \(\eta(q_j)\) is real, \(v\) must be odd since the first
+coordinate at \(j\) equals two. The restriction of \(\eta\)
+to \(K\) is then faithful. All four \(q_l\), \(l\in E\), are
+nonzero in this case by Theorems~\ref{bothranktwo},
+\ref{primitivepurelineclosed} and~\ref{thinzerohigh}. Their
+images have nonpositive real parts, contradicting the trace
+identity. Thus \(\eta(q_j)\) is imaginary in every case,
+and equality forces \(\eta\) to be trivial on \(E\).
+
+The difference of the two \(F_\chi\) is consequently constant
+on \(K\)-cosets. Its average on an individual layer is the
+unnormalized coefficient of \(C_s\), since \(\psi(4q_a)=-1\).
+Odd-order inversion and dyadicity give \(C_s\in\{-1,0,1\}\).
+
+Finally no nontrivial even power of \(\psi\) occurs anywhere.
+For \(\psi^2,\psi^4,\psi^6\) the sum
+\(\sum_i(1-\operatorname{Re}\psi^u(q_i))\) equals four.
+Reduction of the multiplier modulo a prime above three would
+require it to be divisible by three. It follows that
+\(X_s+X_{s+4}=2g\) for every \(s\).
+Take a full layer \(X_s(p)=1\) furnished by a nonzero
+difference. Its difference is unchanged at \(p+a_j\).
+But independence at the two parity shifts \(q_j,-q_j\)
+for that same ternary step, available by
+Theorem~\ref{dilation}, gives
+\(X_{s+2}(p+a_j)=X_{s+6}(p+a_j)=0\).
+Thus \(g(p+a_j)=0\), impossible.
+\end{proof}
+
+\section{A common singleton in the occurring order-four spectrum}
+\begin{theorem}\label{singletonallr}
+Let \(P=C_3^4\) or \(C_9\times C_3^2\), and let \(Q\) be any
+finite abelian 2-group. Suppose \(4g\) is integral and \(2g\)
+is not. At each nontrivial unsigned zero \(\chi\), distinguish
+its annihilated index at order three, or all three high indices
+at order nine. Consider the parity characters \(\psi\) occurring
+in \(F_\chi\) whose value at a distinguished index has order
+at least four. If all such \(\psi\), over all these \(\chi\),
+have order four and the same singleton negative set \(\{j\}\)
+for \(\psi^2\), there is no binary solution.
+
+In particular there is no solution on
+\(P\times(C_4\times C_2^r)\) for any \(r\ge0\).
+\end{theorem}
+\begin{proof}
+Use the unnormalized Fourier sums of
+Theorem~\ref{arbitraryquant}. The indicated collection cannot
+be empty. Indeed, if all nontrivial parity frequencies above
+an unsigned zero give \(-1\) at a distinguished index \(l\),
+then \(F_\chi(q)+F_\chi(q+q_l)=2B_\chi\) is an algebraic
+integer. Here no nontrivial frequency can give one, by
+Lemma~\ref{arbitraryparitycommon}. If this held everywhere,
+odd-order inversion and dyadicity would make \(2g\) integral.
+Moreover, at order nine the indicated character would have
+square sign supported on the whole high triple, by the same
+lemma. Thus \(2B_\chi\) can fail to be integral only at
+order-three unsigned zeros annihilating \(a_j\). This is the
+only spectral hypothesis used in the scalar mask argument
+of Theorem~\ref{quartersingletonscreen}. Consequently, with
+\(H=4g\), the odd mask is \(R=\{p:H(p)=1\}\), invariant under
+\(a_j\), and the same 22 masks and 510 scalar witnesses apply.
+In every witness \(a_j\) has order three, and the only
+\(a_j\)-lines entirely in \(0<H<4\) are the lines of \(R\).
+
+Set
+\[
+ W=\langle 4q_j,\ 2q_l\ (l\ne j)\rangle,\qquad
+ \bar Q=Q/W,\qquad e=q_j+W.
+\]
+Every indicated character kills \(W\) and is primitive on
+\(e\), so \(e\) has order four. Since all other images are
+killed by two, \(\bar Q=\langle e\rangle\oplus E\) for some
+elementary \(E\). Write \(\bar f\) for the average over
+\(W\). This average still solves the linear covering equation
+and satisfies the edge inequalities, but it may be fractional.
+For \(t\in E\) put
+\[
+ B(p,t)=\sum_{k=0}^3 i^{-k}\bar f(p,t+ke).
+\]
+All parity frequencies in this sum give \(i\) on \(e\) and
+real values on the other generators. Separation of the
+imaginary term of the multiplier over the ternary cyclotomic
+field gives \(\chi(a_j)=\chi(a_j)^{-1}=1\) at every contributing
+ternary frequency. Thus \(B\) is constant along \(a_j\)-lines
+and vanishes outside \(R\), since it is zero at \(H=0,4\).
+
+In fact
+\[
+               |\operatorname{Re}B|+|\operatorname{Im}B|\le1.
+\]
+To see this, choose the larger entry of the even pair and the
+larger entry of the odd pair, choosing arbitrarily in a tie.
+The differences within each pair are constant on the line, so
+the same choices work at each of its points. The chosen entries
+are at least the respective absolute differences. Their parity
+indices differ by \(e\) or \(-e\). Apply the edge inequality
+to the first entry at \(p\) and the second at the corresponding
+neighbor \(p\pm a_j\) to obtain the bound.
+
+We next recover integrality on a suitable space of tests.
+For any order-three unsigned zero \(\chi\) killing \(a_j\),
+and any lift \(q\) of \(t\), let
+\[
+ Y_q(p)=\sum_{k=0}^3 i^{-k}f(p,q+kq_j),\qquad
+ N_q(p)=\sum_{k=0}^3 f(p,q+kq_j).
+\]
+In \(F_\chi\) the nonconstant parity frequencies take
+values \(-1,i,-i\) on \(q_j\). Those giving \(i\) factor
+through \(\bar Q\) by hypothesis. Consequently the weighted
+four-term sum selects only frequencies already invariant
+under \(W\), and the unweighted sum selects only the constant.
+For unnormalized Fourier transforms on \(P\) we obtain
+\[
+ \widehat{B(\cdot,t)}(\chi)=\widehat Y_q(\chi),\qquad
+ \widehat N_q(\chi)=4B_\chi=\widehat H(\chi).
+\]
+The same holds at \(\chi^{-1}\). For \(d\) the difference of
+two fibre indicators of \(\chi\), these two Fourier identities
+give equality of the corresponding dot products with \(d\),
+since \(d\) lies in the span of \(\chi,\chi^{-1}\).
+As \(Y_q\equiv N_q\pmod{1+i}\) pointwise, we conclude that
+\begin{equation}\label{eq:singletonintegraltest}
+ \sum_{L\subset R}d(L) B(L,t)\in\mathbb Z[i],\qquad
+ \sum_{L\subset R}d(L) B(L,t)\equiv
+            \sum_{L\subset R}d(L)\pmod{1+i},
+\end{equation}
+where \(L\) runs over active \(a_j\)-lines. Indeed the dot
+product on \(P\) is three times the first sum. Its entries are
+Gaussian dyadic rationals, so divisibility of the denominator
+by a power of two allows cancellation of three. The congruence
+uses \(H\equiv\mathbf1_R\pmod2\).
+
+An order-four character \(\psi\) of \(\bar Q\) with \(\psi(e)=i\)
+determines a word \(s\) on the six other indices by its negative
+values. Distinct characters have distinct words by generation.
+Writing \(\eta_s=\psi|_E\) and identifying \(\psi\) with its pullback,
+we have
+\[
+ B(p,t)=\sum_s c_s(p)\eta_s(t),\qquad
+ c_s(p)=\E_{t\in E} B(p,t)\eta_s(t)=4U_\psi(p).
+\]
+Each \(c_s\) is a Gaussian dyadic rational on each line.
+It belongs to the kernel \(K_s\) of the operator
+\[
+ 4I+\sum_{l\ne j}(-1)^{\mathbf1_s(l)}
+                  (T_{a_l}+T_{-a_l})
+\]
+restricted to inputs supported on \(R\) and constant on its
+lines. All 81 equations are imposed.
+
+We prove that \(B\) is a Gaussian unit throughout \(R\times E\)
+and only singleton words occur. The finite checks below use
+the binary span of the restrictions of the tests \(d\) to
+the active lines. Modulo two these are the two-fibre indicators.
+\begin{itemize}
+\item On the 20 regular masks the only nonzero kernels are the
+six singleton kernels. They are all spanned by the same sign
+vector \(v\) on \(R\). Thus \(B(\cdot,t)=\alpha_t v\).
+The binary span contains an odd-weight vector, so some test
+has odd dot product with \(v\). By \eqref{eq:singletonintegraltest}
+the Gaussian dyadic number \(\alpha_t\) is a Gaussian integer
+nonzero modulo \(1+i\). The absolute-value bound makes it a unit.
+\item On the weight-24 mask the binary span is the whole space
+on the eight active lines. Choose eight tests with odd determinant.
+By \eqref{eq:singletonintegraltest} and the adjugate formula,
+all entries of \(B\) are Gaussian integers, since they already
+have dyadic denominators. Inversion modulo \(1+i\) then gives
+\(B\equiv1\) on these lines, so every entry is a unit. Only the
+six singleton kernels are nonzero, each of dimension two.
+\item On the exceptional weight-36 mask the singleton kernels
+again have a common sign vector \(v\). All other nonzero kernels
+have words of weight four. Such a kernel is orthogonal to every
+test \(d\), since at \(\chi\) and \(\chi^{-1}\) its multiplier
+is \(4-(2-4)=6\). In the numbering of
+Proposition~\ref{singletonexception36single}, the blocks
+\[
+  \{0,3,5\},\quad\{1,2,4\},\quad\{6,9,11\},\quad\{7,8,10\}
+\]
+have indicators in the binary span. The vector \(v\) is constant
+on each block, and all weight-four kernels have zero block
+sums. Write the singleton part of \(B(\cdot,t)\) as
+\(\alpha_t v\). A test with odd dot product with \(v\) exists
+and sees only this part. As in the regular case, \(\alpha_t\)
+is a Gaussian integer nonzero modulo \(1+i\). On each block
+the mean of \(B\) equals \(\alpha_t v\), so its modulus is
+at most one. Thus \(\alpha_t\) is a unit. Equality in the
+triangle inequality forces every entry on each block to be
+that same unit times the common sign. All weight-four
+coefficients therefore vanish.
+\end{itemize}
+
+At a point of \(R\) the unit condition forces one opposite
+pair of averages to be \(1,0\) in some order. The occupied
+position is the same along the entire \(a_j\)-line by constancy
+of \(B\). Independence then forces both averages of the other
+pair to be zero. Hence exactly one of the four positions
+\(t+ke\) has average one, and squaring \(B(p,t)\) gives
+\((-1)^k\) at this position. Its mean in \(t\)
+vanishes, since that mean is \(4U_\sigma(p)\) for the square
+sign \(\sigma\) of weight one. Such a sign is absent by reduction
+of the multiplier modulo a prime over three. For two distinct
+singleton indices \(a,b\), the corresponding parity characters
+have product \(\phi\) with negative set \(\{j,a,b\}\).
+Distinct unordered pairs give distinct restrictions to \(E\):
+the products have the same value \(-1\) on \(e\), and equality
+on \(E\) would imply equality on \(\bar Q\). Hence the nonconstant
+Walsh coefficients of \(B^2\) on \(R\) are
+\[
+            4U_\phi(p)=2c_a(p)c_b(p).
+\]
+Here and below a singleton subscript denotes the corresponding
+one-element word. The argument allows arbitrary numbers of
+simultaneously active words.
+
+Let \(A\) be the signed covering operator of the sign
+\(\{j,a,b\}\). Let \(D\) consist of the columns of \(A\) at
+positions with \(H=2\), and let \(M\) have as columns the
+pointwise products of basis vectors of \(K_a,K_b\) lifted to
+the 81 positions, with zero entries outside \(R\).
+Our final finite check is
+\[
+ \operatorname{rank}_{101}[D\ \ AM]
+       =\operatorname{rank}_{101}D+\operatorname{rank}_{101}M .
+\]
+The function \(4U_\phi\) vanishes at \(H=0,4\), solves the
+signed equation, and on \(R\) belongs to the span of \(M\).
+All these assertions reduce modulo 101, since the coefficients
+are dyadic and the kernel bases have identity free coordinates.
+The rank identity therefore makes \(4U_\phi=0\) modulo 101 on
+\(R\). This is a statement in the finite field alone. Every
+Walsh coefficient of \(B^2\) thus vanishes there modulo 101,
+whereas its values are \(\pm1\). Walsh inversion is valid
+since \(|E|\) is a power of two. This excludes the common singleton.
+
+For \(Q=C_4\times C_2^r\), Theorems~\ref{arbitraryquant},
+\ref{halfperiodall} and~\ref{quartertripleallr} give precisely
+the integrality and singleton hypotheses above, since every
+order-four character has the same square. This proves the
+last assertion.
+
+The certificate
+\texttt{check\_\allowbreak{}order81\_\allowbreak{}singleton\_\allowbreak{}allr.py}
+uses the geometry helper of Theorem~\ref{quartersingletonscreen}.
+For each of the 64 words the modular nullspace basis, centered
+in \([-50,50]\), is checked directly against the integer
+equations. Its identity free coordinates and the modular rank
+bound prove that it is an exact rational basis as well.
+The final rank tests cover every pair of singleton indices,
+whether or not both occur in a particular parity code.
+\[
+ \begin{array}{c|r|r|r}
+ &\text{masks}&\text{scalar witnesses}&\text{rank tests}\\\hline
+ \text{regular}&20&468&7020\\
+ \text{weight 24}&1&6&90\\
+ \text{exceptional weight 36}&1&36&540\\\hline
+ \text{total}&22&510&7650
+ \end{array}
+\]
+\end{proof}
+
+\section{Stripe rigidity in ternary rank two at order 2592}
+\begin{lemma}\label{ranktwofixedstripe}
+Let \(P=C_9^2\) and \(Q\) be any finite abelian 2-group.
+In the normalized coordinates of Theorem~\ref{ranktwoquartercross}
+write \(K=3P\), with its two axes the directions of
+\(3a_i\) for \(i\in A\) and \(i\in B\), respectively.
+On each \(K\)-coset \(C\) and for fixed \(q\), the occupied set
+is empty, full, or the union of one or two parallel stripes.
+Call a proper nonempty slice of type \(X\) if membership
+depends only on the first coordinate of \(K\), and of type
+\(Y\) if it depends only on the second. Both types occur.
+The integers
+\[
+ L(C,q)=\tfrac13\sum_{p\in C}f(p,q)
+\]
+have all three row sums and all three column sums equal to the
+same number \(m(q)\) on the coarse array \(P/K\).
+\end{lemma}
+\begin{proof}
+The coordinates are available independently of the parity
+group, since the unsigned quotient is full by the integer
+projection obstruction at orders at most 27. A signed
+frequency which is primitive on both axes has six primitive
+ninth-root terms. The normalized trace over the ninth roots,
+fixing the cube roots and the parity field, removes all six
+pairs, leaving \(4+z_0\chi(a_0)+\overline{z_0\chi(a_0)}\ge2\).
+On \(C\), binary values therefore have the form of a constant
+plus two univariate functions. If one varies, taking the
+difference between two distinct levels forces the other
+function to be constant by binarity. This gives the slice
+description. The two independent socle restrictions of the
+unsigned projection force both proper types to occur.
+
+On the coarse quotient, a signed frequency with first cube
+root \(z\ne1\) and second root one would require
+\[
+ 4+z_0+\bar z_0+c_B+\bar c_B=c_A=\bar c_A
+\]
+by linear disjointness, using the notation of
+Theorem~\ref{coarsesignallrank}. Reduction at a prime above
+two sends each parity root to one. The left side reduces to
+zero and the right side to one. The other axis is symmetric,
+which proves the row and column assertion.
+\end{proof}
+
+A nonempty \(X\)-slice, or a full slice, above \((C,q)\)
+forces empty slices at \((C\pm a_i,q+q_i+2\langle q_i\rangle)\)
+for each \(i\in A\), with the notation meaning every parity
+in the indicated coset. Indeed the dilations sweep all three
+positions of the first coordinate while fixing the second,
+with parity shift chosen independently among the odd multiples
+of \(q_i\). A neighboring nonempty slice along \(B\) or index
+zero must be of type \(X\) when the starting slice is of type
+\(X\), as a stripe in the other direction intersects it after
+any translation. The symmetric facts hold for \(Y\).
+
+\begin{theorem}\label{ranktwo2592cyclic}
+There is no binary solution on \(C_9^2\times Q\) for
+\[
+          Q=C_4\times C_2^3\qquad\text{or}\qquad
+          Q=C_8\times C_2^2 .
+\]
+\end{theorem}
+\begin{proof}
+Put \(W=2Q\). Write \(D(C,\gamma)\) for the average of
+\(f\) on the product of \(C\) and a coset \(\gamma\) of \(W\).
+Every row and column of this array at fixed \(\gamma\)
+has sum \(2/3\) by Theorem~\ref{coarsesignallrank}. Its parity
+dependence is through the sign words of weight three containing
+zero. Each of these is negative at \(q_0\), so
+\[
+       D(C,\gamma)+D(C,\gamma+q_0)=2\rho(C)\le1,
+       \qquad \rho(C)=\E_Cg.
+\]
+The bound follows by averaging independence along \(a_0\in K\).
+If a primitive parity component \(q_i\), say in \(A\), generates
+\(W\) by doubling, the preceding empty-slice rule at any \(X\)
+or full slice forces \(D(C,q+q_i+W)=2/3\).
+
+First suppose some such \(i\in A\) lies outside all the indicated
+weight-three words. Then every \(X\) or full slice above
+\((C,q)\) satisfies \(D(C,q+W)=2/3\). Start with a proper
+\(X\)-slice, which exists by Lemma~\ref{ranktwofixedstripe}.
+Neither exceptional step can reach a positive slice, since
+that slice would have to be of type \(X\) and the two densities
+would sum to \(4/3\). At most one of the two steps of any
+\(B\)-index can reach a positive slice. Otherwise both distinct
+coarse neighbors in the same parity coset modulo \(W\) would
+have density \(2/3\), exceeding the line sum. All six \(A\)-steps
+are empty. An unoccupied position in the initial stripe can
+therefore have at most three occupied neighbors, a contradiction.
+
+For \(Q=C_8\times C_2^2\), the signs have dimension three and
+include the words \(A,B\). There is at most one weight-three
+word \(S\) containing zero. Indeed if any sign detects \(q_0\)
+the words detecting it form one coset of \(\langle A,B\rangle\).
+Two distinct words of weight three containing zero have a
+difference of weight two or four, whereas the span has weights
+zero, three and six. If an index \(i\in A\) has parity of order
+eight, the previous paragraph applies unless \(i\in S\). In
+that case a proper \(X\)-slice at \((C,q)\) forces
+\(D(C,q+q_0+W)=2/3\), as the two parity shifts have the same
+sign level. There can be no \(X\) or full slice in this latter
+parity coset at \(C\), since applying the same rule there would
+make \(D(C,q+W)=2/3\). Consequently every slice in the latter
+coset must be a \(Y\)-slice of size six to achieve mean \(2/3\).
+This contradicts independence along the exceptional generator.
+Interchanging the axes excludes all primitive components of
+order eight. Hence only \(q_0\) can have order eight and must
+do so by generation. An order-eight parity character then
+takes a primitive eighth-root value at \(q_0\) alone. The
+automorphism fixing all fourth and ternary roots and negating
+that eighth root would force
+\(z_0\chi(a_0)+\overline{z_0\chi(a_0)}=0\) at a signed zero.
+This is impossible since \(z_0\chi(a_0)\) has order divisible
+by eight. Thus every order-eight parity mode vanishes and
+\(4Q\) is a parity period, contradicting
+Theorem~\ref{order1296closed}.
+
+Now let \(Q=C_4\times C_2^3\). The unsigned projection is
+genuinely quarter-integral by Theorems~\ref{arbitraryquant}
+and~\ref{halfperiodall}. Proposition~\ref{ranktwoquarterpartition}
+applies unchanged since there is again just one nontrivial
+square sign. If \(q_0\) has order at most two, the square word
+must therefore be \(A\) or \(B\), say \(A\). All three
+\(A\)-indices have parity of order four. There are at most two
+weight-three words containing zero, by the same difference
+argument in the at most two detecting cosets of
+\(\langle A,B\rangle\). If any \(A\)-index is outside both,
+the first contradiction applies. Otherwise the two words cover
+\(A\), and each has an \(A\)-index missed by the other, since
+each contains at most two primitive indices. Applying the
+empty-slice rule at a proper \(X\)-slice using these two
+indices gives density \(2/3\) at two opposite sign levels.
+The levels differ by the action of \(q_0\), again impossible.
+
+Finally suppose \(q_0\) has order four. The proofs of
+Theorems~\ref{ranktwoquartercross} and~\ref{ranktwoquarteroddmode}
+use only the quarter-integral unsigned projection, the indicated
+ternary geometry, the order-four character values and
+\(2Q=\langle2q_0\rangle\). Hence the same cross, stripes and
+checkerboard assertions hold here. In the notation of
+Theorem~\ref{ranktwoquarteroddclosed}, \(h\) cannot vanish
+identically by elementary parity descent. With
+\(T=\{q:h(q)=1\}\), the proof there up to the primitive
+degree identity is independent of parity rank. Each \(q\in T\)
+has eight signed primitive steps into \(T\), so at least one in
+each triple. At that \(q\) the two positive checkerboard cells
+have \(L=3\) and the two negative ones \(L=0\). Each of the
+four stripe cells is adjacent in its axial line to a positive
+checkerboard cell. Using a step into \(T\) from that triple,
+with either sign of the ternary shift by dilation, forces the
+stripe cell to be empty at \(q\). Thus \(m(q)=3\) and the central
+cell must have \(L=3\) by Lemma~\ref{ranktwofixedstripe}.
+But the central cross has points of zero unsigned density.
+This is a contradiction.
+\end{proof}
+
+\begin{theorem}\label{ranktwo2592square}
+There is no binary solution on
+\(C_9^2\times C_4^2\times C_2\).
+Consequently order 2592 is excluded in ternary rank two.
+\end{theorem}
+\begin{proof}
+Write \(Q=C_4^2\times C_2\), \(W=2Q\simeq C_2^2\).
+Use Lemma~\ref{ranktwofixedstripe}. The sign code has dimension
+three and contains \(A,B\). At most one weight-three sign word
+\(S\) contains index zero, as in the preceding proof.
+Put \(M(C,\gamma)=6D(C,\gamma)\) for \(\gamma\in Q/W\).
+There are at most two arrays, determined by the level of \(S\)
+if present. They have line sums four and
+\[
+ M(C,q+W)+M(C,q+q_0+W)=12\rho(C)\le6.
+\]
+We abbreviate the second argument to \(q\) when no confusion
+can result.
+
+The plane of square signs is
+\[
+ \mathcal R=\{(\eta^2(q_i))_{i=0}^6:\eta\in\widehat Q\}
+              \simeq\widehat W,
+\]
+identifying a sign word with its negative set. For
+\(u\ne0\) in \(W\), denote by \(D_u\) the unique nonzero
+word of this plane whose character on \(W\) annihilates \(u\).
+Put \(N_u(C,q)=L(C,q)+L(C,q+u)\).
+The part of this array constant on \(W\)-cosets is exactly
+\(M(C,q)\), by averaging the four parity slices. The remaining
+part has only parity characters of order four with square
+word \(D_u\). For these characters the nonreal indices are
+precisely \(D_u\).
+
+We record two restrictions on this remaining part:
+\begin{enumerate}
+\item If \(0\notin D_u\) and \(|D_u|\) is odd, then
+\(N_u(C,q)=M(C,q)+h(q)\) with \(h\) independent of \(C\).
+\item If \(0\in D_u\) and \(|D_u|\) is even, then
+\(N_u=M\).
+\end{enumerate}
+Indeed a frequency of the coarse array with just one nontrivial
+coordinate was excluded in Lemma~\ref{ranktwofixedstripe}.
+When both coordinates are nontrivial cube roots, the six
+oriented primitive parity values must sum to the real number
+\(4+z_0+\bar z_0\) by the cube-root multiplier. In either
+listed case an odd number of these six values are imaginary,
+which is impossible. At the constant ternary frequency
+the sum of the real parts of all seven parity values must be
+\(-2\), impossible with an odd number of real entries.
+This proves both restrictions.
+
+\emph{Exceptional parity of order two.}
+By Theorem~\ref{liftedmatching}, \(q_0\ne0\).
+If \(2q_0=0\), the unsigned projection, genuinely
+quarter-integral by Theorems~\ref{arbitraryquant}
+and~\ref{halfperiodall}, requires \(A\) or \(B\) in
+\(\mathcal R\). In fact an unsigned frequency at which
+\(2B_\chi\) is not integral needs a common character with
+order-four value at a distinguished index by the two-translate
+argument. This cannot happen at index zero, and the high
+case gives the required square word.
+
+There exists a primitive index \(i\) with \(u=2q_i\ne0\),
+\(|D_u|\) odd, and with \(i\notin S\) if \(S\) exists.
+If \(q_0\notin W\), the plane of square signs is exactly
+\(\langle A,B\rangle\) since all its words vanish at zero.
+Each primitive index then gives the other triple as \(D_u\),
+and \(S\) contains just two primitive indices.
+If \(q_0\in W\) there is no \(S\). The plane has two odd
+words since it contains a triple. At least two distinct
+nonzero \(2q_i\) occur on primitive indices, by generation
+of \(W\), so one gives an odd word as required.
+
+Take \(i\in A\) by symmetry. At any proper \(X\)-slice
+above \((C,q)\), both axial neighbors of \(C\) have
+\(N_u=0\) at \(q+q_i\) by the empty-slice rule.
+By the first restriction these two neighbors have equal
+\(M\)-values at \(q\), since \(i\) preserves the sign level.
+Call their common value \(e\). Then \(h(q+q_i)=-e\) and all
+entries of the whole \(M\)-array at that level are at least
+\(e\) by nonnegativity of \(N_u\).
+The mean of
+\(N_u(C,q)\) and \(N_u(C,q+v)\), for \(v\in W\setminus\langle u\rangle\),
+is \(M(C,q)\), so a priori \(e\) may be half-integral.
+To see integrality directly, a shift by \(u\) preserves the
+parity pair and the other shift by \(v\) reverses the sign of
+\(h\). Hence the entries of \(M\) have a common fractional part
+throughout a given level, since the integer entries of \(N_u\)
+differ from them by the same offset. This common fractional part
+must vanish, since it is a multiple of \(1/2\) and three entries
+sum to four.
+
+It follows that \(e=0\) or \(1\). In the former case the
+cell \(C\) has value four. In the latter case every entry is
+at least one, and \(C\) has value two. Thus in each fixed
+sign level at most one cell in each \(B\)-line can carry an
+\(X\)-slice. Indeed if the array contains a zero, only a cell
+of value four can do so, and otherwise only a cell of value two
+can do so. In either case use the line sum four.
+Consequently at most one of the two steps of each \(B\)-index
+from an \(X\)-slice can reach a positive slice. Both steps
+have the same sign level, and only another \(X\)-slice can be
+reached. All six \(A\)-steps reach empty slices.
+
+An unoccupied site in any proper \(X\)-slice therefore needs
+a positive exceptional neighbor. Its slice at \(q+q_0\)
+must be of type \(X\). Both signs of the exceptional shift
+are available at this same parity. Since the first coordinate
+of \(a_0\) is nonzero, both occupied first-coordinate sets
+must be singletons, with the same coordinate. In particular
+every proper \(X\)-slice has size three.
+Averaging the covering equation on \(C\) and multiplying by
+three gives
+\[
+ 4L(C,q)+\sum_{i=0}^6\sum_{\epsilon=\pm1}
+     L(C+\epsilon a_i,q+\epsilon q_i)=12 .
+\]
+At an \(X\)-slice the left side is at most \(4+3+2=9\).
+This contradiction completes the involution case.
+
+\emph{Exceptional parity of order four.}
+Write \(t=2q_0\ne0\). The words in \(\mathcal R\) vanishing
+at zero form a line in \(\langle A,B\rangle\).
+If its nonzero word is \(A\cup B\), no high unsigned frequency
+has a common character of order four. Consequently all high
+coefficients of \(2g\) are integral. The proofs of
+Theorems~\ref{ranktwoquartercross} and~\ref{ranktwoquarteroddmode}
+apply to the difference \(f(p,q)-f(p,q+t)\). Indeed the former
+uses only high half-integrality for the odd mask, and its
+saturated edge argument gives invariance under \(t\) outside
+the four odd cells. The latter requires only that a character
+contributing to this difference have \(z_0=\pm i\), which
+holds here. The difference cannot vanish, since descent by
+\(t\) gives order 1296. The checkerboard contradiction at
+the end of Theorem~\ref{ranktwo2592cyclic} applies verbatim:
+it uses just this difference, its primitive degree eight,
+and Lemma~\ref{ranktwofixedstripe}.
+
+Otherwise let the nonzero word of the line be \(A\) by
+symmetry. The other two nonzero square words contain index
+zero and differ by \(A\), so exactly one is even, say \(D_*\).
+If some \(i\in A\) lies outside \(D_*\), then \(u=2q_i\ne0\)
+because \(A\in\mathcal R\), and \(D_u=D_*\).
+The second restriction gives \(N_u=M\). Every \(X\)-slice
+at \((C,q)\) therefore forces \(M(C,q+q_i)=4\) by the
+empty-slice rule. Another \(X\)-slice in the exceptional
+neighbor would similarly force four at the opposite level,
+violating the sum bound six. Among the two neighbors of
+each \(B\)-index, at most one can contain an \(X\)-slice
+by the line sum four at the common shifted sign level.
+Again an unoccupied site has at most three occupied neighbors.
+
+It remains that \(D_*\) contains all of \(A\).
+The odd square word \(D'=D_*\mathbin{\triangle}A\) contains
+zero, no index of \(A\), and zero or two indices of \(B\).
+All \(2q_i\) for \(i\in A\) now equal the same \(s\ne0\)
+annihilated by \(D'\), with \(s\ne t\). Consider
+\(h(p,q)=f(p,q)-f(p,q+t)\).
+Its parity modes have square \(D_*\) or \(D'\).
+Neither square permits a ternary frequency of order nine.
+Indeed for a single primitive triple the three corresponding
+parity values must coincide in the normalized orientations,
+by cyclotomic block separation over \(\mathbb Q(i)\).
+If this triple is \(A\), the four remaining indices include
+either one or three imaginary values. One is the exceptional
+index, with nontrivial ternary image. A single imaginary
+term cannot cancel, while three leave just one real term
+to cancel the constant four. If the primitive triple is
+\(B\), two imaginary values there violate the required
+equality. If there are none, the four remaining indices
+include just the exceptional imaginary value or are all
+imaginary, again impossible. The case of two primitive
+coordinates was excluded in Lemma~\ref{ranktwofixedstripe}.
+
+Thus \(h\) is constant on every ternary socle coset.
+The even word \(D_*\) contributes no coarse modes by the
+second restriction above, so \(h\) is invariant under \(s\).
+It is nonzero by Theorem~\ref{order1296closed}. Choose a
+cell \(C\) and parity \(q\) with \(h=1\). On that cell the
+slices of \(q,q+s\) are full and those of \(q+t,q+t+s\)
+empty. In particular \(M(C,q)=3\). For \(i\in A\) both
+neighboring cells at \(q+q_i\) have their pair of slices
+separated by \(s\) empty. Choose \(i\) preserving the sign level, possible
+since \(S\) contains at most two primitive indices. At this
+level neither neighbor can have \(M=3\) by the line sum
+four and the central value three. Hence \(h\) vanishes on
+both neighbors at that parity coset, since a nonzero value
+would again force two full slices and two empty slices.
+Translation by \(t\) therefore makes the other pair of
+slices empty as well. Thus the neighboring cells are
+entirely empty at that level,
+contradicting the line sum four with central value three.
+This proves the theorem. The remaining parity groups at
+order 2592 in ternary rank two are already excluded by
+Theorems~\ref{main}, \ref{bothranktwo}, \ref{allelementaryranktwo}
+and~\ref{ranktwo2592cyclic}.
+\end{proof}
+
 \section{Open directions}
-Theorem~\ref{order1296closed} completes the order-1296 analysis,
-including both elementary geometries for which the scalar search
-in Proposition~\ref{quartertriplescalar} was unfinished.
-Theorem~\ref{order1944closed} also eliminates the last group
-in Corollary~\ref{residual1944}. The smallest index left by
-Corollary~\ref{order2916closed} is 2592. At that order the parity
-group has order 32 and cannot be elementary or cyclic. By
-Theorem~\ref{halfperiodall} the unsigned projection must take
-a value outside \(\{0,1/2,1\}\). Theorem~\ref{quartertripleallr}
-leaves only a singleton square sign in the two higher-rank
-ternary cases with \(Q=C_4\times C_2^3\). Proposition~\ref{order2592allparityscreen} now supplies a necessary
-parity census and stronger denominator bounds in the two higher-rank
-ternary cases for all five noncyclic, nonelementary parity groups of
-order 32. Binary lifting, the separate rank-two ternary case, and
-the surviving singleton case require further work.
+At order 2592 the parity group has order 32. The preceding
+results dispose of ternary rank two and of the common
+singleton case. For \(P=C_3^4\) and \(C_9\times C_3^2\)
+one still has to address simultaneous order-four characters
+with distinct square signs or with a triple of imaginary
+positions. Theorem~\ref{order2592noeighth} ensures that
+\(4g\) is integral throughout this analysis.
 No result here establishes a periodicity theorem for an arbitrary
 solution or excludes every aperiodic cover.
 
