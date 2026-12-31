@@ -14,9 +14,10 @@ ALL = range(32)
 
 
 def setup(moduli):
-    global d, add, dbl, neg, phase, order, generators
+    global d, add, dbl, neg, phase, order, generators, ALL
     d = moduli[0]
     points = list(product(*(range(m) for m in moduli)))
+    ALL = range(len(points))
     index = {x:i for i,x in enumerate(points)}
     add = [[index[tuple((i+j)%m for i,j,m in zip(x,y,moduli))]
             for y in points] for x in points]
@@ -25,7 +26,7 @@ def setup(moduli):
     phase = [[sum(i*j*(d//m) for i,j,m in zip(x,y,moduli))%d
               for y in points] for x in points]
     order = [d//gcd(d,*p) for p in phase]
-    generators = [c for c in range(1,32)
+    generators = [c for c in range(1,len(points))
                   if all(c <= index[tuple(u*i%m for i,m in zip(points[c],moduli))]
                          for u in range(1,d,2))]
 
