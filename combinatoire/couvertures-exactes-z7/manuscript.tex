@@ -25,8 +25,11 @@ cosets of an order-four character turn out to be integral.
 This reduces the last cases to one computation on fourteen
 ternary configurations. We also exclude every finite abelian
 3-group, prove obstructions in mixed primary rank, and give
-structural restrictions without periodicity. The existence
-question on the full lattice remains open in this work.
+structural restrictions without periodicity. At order 1944 we reduce the problem to a single group.
+For elementary parity in any rank we show that at least five
+generators have order greater than three in the minimal period
+quotient of the unsigned projection. The existence question on
+the full lattice remains open in this work.
 \end{abstract}
 \maketitle
 
@@ -6875,11 +6878,422 @@ These imply \(2592\mid N\) or \(1944\mid N\), respectively.
 \end{proof}
 
 
+\section{Three low generators exclude elementary parity}
+\label{sec:three-low-elementary}
+
+\begin{theorem}\label{threelowelementary}
+Let \(P\) be a finite abelian \(3\)-group and \(Q\) an elementary
+abelian \(2\)-group. Write \((a_i,q_i)\) for the seven generators.
+For a binary solution on \(P\times Q\), put
+\(g=\E_Q f\), \(R=\operatorname{Per}(g)\) and \(P'=P/R\).
+Then at least five of the images of the \(a_i\) in \(P'\) have
+order greater than three. In particular no such solution exists
+if \(P\) is elementary or of type
+\(C_{3^k}\times C_3^d\), for any \(k\ge2\) and \(d\ge0\).
+\end{theorem}
+
+\begin{proof}
+The case \(Q=0\) follows from Theorem~\ref{allpure}.
+Write \(b_i=a_i+R\) and call \(i\) low if \(3b_i=0\).
+View \(g\) also as a function on \(P'\). By Theorem~\ref{halfquant},
+\(H=2g\) takes values in \(\{0,1,2\}\).
+For a sign character \(\psi\) of \(Q\), let
+\[
+ u(x)=\E_{r\in R,\,q\in Q} f(p+r,q)\psi(q),
+ \qquad x=p+R,\qquad D=\{i:\psi(q_i)=-1\}.
+\]
+We first show that \(u=0\) whenever \(|D|=3\) and there are
+three low indices outside \(D\).
+
+For nontrivial \(\psi\), \(u\) vanishes unless \(H=1\).
+If \(H(x)=H(x+b_i)=1\), the two half-filled parity fibres at
+each pair of lifts \(p+r,p+r+a_i\) are complementary after
+translation by \(q_i\), by independence. Hence
+\[
+ u(x+b_i)=-\psi(q_i)u(x).
+\]
+Also a full parity fibre excludes any positive neighbouring fibre.
+These facts hold after averaging over \(R\), even though \(f\)
+need not descend to \(P'\times Q\).
+
+Fix a low \(j\notin D\), with \(|D|=3\), and put
+\[
+ U_j(x)=\sum_{h=0}^2 u(x+h b_j),\qquad
+ s_j(x)=\sum_{h=0}^2 H(x+h b_j).
+\]
+Then \(U_j\) vanishes unless \(s_j=1\). Indeed a full fibre
+contributes zero and excludes other positive entries. Two
+half-filled entries and one empty entry give opposite coefficients,
+and three half-filled entries force all three coefficients to
+vanish by the sign change around the triangle. These assertions
+also hold for repeated positions when \(b_j=0\).
+
+By Lemma~\ref{cyclo}, every unsigned support character of order
+greater than three has nontrivial cube-root value at \(b_j\).
+Thus only the constant and order-three characters trivial at \(b_j\)
+can contribute to \(s_j\). Each such nonconstant character is
+nontrivial at every \(b_i\) with \(i\ne j\). Since \(\E H=4/9\),
+\begin{equation}\label{threelowplanes}
+ \sum_{h=0}^2 s_j(x+h b_i)=4\qquad(i\ne j).
+\end{equation}
+In particular, for every \(i\in D\) each string
+\(x,x+b_i,x+2b_i\) contains a zero of \(U_j\).
+
+We now use the signed multiplier. Every frequency \(\chi\) of
+\(U_j\) is trivial at \(b_j\) and satisfies
+\[
+ 4+\sum_{i=1}^7\psi(q_i)
+     \bigl(\chi(b_i)+\chi(b_i)^{-1}\bigr)=0.
+\]
+Take the average over the Galois group of the cyclotomic field
+of exponent \(\exp(P')\). A root pair has average \(2,-1,0\)
+according as its order is one, three, or greater than three.
+This follows by summing the primitive roots of the corresponding
+\(3\)-power order. After removing the contribution \(2\) at \(j\),
+the six remaining signed terms must sum to \(-6\). The three
+positive signs contribute at least \(-3\) in total and the three
+negative signs at least \(-6\). Each nontrivial image at a
+negative sign raises the latter lower bound by at least two.
+It follows that at most one of the three images on \(D\) is
+nontrivial.
+
+Writing \(D=\{i_1,i_2,i_3\}\), restrict \(U_j\) to the array
+\[
+ (m_1,m_2,m_3)\longmapsto
+ U_j\left(x+\sum_{\nu=1}^3m_\nu b_{i_\nu}\right),
+ \qquad m_\nu\in\{0,1,2\}.
+\]
+Fourier inversion and the preceding restriction express this
+array as a constant plus three real functions, each depending
+on a single coordinate. Every line has a zero by
+\eqref{threelowplanes}. For an additive array with this property,
+the oscillation of the first function is at least the sum of
+the other two oscillations, since its range must contain the
+negative of every sum of the other two functions and the
+constant. Applying the same argument in all three directions
+forces all oscillations to be zero. The array is therefore zero.
+As \(x\) was arbitrary, \(U_j=0\).
+
+Choose three low indices outside \(D\). At a point where
+\(u\ne0\), each of the three selected lines contains exactly two
+half-filled entries, both with nonzero coefficients, and one
+empty entry. This follows from the sign change and \(U_j=0\).
+In each selected coordinate plane, the total mass of \(H\)
+is four by \eqref{threelowplanes}. Each row or column meeting
+the support of \(u\) has mass two and exactly two support positions.
+Thus a plane meeting that support contains exactly two such
+rows and two such columns. Their four intersections are the
+support positions and all remaining entries vanish in \(H\).
+
+In the three-dimensional array through a support point, choose
+the labels on each axis so that its two support positions are
+\(0,1\). The three planes through the origin contain the corresponding
+rectangles \(\{0,1\}^2\). The planes at first or second coordinate
+one have their rectangles fixed in the same way by their intersections
+with these planes. The plane at third coordinate two now has
+\(H=0\) except possibly at \((2,2,2)\). Its mass is at most two,
+contrary to \eqref{threelowplanes}. All counts here are over
+sampled positions, with multiplicity. This proves the asserted
+vanishing of \(u\).
+
+Suppose now that at least three indices are low. For each unsigned
+support character \(\chi\) of order greater than three, the only
+possible nontrivial sign character at that frequency has odd set
+equal to the three high indices of \(\chi\), by the common-zero
+argument in Theorem~\ref{halfquant}. All low indices lie outside
+this triple. The vanishing just proved therefore kills every
+nontrivial sign coefficient at \(\chi\), since \(\chi\) factors
+through \(P'\) and averaging over \(R\) preserves its coefficient.
+In particular the unnormalized Fourier coefficient of \(g\) on
+the original group \(P\) at \(\chi\) equals that of
+\(f(\cdot,q)\) for every \(q\), and is an algebraic integer.
+
+For \(z\in3P\), the difference \(g(p+z)-g(p)\) receives no
+contribution from characters of order dividing three. By
+Fourier inversion on \(P\), its product with \(|P|\) is a
+rational algebraic integer. The difference is a half-integer
+and \(|P|\) is odd, so the difference is integral. In particular
+\(r=\mathbf1_{\{g=1/2\}}\) is invariant under \(K=3P+R\).
+Each of the three low indices satisfies \(3a_j\in R\subseteq K\),
+and every unsigned support character nontrivial on \(K\) has
+order greater than three and has image of order three at \(a_j\).
+Theorem~\ref{partialcubegeneral} implies that \(g\) is \(K\)-periodic.
+Hence \(P'\) is elementary and all seven indices are low.
+
+Now every possible sign triple has four low indices outside it.
+The same vanishing argument applies to all of them. At an unsigned
+order-three frequency only sign triples can coexist with the
+unsigned coefficient, and at the constant frequency no nontrivial
+sign is possible, again by Theorem~\ref{halfquant}. Thus every
+unnormalized Fourier coefficient of \(g\) on \(P\) is an algebraic
+integer. Inversion and oddness of \(|P|\) imply \(g\) is integral
+everywhere. It is then a binary solution on the pure ternary
+group, contradicting Theorem~\ref{allpure}.
+
+Finally, if \(P=C_{3^k}\times C_3^d\), then \(3P'\) is cyclic.
+If \(P'\) has exponent \(3^l>3\), some unsigned support character
+has order \(3^l\), since otherwise \(3^{l-1}P'\) would be a
+nonzero period subgroup. This character is faithful on \(3P'\):
+its image there has order \(3^{l-1}\), the order of that cyclic
+group. The four indices with image of order three supplied by
+Lemma~\ref{cyclo} are therefore low, a contradiction. The
+elementary case was excluded above.
+\end{proof}
+
+\section{The non-elementary parity case at order 1944}
+
+\begin{lemma}\label{order1944zero}
+Suppose that \(f\) is a binary solution on \(P\times Q\), with
+\(|P|=243\) and \(|Q|=8\). Then all seven \(q_i\) are nonzero.
+\end{lemma}
+\begin{proof}
+Suppose \(q_0=0\), relabelling the indices. Put
+\(K=\langle 3a_0\rangle\), which is nontrivial by
+Theorem~\ref{primitivepurelineclosed}. Index \(0\) is safe by
+Lemma~\ref{arbitraryparitycommon} and the proof of
+Theorem~\ref{paritysupportfive}. Thus \(r=g-\lfloor g\rfloor\)
+is \(K\)-periodic and \(\sum_{t=0}^2 g(p+ta_0)\) is integral
+by the first part of the proof of Theorem~\ref{safeorderthree}.
+
+The three occupied subsets of \(Q\) above these three positions
+are pairwise disjoint. For displacement \(2a_0\), use
+Theorem~\ref{dilation} with an odd scale congruent to \(2\)
+modulo \(\exp P\). If \(r(p)>0\), the integral sum is therefore
+one and the three subsets partition \(Q\). The same holds on
+the next three positions, as \(r(p+3a_0)=r(p)\). The two common
+subsets determine the remaining subset uniquely. Thus the
+fibres at \(p\) and \(p+3a_0\) coincide whenever \(r(p)>0\).
+If \(g\) were \(K\)-periodic, the integral fibres would also
+coincide, giving a solution of order at most \(648\), excluded
+by Corollary~\ref{minorder972}. Hence \(g\) is not \(K\)-periodic.
+
+By Theorems~\ref{threesafe}, \ref{bothranktwo}
+and~\ref{allelementaryranktwo}, the ternary rank is at least
+three. Elementary \(P\) is impossible by
+Theorem~\ref{primitivepurelineclosed}. For \(P=C_{27}\times C_3^2\),
+the full period quotient of \(g\) must have order \(81\) or \(243\)
+by Theorems~\ref{main} and~\ref{elementaryrankthree}. In the former
+case it is \(C_9\times C_3^2\) by the rank, exponent and
+Theorem~\ref{main}. In either case Theorem~\ref{thinzerohigh}
+forces index \(0\) to be low, so \(3a_0\) is a period of \(g\),
+a contradiction.
+
+We are left with \(P=C_9\times C_3^3\) or \(C_9^2\times C_3\).
+Put \(T=3P\). We use the argument of Theorem~\ref{partialcubegeneral}
+for any subgroup \(L\le T\) of periods of \(r\). In that argument
+replace half cosets by cosets on which \(g\) is constant and
+strictly between zero and one. This is valid because every
+\(L\)-coset is either of that kind or has only binary values.
+A full point in a partial coset still excludes either neighbouring
+coset from being constantly fractional. All remaining line and
+plane arguments use just the binary values, the bounds on the
+averages, and the stated Fourier hypotheses, as in Remark~\ref{fractionalpartialextension}. Thus if three indices
+satisfy those hypotheses with \(L\) in place of \(K\), then \(g\)
+is \(L\)-periodic.
+
+Consider the nonzero projective directions of the restrictions
+to \(T\) of characters in the unsigned support. At least one
+is nontrivial on \(K\). Each has exactly three high indices
+by Lemma~\ref{cyclo}. If there is only one direction, then \(g\)
+is constant along its kernel in \(T\). This kernel together with
+\(K\) generates \(T\), so \(r\) is \(T\)-periodic. Any three
+of the four low indices give the preceding cube contradiction
+with \(L=T\). If at least three directions occur, each nonzero
+\(3a_i\) belongs to at least two of the high triples for any
+three different directions, as \(T\) has rank at most two.
+There are at most four such indices. The other three give the
+cube contradiction with \(L=K\), since a character nontrivial
+on \(K\) has order nine.
+
+Finally suppose that the two directions are \(\lambda,\mu\),
+with \(\lambda\) nontrivial on \(K\). On each \(T\)-coset write
+\(g(p+t)=c_p+A_p(\lambda(t))+B_p(\mu(t))\) with both summands
+centred. If \(\mu\) kills \(K\), a nonconstant \(A_p\) gives
+nonconstant values on each \(K\)-coset, hence binary values
+there. If \(\mu\) does not kill \(K\), all supported order-nine
+frequencies have index \(0\) high. Lemma~\ref{arbitraryparitycommon}
+then makes all their \(B_\chi\) algebraic integers, since \(q_0=0\).
+Odd-order inversion of differences along \(T\) makes \(r\)
+\(T\)-periodic, so a nonconstant \(A_p\) again forces binary
+values. In either case its range has length one, whence \(B_p=0\).
+This is exactly the active-coset conclusion of
+Theorem~\ref{order972twosocleclosed}. Its last three paragraphs
+apply here. Average over \(\ker\lambda\), use the four low
+indices of \(\lambda\) for the active lines of sum one, and
+apply the cube argument to three of them. They use no further
+property of \(Q\) or of the number of zero indices. This final
+contradiction proves the lemma.
+\end{proof}
+
+\begin{theorem}\label{order1944c4c2closed}
+There is no binary solution on \(P\times(C_4\times C_2)\)
+with \(|P|=243\).
+\end{theorem}
+\begin{proof}
+Write \(Q=\langle e\rangle\oplus\langle d\rangle\) with
+\(e,d\) of orders four and two respectively. By
+Lemma~\ref{order1944zero} all parity values are nonzero.
+In particular \(2g\) is integral. Indeed a common character
+of order four taking a primitive fourth-root value at the
+distinguished index of Theorem~\ref{arbitraryquant} must kill
+at least four indices by Lemma~\ref{signcodecommon} or
+Lemma~\ref{arbitraryparitycommon}. Its kernel has only one
+nonzero element, contrary to Theorem~\ref{paritymultiplicity}.
+Thus two successive translates in the proof of
+Theorem~\ref{arbitraryquant} suffice at every unsigned frequency.
+
+Here is a small parity count valid without restrictions on the
+ternary exponent. Up to inversion let \(a,b,c,h,t\) be the
+multiplicities of \(d,2e+d,e,e+d,2e\) respectively. We can take
+\(a\ge b\) and \(c\ge h\), using \(d\mapsto d+2e\) and
+\(e\mapsto e+d\) independently. Each count is at most three.
+For a parity character \(\eta\) set
+\(\delta_i=1-\operatorname{Re}\eta(q_i)\) and \(s=\sum_i\delta_i\).
+An occurring character must have \(3\mid s\). Reduce the
+multiplier modulo a prime above three in the compositum of
+the cyclotomic fields. All ternary roots become one and the
+multiplier becomes \(18-2s\). Any index outside \(I_*\)
+must have \(s=3\delta_i>0\) for some character, by taking real
+parts in Lemma~\ref{arbitraryparitycommon}, including its high
+triple case.
+
+For transparency the entire count is given below. The rows list
+\(\delta\) in the five multiplicity classes, with conjugates
+identified. Put \(m=c+h\).
+\[
+\begin{array}{c|ccccc|c}
+(\eta(e),\eta(d))&d&2e+d&e&e+d&2e&s\\\hline
+(-1,1)&0&0&2&2&0&2m\\
+(1,-1)&2&2&0&2&0&2(a+b+h)\\
+(-1,-1)&2&2&2&0&0&2(a+b+c)\\
+(i,1)&0&2&1&1&2&m+2(b+t)\\
+(i,-1)&2&0&1&1&2&m+2(a+t)
+\end{array}
+\]
+For each \(1\le m\le6\), take \(c=\lceil m/2\rceil,\ldots,\min(m,3)\),
+\(h=m-c\), \(0\le b\le a\le3\), and \(t=7-m-a-b\) between
+zero and three. Discard \(a+b+h=0\) by generation.
+Mark each column for which a row has \(s=3\delta_i>0\).
+The tuples with total marked multiplicity at least five,
+as required by Theorem~\ref{threesafe}, are
+\[
+\begin{array}{c|l}
+m&(a,b,c,h,t)\\\hline
+1,5 &\text{none}\\
+2 &(3,0,2,0,2)\\
+3 &(1,1,2,1,2),\ (2,0,2,1,2),\
+   (2,1,3,0,1),\ (3,0,3,0,1)\\
+4 &(1,0,2,2,2)\\
+6 &(0,0,3,3,1).
+\end{array}
+\]
+For \(m=2\) both indices of class \(e\) are safe, so
+Theorem~\ref{safeorderthree} makes \(2e\) a period,
+contrary to Corollary~\ref{order972closed}. In the rows
+for \(m=4,6\) and the second and fourth tuples for \(m=3\),
+neither of the last two character rows has \(3\mid s\).
+Again \(2e\) is a period. The two remaining tuples are
+exactly types B and A, respectively, of
+Theorem~\ref{order648c4c2}. We now use its numbering of the
+indices.
+
+We give the details needed to apply
+Theorem~\ref{order648c4c2closed} at the larger ternary order.
+The table makes index \(6\) safe in A and \(5,6\) safe in B.
+Each has \(q_i=2e\). All nontrivial parity coefficients
+\(U_\eta\) have period \(3a_i\) in these directions. The
+proof of Theorem~\ref{signedsafedesc} applies because every
+odd dilation fixes \(2e\). On each such three-term line
+the half indicator is zero or has two ones. For an order-four
+\(\eta\) the corresponding \(U_\eta\) values are zero or a
+permutation of \((z,z,0)\), by complementary transport.
+
+In A only the last character row and its conjugate can occur
+at order four. In B either order-four row can occur. Each
+of these rows has three negative indices, one positive index
+and three imaginary indices. At any signed zero the normalized
+rational trace of the multiplier gives
+\[
+ 4+\lambda_+-\sum_{\eta(q_i)=-1}\lambda_i=0,
+ \qquad \lambda_i=\operatorname{Tr}_{\rm norm}
+    \bigl(\chi(a_i)+\chi(a_i)^{-1}\bigr)\in\{2,-1,0\}.
+\]
+Here \(+\) denotes the unique positive index. The imaginary
+terms have zero trace by cyclotomic disjointness, and the three
+trace values correspond to orders one, three and higher.
+At least two negative indices must be annihilated by \(\chi\),
+since otherwise the left side is at least \(4-1-2=1\).
+
+In A the negative indices are \(1,2,6\). Thus the first
+difference of \(U_\eta\) in direction \(6\) is invariant in
+directions \(1,2\). As in Theorem~\ref{order648c4c2closed},
+a triple of the indicated form is determined by its cyclic
+first differences. Thus \(U_\eta\) itself is invariant in both
+directions, and any nonzero value would give at least five
+outgoing half steps, whereas the projected equation gives four.
+In B the negative indices include \(5,6\); at least one of
+these is annihilated. Hence \(U_\eta\) is additive in the two
+separate line coordinates. The argument of
+Theorem~\ref{safeorderthree}, averaging \(g\) over
+\(\langle3a_5,3a_6\rangle\), gives a two-by-two rectangle
+of half entries in any sampled three-by-three array containing
+a half entry. Complementary transport makes \(U_\eta\) constant
+on the rectangle and it vanishes outside. Additivity forces
+that constant to be zero. Thus in both types all order-four
+modes vanish, making \(2e\) a period and contradicting
+Corollary~\ref{order972closed}.
+\end{proof}
+
+
+\begin{corollary}\label{residual1944}
+If a solution exists at order 1944, then
+\[
+ P=C_9^2\times C_3,\qquad Q=C_2^3,\qquad q_i\ne0\quad(1\le i\le7).
+\]
+On \(T=3P\) the supported unsigned
+characters have exactly two nontrivial projective restriction
+directions, say \(\lambda,\mu\). Their two high triples intersect
+in at most one index. Both triples are supports of sign words of
+\(Q\).
+\end{corollary}
+\begin{proof}
+Use Theorems~\ref{threesafe}, \ref{order1944c4c2closed},
+\ref{allelementaryranktwo}, \ref{threelowelementary} and
+Lemma~\ref{order1944zero}. The only type of \(P\) left is
+\(C_9^2\times C_3\). If
+\(3P'\) were cyclic for \(P'=P/\operatorname{Per}(g)\), the
+last argument of Theorem~\ref{threelowelementary} would give a
+contradiction. Thus \(T\) maps injectively to \(3P'\), and
+the nontrivial support restrictions span the dual of \(T\).
+Three distinct
+directions would place each nonzero \(3a_i\) in at least two
+of three triples of total size nine. This would leave at
+least three low indices, contradicting
+Theorem~\ref{threelowelementary}. Hence there are two directions.
+An intersection of size at least two would again leave three
+low indices. There is at least one low index since two triples
+cover at most six positions.
+
+For a direction \(\lambda\), if its high triple is absent from
+the sign code, Lemma~\ref{arbitraryparitycommon} makes every
+unsigned Fourier coefficient with that restriction direction
+an algebraic integer. Differences along \(\ker\mu\le T\)
+are then integral, by odd-order
+inversion. Thus the fractional part is constant on these
+lines. In the additive decomposition on \(T\) from
+Theorem~\ref{order972twosocleclosed}, every coset with
+nonconstant \(\lambda\)-summand must now be binary and
+independent of the \(\mu\)-coordinate. The same line and cube
+argument in that theorem gives a contradiction. Interchanging the
+directions proves the claim for both triples.
+\end{proof}
+
 \section{Open directions}
 Theorem~\ref{order1296closed} completes the order-1296 analysis,
 including both elementary geometries for which the scalar search
 in Proposition~\ref{quartertriplescalar} was unfinished.
-The smallest index left by Corollary~\ref{minorder1944} is 1944.
+At the smallest remaining index, 1944, Corollary~\ref{residual1944}
+leaves one group and two possible intersection sizes for the high triples.
 No result here establishes a periodicity theorem for an arbitrary
 solution or excludes every aperiodic cover.
 
