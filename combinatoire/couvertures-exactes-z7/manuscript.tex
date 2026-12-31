@@ -5605,7 +5605,122 @@ earlier draft lemmas, with no new computational
 certificate or claim of originality.
 \end{remark}
 
+
+\begin{theorem}\label{ranktwosplitoddclosed}
+Retain \(P=C_9^2,\ Q=C_4\times C_2^2\) and suppose
+\(q_0\) has order four and \(2g\) is integral.
+The square sign pattern \(D_0=\{0\}\) is impossible.
+The pattern \(D_0=S=\{0,i,j\}\) of the preceding remark
+is also impossible if \(i,j\) belong to opposite
+primitive triples.
+\end{theorem}
+\begin{proof}
+Put \(w_2=2q_0\), the generator of \(W=2Q\).
+We first show that, in either specified pattern,
+every signed Fourier frequency with parity character
+of order four has ternary character of order at most
+three. Write \(\chi\) in the normalized ternary dual
+coordinates used above, and \(z_k=\psi(q_k)\) for
+the parity values of an order-four character \(\psi\).
+Thus \(z_k\) is imaginary exactly at the indices of
+\(D_0\); in particular \(z_0\) is imaginary.
+If both ternary frequency coordinates are units,
+the trace to \(\mathbb Q(i,\zeta_3)\) kills all six
+primitive terms and leaves \(4+z_0\chi(a_0)+
+z_0^{-1}\chi(a_0)^{-1}\ge2\), impossible.
+Here the trace is normalized and \(\zeta_3\) is a
+primitive cube root.
+
+If \(D_0=\{0\}\), the other parity values are real,
+so the equation for the multiplier, separated in
+the basis \(1,i\) over the ternary cyclotomic field,
+requires \(\chi(a_0)=\chi(a_0)^{-1}\). Thus
+\(\chi(a_0)=1\). A frequency with just one unit
+coordinate is nontrivial on \(a_0=(3u,3v)\),
+with \(u,v\ne0\bmod3\); it is therefore impossible.
+
+If \(D_0=S\) with one odd primitive index in each
+triple, suppose exactly one coordinate is a unit.
+Only its corresponding triple has primitive
+ninth-root values. There is exactly one imaginary
+parity value in that triple. The coefficient of \(i\)
+in the signed multiplier must vanish separately
+over the ternary field. Its primitive ninth-root
+part consists of a single pair of opposite
+exponents with opposite nonzero coefficients.
+The other imaginary terms have exponents divisible
+by three. This cannot be divisible by \(\Phi_9\):
+within each nonzero residue class modulo three
+all three coefficients would have to be equal,
+whereas one is nonzero and the other two vanish.
+This proves the asserted frequency restriction.
+
+The function
+\[
+ h(p,q)=f(p,q)-f(p,q+w_2)
+\]
+contains precisely the order-four parity sector
+(with its coefficients multiplied by two).
+The frequency restriction makes \(h\) constant
+on each ternary \(K\)-coset for fixed \(q\).
+It cannot vanish identically, for otherwise the
+binary solution would descend to elementary
+parity, excluded in ternary rank two by
+Theorem~\ref{allelementaryranktwo}.
+By exchanging \(q,q+w_2\) if necessary, there
+is a whole \(K\)-coset \(C\) on which \(h(p,q)=1\).
+Binarity forces the slice at \(q\) to be entirely
+occupied and the slice at \(q+w_2\) entirely empty.
+Independence along \(a_0\in K\) then makes both
+slices at \(q+q_0\) and \(q-q_0\) entirely empty.
+Consequently
+\[
+ D(C,q+W)=1/2,\qquad D(C,q+q_0+W)=0.
+\]
+For \(D_0=\{0\}\) there is no weight-three sign
+word containing zero (the other words in its
+affine coset have weights four, four and seven).
+Theorem~\ref{coarsesignallrank} makes these two
+values equal, a contradiction.
+For \(D_0=S\), these two cosets are in opposite
+sign levels, and \(D\) depends only on that level
+by the preceding theorem's sign-code argument.
+Hence \(\rho(C)=1/4\). But \(3\rho\) is
+half-integral for half-integral \(g\): on every
+\(a_0\)-line its value is the sum of three values
+of \(g\), as established earlier. The value
+\(3/4\) is impossible.
+\end{proof}
+
+\paragraph{Last rank-two pattern at order 1296.}
+The remaining square word is necessarily \(S\),
+of weight three, with its two primitive indices
+in the \emph{same} triple, say \(A\), and the
+unsigned projection is half-integral.
+For every order-four parity character, its signed
+order-nine ternary modes can only have a unit
+second coordinate and a first coordinate divisible
+by three. Indeed the case of two unit coordinates
+is excluded by the trace as above. If the first
+coordinate alone is a unit, the three oriented
+primitive exponents of \(A\) are distinct members
+of a single nonzero residue block modulo three
+(the second coordinate is a multiple of three).
+In the coefficient of \(i\), two entries are nonzero
+and the third is zero, incompatible with divisibility
+by \(\Phi_9\). Thus the difference \(h\) is invariant
+under the first socle axis \(\langle(3,0)\rangle\).
+This gives complete occupied and empty three-point
+slices whenever \(h\ne0\), but not the entire
+coset rigidity used in Theorem~\ref{ranktwosplitoddclosed}.
+The same-triple pattern is still open.
+The argument is analytic and relies on the preceding
+draft lemmas, without a claim of independent verification
+or originality.
+
 \section{Open directions}
+Theorem~\ref{ranktwosplitoddclosed} closes two additional exceptional order-four patterns; the only remaining ternary-rank-two pattern at order 1296 has a half-integral projection and square sign word consisting of index zero and two indices in the same primitive triple.
+
 Theorem~\ref{ranktwoinvolutionclosed} excludes every exceptional involution at order 1296 in ternary rank two and restricts the exceptional order-four half-integral case to two square-sign patterns described above. Earlier paragraphs concerning the involution case are historical reductions, superseded by this theorem.
 
 Theorem~\ref{ranktwoquarteroddclosed} now closes genuine quarter-integrality when the order-1296 rank-two model has exceptional parity component of order four. The earlier scalar checkerboard reduction is used to complete this subcase, not the entire order-1296 problem. 
