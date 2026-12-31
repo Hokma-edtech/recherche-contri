@@ -34,7 +34,7 @@ differences of coset means by parity translations. A joint
 argument for two characters and an averaging argument on two
 coordinate directions close the remaining cases. At order 3888,
 a signed ternary four-cube classification and invariant two-direction
-layer marginals eliminate the remaining triple characters. The existence question on
+layer marginals eliminate the remaining triple characters. A further degree-two marginal argument excludes nonzero integral opposite-layer differences of triple order-four characters for arbitrary primary group orders. The existence question on
 the full lattice remains open in this work.
 \end{abstract}
 \maketitle
@@ -9639,6 +9639,106 @@ It follows that \(C\) is \(V\)-invariant, the final
 contradiction.
 \end{proof}
 
+\section{A universal obstruction for integral opposite-layer differences}
+
+\begin{theorem}\label{universaltriple}
+Under the hypotheses on \(P,Q,\psi,D,E\) of
+Theorem~\ref{integraltripleobstruction}, every integer-valued
+opposite-layer difference \(X_b-X_{b+2}\) is identically zero,
+with no restriction on the orders, ranks or exponents of
+\(P,Q\).
+\end{theorem}
+\begin{proof}
+Suppose the contrary. Retain \(A,B,C,W,V,K\) from
+Theorem~\ref{integraltripleobstruction}. That theorem gives
+\(W/K\cong\F_3^4\), with the four \(E\)-generators as the
+coordinate basis, and \(V\cap W\subseteq K\).
+Choose a coset with nonzero \(C\). Write its \(K\)-averaged
+\(A\)-array as \(F:\F_3^4\to[0,2]\).
+The theorem gives a product of four signed singleton
+factors for \(C\) on this coset. In each coordinate call
+the unique zero level inactive, and write \(z\) for the
+point with all four coordinates inactive.
+
+At each of the sixteen points with no inactive coordinate,
+\(F=1\). At every point with exactly one inactive
+coordinate, \(F=0\): its two neighbours in that coordinate
+have opposite nonzero values of \(C\). One of their layers
+\(X_b,X_{b+2}\) is full and the other empty, with the roles
+reversed at the other neighbour. Since the parity shift
+in an \(E\)-direction preserves each of these layers,
+independence forbids occupancy of either layer at the
+intermediate point. This reasoning holds on every
+\(K\)-translate, since \(C\) is \(K\)-invariant.
+
+Let \(s_k\) be the total mass of \(F\) on points with
+exactly \(k\) inactive coordinates. Then \(s_0=16\),
+\(s_1=0\). Each coordinate three-dimensional slice has
+mass twelve, as proved in Theorem~\ref{integraltripleobstruction}.
+Summing these masses over the eight active slices, and
+then over the four inactive slices, gives respectively
+\[
+ 64+2s_2+s_3=96,\qquad
+ 2s_2+3s_3+4s_4=48.
+\]
+Hence \(s_3+2s_4=8\) and \(s_2=12+s_4\).
+
+For distinct coordinates \(i,j\), let \(M_{ij}(u,v)\)
+be the sum of \(F\) over the other two coordinates with
+\(x_i=u,x_j=v\). Define \(U\) and \(J\) by averaging
+\(A\) and \(B\), respectively, over \(K+V\) on the chosen
+coset. These arrays are well-defined on \(W/K\), and
+nonnegative. The two-direction marginal invariance
+proved in Theorem~\ref{integraltripleobstruction} implies
+that the two-coordinate marginal sum of \(U\) is exactly
+\(M_{ij}\). Also \(U+J=8/9\) pointwise: the unsigned
+Fourier spectrum cannot annihilate two generator indices
+by Lemma~\ref{cyclo}, whereas the average over \(V\)
+annihilates all nontrivial frequencies except those
+trivial on \(V\).
+
+Subtract the two layer equations and average over
+\(K+V\). Since \(U+J\) is constant and all three
+\(D\)-translations are now trivial,
+\[
+ \left(-2I+\sum_{i\in E}(T_{a_i}+T_{-a_i})\right)(U-J)=0.
+\]
+The operator in parentheses has eigenvalue
+\(6-3r\) on a ternary coordinate character nontrivial
+in exactly \(r\) coordinates. Thus \(U-J\) has only
+degree-two Fourier support. In particular \(U\) has mean
+\(4/9\) and its only nonconstant frequencies have degree
+two. The degree-two component supported on coordinates
+\(i,j\) is precisely \(M_{ij}/9-4/9\) by marginalization.
+Consequently
+\[
+ U(z)=\frac49+\frac19
+      \sum_{i<j}\big(M_{ij}(z_i,z_j)-4\big).
+\]
+A point with \(k\) inactive coordinates contributes to
+exactly \(\binom{k}{2}\) of the six marginal sums in this
+formula. Therefore
+\[
+ \sum_{i<j}M_{ij}(z_i,z_j)
+ =s_2+3s_3+6s_4=36+s_4.
+\]
+We obtain \(U(z)=(16+s_4)/9\ge16/9\), contradicting
+\(0\le U(z)\le U(z)+J(z)=8/9\).
+\end{proof}
+
+\begin{remark}
+This argument upgrades the bounded-order conclusion of
+Theorem~\ref{integraltripleobstruction} to arbitrary primary
+groups. The additional proof consists solely of exact
+marginal identities and degree-two Fourier inversion; it
+does inherit the finite four-cube classification of
+Lemma~\ref{signedfourcube}. It does not establish the
+integrality of a general opposite-layer difference.
+In any remaining parity geometry with an occurring triple character
+of the indicated type, at least one opposite-layer difference must
+be noninteger somewhere.
+\end{remark}
+
 \begin{theorem}\label{order3888closed}
 There is no binary solution on any abelian quotient of
 order \(3888=16\cdot243\).
@@ -9686,8 +9786,8 @@ verification. No bibliographic priority is claimed.
 
 \section{Open directions}
 The smallest index left by these arguments is \(5184\).
-Theorem~\ref{integraltripleobstruction} closes the integral
-triple case uniformly for ternary order at most 243,
+Theorem~\ref{universaltriple} closes the integral
+triple case uniformly for arbitrary primary groups,
 but does not imply integrality of arbitrary parity projections.
 The higher parity orders, larger ternary groups, and the
 existence question on the full lattice, including aperiodic
