@@ -5781,7 +5781,189 @@ on the preceding structural lemmas of this draft.
 No independent formal verification or novelty claim
 is made.
 
+
+\section{Quarter-integral masks with a singleton square sign}
+\label{sec:quartersingleton}
+Let \(H=4g\) when this function is integral, and let
+\(R=H\bmod2\), considered as a binary function. Its mean as
+an integer-valued lift is not prescribed, but
+\(\sum_p H(p)=8|P|/9\).
+The projected equation and independence give
+\[
+ 4H(p)+\sum_{i,\epsilon=\pm1}H(p+\epsilon a_i)=16,
+ \qquad H(p)+H(p+\epsilon a_i)\le4.
+\]
+
+\begin{lemma}\label{quarteroneorbit}
+In any mixed model with \(4g\) integral, the nonzero
+binary mask \(R\) cannot be supported spectrally, in
+characteristic two, on a single rational orbit of an
+order-three unsigned zero.
+\end{lemma}
+\begin{proof}
+Such an orbit is represented by a character \(\chi\)
+annihilating precisely one index \(j\), by the unsigned
+order-three multiplier. In characteristic two its orbit
+space consists of the functions of the three values of
+\(\chi\) with even sum. Thus a nonzero mask is one on
+exactly two of the three character fibers. At a point of
+the mask, both \(j\)-steps and exactly one step in each
+other direction stay in the mask, counting multiplicities.
+There are eight odd neighbours. Since the projected
+equation at \(H=3\) permits only four units of neighbouring
+mass, \(H=1\) throughout the mask. At a point outside it,
+all twelve non-\(j\) neighbours lie in the mask. A positive
+even value \(H\ge2\) would require neighbouring mass at
+most eight, impossible. Hence \(H\) is zero outside the
+mask. Its mean would be \(2/3\), not \(8/9\).
+\end{proof}
+
+\begin{theorem}\label{quartersingletonscreen}
+Suppose \(P=C_3^4\) or \(C_9\times C_3^2\), and
+\(Q=C_4\times C_2^r\) for some \(r\ge0\).
+Suppose the unique nontrivial sign character which is
+a square has negative index set \(\{j\}\).
+If \(g\) is genuinely quarter-integral, its odd mask
+must belong, up to translation, to one of 22
+labelled mask orbits among the fourteen normalized ternary
+geometries of Theorem~\ref{order81elementaryall}.
+In particular the second and fifth elementary geometries
+in that theorem cannot occur with this singleton pattern.
+In the thin geometries the distinguished index must
+be low. This is a computer-assisted necessary condition;
+it does not assert that the surviving masks admit binary
+lifts.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{arbitraryquant}, \(H\) is integral.
+For a nontrivial unsigned zero \(\chi\), the two-translate
+averaging argument of Proposition~\ref{ranktwoquarterpartition}
+(which does not require rank two for this averaging step)
+shows that \(2B_\chi\) is algebraic integral unless a
+common signed zero has parity value of order four on a
+distinguished index (the unique annihilated index for
+order three, or an index in the high triple otherwise).
+Here every such parity character has order four and
+has the same square sign word. By
+Lemma~\ref{signcodecommon}, a higher-order unsigned
+character would require this word to be its high triple,
+which is impossible. An order-three unsigned character
+must annihilate index \(j\), because its distinguished
+index has order-four parity value. Thus every rational
+Fourier orbit outside this class has integral coefficients
+for \(2g\) in the sense of algebraic integrality.
+
+Apply the odd-order rational Fourier projectors used
+in Lemma~\ref{binaryspectralmask}, now to \(H\).
+The components from the excluded orbits have even
+coefficients in the localization at two, since they
+are twice algebraic integral coefficients divided by
+the odd integer \(|P|\). Their rational values therefore
+reduce to zero modulo two. The constant component
+\(8/9\) also reduces to zero. The remaining binary
+space is the span, over \(\mathbb F_2\), of
+\[
+ {\bf1}_{\{\ell=0\}}+{\bf1}_{\{\ell=s\}},
+ \qquad s=1,2,
+\]
+for one representative exponent map \(\ell:P\to C_3\)
+of each order-three unsigned orbit annihilating \(a_j\).
+The mask is nonzero by genuine quarter-integrality.
+Every mask in this space is invariant under \(a_j\);
+on every three-term line in a direction \(i\ne j\)
+it has even sum, since each exponent map is nontrivial
+on \(a_i\). In particular at an odd point there are
+eight odd neighbouring steps. As in
+Lemma~\ref{quarteroneorbit}, \(H=3\) is impossible there.
+
+The normalized geometries from
+Theorem~\ref{order81elementaryall} apply independently
+of the parity exponent. The certificate
+\texttt{check\_order81\_quarter\_singleton.py} generates
+the above binary basis directly by ternary dot products.
+It enumerates its nonzero words, retaining a least
+integer mask among the translates containing the origin
+for each fixed geometry and index \(j\). This is a complete
+translation reduction, since every nonempty mask has a
+translate containing the origin. There are 442 words
+containing the origin and 141 retained labelled orbits.
+
+For each retained mask \(R\), write \(H=R+2T\).
+Necessarily \(T=0\) on the mask and \(T\in\{0,1,2\}\)
+elsewhere. The exact scalar constraints tested are
+\[
+ 4T(p)+\sum_{i,\epsilon}T(p+\epsilon a_i)
+ =\frac{16-4R(p)-\sum_{i,\epsilon}R(p+\epsilon a_i)}2,
+\]
+and
+\[
+ T(p)+T(p+\epsilon a_i)\le
+ \left\lfloor\frac{4-R(p)-R(p+\epsilon a_i)}2\right\rfloor .
+\]
+For each linear row \(l\le\sum c_i T_i\le u\), with
+positive integer coefficients and current integer
+intervals \([L_i,U_i]\), the solver intersects the
+interval of \(T_j\) with
+\[
+ \left[
+ \left\lceil\frac{l-\sum_{i\ne j}c_iU_i}{c_j}\right\rceil,
+ \left\lfloor\frac{u-\sum_{i\ne j}c_iL_i}{c_j}\right\rfloor
+ \right].
+\]
+It rejects an empty interval or impossible row, and
+repeats until stable. Each remaining nonsingleton
+interval is branched exhaustively over its integer
+values, stopping only upon a verified scalar witness
+or exhaustion. All pruning is necessary and all
+operations are exact integers. For a witness it
+explicitly checks the projected equation, the edge
+inequalities, bounds and mass.
+
+The exact run on 31 December 2026 gave the following
+numbers (the elementary rows refer to the five
+representatives in their original order):
+\[
+\begin{array}{c|r|r}
+\text{geometry}&\text{mask orbits}&\text{scalar survivors}\\\hline
+\text{elementary 1}&23&1\\
+\text{elementary 2}&11&0\\
+\text{elementary 3}&17&2\\
+\text{elementary 4}&21&7\\
+\text{elementary 5}&9&0\\
+\text{thin }(0,0)&12&4\\
+\text{eight other thin geometries (each)}&6&1\\\hline
+\text{total}&141&22
+\end{array}
+\]
+The search visited 3489 recursive nodes. The sole
+surviving orbit in elementary geometry 1 has mask
+weight 24; the other 21 have weight 36. There are
+no order-three unsigned orbits annihilating a high
+index in the nine thin geometries (also checked
+directly by the basis construction). This proves
+the necessary screen.
+\end{proof}
+
+\begin{remark}
+For the 22 scalar survivors no lifting theorem is
+claimed; in particular the search deliberately
+does not impose the sign-code constraints other than
+the singleton restriction, or all signed equations
+on \(P\times Q\). It is an exact reduction in the
+singleton case, not an exclusion of all genuine
+quarter-integral projections. Square sign words of
+weight three and groups with more than one square
+sign character remain to be investigated. The
+nonexistence of a single-order-three-orbit mask
+(Lemma~\ref{quarteroneorbit}) holds for all primary
+ranks and exponents subject to its stated hypotheses,
+without the finite enumeration. No originality or
+independent formal verification claim is made.
+\end{remark}
+
 \section{Open directions}
+Theorem~\ref{quartersingletonscreen} gives an exact scalar screen for a singleton square sign in the remaining order-1296 geometries: 22 labelled mask orbits survive out of 141. Their binary lifts and the other quarter-integral patterns remain open.
+
 Theorem~\ref{order1296ranktwoclosed} supersedes the preceding historical reductions of the order-1296 rank-two case: it is now completely excluded. The genuine quarter-integral higher-rank cases at that order remain open.
 
 Theorem~\ref{ranktwosplitoddclosed} closes two additional exceptional order-four patterns; the only remaining ternary-rank-two pattern at order 1296 has a half-integral projection and square sign word consisting of index zero and two indices in the same primitive triple.
