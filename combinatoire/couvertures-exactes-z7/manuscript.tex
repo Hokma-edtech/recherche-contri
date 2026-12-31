@@ -4953,7 +4953,251 @@ seven-dimensional covering question. Direct access
 to the primary arXiv page failed; an abstract mirror
 was accessible.
 
+
+\subsection*{Reduction of the quarter-integral rank-two arrays}
+\begin{theorem}\label{ranktwoquartercross}
+In the order-1296 rank-two case \(P=C_9^2\),
+\(Q=C_4\times C_2^2\), suppose \(q_0\) has order four
+and \(H=4g\) is genuinely quarter-integral
+(i.e., \(H\) has an odd value). Of the five coarse arrays
+above only the orbit of
+\[
+ \begin{pmatrix}2&2&4\\3&3&2\\3&3&2\end{pmatrix}
+\]
+can occur for \(4w\).
+The odd cosets have \(H=1\) everywhere. Each of the
+four cosets of coarse value two is a three-point stripe
+of value two, zero elsewhere. The unique coarse-value-four
+coset is an additive cross with one value four, four
+values two and four zeros. Every parity fibre outside
+the four odd cosets is invariant under \(2Q\).
+\end{theorem}
+\begin{proof}
+Choose supported independent order-nine unsigned
+characters with the two socle normals as coordinate
+characters of \(P=C_9^2\). They form a basis of the dual
+because their restrictions span the socle dual.
+Orient the generators of \(A,B\) so that, after suitable
+unit normalization of the characters and reordering,
+their ternary components are respectively
+\[
+ (1+3j,3\alpha_j),\quad (3\beta_j,1+3j),
+ \qquad j=0,1,2,\quad \alpha_j,\beta_j\in\{1,2\}.
+\]
+This follows from the high triple cyclotomic block and
+the four low order-three values for each character.
+The exceptional \(a_0=(3u,3v)\) has \(u,v\ne0\) modulo
+three. In the coarse quotient \(P/K=P/3P\), the triples
+\(A,B\) each give the corresponding axial steps with
+multiplicity three.
+
+If a coarse cell has value five, each of its coarse
+axial lines has other entries three and zero (the line
+sum is eight and the allowed entries were proved above).
+In the value-five coset some point has \(H=3\), and its
+two \(a_0\)-neighbours have \(H=1\). All six steps from
+this point into the two neighbouring value-three cosets
+(three per axis) also have positive \(H\), because such
+cosets have all entries odd. This is impossible: a point
+with \(H=3\) has exactly four positive neighbours, counted
+with multiplicities, all of value one. Thus no entry five
+occurs. Of the two remaining array orbits, the one with
+six odd entries has each value-two cell surrounded by
+value-three cells in both axial lines. At a point of
+value two in that cell, its twelve primitive neighbours
+have \(H\ge1\), contradicting their total neighbour sum
+\(16-4\cdot2=8\). This leaves exactly the asserted orbit.
+
+Place the unique value-four coset at coarse position
+\((0,0)\), so the value-three cosets are precisely
+\(x,y\ne0\) in \(\mathbb F_3^2\). They have \(H=1\)
+throughout, by the sum three on each \(a_0\)-line.
+On each value-two coset \(H\) is even, with sum two on
+each \(a_0\)-line, hence takes values zero and two, with
+exactly three entries two. The rank-two unsigned socle
+separation gives a constant plus two univariate
+functions of the independent ternary socle coordinates.
+A binary-valued such sum depends on at most one coordinate.
+Consequently the three entries two constitute a stripe.
+
+The two value-two cosets at \(x=0,y\ne0\) must have
+stripes normal to the first socle coordinate; those at
+\(y=0,x\ne0\) must have stripes normal to the second.
+Indeed at any value-three point the two exceptional
+steps and six steps to other value-three cosets contribute
+eight to the neighbour sum twelve. The remaining two
+triples of neighbours, into the corresponding value-two
+cosets, must sum to four everywhere on the socle coset.
+The \(A\)-triple into a stripe normal to the first
+coordinate contributes a constant two (the first
+coordinates of its three generators sweep all three
+socle positions). If instead the stripe is normal to the
+second coordinate, the contribution is a nonconstant
+function of that coordinate: the three offsets
+\(\alpha_j\) belong to \(\{1,2\}\), so their multiplicities
+cannot be uniform. The \(B\)-triple gives the symmetric
+alternative. Two nonconstant terms would depend on
+independent coordinates and cannot cancel. Neither can
+one nonconstant term be cancelled by a constant.
+The required stripe orientations follow.
+
+For clarity, split \(H\) into its coarse mean and the two
+socle-frequency components \(H_A,H_B\) by the odd-order
+Fourier projectors. Each component has zero mean on every
+socle coset. The \(A\)-component has only order-nine
+frequencies of high triple \(A\), so for any generator
+\(b\) of \(B\) it satisfies
+\(H_A(p)+H_A(p+b)+H_A(p-b)=0\).
+The analogous relation holds for \(H_B\) along \(A\).
+At the value-four coset this expresses \(H_A\) as minus
+two translated stripe deviations from the two value-two
+cosets in its \(B\)-line. A stripe deviation has three
+values \(4/3,-2/3,-2/3\). If the two positive peaks align,
+the resulting component attains \(-8/3\); since the
+other component has zero mean and depends on an
+independent coordinate, this would make some \(H\)
+negative (its coarse mean here is \(4/3\)).
+Thus the peaks are distinct, giving
+\(H_A\) values \(4/3,-2/3,-2/3\) in some order.
+The same holds for \(H_B\).
+Adding both to \(4/3\) gives precisely the asserted cross.
+
+At each of its four value-two points, exactly one of the
+two exceptional steps reaches another value-two point
+(the two socle coordinates of \(a_0\) are nonzero).
+All three further positive neighbours are value-two
+points in the four stripe cosets, since the total
+neighbour sum is eight and no other positive values
+are available. These twelve incidences exhaust the
+twelve value-two points of the stripe cosets: each of
+the latter has six value-one primitive neighbours and
+therefore exactly one further value-two neighbour.
+In particular each stripe value-two point is adjacent
+to a cross value-two point. The exceptional saturated
+edges of the cross impose parity invariance under
+\(2q_0\) by the complementary-fibre dilation argument
+of Theorem~\ref{order81complexhalf}, applicable to every
+saturated edge. Their endpoints thus have fibres invariant
+under \(2Q=\langle2q_0\rangle\). Complementarity across
+each saturated edge to a stripe point transfers this
+invariance. Empty and full fibres are invariant
+automatically. This establishes the final assertion.
+\end{proof}
+
+\begin{theorem}\label{ranktwoquarteroddmode}
+Under the hypotheses of Theorem~\ref{ranktwoquartercross},
+every order-four parity character \(\psi\) has a signed
+coefficient function
+\(U_\psi(p)=\E_q f(p,q)\overline{\psi(q)}\)
+which is constant on each socle coset and, on the coarse
+quotient, is a scalar multiple of the checkerboard
+supported on the four odd cosets. Furthermore, if the
+scalar is nonzero, the sums \(c_A,c_B\) of the three
+oriented parity values in the respective primitive
+triples satisfy
+\[
+ \{c_A,c_B\}=\{1,3\}.
+\]
+\end{theorem}
+\begin{proof}
+By the preceding theorem \(U_\psi\) is zero outside
+the four odd cosets, since every order-four character
+is nontrivial on \(2Q\). Also \(z_0=\psi(q_0)\) is \(i\)
+or \(-i\). Use its normalized ternary coordinates.
+For a ternary frequency of order nine, cyclotomic
+divisibility by \(\Phi_9\) over \(\mathbb Q(i)\) makes
+the contribution of the primitive ninth-root blocks
+vanish separately, regardless of collisions of the
+exponents. If both frequency coordinates are units,
+all six primitive generator values have order nine
+and the remaining multiplier \(4+z_0\chi(a_0)
++z_0^{-1}\chi(a_0)^{-1}\) cannot vanish.
+
+Suppose the first frequency coordinate is a unit
+\(h\) and the second is \(3k\). The \(A\)-values are
+primitive ninth roots, and the \(B\)-values have
+exponents \(h\beta_j+k\) modulo three. Let \(d\) count
+the latter which are zero. The exceptional ternary
+value has order three. After primitive block cancellation
+the order-three cyclotomic equality is
+\[
+ 4+\sum_{\substack{j\in B\\\chi(a_j)=1}}
+            (z_j+z_j^{-1})
+ =\sum_{\substack{j\in B\cup\{0\}\\\chi(a_j)\ne1}}
+            z_j^{\epsilon_j},
+ \qquad z_j=\psi(q_j),
+\]
+where the orientations \(\epsilon_j\) send the nontrivial
+ternary values to the same primitive cube root.
+The right side is real and includes the imaginary
+value \(z_0^{\epsilon_0}\); at least one other term must
+be imaginary to cancel it. Hence \(d\le2\) and its
+real part is at most \(2-d\). The left side is at least
+\(4-2d\), so \(d=2\). For fixed \(h\bmod3\), the condition
+\(d=2\) fixes \(k\) uniquely if possible at all:
+it requires exactly two of the \(\beta_j\) to coincide,
+and \(k\) must cancel their value. Therefore all possible
+signed zero frequencies with a given nonzero first-axis
+socle restriction have the same second frequency
+coordinate. The corresponding socle Fourier component
+of \(U_\psi\) transforms under translation by \((0,1)\)
+by a fixed cube-root scalar. It vanishes on the coarse
+line \(y=0\) (the socle projector acts within each
+coset), so vanishes everywhere. The other axis is
+symmetric, and the mixed socle restrictions were
+already excluded. Hence \(U_\psi\) factors through
+\(P/K\).
+
+On that quotient the multiplier for a pair of cube
+roots \(z,w\) is
+\[
+ 4+c_Az+\overline{c_A}z^{-1}
+   +c_Bw+\overline{c_B}w^{-1}.
+\]
+If exactly one of \(z,w\) is one, the constant term
+is an even integer and vanishing would force the
+other triple sum to be a real even integer. A real
+sum of three fourth roots of unity is an odd integer,
+so this is impossible. Thus the row and column sums
+of \(U_\psi\) are constant; each is zero because the
+line outside the odd rectangle is identically zero.
+The remaining two-by-two rectangle with zero row and
+column sums has a one-dimensional space, spanned
+by the checkerboard. A nonzero checkerboard has
+nonzero Fourier coefficients at all four pairs of
+nontrivial cube roots (each one-dimensional
+difference of two distinct point masses is nonzero
+at both nontrivial frequencies). Consequently the
+multiplier vanishes at all these pairs. Subtracting
+the equations for the two choices of \(z\) and for
+the two choices of \(w\) forces \(c_A,c_B\) real;
+the common equation is \(c_A+c_B=4\).
+Each is an odd integer between minus three and
+three, giving exactly the asserted pair.
+\end{proof}
+
+\paragraph{Remaining obstruction.}
+The last theorem implies that the difference between
+\(f(p,q)\) and \(f(p,q+2q_0)\) is constant on each
+socle coset and has the same checkerboard form on
+the four odd cosets, since it contains only order-four
+parity modes. In particular, at a parity where the
+checkerboard amplitude is nonzero, binarity forces
+one of these two parity slices to occupy the whole
+socle coset and the other to be empty. This is a
+strong necessary condition but does not exclude
+all such parity patterns. The genuinely quarter-integral
+case with exceptional parity of order four has been
+reduced to one coarse orbit and a scalar signed
+checkerboard problem, not closed. The half-integral
+case and exceptional parity of order two outside
+\(2Q\) also remain open. The two theorems here are
+analytical consequences of the preceding draft
+lemmas; no additional exhaustive search or originality
+claim is used.
+
 \section{Open directions}
+Theorems~\ref{ranktwoquartercross} and~\ref{ranktwoquarteroddmode} reduce the genuinely quarter-integral rank-two case with exceptional order-four parity to one coarse cross array and a scalar signed checkerboard problem. They do not assert nonexistence for that case. 
 Theorem~\ref{ranktwoexceptioneven} excludes a nonzero exceptional involution in the even parity subgroup for full unsigned rank-two models with cyclic even subgroup. The order-1296 rank-two case now requires $q_0\notin2Q$; the order-four exceptional case has a five-array coarse reduction for genuine quarter-integral projections. The remaining cases and the aperiodic problem are open. 
 Theorem~\ref{order81complexhalf} excludes every half-integral projection at ternary order 81 in the elementary and thin geometries for parity exponent dividing eight. Genuine quarter-integral projections and the homocyclic rank-two geometry remain open. 
 Theorem~\ref{paritymultiplicity} bounds repeated unoriented parity components and improves exponent-eight quantization in the zero-free cases. Proposition~\ref{ranktwoquarterpartition} localizes possible quarter-integral coefficients in the rank-two case. The orientation-relaxed census reduces the remaining order-1296 parity patterns, without closing that order. Theorem~\ref{order81elementaryall} excludes every elementary parity group at ternary order 81 by a uniform sign-word rank certificate. 
