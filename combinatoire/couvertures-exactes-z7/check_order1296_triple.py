@@ -1,8 +1,10 @@
-"""Weight-three square sign at order 1296, for all three remaining parity groups.
+"""Weight-three square signs at order 1296 and for C4 x C2^r.
+Use --scale 4 for the uniform bound when the kernel subgroup has order <= 16.
 Python 3.10+, standard library. Run beside check_order81_quarter_singleton.py.
 The parity-difference lemma removes the dependence on the parity group.
 No numerical solver or heuristic pruning.
 """
+import argparse
 from collections import Counter
 from itertools import combinations
 
@@ -47,13 +49,13 @@ def orbits(nb, tr, D, E):
         yield S
 
 
-def equations(nb, D):
+def equations(nb, D, scale):
     # T on P x C2. Each term is a pair (variable, positive coefficient).
     for b in (0, 1):
-        yield [(81*b+p, 1) for p in range(81)], 72
+        yield [(81*b+p, 1) for p in range(81)], 72 * scale
         for p, row in enumerate(nb):
             yield ([(81*b+p, 4)] +
-                   [(81*(b ^ (k//2 in D))+u, 1) for k, u in enumerate(row)]), 16
+                   [(81*(b ^ (k//2 in D))+u, 1) for k, u in enumerate(row)]), 16 * scale
 
 
 def propagate(eq, lo, hi):
@@ -98,16 +100,16 @@ def quotient_obstruction(nb, tr, D, E, hi):
     return False
 
 
-def screen(nb, tr):
+def screen(nb, tr, scale):
     stats = Counter()
     for D in combinations(range(7), 3):
         E = [j for j in range(7) if j not in D]
-        eq = list(equations(nb, D))
+        eq = list(equations(nb, D, scale))
         for S in orbits(nb, tr, D, E):
             stats['orbits'] += 1
-            lo, hi = [0]*162, [4]*162
+            lo, hi = [0]*162, [4*scale]*162
             for p in S:
-                lo[p] = hi[p] = 2
+                lo[p] = hi[p] = 2*scale
                 for j in E:
                     for q in nb[p][2*j:2*j+2]:
                         if q not in S:
@@ -125,12 +127,15 @@ def screen(nb, tr):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--scale', type=int, choices=(1, 2, 4), default=1)
+    scale = parser.parse_args().scale
     total = Counter()
     cases = ([(False, h, 0, 0) for h in range(5)] +
              [(True, 0, y, z) for y in range(3) for z in range(3)])
     for thin, h, y, z in cases:
         nb, tr, _ = geometry(thin, h, y, z)
-        stats = screen(nb, tr)
+        stats = screen(nb, tr, scale)
         total.update(stats)
         print('thin' if thin else 'elementary',
               (y, z) if thin else h+1, dict(stats), flush=True)
