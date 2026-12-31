@@ -17,7 +17,7 @@
 We study independent exact four-neighbour covers of the
 seven-dimensional integer lattice. For any full-rank period
 lattice of index \(N\), we obtain the necessary condition
-\(1944\mid N\), \(2592\mid N\), or \(2916\mid N\).
+\(2592\mid N\) or \(2916\mid N\).
 The proof combines a dilation argument, cyclotomic restrictions
 on Fourier support, and finite computer-assisted exclusions.
 At order 1296, differences between averages over opposite
@@ -25,7 +25,7 @@ cosets of an order-four character turn out to be integral.
 This reduces the last cases to one computation on fourteen
 ternary configurations. We also exclude every finite abelian
 3-group, prove obstructions in mixed primary rank, and give
-structural restrictions without periodicity. At order 1944 we reduce the problem to a single group.
+structural restrictions without periodicity. We exclude order 1944 by analyzing differences of signed Fourier coefficients.
 For elementary parity in any rank we show that at least five
 generators have order greater than three in the minimal period
 quotient of the unsigned projection. The existence question on
@@ -7288,12 +7288,157 @@ argument in that theorem gives a contradiction. Interchanging the
 directions proves the claim for both triples.
 \end{proof}
 
+
+\section{Exclusion of the last group of order 1944}
+
+\begin{lemma}\label{signedlowquotient}
+Let \(P\) be a finite abelian 3-group, \(Q\) an elementary
+abelian 2-group, and \(\psi\) a sign character with negative
+index set \(A\) of size three. Put
+\[
+ H=2\E_q f,\qquad u(p)=\E_q f(p,q)\psi(q).
+\]
+Suppose \(K\le P\) consists of periods of \(u\). If at least
+three indices outside \(A\) have \(3a_i\in K\), then \(u=0\).
+No period of \(H\) is assumed.
+\end{lemma}
+\begin{proof}
+On \(P/K\) put \(\bar H=\E_K H\) and let \(\bar u\) be the
+induced function. Write \(b_i=a_i+K\).
+If \(\bar u(x)\ne0\), every lift of \(x\) is half-filled,
+so \(\bar H(x)=1\). If \(\bar H(x+b_i)>0\), choose a positive
+lift of that neighbor. Its predecessor over \(x\) is half-filled.
+Independence rules out a full neighbor, and complementary
+transport gives
+\(\bar u(x+b_i)=-\psi(q_i)\bar u(x)\ne0\).
+Thus every neighbor of a support point has either zero mass
+or mass one and nonzero coefficient. This also holds for
+negative steps.
+
+For \(j\notin A\) with \(3b_j=0\), set
+\[
+ U_j(x)=\sum_{t=0}^2\bar u(x+tb_j),\qquad
+ s_j(x)=\sum_{t=0}^2\bar H(x+tb_j).
+\]
+On a line meeting the support, three nonzero entries are
+impossible by the sign change, and two give opposite coefficients.
+On a line disjoint from the support \(U_j=0\) automatically.
+Thus \(U_j\ne0\) implies \(s_j=1\), even though \(\bar H\) may
+be fractional elsewhere. Both multiplier equations descend by
+averaging. The unsigned spectrum again gives
+\(\sum_{t=0}^2 s_j(x+tb_i)=4\) for \(i\ne j\).
+The signed trace argument of Theorem~\ref{threelowelementary}
+makes \(U_j\) additive in the three coordinates of \(A\).
+Each line has a zero, so the oscillation argument gives \(U_j=0\).
+Consequently every selected line through a support point has
+two support entries of mass one and one empty entry.
+The same three-dimensional rectangle argument applies to
+\(\bar H\), since it uses only these line values, plane mass
+four and the bound \(\bar H\le2\). This proves the lemma.
+\end{proof}
+
+\begin{theorem}\label{order1944closed}
+There is no binary solution on any abelian quotient of order 1944.
+\end{theorem}
+\begin{proof}
+Use Corollary~\ref{residual1944}, and denote the triples associated
+with \(\lambda,\mu\) by \(A,B\), respectively. Thus
+\(A=\{i:\lambda(3a_i)\ne0\}\), and similarly for \(B\).
+Choose \(j\) outside both triples. Since \(\lambda,\mu\) are
+independent on \(T=3P\), we have \(3a_j=0\).
+Take the sign \(\psi\) with negative set \(A\) and use \(H,u\)
+from Lemma~\ref{signedlowquotient}. We show that \(u=0\).
+
+First, \(s_j(p)=\sum_{t=0}^2H(p+ta_j)\) is \(T\)-periodic,
+since all order-nine unsigned frequencies have primitive
+cube-root value on \(a_j\). As in \eqref{threelowplanes},
+\[
+           \sum_{t=0}^2s_j(p+ta_i)=4\qquad(i\ne j).
+\]
+The single-line argument of Theorem~\ref{threelowelementary}
+on the original group gives \(\sum_{t=0}^2u(p+ta_j)=0\).
+It uses only that this particular \(j\) is low and positive.
+Consequently \(u(p)\ne0\) implies \(s_j(p)=2\).
+For every \(h\in T\) the difference
+\[
+                        v_h(p)=u(p+h)-u(p)
+\]
+is therefore zero wherever \(s_j\ne2\). In particular it has
+at least one zero on every string \(p,p+a_i,p+2a_i\) for
+\(i\ne j\), since three twos cannot sum to four.
+
+Fix \(h\in\ker\lambda\le T\). The frequencies of \(v_h\) have
+order nine and restriction direction different from \(\lambda\).
+This statement concerns the signed spectrum, where the two
+directions other than \(\lambda,\mu\) have not been excluded.
+For such a frequency \(\chi\), let
+\(J=\{i:\chi(a_i)\text{ has order nine}\}\).
+If its direction is \(\mu\) then \(J=B\). Otherwise its
+restriction is a linear combination of \(\lambda,\mu\) with
+both coefficients nonzero, so
+\[
+             A\mathbin{\triangle} B\subseteq J\subseteq A\cup B.
+\]
+Take the normalized rational trace of the signed multiplier.
+Every term in \(J\) contributes zero. A positive index outside
+\(J\) contributes \(2\) or \(-1\), and a negative index
+contributes \(-2\) or \(1\), according as the ternary value is
+trivial or nontrivial. The contributions must sum to \(-4\).
+
+If \(A,B\) are disjoint, a mixed direction has six high indices
+and is impossible. For \(J=B\) the four remaining indices are
+the three negatives and one positive. At least two of the negatives
+must have trivial ternary value, since with at most one trivial
+negative the total is at least \(-2+1+1-1=-1\).
+Hence every frequency of \(v_h\) depends on at most one
+coordinate when sampled along the three directions in \(A\).
+This gives an additive array on \(\{0,1,2\}^3\) with a zero on
+every line. By the oscillation argument it is identically zero.
+
+If \(A,B\) meet in one index \(l\), then \(J=B\) has signed
+sum \(1\), contrary to Lemma~\ref{signedhigh}.
+In a mixed direction, five high indices leave only two positive
+indices, insufficient to reach \(-4\). Four high indices leave
+two positives and the one negative \(l\). Equality requires
+\(\chi(a_l)=1\). Thus \(v_h\) is invariant along \(a_l\).
+Its zero on every such string again implies \(v_h=0\).
+
+We have shown that \(K=\ker\lambda\) consists of periods of
+\(u\). Every \(i\notin A\) satisfies \(3a_i\in K\).
+Lemma~\ref{signedlowquotient} gives \(u=0\).
+By Lemma~\ref{arbitraryparitycommon} the only possible
+nontrivial sign at an unsigned frequency of restriction
+direction \(\lambda\) was \(\psi\), since the generators
+determine a character uniquely. Hence the unnormalized
+unsigned coefficients with this restriction direction are
+algebraic integers. The last paragraph of the proof of
+Corollary~\ref{residual1944} now excludes this direction,
+a contradiction.
+\end{proof}
+
+\begin{corollary}\label{minorder2592}
+Every full-rank period lattice of index \(N\) satisfies
+\[
+    2592\mid N\qquad\text{or}\qquad2916\mid N .
+\]
+In particular \(N\ge2592\).
+\end{corollary}
+\begin{proof}
+Corollary~\ref{minorder1944} leaves one other possibility,
+\(1944=2^3 3^5\mid N\). By Theorems~\ref{dilation}
+and~\ref{order1944closed}, at least one of these two valuations
+must be larger. Increasing the first gives divisibility by
+\(2^4 3^5\), which is divisible by \(2592\), and increasing
+the second gives divisibility by \(2916\).
+\end{proof}
+
 \section{Open directions}
 Theorem~\ref{order1296closed} completes the order-1296 analysis,
 including both elementary geometries for which the scalar search
 in Proposition~\ref{quartertriplescalar} was unfinished.
-At the smallest remaining index, 1944, Corollary~\ref{residual1944}
-leaves one group and two possible intersection sizes for the high triples.
+Theorem~\ref{order1944closed} also eliminates the last group
+in Corollary~\ref{residual1944}. The smallest index left by
+Corollary~\ref{minorder2592} is 2592.
 No result here establishes a periodicity theorem for an arbitrary
 solution or excludes every aperiodic cover.
 
