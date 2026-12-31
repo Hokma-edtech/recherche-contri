@@ -1706,8 +1706,237 @@ The witness was found by integer optimization and its stated
 properties verified with exact integer arithmetic. The criterion is
 a classical equivalence, not an exclusion of all rank-four models.
 
+
+\section{Two purely ternary directions of order three are impossible}
+\label{sec:twozeroparity}
+We obtain a further restriction without bounding the rank of either
+primary group. The new ingredient is that a purely ternary direction
+of order three produces a binary line projection, whose complement
+is an affine hyperplane.
+
+\begin{lemma}\label{purelineaffine}
+Suppose a binary solution exists on \(P\times Q\), with \(P\) a finite
+abelian 3-group and \(Q\) a finite abelian 2-group. If \(q_i=0\) and
+\(3a_i=0\), then \(a_i\ne0\). There exist a linear form \(u_i:P/3P\to
+\F_3\) and a constant \(c_i\in\F_3\) such that
+\[
+ u_i(a_i)=0,\qquad u_i(a_l)\ne0\ (l\ne i),\qquad
+ \sum_{t=0}^2 f(p+ta_i,q)=\mathbf1_{\{u_i(p)\ne c_i\}}
+ \quad(p\in P,\ q\in Q).
+\]
+Here the forms on the quotient are also viewed as forms on \(P\).
+\end{lemma}
+\begin{proof}
+A zero combined generator contradicts the equation at any occupied
+vertex; such vertices exist by the mean \(2/9\). Thus \(a_i\) has
+order three. The three positions on its line at fixed parity are
+pairwise adjacent, so their binary sum \(F_i(p,q)\) is zero or one.
+Write \(g=\mathbb E_Q f\) and \(B_\chi=\sum_{p\in P}g(p)\overline{\chi(p)}\).
+For a nontrivial unsigned support character satisfying
+\(\chi(a_i)=1\), Lemma~\ref{cyclo} forces order three with unique
+annihilated index \(i\). Lemma~\ref{arbitraryparitycommon} then forces
+the parity character of any common signed zero to be trivial,
+because \(q_i=0\). Consequently
+\(\sum_p f(p,q)\overline{\chi(p)}=B_\chi\) for every \(q\),
+by Fourier inversion in \(Q\), so \(B_\chi\) is an algebraic integer.
+The constant coefficient is \(2|P|/9\), an integer since summation
+of the original equation implies \(9\mid |P|\).
+Averaging the three translates kills all other unsigned frequencies.
+Therefore \(|P|\mathbb E_Q F_i(p,q)\) is a rational algebraic integer.
+The denominator of \(\mathbb E_Q F_i\) divides \(|Q|\), coprime to
+\(|P|\); hence this average is integral. As \(F_i(p,q)\in\{0,1\}\),
+it is independent of \(q\).
+
+The complement \(h_i=1-F_i\) on \(P\) has mean \(1/3\).
+Its nonconstant Fourier frequencies have order three, annihilate
+\(a_i\), and annihilate no other generator. In particular \(h_i\)
+descends to \(V=(P/3P)/\langle a_i+3P\rangle\) and
+\[
+ \sum_{t=0}^2h_i(p+ta_l)=1\quad(l\ne i).
+\]
+The images of the six remaining generators span \(V\); none can
+be zero by this identity. Choose a basis among them. The binary
+set \(h_i=1\) meets each coordinate line in exactly one point.
+In dimension one it is a singleton. In higher dimension it is the
+graph of a function from all but one coordinate to the remaining
+coordinate, which is a permutation on every one-variable line.
+Over \(\F_3\) every permutation is affine. In the unique reduced
+polynomial of this function every variable therefore has degree
+at most one. In a two-variable restriction the coefficient of one
+variable is affine in the other and is never zero, so it is constant.
+Thus every mixed coefficient vanishes (fix the other variables
+arbitrarily and use uniqueness of reduced polynomial functions).
+The graph is an affine hyperplane. Its defining linear form pulled
+back to \(P/3P\) gives \(u_i\); the stated line sums force
+\(u_i(a_l)\ne0\) for all \(l\ne i\).
+\end{proof}
+
+\begin{theorem}\label{twozeroparity}
+There are not two distinct indices \(i,j\) with
+\(q_i=q_j=0\) and \(3a_i=3a_j=0\) in a mixed binary solution.
+In particular, for elementary \(P=C_3^d\) and arbitrary finite
+abelian 2-group \(Q\), at most one parity generator can vanish.
+For \(P=C_3^d\), \(Q=C_2^2\), the parity sign-code type
+\((3,3,4)\) is excluded: the only surviving type from
+Theorem~\ref{paritysupportfive} is \((3,3,6)\).
+\end{theorem}
+\begin{proof}
+Suppose the two indices exist and apply Lemma~\ref{purelineaffine}
+twice. The two forms are independent, since each vanishes on its own
+generator but not on the other. Translate the origin to the
+intersection of the two affine hyperplanes and rescale their
+defining forms so that, writing the coordinates as \((x,y,t)\),
+\[
+ P\simeq \F_3^2\times T,\quad a_i=(1,0,0),\quad a_j=(0,1,0).
+\]
+Indeed the homomorphism \(P\to\F_3^2\) given by the forms has a
+section on \(\langle a_i,a_j\rangle\), since both generators have
+order three and their images form a basis; \(T\) is its kernel.
+For each fixed \(t,q\), the array \(f(x,y,t,q)\) vanishes if
+\(x=0\) or \(y=0\), and has sum one on each of the two remaining
+rows and each of the two remaining columns. Hence it is one of
+the two permutation matrices in the \(2\)-by-\(2\) square.
+Identify the nonzero ternary elements with \(1,-1\), and let
+\(b(t,q)\in\{1,-1\}\) denote the common product \(xy\) of its two
+occupied positions.
+
+For each of the remaining five generators write
+\(a_l=(\alpha_l,\beta_l,s_l)\) and put
+\(\sigma_l=\alpha_l\beta_l\in\{1,-1\}\); both coordinates are nonzero
+by the lemma. Put \(v_l=(s_l,q_l)\in T\times Q\).
+Independence forbids \(b(z)=b(z+v_l)=\sigma_l\), since the points
+\((\alpha_l,\beta_l,z)\) and \((-\alpha_l,-\beta_l,z+v_l)\) are
+adjacent. In particular, if a sign occurs among the \(\sigma_l\),
+its density among the values of \(b\) is at most one half.
+
+At \((0,0,z)\) the two distinguished directions give no occupied
+neighbors. The exact covering equation is
+\[
+ \sum_{l\ne i,j}
+ \left(\mathbf1_{\{b(z+v_l)=\sigma_l\}}+
+       \mathbf1_{\{b(z-v_l)=\sigma_l\}}\right)=4.
+\]
+If both signs occur among the five \(\sigma_l\), their two densities
+are each at most one half and sum to one. Averaging this equation
+then gives \(5=4\), a contradiction. If all five signs are the
+same, call the sign \(\sigma\). The equation at \((0,0,z)\)
+requires that \(b\) takes the value \(\sigma\) somewhere.
+At such a \(z\), choose a square point with \(xy=-\sigma\).
+It is unoccupied and has exactly two occupied neighbors in the
+distinguished directions. In each other direction either choice
+of sign of the step makes one of its two coordinates zero (because
+\(xy=-\alpha_l\beta_l\)), so gives no occupied neighbor.
+It has just two occupied neighbors instead of four, again
+a contradiction. This proves the obstruction.
+
+For \(Q=C_2^2\) the two weight-three sign words in type \((3,3,4)\)
+intersect in one position and cover exactly five indices. Both
+characters vanish on the other two parity generators, hence those
+generators are zero. Elementary \(P\) gives the prohibited two
+indices. The earlier necessary type classification proves the
+last assertion.
+\end{proof}
+
+\begin{remark}
+The conclusion also excludes the type \((3,3,4)\) for non-elementary
+\(P\) if both zero parity indices have ternary order three.
+For the thin rank-three geometry in Theorem~\ref{thinrankthreegeometry},
+if that geometry holds on the actual ternary group rather than only
+on an unsigned period quotient, at least one of these zero parity
+indices must therefore be a high generator. No such conclusion is
+asserted when the actual order of a projected low generator is larger.
+\end{remark}
+
+\section{An exact two-function reduction for one zero parity index}
+\label{sec:twofunction}
+The remaining elementary rank-two parity type \((3,3,6)\) has a unique
+zero parity index. The preceding affine projection also reduces this
+case, without assuming the half-vertex graph is connected.
+
+\begin{theorem}\label{onezeroparity}
+Let \(P=C_3^d\) and \(Q\) be a finite abelian 2-group. Suppose
+\(q_0=0\) is the parity component of one generator. For any solution
+one can use affine coordinates
+\(P\simeq\F_3\times\F_3\times T\) such that \(a_0=(1,0,0)\).
+The remaining six generators, individually oriented, are
+\[
+ a_l=(c_l,1,s_l),\qquad v_l=(s_l,q_l)\in T\times Q.
+\]
+The corresponding oriented \(q_l\) are used in this display.
+At \(u=0\) all values \(f(x,u,z)\) vanish, and at \(u=1,-1\)
+there is exactly one occupied \(x\) for each \(z\in T\times Q\).
+Let \(\omega=\exp(2\pi i/3)\). Writing the two occupied
+\(x\)-coordinates as \(r_+(z),r_-(z)\), put
+\(A=\omega^{r_+}\), \(B=\omega^{r_-}\), and define
+\[
+ (Dh)(z)=\sum_{l=1}^6\omega^{-c_l}h(z+v_l).
+\]
+Then the binary covering equation is equivalent, for configurations
+of this form, to the three complex equations
+\[
+ DB=-3A,\qquad D^*A=-3B,\qquad DA+D^*B=0.
+\]
+Equivalently the Fourier support of \(A,B\) is contained in the
+characters \(\gamma\) of \(T\times Q\) satisfying
+\[
+ d(\gamma)=\sum_{l=1}^6\omega^{-c_l}\gamma(v_l)
+       \in\{3,3\omega,3\omega^2\},
+ \qquad
+ \widehat A(\gamma)=-\frac{d(\gamma)}3\widehat B(\gamma),
+\]
+together with the pointwise requirement \(A,B\in\{1,\omega,\omega^2\}\).
+\end{theorem}
+\begin{proof}
+Lemma~\ref{purelineaffine} supplies the affine form in the second
+coordinate \(u\); translate its zero level to the origin. Since
+\(P\) is elementary and \(a_0\ne0\) lies in its kernel, choose a
+basis splitting off \(a_0\) and the \(u\)-coordinate. Orient each
+other step to increase \(u\) by one. The lemma now gives the
+asserted graph representation of the occupied sets.
+
+At \(u=1\), exactly six of the steps other than \(a_0\) reach the
+\(u=-1\) layer; the other six reach the empty layer. Their possible
+occupied incidences as functions of \(x\) are the six positions
+\(r_-(z+v_l)-c_l\). The distinguished direction contributes zero
+at the occupied \(x\) and one at each other \(x\).
+Thus the six positions must occur with multiplicities \(0,3,3\),
+where the zero is at \(r_+(z)\). Encoding the positions by cube
+roots gives \(DB=-3A\). At \(u=-1\) the reverse steps give
+\(D^*A=-3B\). At \(u=0\) all twelve steps to the other two
+layers must give four occurrences of each \(x\); this is precisely
+\(DA+D^*B=0\). Conversely, these root-sum equations imply the
+specified multiplicities since \(1+\omega+\omega^2=0\) is the
+only rational relation among the three roots, up to scaling, and
+the total multiplicities are six or twelve as appropriate.
+This proves equivalence to the covering equation, including
+independence at occupied vertices.
+
+On a Fourier character, \(D,D^*\) act by \(d,\bar d\).
+The first two equations imply that \(A,B\) have the same support,
+and on it \(|d|=3\), \(\widehat A=-d\widehat B/3\).
+Substitution into the third gives \(d^2=3\bar d\), hence \(d^3=27\).
+Conversely these conditions give all three equations by Fourier
+inversion. This proves the second equivalence.
+\end{proof}
+
+\begin{remark}
+For \(P=C_3^4\), \(Q=C_2^2\), the residual type \((3,3,6)\)
+has three steps in each of two independent nonzero parity directions.
+The exact two-function problem lives on \(T\times Q=C_3^2\times C_2^2\)
+with 36 points, instead of 324 binary vertices. The spectral
+condition is finite and can be tested in \(\mathbb Z[\omega]\);
+it is not by itself a proof of nonexistence, since the simultaneous
+cube-root-valued condition remains. Theorems~\ref{twozeroparity}
+and \ref{onezeroparity} were derived and checked algebraically in
+this research pass (31 December 2026). The affine Latin-hypercube
+observation is classical and is also proved above for completeness.
+A fresh search of Williams's paper, subsequent public work and
+GitHub found no matching full solution of the \((7,4)\) case or
+these two reductions; priority is not certified by that search.
+\end{remark}
+
 \section{Open directions}
-Theorem~\ref{allpure} excludes all pure 3-groups in arbitrary rank and exponent. The key remaining finite cases are mixed 2-primary and 3-primary factors. A direct approach to the aperiodic equation is also required; Theorem~\ref{dilation} gives a minimal-solution reduction, not a periodic reduction. For higher rank, Theorems~\ref{topaffine} and \ref{nolowtop} reduce the pure case to affine top-layer colorings and their compatibility across neighboring cosets; homocyclic minimal models must have all generators primitive. The all-primitive pure case is now closed by Theorem~\ref{allpure}. Theorems~\ref{twovariable} and~\ref{residueridge} give additional exact restrictions: the infinite lattice has a bounded two-variable decomposition, while the maximal ternary frequencies on each mod-three residue class are confined to one projective direction. Neither reduction yet provides a binary periodic model or rules out the remaining mixed groups. Theorem~\ref{ranktwoc2closed} closes all rank-at-most-two 3-primary cases with 2-primary order at most two, using the binary averaged weights of Theorem~\ref{ranktwoparitynew}; it also excludes the case of zero parity on the unique nonprimitive projected generator when the parity group is $C_2^2$. Theorem~\ref{coarsesaturation} imposes exact line sums at all ternary exponents. The explicit mixed witness remains an obstruction to relying only on the integer projection. Theorems~\ref{halfquant} and~\ref{ranktwoelementary} supersede the remaining two-parity-factor case in Theorem~\ref{ranktwoc2closed}; elementary parity rank at least three with the stated restrictions, non-elementary 2-primary factors, higher 3-primary rank, and unrestricted lattice configurations remain open. Theorem~\ref{crossclassification} further classifies the normalized unsigned socle restrictions in the surviving elementary parity case and forbids cross patterns in their active neighboring directions. Theorems~\ref{parityeven} and~\ref{parityrankthree} describe the half-filled parity sets, with only two surviving code types at elementary parity rank three; Theorem~\ref{typeoneclosed} excludes the first such type in a homocyclic unsigned quotient; Theorems~\ref{typetwonothree} and \ref{typetwoclosed} exclude the second homocyclic type, and Theorem~\ref{unequalrankthreeclosed} extends both exclusions to unequal cyclic exponents. Theorem~\ref{allelementaryranktwo} now excludes the entire case of 3-primary rank at most two with elementary 2-primary part, in every parity rank. Lemma~\ref{arbitraryparitycommon} identifies the common signed zeros at higher-order unsigned frequencies for arbitrary 2-primary exponent. Theorems~\ref{arbitraryquant} and \ref{cyclic2ranktwo} quantify the unsigned projection for arbitrary 2-primary exponent and exclude every cyclic 2-primary part in 3-primary rank at most two. Theorems~\ref{fractionallines} and~\ref{paritycodeobstruction} add arbitrary-rank mixed parity obstructions: in the absence of a sign word of weight three, nonintegral Fourier coefficients must occur at order-three frequencies annihilating at least two distinct indices. Theorems~\ref{twoprimitive} and~\ref{cyclicallrank} further force period descent along safe parity generators in the absence of a weight-three sign word, and exclude every cyclic parity pattern except weight three in arbitrary ternary rank. Theorems~\ref{safeorderthree} and~\ref{cyclicthreeeven} extend this descent to the surviving cyclic weight-three pattern, reducing its four even parity components to order at most two in a minimal parity quotient. Theorem~\ref{threesafe} now excludes the surviving cyclic pattern too, so every periodic solution must have noncyclic Sylow 2- and 3-subgroups. Theorem~\ref{paritysupportfive} forces at least five nonzero parity components and, for elementary parity, at least five indices covered by weight-three sign words. Theorem~\ref{liftedmatching} excludes a zero exceptional parity component in every rank-two ternary model, including arbitrary non-elementary parity, and imposes nonconstant slice densities in the remaining rank-two parity case. Theorem~\ref{bothranktwo} excludes arbitrary exponents when both primary ranks are at most two. Remark~\ref{conditionalvariance} gives a conditional averaged-density obstruction for larger parity rank. Theorem~\ref{coarsesignallrank} reduces the signed coarse slice densities in ternary rank two to the nine-element ternary quotient and identifies their elementary parity spectrum. Theorems~\ref{elementaryrankthree} and \ref{thinrankthreegeometry} exclude the Sylow 3-subgroup of order 27 and restrict the thin rank-three groups to two high restriction directions and at most two distinct high reductions. Remaining finite cases include rank-two ternary groups with non-elementary parity rank at least three, and ternary rank at least three with noncyclic parity. Unrestricted configurations remain open. Related classification of degree-three perfect colorings of Boolean cubes appears in \cite{KVdegree3}; no originality claim is made for the underlying Boolean Fourier methods. Any claim of originality of the finite-quotient obstruction requires further literature review.
+Theorem~\ref{allpure} excludes all pure 3-groups in arbitrary rank and exponent. The key remaining finite cases are mixed 2-primary and 3-primary factors. A direct approach to the aperiodic equation is also required; Theorem~\ref{dilation} gives a minimal-solution reduction, not a periodic reduction. For higher rank, Theorems~\ref{topaffine} and \ref{nolowtop} reduce the pure case to affine top-layer colorings and their compatibility across neighboring cosets; homocyclic minimal models must have all generators primitive. The all-primitive pure case is now closed by Theorem~\ref{allpure}. Theorems~\ref{twovariable} and~\ref{residueridge} give additional exact restrictions: the infinite lattice has a bounded two-variable decomposition, while the maximal ternary frequencies on each mod-three residue class are confined to one projective direction. Neither reduction yet provides a binary periodic model or rules out the remaining mixed groups. Theorem~\ref{ranktwoc2closed} closes all rank-at-most-two 3-primary cases with 2-primary order at most two, using the binary averaged weights of Theorem~\ref{ranktwoparitynew}; it also excludes the case of zero parity on the unique nonprimitive projected generator when the parity group is $C_2^2$. Theorem~\ref{coarsesaturation} imposes exact line sums at all ternary exponents. The explicit mixed witness remains an obstruction to relying only on the integer projection. Theorems~\ref{halfquant} and~\ref{ranktwoelementary} supersede the remaining two-parity-factor case in Theorem~\ref{ranktwoc2closed}; elementary parity rank at least three with the stated restrictions, non-elementary 2-primary factors, higher 3-primary rank, and unrestricted lattice configurations remain open. Theorem~\ref{crossclassification} further classifies the normalized unsigned socle restrictions in the surviving elementary parity case and forbids cross patterns in their active neighboring directions. Theorems~\ref{parityeven} and~\ref{parityrankthree} describe the half-filled parity sets, with only two surviving code types at elementary parity rank three; Theorem~\ref{typeoneclosed} excludes the first such type in a homocyclic unsigned quotient; Theorems~\ref{typetwonothree} and \ref{typetwoclosed} exclude the second homocyclic type, and Theorem~\ref{unequalrankthreeclosed} extends both exclusions to unequal cyclic exponents. Theorem~\ref{allelementaryranktwo} now excludes the entire case of 3-primary rank at most two with elementary 2-primary part, in every parity rank. Lemma~\ref{arbitraryparitycommon} identifies the common signed zeros at higher-order unsigned frequencies for arbitrary 2-primary exponent. Theorems~\ref{arbitraryquant} and \ref{cyclic2ranktwo} quantify the unsigned projection for arbitrary 2-primary exponent and exclude every cyclic 2-primary part in 3-primary rank at most two. Theorems~\ref{fractionallines} and~\ref{paritycodeobstruction} add arbitrary-rank mixed parity obstructions: in the absence of a sign word of weight three, nonintegral Fourier coefficients must occur at order-three frequencies annihilating at least two distinct indices. Theorems~\ref{twoprimitive} and~\ref{cyclicallrank} further force period descent along safe parity generators in the absence of a weight-three sign word, and exclude every cyclic parity pattern except weight three in arbitrary ternary rank. Theorems~\ref{safeorderthree} and~\ref{cyclicthreeeven} extend this descent to the surviving cyclic weight-three pattern, reducing its four even parity components to order at most two in a minimal parity quotient. Theorem~\ref{threesafe} now excludes the surviving cyclic pattern too, so every periodic solution must have noncyclic Sylow 2- and 3-subgroups. Theorem~\ref{paritysupportfive} forces at least five nonzero parity components and, for elementary parity, at least five indices covered by weight-three sign words. Theorem~\ref{liftedmatching} excludes a zero exceptional parity component in every rank-two ternary model, including arbitrary non-elementary parity, and imposes nonconstant slice densities in the remaining rank-two parity case. Theorem~\ref{bothranktwo} excludes arbitrary exponents when both primary ranks are at most two. Remark~\ref{conditionalvariance} gives a conditional averaged-density obstruction for larger parity rank. Theorem~\ref{coarsesignallrank} reduces the signed coarse slice densities in ternary rank two to the nine-element ternary quotient and identifies their elementary parity spectrum. Theorems~\ref{elementaryrankthree} and \ref{thinrankthreegeometry} exclude the Sylow 3-subgroup of order 27 and restrict the thin rank-three groups to two high restriction directions and at most two distinct high reductions. Remaining finite cases include rank-two ternary groups with non-elementary parity rank at least three, and ternary rank at least three with noncyclic parity. Unrestricted configurations remain open. Theorem~\ref{twozeroparity} excludes two zero-parity directions of actual ternary order three and in particular the elementary ternary type $(3,3,4)$ with $Q=C_2^2$. Theorem~\ref{onezeroparity} gives an exact cube-root-valued two-function problem for the remaining elementary type $(3,3,6)$; the latter remains open. Related classification of degree-three perfect colorings of Boolean cubes appears in \cite{KVdegree3}; no originality claim is made for the underlying Boolean Fourier methods. Any claim of originality of the finite-quotient obstruction requires further literature review.
 
 \section*{Research status and AI assistance}
 Working manuscript for author review. The author directs a research workflow using several ChatGPT (OpenAI) agents for literature monitoring and identification of open problems, sets research priorities and guides the investigations. The arguments in this draft grew out of exchanges with the agents, which contributed to mathematical derivations, proof checks, literature searches and manuscript drafting. No formal proof verification or journal submission has been performed.
