@@ -7798,12 +7798,11 @@ according to an upper bound \(d_*\) for the denominator of
  C_8\times C_4&214144&174264&12360&17904&9456&160
 \end{array}
 \]
-In particular, in the first row \(8g\) is integral.
-In the second row the half-integral cases are excluded by
-Theorem~\ref{order81complexhalf}; at most \(9616\) patterns
-remain for either ternary geometry. The first row does not
-admit that half-integral exclusion, since its parity exponent
-is sixteen.
+Both rows require \(8g\) to be integral.
+Theorem~\ref{halfperiodall} excludes every pattern with
+\(d_*=2\), including those for the group of exponent sixteen.
+At most \(1728+176=1904\) patterns in the first row and
+\(9456+160=9616\) in the second remain for either ternary geometry.
 \end{proposition}
 \begin{proof}
 Theorem~\ref{bothranktwo} excludes the ternary rank-two cases.
@@ -7876,8 +7875,10 @@ The enumeration was run on 31 December 2026; a second,
 orientation-relaxed real-part screen using the integral basis
 of the same cyclotomic ring gave the same rejection counts
 before quantization. Neither screen tests binary lifts.
-The half-integrality obstruction in the second row follows
-from Theorem~\ref{order81complexhalf}.
+The exclusion in both rows follows since a ternary group of
+order 81 cannot have a quotient with three cyclic factors of
+order divisible by nine, as required by Theorem~\ref{halfperiodall}
+when \(2g\) is integral.
 \end{proof}
 
 \begin{remark}
@@ -7890,8 +7891,9 @@ in the second row before the half-integrality exclusion.
 The \(624\) extra rejected patterns all have \(d_*=2\), so
 the bound \(9616\) is unchanged. The higher-order parity
 modes and higher parity ranks at order 2592 remain open.
-The exponent-sixteen half-integral case must not be inferred
-from the exponent-eight certificate.
+The argument at exponent sixteen uses the trace and transport
+proof of Theorem~\ref{halfperiodall}, independently of the
+exponent-eight certificate.
 \end{remark}
 
 \section{Open directions}
