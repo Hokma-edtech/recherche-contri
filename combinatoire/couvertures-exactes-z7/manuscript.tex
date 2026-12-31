@@ -7777,6 +7777,123 @@ The quotient argument is homogeneous under scaling, giving
 No orbit survives.
 \end{proof}
 
+
+\section{Rank-two parity screening at order 2592}
+\label{sec:order2592ranktwoscreen}
+\begin{proposition}\label{order2592ranktwoscreen}
+Suppose a binary solution factors through \(P\times Q\) with
+\(|P|=81\) and \(Q=C_{16}\times C_2\) or \(C_8\times C_4\).
+The possible ternary groups are \(C_3^4\) and \(C_9\times C_3^2\).
+The following counts concern generating multisets of seven
+unoriented nonzero parity values, each of multiplicity at most
+three. The first two rejection columns are disjoint.
+The final three columns count surviving necessary patterns
+according to an upper bound \(d_*\) for the denominator of
+\(g=\E_Q f\), not its actual denominator:
+\[
+\begin{array}{c|r|r|r|r|r|r}
+ Q&\text{initial}&\text{three safe}&\text{period}&d_*=2&d_*=4&d_*=8\\
+\hline
+ C_{16}\times C_2&218870&190850&15262&10854&1728&176\\
+ C_8\times C_4&214144&174264&12360&17904&9456&160
+\end{array}
+\]
+In particular, in the first row \(8g\) is integral.
+In the second row the half-integral cases are excluded by
+Theorem~\ref{order81complexhalf}; at most \(9616\) patterns
+remain for either ternary geometry. The first row does not
+admit that half-integral exclusion, since its parity exponent
+is sixteen.
+\end{proposition}
+\begin{proof}
+Theorem~\ref{bothranktwo} excludes the ternary rank-two cases.
+The full unsigned quotient is forced by the integer projection
+obstructions at order at most 27. The zero-free assertions of
+Theorems~\ref{primitivepurelineclosed} and~\ref{thinzerohigh},
+and Theorem~\ref{paritymultiplicity}, justify the initial
+multiset restrictions. Generation of \(Q\) is equivalent to
+generation of \(Q/2Q\); in rank two this means that two
+different nonzero reductions occur.
+
+For each nontrivial parity character \(\psi\), let
+\(D=\exp Q\) and \(k_i\in[0,D/2]\cap\mathbb Z\) be the
+unoriented phase of \(\psi(q_i)\), i.e. the smaller of the
+opposite exponents of a fixed primitive \(D\)-th root.
+For a candidate distinguished index \(j\), exclude \(k_j=0\),
+and put \(t=\operatorname{ord}(\psi(q_j))\).
+By Lemmas~\ref{arbitraryparitycommon} and~\ref{signcodecommon},
+the order-three common-zero equation with independent
+orientation choices is possible precisely when:
+\begin{itemize}
+\item for \(t\ge8\), there are four zero phases and three
+phases equal to \(k_j\), including \(j\);
+\item for \(t=4\) or \(2\), delete index \(j\) and respectively
+four or two zero phases. The remaining phases must pair with
+their complements under \(k\mapsto D/2-k\).
+\end{itemize}
+The paired roots can be oriented to be negatives, with the
+middle phase \(D/4\) required to occur an even number of times.
+Necessity follows by cancellation in the integral cyclotomic
+basis of \(2\)-power roots, as in Lemma~\ref{signcodecommon}.
+These tests also include every possible high-triple common
+zero, since its three equal unoriented nontrivial phases and
+four ones pass the corresponding test at every index of the
+triple. No simultaneous choice of orientations for different
+characters is presumed.
+
+Mark \(j\) if some character passes its test there, and let
+\(d_*\) be the maximum of the resulting orders \(t\), or one
+if no test passes. Every unmarked index lies in \(I_*\):
+an unsigned zero for which the image at \(j\) does not have
+order three can have a nonintegral Fourier coefficient only
+if it has a nontrivial common signed zero, for which the
+test at \(j\) would pass. Moreover for every nonzero unsigned
+coefficient at a nontrivial unsigned zero choose the
+distinguished index or one of its high indices. Every nontrivial
+parity frequency at this unsigned zero has value at that index
+different from one and of order dividing \(d_*\).
+Summing \(F_\chi\) along \(d_*\) successive parity shifts of
+that index kills all nonconstant parity frequencies. Hence
+\(d_*B_\chi\) is an algebraic integer, and odd-order inversion
+gives \(d_*g\in\mathbb Z\), as in
+Theorem~\ref{arbitraryquant}.
+
+Three unmarked indices contradict Theorem~\ref{threesafe}.
+Two unmarked indices, at least one of parity order greater
+than two, give a nontrivial parity period by
+Theorem~\ref{safeorderthree}. The period subgroup contains
+an element of order two, so the solution descends to a
+quotient of order 1296, excluded by
+Theorem~\ref{order1296closed}.
+
+The script \texttt{check\_order2592\_ranktwo\_parity.js}
+enumerates the 17 unoriented nonzero classes in each group,
+all nondecreasing lists of length seven with multiplicity at
+most three, and the 17 distinct nontrivial unoriented
+character phase profiles. It performs the complementary-pair
+test with integer multiplicities and records the counts.
+The enumeration was run on 31 December 2026; a second,
+orientation-relaxed real-part screen using the integral basis
+of the same cyclotomic ring gave the same rejection counts
+before quantization. Neither screen tests binary lifts.
+The half-integrality obstruction in the second row follows
+from Theorem~\ref{order81complexhalf}.
+\end{proof}
+
+\begin{remark}
+For the thin ternary group one may additionally require
+a nontrivial parity character with four trivial values and
+three equal unoriented nontrivial values, by
+Theorem~\ref{thin9highsignnecessary}. The same enumeration
+leaves all \(12758\) patterns in the first row and \(26896\)
+in the second row before the half-integrality exclusion.
+The \(624\) extra rejected patterns all have \(d_*=2\), so
+the bound \(9616\) is unchanged. The higher-order parity
+modes and higher parity ranks at order 2592 remain open.
+The exponent-sixteen half-integral case must not be inferred
+from the exponent-eight certificate.
+\end{remark}
+
 \section{Open directions}
 Theorem~\ref{order1296closed} completes the order-1296 analysis,
 including both elementary geometries for which the scalar search
