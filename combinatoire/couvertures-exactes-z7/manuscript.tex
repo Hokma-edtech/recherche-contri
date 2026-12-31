@@ -3244,8 +3244,187 @@ If \(P=C_9\times C_3^3\), this nonzero \(3a_i\) generates
 \end{proof}
 
 
+
+\section{Full descent in the smaller unsigned case and a two-safe-plane quotient obstruction}
+\label{sec:order972next}
+
+\begin{lemma}\label{effectiveranktwoelementarysmall}
+For elementary \(Q\) of rank at most two, the minimal ternary
+period quotient \(P'=P/R\) of the unsigned projection cannot
+have rank at most two, regardless of the rank of the actual
+ternary group \(P\).
+\end{lemma}
+\begin{proof}
+This is the effective-quotient version of the proof of
+Theorem~\ref{ranktwoelementary}. Indeed \(H=2\mathbb E_Q f\)
+is integer-valued, and descends to \(P'\); the projected
+generators span \(P'\). Apply Theorem~\ref{main},
+Theorem~\ref{ranktwo}, and Remark~\ref{mixedstructure}
+to this quotient, not to \(P\). They supply the exceptional
+effective generator \(a_0\) of order three, the two socle
+normals and the disjoint high triples used in that proof.
+The Walsh integrality and reduction modulo two there are
+unchanged: for a character of \(P'\) one uses its pullback
+to \(P\), whose values on all original generators agree with
+the effective values. The corresponding Fourier coefficients
+of \(H\) on \(P\) are \(|R|\) times those on \(P'\), so their
+reductions modulo a prime over two vanish simultaneously.
+The proof that \(q_0\ne0\) uses the majority construction
+of Lemma~\ref{majority} on the original \(R\)-fibres and
+Lemma~\ref{matchplane} on \(P'\); it uses no rank hypothesis
+on \(P\). Likewise, the full-line contradiction when a socle
+normal is absent from the modular support uses a full
+\(R\times Q\)-fibre, so its dilation argument remains valid
+on the original group. Thus both socle normals occur in
+the modular support and yield independent parity characters
+with negative sets the two disjoint triples, neither of
+which contains \(0\), exactly as in the final paragraph of
+the proof of Theorem~\ref{ranktwoelementary}. For rank at
+most two these characters cannot both annihilate
+\(q_0\ne0\). The trivial parity group is already excluded
+by Theorem~\ref{allpure}.
+\end{proof}
+
+\begin{theorem}\label{twosafequotient81}
+Let \(Q=C_2^2\), and use the safe set \(I_*\) and the subgroup
+\(K=\langle3a_i:i\in I_*\rangle\) of
+Theorem~\ref{signedsafedesc}. If there are two safe indices,
+then \(|P/K|\ge81\).
+More precisely, writing \(P_0=P/K\), the images of the
+two safe generators are independent elements of order
+three. Put \(D\) equal to the subgroup they generate.
+Every \(D\)-coset that meets the descended half graph meets
+it in a connected two-by-two rectangle. The connected
+components of the half graph correspond exactly to those
+of the graph on the active \(D\)-cosets, with adjacency
+given by the projected generator steps.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{signedsafedesc}, the half indicator \(r\)
+and the nontrivial parity coefficient functions descend
+to \(P_0\). Also \(r\ne0\) by Theorem~\ref{allpure}.
+For distinct safe indices \(i,j\), the three-term line
+sums of \(r\) in each of those directions are even
+(the fractional line sums of \(g\) are integral).
+On the nine-term array formed by the two directions the
+sum of \(r\) is at most four. To see this directly, average
+\(g\) over \(K\), obtaining \(g_0\ge r/2\). The average
+of \(g\) over \(K+\langle a_i,a_j\rangle\) is \(2/9\):
+every nonconstant unsigned support character is nontrivial
+on at least one of \(a_i,a_j\), by Lemma~\ref{cyclo}.
+Since \(3a_i,3a_j\in K\), the nine-term array on \(P_0\)
+enumerates its subgroup with uniform multiplicities.
+Its \(g_0\)-sum is two.
+
+At a half point neither safe image can be zero, since a
+three-term line with zero step would have odd sum three.
+If the two images generate the same cyclic group, the
+array through a half point repeats its two occupied line
+positions three times, giving six, impossible. Thus they
+generate a copy of \(C_3^2\). On each nonempty plane the
+binary array has even row and column sums, and at most
+four ones. It follows that it has precisely four ones
+in a two-by-two rectangle. Its edges in the two safe
+directions connect the rectangle.
+
+Translate an active plane by any generator to another
+active plane. After identifying the two planes by this
+translation, their rectangles intersect: in each of the
+two three-element coordinate sets any two two-element
+subsets intersect. Thus there is an edge of the half
+graph between these two rectangles. Conversely every
+half edge projects to an edge or a loop between the
+active plane cosets. This proves the component assertion.
+
+If \(|P_0|\le27\), then \(P_0/D\) is trivial or cyclic
+of order three. In the latter case some generator has
+nonzero image there because the generators span \(P_0\).
+Its two signed steps connect every distinct pair of
+cosets. The active-coset graph, and hence the half graph,
+is connected in either case. Every half fibre in \(C_2^2\)
+is a two-point affine hyperplane, with exactly one
+nontrivial Walsh mode. Along a half edge independence
+makes the next half fibre the translated complement
+of the first; the Walsh mode is therefore unchanged.
+A connected half graph has just one such mode, and
+all integral fibres have none. The full binary function
+would consequently be invariant under the nonzero
+parity subgroup annihilated by that mode. The resulting
+cyclic parity quotient is impossible by
+Theorem~\ref{threesafe}. This proves the bound.
+\end{proof}
+
+\begin{corollary}\label{order972fullunsigned}
+At order \(972\), the case \(P=C_{27}\times C_3^2\)
+is impossible. Every remaining hypothetical solution has
+\(Q=C_2^2\), \(P=C_9\times C_3^3\) or \(C_9^2\times C_3\),
+and the unsigned projection has no nonzero ternary period.
+In either case the subgroup \(K\) of
+Theorem~\ref{signedsafedesc} has order exactly three.
+For sign-code type \((3,3,4)\) the two zero parity
+generators have nonzero proportional triples \(3a_i\)
+in \(P[3]\).
+\end{corollary}
+\begin{proof}
+Corollary~\ref{order972signeddesc} supplies the initial
+list. Suppose the minimal unsigned period quotient \(P'\)
+is proper. Its order is at least 81 by
+Theorem~\ref{elementaryrankthree} and Theorem~\ref{main},
+and hence exactly 81. Its rank cannot be at most two,
+by Lemma~\ref{effectiveranktwoelementarysmall}. Therefore
+it is either \(C_3^4\) or \(C_9\times C_3^2\).
+The parity sign code has type \((3,3,4)\) or \((3,3,6)\)
+by Theorem~\ref{paritysupportfive}, so a zero parity
+generator \(a_i\) exists. In the elementary effective
+quotient its image is killed by three. In the thin
+effective quotient it cannot be a high generator, by
+Theorem~\ref{thinzerohigh}, so again its image is killed
+by three. Thus \(3a_i\in R\), the unsigned period
+subgroup of order three. But \(3a_i\ne0\) by
+Theorem~\ref{primitivepurelineclosed}. As \(q_i=0\),
+this index is safe by the proof of
+Theorem~\ref{paritysupportfive}. Hence
+Theorem~\ref{signedsafedesc} gives the period \(3a_i\)
+for every nontrivial parity coefficient. Since it is
+also a period of \(g\), Walsh inversion makes it a
+period of \(f\) itself. This descends the full solution
+to order 324, excluded by Corollary~\ref{minorder648}.
+This contradiction rules out every proper unsigned
+quotient in the order-972 case.
+
+The full unsigned thin case \(C_{27}\times C_3^2\) was
+already excluded in Corollary~\ref{order972signeddesc};
+it now follows that neither version of this case survives.
+For the other two groups, the exponent is nine,
+so each \(3a_i\) has order at most three. At least one
+zero parity index has \(3a_i\ne0\), so \(K\ne0\).
+If there is only one safe index, \(|K|=3\).
+Otherwise Theorem~\ref{twosafequotient81} gives
+\(|P/K|\ge81\), hence \(|K|\le3\).
+Consequently \(|K|=3\) in all cases.
+In type \((3,3,4)\) both zero parity indices are safe
+and both have nonzero triples; they therefore generate
+the same order-three subgroup.
+\end{proof}
+
+\begin{remark}
+The component reduction is a necessary condition on
+the signed data and does not assert that the unsigned
+full-fibre indicator descends to \(P/K\). The order-972
+case with full unsigned period quotient is not yet
+excluded. In the two-safe case the remaining active-plane
+graph has at most nine vertices, namely the cosets of
+\(D\) in \(P/K\); its connectivity restrictions and
+signed cancellation may be tested before attempting
+to reconstruct full fibres. The deductions in this
+section are analytic, conditional on the earlier
+proved obstructions in the draft, and do not rely on
+a new exhaustive search. No priority claim is made.
+\end{remark}
+
+
 \section{Open directions}
-Theorem~\ref{order648closed} now excludes the entire order-648 case by an exact computer-assisted enumeration, including signed cancellation. Corollary~\ref{minorder972} raises the smallest possible period index to 972. Theorem~\ref{signedsafedesc} begins the next attack by giving genuine periods of the signed spectrum and half indicator, not necessarily of the full binary configuration. The general mixed and infinite cases remain open.
+Theorem~\ref{order648closed} now excludes the entire order-648 case by an exact computer-assisted enumeration, including signed cancellation. Corollary~\ref{minorder972} raises the smallest possible period index to 972. Theorem~\ref{signedsafedesc} begins the next attack by giving genuine periods of the signed spectrum and half indicator, not necessarily of the full binary configuration. Corollary~\ref{order972fullunsigned} excludes the entire thin exponent-27 group at order 972, forces a full unsigned period quotient in the two remaining groups, and fixes the signed period subgroup to have order three. Theorem~\ref{twosafequotient81} reduces the two-safe half graph to an active-coset graph of at most nine vertices at order 972. The general mixed and infinite cases remain open.
 Theorem~\ref{allpure} excludes all pure 3-groups in arbitrary rank and exponent. The key remaining finite cases are mixed 2-primary and 3-primary factors. A direct approach to the aperiodic equation is also required; Theorem~\ref{dilation} gives a minimal-solution reduction, not a periodic reduction. For higher rank, Theorems~\ref{topaffine} and \ref{nolowtop} reduce the pure case to affine top-layer colorings and their compatibility across neighboring cosets; homocyclic minimal models must have all generators primitive. The all-primitive pure case is now closed by Theorem~\ref{allpure}. Theorems~\ref{twovariable} and~\ref{residueridge} give additional exact restrictions: the infinite lattice has a bounded two-variable decomposition, while the maximal ternary frequencies on each mod-three residue class are confined to one projective direction. Neither reduction yet provides a binary periodic model or rules out the remaining mixed groups. Theorem~\ref{ranktwoc2closed} closes all rank-at-most-two 3-primary cases with 2-primary order at most two, using the binary averaged weights of Theorem~\ref{ranktwoparitynew}; it also excludes the case of zero parity on the unique nonprimitive projected generator when the parity group is $C_2^2$. Theorem~\ref{coarsesaturation} imposes exact line sums at all ternary exponents. The explicit mixed witness remains an obstruction to relying only on the integer projection. Theorems~\ref{halfquant} and~\ref{ranktwoelementary} supersede the remaining two-parity-factor case in Theorem~\ref{ranktwoc2closed}; elementary parity rank at least three with the stated restrictions, non-elementary 2-primary factors, higher 3-primary rank, and unrestricted lattice configurations remain open. Theorem~\ref{crossclassification} further classifies the normalized unsigned socle restrictions in the surviving elementary parity case and forbids cross patterns in their active neighboring directions. Theorems~\ref{parityeven} and~\ref{parityrankthree} describe the half-filled parity sets, with only two surviving code types at elementary parity rank three; Theorem~\ref{typeoneclosed} excludes the first such type in a homocyclic unsigned quotient; Theorems~\ref{typetwonothree} and \ref{typetwoclosed} exclude the second homocyclic type, and Theorem~\ref{unequalrankthreeclosed} extends both exclusions to unequal cyclic exponents. Theorem~\ref{allelementaryranktwo} now excludes the entire case of 3-primary rank at most two with elementary 2-primary part, in every parity rank. Lemma~\ref{arbitraryparitycommon} identifies the common signed zeros at higher-order unsigned frequencies for arbitrary 2-primary exponent. Theorems~\ref{arbitraryquant} and \ref{cyclic2ranktwo} quantify the unsigned projection for arbitrary 2-primary exponent and exclude every cyclic 2-primary part in 3-primary rank at most two. Theorems~\ref{fractionallines} and~\ref{paritycodeobstruction} add arbitrary-rank mixed parity obstructions: in the absence of a sign word of weight three, nonintegral Fourier coefficients must occur at order-three frequencies annihilating at least two distinct indices. Theorems~\ref{twoprimitive} and~\ref{cyclicallrank} further force period descent along safe parity generators in the absence of a weight-three sign word, and exclude every cyclic parity pattern except weight three in arbitrary ternary rank. Theorems~\ref{safeorderthree} and~\ref{cyclicthreeeven} extend this descent to the surviving cyclic weight-three pattern, reducing its four even parity components to order at most two in a minimal parity quotient. Theorem~\ref{threesafe} now excludes the surviving cyclic pattern too, so every periodic solution must have noncyclic Sylow 2- and 3-subgroups. Theorem~\ref{paritysupportfive} forces at least five nonzero parity components and, for elementary parity, at least five indices covered by weight-three sign words. Theorem~\ref{liftedmatching} excludes a zero exceptional parity component in every rank-two ternary model, including arbitrary non-elementary parity, and imposes nonconstant slice densities in the remaining rank-two parity case. Theorem~\ref{bothranktwo} excludes arbitrary exponents when both primary ranks are at most two. Remark~\ref{conditionalvariance} gives a conditional averaged-density obstruction for larger parity rank. Theorem~\ref{coarsesignallrank} reduces the signed coarse slice densities in ternary rank two to the nine-element ternary quotient and identifies their elementary parity spectrum. Theorems~\ref{elementaryrankthree} and \ref{thinrankthreegeometry} exclude the Sylow 3-subgroup of order 27 and restrict the thin rank-three groups to two high restriction directions and at most two distinct high reductions. Remaining finite cases include rank-two ternary groups with non-elementary parity rank at least three, and ternary rank at least three with noncyclic parity. Unrestricted configurations remain open. Theorem~\ref{twozeroparity} excludes two zero-parity directions of actual ternary order three and in particular the elementary ternary type $(3,3,4)$ with $Q=C_2^2$. Theorem~\ref{onezeroparity} gives an exact cube-root-valued two-function problem, and Theorem~\ref{onezeroclosed} closes all elementary mixed groups with a zero parity generator, in particular every $C_3^d\times C_2^2$ quotient. Theorem~\ref{primitivepurelineclosed} extends the cubic obstruction to arbitrary primary exponents whenever a zero-parity generator has order three in the actual ternary group (even if it is nonprimitive). Theorem~\ref{thinzerohigh} additionally excludes a zero high parity component in the thin rank-three geometry, and Corollary~\ref{minorder648} rules out the entire order-324 case: a possible index must be divisible by 648 or 972. Non-elementary ternary groups with no such generator and mixed parity patterns with no zero component remain to be addressed. Related classification of degree-three perfect colorings of Boolean cubes appears in \cite{KVdegree3}; no originality claim is made for the underlying Boolean Fourier methods. Any claim of originality of the finite-quotient obstruction requires further literature review.
 
 \section*{Research status and AI assistance}
