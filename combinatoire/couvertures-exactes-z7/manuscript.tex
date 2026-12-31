@@ -5718,7 +5718,72 @@ The argument is analytic and relies on the preceding
 draft lemmas, without a claim of independent verification
 or originality.
 
+
+\begin{theorem}\label{order1296ranktwoclosed}
+There is no binary solution on \(C_9^2\times C_4\times C_2^2\).
+\end{theorem}
+\begin{proof}
+The preceding exclusions leave the same-triple square
+pattern \(D_0=S\), with two odd primitive indices in
+\(A\) and the exceptional index zero, and \(2g\) integral.
+Let \(\psi\) have order four. The argument immediately
+above has already ruled out order-nine ternary frequencies
+with both unit coordinates or with a unit first coordinate.
+If instead only the second coordinate is a unit, the
+three primitive ninth-root terms belong to \(B\).
+Taking the normalized trace to \(\mathbb Q(i,\zeta_3)\)
+kills all three paired terms from \(B\), so the
+remaining multiplier would have to vanish:
+\[
+ 4+\sum_{k\in A\cup\{0\}}
+   (z_k\chi(a_k)+z_k^{-1}\chi(a_k)^{-1})=0.
+\]
+Exactly three of the four parity values in this sum
+are imaginary and the remaining one is real, say
+\(z_t=\pm1\). All the ternary values in the sum
+have order dividing three. Since \(1,i\) are linearly
+independent over \(\mathbb Q(\zeta_3)\), its component
+without \(i\) must vanish separately. But that
+component is
+\[
+ 4+z_t(\chi(a_t)+\chi(a_t)^{-1}),
+\]
+which is at least two. This is impossible.
+Thus no order-four parity character can occur with an
+order-nine ternary character in the same-triple pattern
+either.
+
+The entire difference \(f(p,q)-f(p,q+2q_0)\)
+therefore factors through \(P/K\) in its ternary variable.
+The last paragraph of the proof of
+Theorem~\ref{ranktwosplitoddclosed} now applies unchanged:
+a nonzero difference would give a whole occupied
+socle slice, \(D(C,q+W)=1/2\) and
+\(D(C,q+q_0+W)=0\). Since \(D_0=S\), the two
+parity cosets have opposite signs and their mean
+is \(\rho(C)=1/4\), contradicting the half-integrality
+of \(3\rho\). A zero difference gives elementary
+parity descent, also impossible. This closes the
+last rank-two pattern, and hence the claimed group.
+\end{proof}
+
+\paragraph{Updated finite status.}
+All ternary-rank-two groups at order 1296 are now
+excluded: those with a parity group of rank at
+most two or elementary parity were excluded earlier,
+and Theorem~\ref{order1296ranktwoclosed} closes the
+remaining group. The order-1296 problem as a whole
+remains open in the genuinely quarter-integral
+elementary and thin ternary geometries; the new
+rank-two closure does not alter the overall period
+index lower bound. The proof is analytic, conditional
+on the preceding structural lemmas of this draft.
+No independent formal verification or novelty claim
+is made.
+
 \section{Open directions}
+Theorem~\ref{order1296ranktwoclosed} supersedes the preceding historical reductions of the order-1296 rank-two case: it is now completely excluded. The genuine quarter-integral higher-rank cases at that order remain open.
+
 Theorem~\ref{ranktwosplitoddclosed} closes two additional exceptional order-four patterns; the only remaining ternary-rank-two pattern at order 1296 has a half-integral projection and square sign word consisting of index zero and two indices in the same primitive triple.
 
 Theorem~\ref{ranktwoinvolutionclosed} excludes every exceptional involution at order 1296 in ternary rank two and restricts the exceptional order-four half-integral case to two square-sign patterns described above. Earlier paragraphs concerning the involution case are historical reductions, superseded by this theorem.
