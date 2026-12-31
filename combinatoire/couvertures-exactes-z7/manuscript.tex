@@ -6310,7 +6310,92 @@ kernels include weight-four words, or other square-sign
 patterns. No novelty or formal verification claim is made.
 \end{remark}
 
+
+\section{Block parity and one-mode exclusion in the weight-36 exception}
+\begin{proposition}\label{singletonexception36single}
+In the remaining weight-36 singleton mask of
+Theorem~\ref{singletonexception24}, each \(q_j\)-orbit
+indicator \(b_t\) occupies an odd number of active lines
+in each of four specified triples of \(a_j\)-lines.
+The order-four spectrum must contain at least two
+distinct characters with \(\psi(q_j)=i\).
+\end{proposition}
+\begin{proof}
+As before \(h=0\) outside \(R\) for each of the 36 scalar
+witnesses, by the active-line criterion. Number the twelve
+active lines \(0,\ldots,11\) in lexicographic order of their
+sorted vertex indices in the normalized geometry. The
+Fourier congruence of Theorem~\ref{singletonexception24}
+again requires \(R+b_t\) in characteristic two to be
+orthogonal to the two-fiber unsigned basis. Testing the
+\(2^{12}\) unions of the active lines gives exactly the
+256 vectors having even weight on each of the four triples
+\[
+ \{0,3,5\},\quad\{1,2,4\},\quad\{6,9,11\},\quad\{7,8,10\}.
+\]
+This is an exact comparison of two finite binary spaces.
+Since \(R\) is one on every active line, each \(b_t\)
+has odd weight on each triple. At every active line
+the number of \(t\)'s with \(b_t=1\) is even by the
+four-point occupation count.
+
+The signed rational kernel calculation on these twelve
+lines gives six singleton words of dimension one and
+nine weight-four words of dimension two (encoded by
+the integers \(27,29,30,43,45,46,51,53,54\) in the
+six-bit indexing); no other word has nonzero kernel.
+If just one Walsh character is globally active, write
+\(B(p,t)=V(p)\eta(t)\). Each of the free coordinates of
+\(V\) in its rational kernel is then in
+\(\{0,\pm1,\pm i\}\). Enumerate all nonzero choices,
+rejecting any value outside that set or any absent-line
+mask violating the four block parity conditions.
+The weight-four kernels yield no candidates; the
+singleton kernels give 24 candidates. For each, the
+square sign \(\sigma=\psi^2\) prescribes
+\(4U_\sigma=V^2\) where \(V\ne0\). Where \(V=0\) in
+\(R\) this coefficient is still an integer: the four
+occupied points are two \(w\)-pairs, each of constant
+sign. At \(H=2\) it is also integer by the four-pair
+argument; at \(H=0,4\) it is zero.
+For the 24 candidates and all 36 scalar witnesses,
+solve the resulting necessary signed systems with the
+unknown integer values at the non-prescribed vertices.
+All 864 systems fail the augmented rank test modulo
+101. No single-character spectrum is possible, and
+the empty spectrum is excluded by elementary parity
+descent as before.
+\end{proof}
+
+\begin{remark}
+There are 10416 affine two-planes of six-bit words.
+The order-four character words of a generating parity
+tuple form one such plane. In this elementary geometry
+all six involution components must be nonzero by
+Theorem~\ref{primitivepurelineclosed}, and no value
+can occur four times by Theorem~\ref{paritymultiplicity}.
+These conditions are exactly the necessary column tests
+(no zero column, multiplicities at most three), when
+the four words are written as rows of a binary matrix.
+The numbers of planes passing these column tests with
+zero, one, two, three or four words in the above
+15-element admissible spectrum are respectively
+\(1682,1983,828,168,9\). Proposition~
+\ref{singletonexception36single} excludes the first
+two categories, leaving 1005 affine planes in this
+necessary screen. It does not exclude their binary lifts.
+The companion script
+\texttt{check\_order81\_quarter\_exception36\_single.py}
+records these exact finite checks. Local calculations
+were run on 31 December 2026; the consolidated script
+has not been independently rerun. All exclusions here
+depend on the preceding draft lemmas; no novelty claim
+or formal verification is made.
+\end{remark}
+
 \section{Open directions}
+Proposition~\ref{singletonexception36single} excludes empty and single-mode order-four spectra in the last weight-36 singleton mask and reduces the parity-code screen to 1005 affine planes with at least two admissible words. The multi-mode lifts and other square-sign patterns remain open.
+
 Theorem~\ref{singletonexception24} excludes the weight-24 exceptional singleton orbit at $Q=C_4\times C_2^2$; only the weight-36 orbit and its 36 scalar witnesses remain in that singleton case. The weight-three square-sign patterns and unrestricted problem remain open.
 
 Theorem~\ref{singletonbinarylift} excludes 20 of the 22 singleton-square-sign scalar mask orbits for $Q=C_4\times C_2^2$; 42 scalar witnesses on two exceptional masks remain. The other square-sign cases and the unrestricted problem remain open.
