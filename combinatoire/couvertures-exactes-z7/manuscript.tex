@@ -9739,6 +9739,86 @@ of the indicated type, at least one opposite-layer difference must
 be noninteger somewhere.
 \end{remark}
 
+\begin{proposition}\label{fractionaltriplebox}
+Retain the order-four character geometry of
+Theorem~\ref{universaltriple}, but do not assume the
+opposite-layer difference \(C\) integral.
+Put \(K=3W\), choose any \(p\in P\), and pull the
+\(K\)-averaged \(A=X_b+X_{b+2}\) back to a cube
+\[
+ F(x)=\E_{k\in K}A\big(p+k+\sum_{i\in E}x_i a_i\big),
+ \qquad x\in\F_3^4 .
+\]
+For any \(z\in\F_3^4\), let \(s_k(z)\) be the sum of \(F(x)\)
+over the points at which exactly \(k\) coordinates agree
+with \(z\). Then
+\[
+ 32\le 3s_0(z)+s_1(z)+s_4(z)\le40.
+\]
+In particular, writing \(c(x)=C(p+\sum_{i\in E}x_i a_i)\),
+\[
+ \sum_{\substack{x\in\F_3^4\\x_i\ne z_i\ \forall i}}|c(x)|
+ \le \frac{40}{3}.
+\]
+The assertion includes dependent \(E\)-generators and
+arbitrary parity exponent.
+\end{proposition}
+\begin{proof}
+The trace and marginal arguments in the first part of
+the proof of Theorem~\ref{integraltripleobstruction}
+precede and do not require its integrality assumption:
+\(C\) is \(K\)-invariant, each three-coordinate average of
+\(A\) is \(4/9\), and each two-direction average of \(A\)
+is \(V\)-invariant. These statements are about averaging
+over subgroups. On the pulled-back cube the corresponding
+sums, with multiplicities, are twelve and the invariant
+two-dimensional marginal sums \(M_{ij}\), respectively.
+Now average the two layer arrays additionally over \(V\)
+and pull back to the same cube, obtaining \(U,J\).
+The layer equations and the unsigned cyclotomic lemma
+give \(U+J=8/9\) and degree-two support for \(U-J\), exactly
+as in the proof of Theorem~\ref{universaltriple}. That
+calculation applies on the full coordinate cube even
+when the sampling map is not injective, because the
+four translations in the equation act as coordinate
+translations on the pulled-back arrays. In particular
+\[
+ U(z)=\frac{\sum_{i<j}M_{ij}(z_i,z_j)-20}{9}.
+\]
+Since \(0\le U\le8/9\), the sum of the six marginal masses
+lies in \([20,28]\). On the other hand the total mass
+of \(F\) is 36 and the four slices through the prescribed
+coordinate levels have total mass 48, so
+\[
+ \sum_{k=0}^4s_k=36,\qquad
+ \sum_{k=0}^4ks_k=48.
+\]
+It follows that
+\[
+ \sum_{i<j}M_{ij}(z_i,z_j)
+ =s_2+3s_3+6s_4
+ =3s_0+s_1+s_4-12 .
+\]
+This proves the claimed interval. All \(s_k\) are
+nonnegative and \(F(x)\ge |c(x)|\) by \(K\)-invariance
+of \(C\) and nonnegativity of the two layers, proving
+the final estimate.
+\end{proof}
+
+\begin{remark}
+This is a necessary inequality even for genuine fractional
+differences, and does not rely on the enumeration of signed
+four-cubes. For example, a nonzero difference proportional
+to a product of four signed singleton factors has amplitude
+at most \(5/6\). If its amplitude is dyadic with denominator
+at most eight, it is therefore at most \(3/4\).
+More generally no complementary two-level four-box may
+contain fourteen points at which the absolute difference
+is one. These constraints may be imposed on the remaining
+parity screens at order 5184, but no complete exclusion of
+that order follows yet.
+\end{remark}
+
 \begin{theorem}\label{order3888closed}
 There is no binary solution on any abelian quotient of
 order \(3888=16\cdot243\).
@@ -9789,6 +9869,7 @@ The smallest index left by these arguments is \(5184\).
 Theorem~\ref{universaltriple} closes the integral
 triple case uniformly for arbitrary primary groups,
 but does not imply integrality of arbitrary parity projections.
+Proposition~\ref{fractionaltriplebox} supplies a necessary box-mass inequality even for fractional opposite differences.
 The higher parity orders, larger ternary groups, and the
 existence question on the full lattice, including aperiodic
 configurations, remain open in this work.
