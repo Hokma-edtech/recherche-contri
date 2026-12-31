@@ -18,7 +18,7 @@
 We study independent exact four-neighbour covers of the
 seven-dimensional integer lattice. For any full-rank period
 lattice of index \(N\), we obtain the necessary condition
-\(3888\mid N\), \(5184\mid N\), \(5832\mid N\), or \(8748\mid N\).
+\(5184\mid N\), \(5832\mid N\), \(7776\mid N\), or \(8748\mid N\).
 The proof combines a dilation argument, cyclotomic restrictions
 on Fourier support, and finite computer-assisted exclusions.
 At order 1296, differences between averages over opposite
@@ -32,7 +32,9 @@ half-filled fibres must have at least three cyclic factors of
 order divisible by nine. This excludes order 2916. At order 2592 we isolate
 differences of coset means by parity translations. A joint
 argument for two characters and an averaging argument on two
-coordinate directions close the remaining cases. The existence question on
+coordinate directions close the remaining cases. At order 3888,
+a signed ternary four-cube classification and invariant two-direction
+layer marginals eliminate the remaining triple characters. The existence question on
 the full lattice remains open in this work.
 \end{abstract}
 \maketitle
@@ -9426,16 +9428,270 @@ integrality. The calculation is reproduced by
 using the functions in the preceding parity certificate.
 \end{proof}
 
+\section{Four ternary directions close the index 3888}
+The next argument is independent of the twelve parity multisets
+in Proposition~\ref{order3888triple}, once the stated integral
+difference is known. It works for arbitrary primary exponents.
+
+\begin{lemma}\label{signedfourcube}
+Let \(c:(\F_3)^4\to\{-1,0,1\}\) be nonzero, with zero sum
+on every coordinate line and at most twelve nonzero entries
+on every coordinate three-dimensional slice. Up to permutation
+of coordinates, \(c\) is a product of one-variable factors of
+the form \(h(x_i)\) and disjoint two-variable factors of the
+form \(h(x_i\pm x_j)\), with every \(h\) a permutation of
+\((-1,0,1)\). There are respectively 162, 648 and 216 such
+arrays with zero, one and two two-variable factors; their
+support sizes are respectively 16, 24 and 36.
+\end{lemma}
+\begin{proof}
+Here is a finite integer certificate, without any orbit
+identification or numerical approximation. A three-dimensional
+zero-line-sum array is determined by its eight entries on
+\(\{0,1\}^3\), by extension in each coordinate using the row
+\((-1,-1)\) for the third entry. Among the \(3^8\) assignments,
+exactly 163 extend with values in \(\{-1,0,1\}\) and support
+size at most twelve (including the zero array). Choose any
+ordered pair of these 163 arrays as the first two slices
+in the fourth direction; their negative sum is forced as
+the third. Retain the nonzero arrays satisfying the value
+and slice bounds in all four directions. The certificate
+\texttt{check\_triple\_e\_cube.py} enumerates these arrays and
+independently generates the products in the statement, using
+all choices of partitions into singletons and pairs, signs
+on the pairs, and six permutations per factor. It asserts
+equality of the two sets and the counts in the statement.
+The certificate was executed on 31 December 2026 using
+Python 3 and only integer arithmetic.
+\end{proof}
+
+\begin{theorem}\label{integraltripleobstruction}
+Let \(P,Q\) be finite abelian 3- and 2-groups, respectively,
+and let \(f\) be a binary solution on \(P\times Q\).
+Suppose a character \(\psi\) of order four is imaginary on
+three generator indices \(D\) and trivial on the other four
+indices \(E\). Write
+\[
+ X_b(p)=\E_{q:\psi(q)=i^b}f(p,q),\qquad b\in\Z/4\Z.
+\]
+Suppose that one opposite-layer difference
+\(C=X_b-X_{b+2}\) is nonzero and integer-valued everywhere.
+Put \(W=\langle a_i:i\in E\rangle\),
+\(V=\langle a_i:i\in D\rangle\), and \(K=3W\).
+Then \(W/K\cong C_3^4\), \(V\cap W\subseteq K\), and every
+nonzero restriction of \(C\) to a \(W\)-coset, viewed on
+\(W/K\) in the four generator coordinates, is a product of
+four permutations of \((-1,0,1)\). Moreover, \(C\) cannot
+be \(V\)-invariant. In particular, no such integral
+nonzero difference exists if \(|P|\le243\).
+\end{theorem}
+\begin{proof}
+Write \(A=X_b+X_{b+2}\), \(B=X_{b+1}+X_{b+3}\).
+Both take values in \([0,2]\), \(A+B=4g\), and
+\[
+ (4I+\sum_{i\in E}(T_{a_i}+T_{-a_i}))A+
+ \sum_{i\in D}(T_{a_i}+T_{-a_i})B=8,
+\]
+with the same equation interchanging \(A,B\).
+In the signed Fourier multiplier for \(\psi\), separate
+\(1,i\) over the odd cyclotomic field. The normalized rational
+trace of the real equation forces every contributing ternary
+character to have order exactly three at all four \(E\)
+indices. Thus \(C\) is \(K\)-invariant, has zero three-term
+line sums in every \(E\)-direction, and satisfies
+\[
+ \sum_{i\in D}\epsilon_i(T_{a_i}-T_{-a_i})C=0,\qquad
+ \psi(q_i)=i\epsilon_i .
+\]
+These assertions also apply to the conjugate parity character.
+The values of \(C\) lie in \(\{-1,0,1\}\).
+On its support \(A=1\); the full layer there forbids
+both adjacent parity layers at each of its \(D\)-neighbors.
+Indeed dilation and the Chinese remainder theorem permit
+either parity shift for a fixed ternary shift. Hence \(B=0\)
+at every such neighbor.
+
+For any two distinct \(E\) indices, the average of \(A+B\)
+over their generated subgroup is \(8/9\) by Lemma~\ref{cyclo}.
+The difference \(A-B\) comes from the sign \(\psi^2\).
+If a ternary frequency in this signed spectrum annihilates
+two \(E\) indices, the rational trace equation
+\[
+ 4+\sum_{i\in E}\lambda_i-\sum_{i\in D}\lambda_i=0,\qquad
+ \lambda_i\in\{2,-1,0\},
+\]
+requires equality in \(4+4-2-6=0\); in particular all three
+\(D\) values must have trace 2, i.e. be one. Annihilation of
+three \(E\) indices is impossible since \(4+6-1-6>0\).
+Consequently each two-direction average of \(A\) or \(B\)
+in the \(E\) directions is \(V\)-invariant, and each
+three-direction average is the constant \(4/9\).
+These conclusions persist after first averaging over \(K\).
+Denote these averaged layer arrays by \(\bar A,\bar B\).
+
+Fix \(p\) with \(C(p)\ne0\) and sample on the full coordinate
+cube \(x\mapsto p+\sum_{i\in E}x_i a_i\), \(x_i\in\F_3\).
+There is no assumption of independence of the generators:
+the \(K\)-averaged quantities factor through the subgroup
+\(W/K\), and all sums count multiplicities. Every
+three-dimensional slice of \(\bar A\) has mass twelve,
+and every two-dimensional slice of \(\bar A+\bar B\) has
+mass eight. The two-dimensional marginal sums of either
+layer are unchanged if the base point \(p\) is translated
+by any element of \(V\). The mask \(c\) obtained from \(C\)
+has zero line sums and on its support \(\bar A=1\).
+Thus Lemma~\ref{signedfourcube} applies.
+
+Suppose first there is one paired factor and two singletons.
+For each active value (nonzero factor value) of either
+singleton coordinate, the slice contains twelve support
+positions, so all remaining \(\bar A\) entries in that
+slice vanish. The total mass of \(\bar A\) is 36, of which
+24 is on the support. All twelve remaining units must be
+in the two-dimensional slice where both singleton
+coordinates are inactive. But the mass of \(\bar A+\bar B\)
+on that slice is only eight, a contradiction.
+
+If there are two paired factors, use their linear forms
+\(u,v\) as coordinates, and call the two nonzero factor
+levels active for each. The support has size 36, so
+\(\bar A\) is exactly its indicator on this cube. Choose
+any \(D\)-step, and sample \(\bar B\) at the corresponding
+translated cube. Average over the nine coordinate choices
+with prescribed \(u,v\). The resulting \(3\)-by-\(3\) array
+\(b(u,v)\) is zero when both levels are active, by the
+full-layer boundary condition. The marginal of \(\bar A\)
+averaged over the other pair at the original cube is \(2/3\)
+at active levels and zero at the inactive level. Marginal
+invariance under the \(D\)-step and the constant marginal
+\(8/9\) for the sum of layers show that the row and column
+means of \(b\) are \(2/9\) at active levels and \(8/9\) at
+inactive levels. Thus each cross entry (exactly one inactive
+level) is \(2/3\), while the doubly inactive entry is \(4/3\).
+Average the layer equation for \(B\) at this latter entry,
+discarding the nonnegative \(D\)-terms. Each of its eight
+\(E\)-neighbors changes exactly one form to an active
+level, giving
+\[
+ 8\ \ge\ 4\cdot\frac43+8\cdot\frac23=\frac{32}{3},
+\]
+a contradiction. All averaging here is on the sampled
+cube, so even dependent \(a_i\) cause no issue.
+
+Only the product of four singleton factors remains.
+Its support is the product of four two-element subsets
+of \(\F_3\). It has no nonzero translation period on the
+sample cube. Since the kernel of the surjection
+\(\F_3^4\to W/K\) acts by periods, that surjection is an
+isomorphism.
+
+For \(d\in V\cap W\), represent \(d+K\) in these four
+coordinates by \(s\). Suppose \(s_i\ne0\). For any
+\(j\ne i\), let \(M_{ij}(u,v)\) denote the sum of
+\(\bar A\) over the other two coordinates with
+coordinates \(i,j\) fixed. Its row and column sums are
+twelve, and it is invariant under translation by
+\((s_i,s_j)\), by the marginal invariance above. At every
+active-active pair of levels, \(M_{ij}\ge4\) because of
+the four support points. If \(s_j\ne0\), every orbit of
+the translation meets the active-active square: at most
+one of its three points has either prescribed coordinate
+inactive. Hence all entries are at least four and, by
+the row sums, equal four. If \(s_j=0\), the entries are
+constant in the \(i\) coordinate and the column sums
+again give four. Thus for every active-active pair
+\(i,j\), the only mass in that two-dimensional slice
+is on the support.
+
+Fix an active level of coordinate \(i\). In this
+three-dimensional slice all points outside the support
+with some other coordinate active therefore have zero
+mass. The only remaining point has the other three
+coordinates inactive, and contributes at most two.
+The slice has eight support points, so its mass is at
+most ten instead of twelve. This contradiction proves
+\(s=0\) and \(V\cap W\subseteq K\).
+
+Finally if \(C\) were \(V\)-invariant, on the \(V\)-coset
+of a support point one would have \(A=1\) and \(B=0\)
+everywhere by the full-layer boundary condition. Then
+\(g=1/4\) on that coset, contrary to its average \(2/9\)
+over \(V\), since \(V\) contains at least two distinct
+generator indices and Lemma~\ref{cyclo} applies.
+
+If \(|P|\le243\), the condition \(|W/K|=81\) leaves
+\(|W|=81\) or 243. In the case \(W=P\), the intersection
+condition gives \(V\subseteq K\), contradicting the
+required noninvariance of \(C\). In the only other case
+\(|P|=243\), \(|W|=81\), \(K=0\), \(V\cap W=0\), and
+\(P=W+V\), so \(V\) has order three and \(P\) is elementary.
+Every ternary generator is nonzero in an elementary
+mixed solution: if an \(a_j\) were zero, every unsigned
+nonconstant zero would annihilate that index alone and
+have order-three values at all six others. Those six
+would belong to \(I_*\), contrary to Theorem~\ref{threesafe}.
+Thus the three \(D\)-generators are all nonzero in \(V\).
+At any character nontrivial on \(V\), the imaginary equation
+for \(C\) is a sum of three signed differences of primitive
+cube roots; it cannot vanish, since after dividing by
+\(\omega-\omega^{-1}\) it is a sum of three signs.
+It follows that \(C\) is \(V\)-invariant, the final
+contradiction.
+\end{proof}
+
+\begin{theorem}\label{order3888closed}
+There is no binary solution on any abelian quotient of
+order \(3888=16\cdot243\).
+\end{theorem}
+\begin{proof}
+Proposition~\ref{order3888triple} reduces every such solution
+to an occurring triple character with integral opposite
+differences. At least one of those differences is nonzero,
+by Fourier inversion on its four layers.
+Theorem~\ref{integraltripleobstruction} with \(|P|=243\)
+rules this out.
+\end{proof}
+
+\begin{corollary}\label{minorder5184}
+Every full-rank period index \(N\) satisfies
+\[
+ 5184\mid N\quad\text{or}\quad5832\mid N
+ \quad\text{or}\quad7776\mid N\quad\text{or}\quad8748\mid N.
+\]
+In particular \(N\ge5184\).
+\end{corollary}
+\begin{proof}
+In Corollary~\ref{minorder3888} only the alternative
+\(3888\mid N\) needs refinement. The part supported on
+two and three still admits a solution by
+Theorem~\ref{dilation}, and cannot equal 3888.
+An extra factor two gives \(7776\mid N\), and an extra
+factor three gives \(5832\mid N\).
+\end{proof}
+
+\begin{remark}
+The new obstruction also applies to the next index
+\(5184=64\cdot81\): for any parity group of order 64,
+an integral nonzero opposite difference of a triple
+order-four character is impossible. It remains to
+prove such integrality or handle the other possible
+parity spectra; the index 5184 is not excluded here.
+The four-cube argument does not require the earlier
+enumerations of ternary geometries, but the full exclusion
+of 3888 still depends on Proposition~\ref{order3888triple}
+and its preceding reductions. The finite classification
+has been checked by exact enumeration, not formal proof
+verification. No bibliographic priority is claimed.
+\end{remark}
+
 \section{Open directions}
-The smallest index left by these arguments is \(3888\).
-Proposition~\ref{order3888triple} reduces it to twelve
-parity multisets. Any surviving case must have a nonzero
-integral opposite-layer difference, hence a full layer
-and an empty opposite layer at some ternary site.
-The exclusion for ternary order 81 used the list of fourteen
-geometries and cannot be transferred directly to order 243.
-The existence question on the full lattice, including
-aperiodic configurations, remains open in this work.
+The smallest index left by these arguments is \(5184\).
+Theorem~\ref{integraltripleobstruction} closes the integral
+triple case uniformly for ternary order at most 243,
+but does not imply integrality of arbitrary parity projections.
+The higher parity orders, larger ternary groups, and the
+existence question on the full lattice, including aperiodic
+configurations, remain open in this work.
 
 \section*{Earlier progress notes}
 The following entries record the successive stages of the argument
