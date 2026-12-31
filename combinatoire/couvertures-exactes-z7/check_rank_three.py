@@ -83,6 +83,38 @@ def check_thin():
           sum(survivors.values()),"survive modulo 243.")
     print("No claim of integer or binary existence for the survivors.")
 
+def check_rank_four_witness():
+    V = list(product(range(3), repeat=4))
+    ind = {v:i for i,v in enumerate(V)}
+    generators = [(0,1,2,1),(1,0,1,2),(1,0,2,1),(1,1,0,2),
+                  (1,1,1,0),(1,1,1,2),(1,2,2,2)]
+    assert len({tuple(sum(c*a[j] for c,a in zip(cs,generators)) % 3
+                      for j in range(4))
+                for cs in product(range(3), repeat=7)}) == 81
+    H = tuple(map(int, "".join(["101011110","010110102","110001000",
+                                "010000101","000000000","100011000",
+                                "110000001","100012110","011110101"])))
+    def neighbours(i):
+        return [ind[tuple((x+e*y)%3 for x,y in zip(V[i],a))]
+                for a in generators for e in (-1,1)]
+    assert len(H)==81 and Counter(H)=={0:47,1:32,2:2}
+    assert all(4*H[i]+sum(H[j] for j in neighbours(i))==8
+               for i in range(81))
+    half = {i for i in range(81) if H[i]==1}
+    for i in half:
+        assert sum(H[j]==1 for j in neighbours(i))==4
+        assert all(H[j]!=2 for j in neighbours(i))
+    reached = {min(half)}
+    todo = list(reached)
+    while todo:
+        for j in neighbours(todo.pop()):
+            if j in half and j not in reached:
+                reached.add(j)
+                todo.append(j)
+    assert reached == half
+    print("Rank four: exact unsigned witness; connected 32-vertex half graph.")
+
 if __name__ == "__main__":
     check_elementary()
     check_thin()
+    check_rank_four_witness()
