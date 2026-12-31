@@ -8,8 +8,13 @@ number theory, additive combinatorics, and related areas.
 
 | Project | Status |
 | --- | --- |
-| [Persistence of hierarchical crossings](probabilites/persistence-hierarchique/README.md) | Gábor Pete’s question. Manuscript for review. Path convergence and two decay regimes for the diamond family. General geometric classification open. |
-| [Nearest-neighbour percolation in dimension 9](probabilites/percolation-d9/README.md) | Open. [Subcritical triangle bounds](probabilites/percolation-d9/sprinkling.md), [spectral obstruction](probabilites/percolation-d9/spectral.md) and a [conditional criterion](probabilites/percolation-d9/rate.md) |
+| [Persistence of hierarchical crossings](probabilites/persistence-hierarchique/README.md) | Gábor Pete’s question. Manuscript for review. Path convergence and two decay regimes for the diamond family. General geometric classification open. [Depth-two spectral certificate](probabilites/persistence-hierarchique/diamond_depth2.md). |
+| [Bootstrap percolation on the lamplighter graph](probabilites/bootstrap-lamplighter/README.md) | Open: two-neighbour activation on DL(2,2). Partial upper bound proved; zero threshold undecided. |
+| [Smooth numbers in short intervals](theorie-des-nombres/friables-intervalles-courts/README.md) | Exploratory: optimal almost-all interval scale. Exact variance reduction; analytic bound open. |
+
+## Paused pending external proof review
+
+- [Nearest-neighbour percolation in dimension 9](probabilites/percolation-d9/README.md): [status review of competing candidate proofs](probabilites/percolation-d9/status-2026-12-31.md), 31 December 2026. Prior files preserved; no priority or definitive resolution claim.
 
 ## Archived projects
 
