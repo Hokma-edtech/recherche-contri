@@ -12149,8 +12149,223 @@ Herva--Kari \cite{HKdecomp}, and Bespalov et al.\ \cite{Bespalov}.
 No priority or independent validation claim is made.
 \end{remark}
 
+
+\section{The two low trace planes and a quarter-integral obstruction}
+
+\begin{theorem}\label{trianglethreequarter}
+Under the hypotheses of Theorem~\ref{triangletwoquarter}, all three
+maximal normals have a supported coefficient \(B_\chi\) with
+\(2B_\chi\notin\mathcal O\). In particular each normal admits a
+common signed character of order at least four, and all three
+cyclic factors of the rank-three group \(Q\) have order at least
+four.
+\end{theorem}
+\begin{proof}
+Use \(m=|Q|\), \(h=mg\), \(w=mW\), and the integer functions
+\(G_i=3H_i\) with reductions \(\gamma_i=G_i\bmod3\) from the proof
+of Theorem~\ref{triangletwoquarter}. On any socle coset the
+nonnegative decomposition \(h=c_0+\sum_i U_i\), with each \(U_i\)
+of minimum zero, gives
+\[
+ 3c_0+\sum_i S_i=w(J),\qquad
+ S_i=\sum_{t\in\F_3}U_i(t),\qquad
+ \gamma_i=-S_i\bmod3.
+\]
+On the two distinct low residue planes \(J=L,L'\) one has
+\(w(J)=m/2\). Suppose that a normal, say 3, is half-integral
+in the sense of Theorem~\ref{triangletwoquarter}.
+All its socle differences are multiples of \(m/2\), so
+\(S_3\) is zero or \(m/2\) on either low plane. As in that theorem,
+the transverse affineness and the two possible residue values on
+one low plane imply that \(\gamma_3\) depends only on \(r_3\)
+on the whole residue cube.
+
+Minimality of \(P'\) gives a nonzero variation of \(H_3\)
+along some socle line. The transport in
+Proposition~\ref{trianglepositivetrace} reproduces it on a
+low plane while preserving its third residue \(r_3=b\).
+Consequently \(\gamma_3(b)=-m/2\ne0\) in \(\F_3\).
+On every coset with \(r_3=b\) on either low plane one
+then has \(S_3=m/2\), hence \(S_1=S_2=0\).
+In particular \(\gamma_1=\gamma_2=0\) on both these
+intersections.
+
+For fixed \(r_1\), the two intersections give two distinct
+values of \(r_2-r_3\), since \(r_2=L-r_1-b\) or
+\(L'-r_1-b\). The function \(\gamma_1\) at fixed \(r_1\)
+is affine in this difference if both phase families occur,
+and constant if only one occurs, as proved in
+Theorem~\ref{triangletwoquarter}. Its two zeros therefore
+force it to vanish identically for that \(r_1\).
+The same argument with \(r_2\) fixed gives
+\(\gamma_2=0\) everywhere. Thus the reduced identity
+\(w(r_1+r_2+r_3)+\sum_i\gamma_i(r)=0\) would make
+\(w(J)\bmod3\) independent of \(r_1,r_2\) for fixed \(r_3\),
+which is false because \(m/2\not\equiv m\pmod3\).
+
+The existence of an order-at-least-four common character at
+each normal now follows from the two-shift argument of
+Theorem~\ref{triangletwoquarter}. Power these three characters
+down to order four. Their squares are the three independent
+signs \(T_i\). Their restrictions to \(2Q/4Q\) are therefore
+independent, so this quotient has dimension three. This is
+equivalent to each of the three cyclic factors having order
+at least four.
+\end{proof}
+
+\begin{theorem}\label{trianglequartertrace}
+In the triangle geometry there is no nonnegative integer
+projection \(h=4g\) whose trace
+\(w=3E_Kh\) has values \(2,2,4\) in any order.
+Here \(g\) is the normalized unsigned projection of a
+hypothetical solution; the assertion only uses the
+unsigned separation, integrality and nonnegativity.
+In particular in rank-three parity \(4g\) cannot be integral.
+\end{theorem}
+\begin{proof}
+Use the same separated decomposition and residue functions as
+above, now with \(m=4\). Cyclically set
+\(v_1=r_2-r_3,\ v_2=r_3-r_1,\ v_3=r_1-r_2\).
+For each \(i\), let \(s_i(r)\in\{0,1,2\}\) be the canonical
+integer representative of \(-\gamma_i(r)\in\F_3\).
+The phase formulas and transverse affineness in
+Theorem~\ref{triangledoublephase} and
+Proposition~\ref{trianglepositivetrace} give, over \(\F_3\),
+\[
+ s_i=A_i(r_i)+B_i(r_i)v_i,\qquad
+ \sum_i s_i=w(J)\pmod3.
+\]
+This also holds for a single phase family, when \(B_i=0\).
+On every low plane \(w(J)=2\), the nonnegative decomposition
+above gives \(0\le S_i\le2\), hence \(S_i=s_i\) and
+\(\sum_i s_i=2\) as ordinary integers at each point.
+
+Write \(w(t)\bmod3=a t^2+b t+c\) in reduced polynomial
+form. Its sum over \(\F_3\) is \(8=2\bmod3\), hence \(a=1\).
+Write \(A_i,B_i\) as reduced polynomials of degree at most two.
+The cubic monomial \(r_i^2r_j\), \(j\ne i\), can only come
+from \(B_i(r_i)v_i\), with coefficient the quadratic
+coefficient of \(B_i\) up to sign. Since the right side
+has degree at most two, \(B_i=b_i+c_i r_i\).
+The coefficients of \(r_1r_2,r_2r_3,r_3r_1\) give
+\[
+ c_1-c_2=c_2-c_3=c_3-c_1=2.
+\]
+Thus the \(c_i\) are pairwise distinct, one zero and two
+nonzero. Also the coefficient of \(r_i^2\) in \(A_i\)
+is one, since no \(B_jv_j\) contributes a pure square.
+
+Choose one low plane, and, by translation of the residues,
+take it to be \(J=0\). This preserves the above form,
+the quadratic coefficients and the inequality between
+\(w(1)\bmod3\) and \(w(2)\bmod3\).
+By cyclic relabelling suppose \(c_3=0\).
+On this plane, for fixed \(r_i\) the variable \(v_i\)
+runs through \(\F_3\) bijectively. Whenever \(B_i(r_i)\ne0\)
+the three integer values of \(s_i\) are \(0,1,2\)
+in some order, contributing three to their sum.
+Each of \(i=1,2\) has exactly two such active rows.
+The total sum of all three functions over the nine points
+is eighteen. If \(B_3\) were a nonzero constant its
+contribution would be nine, giving at least
+\(6+6+9>18\). Hence \(B_3=0\).
+
+Let \(a_1,a_2\) be the nonnegative integer values of
+\(s_1,s_2\) on their respective unique inactive rows.
+Since \(s_3\) depends only on \(r_3\), the sum over the
+plane gives
+\[
+ 12+3(a_1+a_2+\sum_{t\in\F_3}s_3(t))=18.
+\]
+The pure-square coefficient of \(A_3\) is one, so
+\(\sum_t s_3(t)\equiv2\pmod3\). Nonnegativity implies
+\(\sum_t s_3(t)\ge2\), and therefore
+\(a_1=a_2=0\), \(\sum_t s_3(t)=2\).
+At the intersection of the two inactive rows, \(s_3=2\)
+by the pointwise sum. Translate this intersection to the
+origin by a vector in the plane \(J=0\). Now the inactive
+rows are \(r_1=0,r_2=0\), and \(s_3=2\) at \(r_3=0\)
+and zero otherwise.
+
+For an active row \(r_1\ne0\) in the low plane, \(s_1=2\)
+at \(r_2=0\), since there \(s_2=s_3=0\).
+It is zero at \(r_2=-r_1\), since there \(s_3=2\).
+Its remaining value at \(r_2=r_1\) is one, because the
+row is a permutation of \(0,1,2\). The same description,
+interchanging indices 1 and 2, holds for \(s_2\).
+Thus all three functions on the plane are invariant under
+\(r\mapsto-r\). For each \(i\), the map
+\(r\mapsto(r_i,v_i)\) restricted to \(J=0\) is a
+bijection onto \(\F_3^2\). Since \(s_i\) depends only
+on this pair on the full residue cube, the reflection
+invariance holds on that entire cube as well.
+Summing the reduced identity now forces
+\(w(1)\equiv w(-1)=w(2)\pmod3\), a contradiction.
+
+For a rank-three lift Theorem~\ref{triangletwoquarter}
+gives \(W=1/2,1/2,1\). If \(4g\) were integral its
+trace would be \(2,2,4\), so the preceding argument applies.
+\end{proof}
+
+\begin{corollary}\label{triangletwoeight}
+In the distinct-projective homocyclic triangle, a rank-three
+parity group must have all three cyclic factors of order at
+least four and at least two of order at least eight.
+In particular the groups \(C_{2^a}\times C_{2^b}\times C_2\)
+for arbitrary \(a,b\ge1\), and
+\(C_{2^a}\times C_4^2\) for arbitrary \(a\ge2\), are excluded.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{trianglethreequarter} proves the first assertion.
+The three order-four common characters in its proof
+annihilate \(q_0\) by Lemma~\ref{arbitraryparitycommon}.
+Since \(q_0\in2Q\) and their restrictions to \(2Q/4Q\)
+are independent, \(q_0\in4Q\).
+The common signed character at the order-three direction
+has value \(-1\) at \(q_0\) and highest sign of weight four,
+by Theorem~\ref{triangletwoquarter}; hence its order is at
+least eight.
+
+Some maximal normal must also admit a common character of
+order at least eight. Otherwise averaging over four
+successive shifts by a high generator makes every maximal
+unsigned coefficient \(4B_\chi\) algebraic integral, by
+Lemma~\ref{arbitraryparitycommon}. The order-three
+coefficients already satisfy \(2B_\chi\in\mathcal O\),
+and the constant coefficient is integral. Fourier inversion
+on the actual odd-order group \(P\), and dyadic denominators,
+would imply \(4g\) integral, contrary to
+Theorem~\ref{trianglequartertrace}.
+The highest sign of this maximal common character has
+weight three. If just one cyclic factor of \(Q\) had order
+at least eight, all characters of order at least eight
+would have the same highest sign (the sign of that factor),
+contradicting the simultaneous weights three and four.
+\end{proof}
+
+\begin{remark}
+As an independent exact check of the finite residue obstruction
+in Theorem~\ref{trianglequartertrace}, one can enumerate the
+\(3^6=729\) functions \(A_i(r_i)+B_i(r_i)v_i\) for each
+normal, with both \(A_i,B_i\) arbitrary functions on \(\F_3\).
+For fixed \(w=(2,2,4)\), enumerate the \(729^2=531441\)
+ordered choices of the first two functions; the third is
+forced pointwise modulo three by the trace identity.
+Exactly 729 pairs give a third function of the required form.
+None satisfies the integer sum two at all nine points of
+the plane \(J=0\). These counts were obtained by exact
+integer enumeration; the proof above does not depend on them.
+The remaining rank-three parity types have at least two
+factors of order eight or more, e.g. \(C_8^2\times C_4\).
+Higher rank, other ternary geometries, and the unrestricted
+lattice remain open. Related literature checked again:
+Herva--Kari \cite{HKdecomp}, Bespalov et al.\ \cite{Bespalov}.
+No priority claim is made. AI-assisted working proof, pending
+independent author review.
+\end{remark}
+
 \section{Open directions}
-The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent; these do not close the full triangle or unrestricted lattice.
+The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent. Theorems~\ref{trianglethreequarter} and~\ref{trianglequartertrace}, and Corollary~\ref{triangletwoeight}, strengthen these: in the triangle with rank-three parity all three factors must have order at least four and at least two must have order at least eight. These do not close the full triangle or unrestricted lattice.
 Theorem~\ref{universaltriple} closes the integral
 triple case uniformly for arbitrary primary groups,
 but does not imply integrality of arbitrary parity projections.
