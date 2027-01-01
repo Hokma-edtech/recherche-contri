@@ -34,7 +34,7 @@ differences of coset means by parity translations. A joint
 argument for two characters and an averaging argument on two
 coordinate directions close the remaining cases. At order 3888,
 a signed ternary four-cube classification and invariant two-direction
-layer marginals eliminate the remaining triple characters. A further degree-two marginal argument excludes nonzero integral opposite-layer differences of triple order-four characters for arbitrary primary group orders. The existence question on
+layer marginals eliminate the remaining triple characters. A further degree-two marginal argument excludes nonzero integral opposite-layer differences of triple order-four characters for arbitrary primary group orders. Four arbitrary odd coordinate periods are also excluded without assuming full periodicity. The existence question on
 the full lattice remains open in this work.
 \end{abstract}
 \maketitle
@@ -10811,6 +10811,102 @@ No bibliographic priority is claimed for this AI-assisted
 draft argument.
 \end{remark}
 
+
+\section{The next case: three odd periods and extra periods}
+
+\begin{theorem}\label{fivearbitraryperiods}
+Suppose a binary solution has coordinate periods \(p_i e_i\)
+in five distinct directions, with arbitrary positive integers
+\(p_i\). Then there is a fully periodic binary solution having
+the same five periods. In particular, no solution can have
+three odd coordinate periods and two additional coordinate
+periods, regardless of their lengths.
+\end{theorem}
+\begin{proof}
+Relabel the five directions as the first five. As in the proof
+of Corollary~\ref{fivecoordinateperiods}, project the exact
+phase components onto their five prescribed periods. Every
+block meeting these directions becomes periodic in all of its
+coordinates, with common period dividing
+\(M=\operatorname{lcm}(12,6p_1,\ldots,6p_5)\). The fixed
+coordinates also have period \(M\). In the ridge representation,
+each scalar argument of such a block is periodic with period
+\(M\): the phase character is unchanged by \(M e_k\), and the
+scalar argument shifts by \(\pm M\) at a reference coordinate.
+This holds with other arguments fixed, because the blocks
+have disjoint supports.
+The only potentially nonperiodic block is the pair on
+coordinates six and seven. Its two possible scalar directions,
+up to sign, are \(v_+=e_6+e_7\) and \(v_-=e_6-e_7\).
+
+Replace each occurrence of either of these genuinely free
+arguments by its representative modulo \(2M\) (choose the
+same representative for all occurrences of a direction).
+For every \(x\) there is an \(x'\) differing from \(x\) by
+multiples of \(M e_6,M e_7\) which realizes these representatives
+simultaneously: the two required differences, after division
+by \(M\), are even integers, so the linear system
+\(z_6+z_7=b_+\), \(z_6-z_7=b_-\) has an integer solution.
+Even if only one direction occurs, the unused representative
+may be included in this system. All other, already periodic,
+arguments and all phase factors are unchanged. The modified
+sum is therefore exactly \(f(x')\), hence binary, and still
+satisfies the equation by Lemma~\ref{ridgeform}. It has periods
+\(2M\) in the last two coordinates. The selection of \(x'\)
+depends only on \(x_6,x_7\), so the original five prescribed
+periods remain periods. This proves the periodic replacement.
+
+If at least three of the preserved periods are odd, remove
+prime-to-six factors from the resulting finite cover by
+dilation, as in Theorem~\ref{fiveoddperiods}. Its three
+corresponding parity generator components are zero. The
+pure ternary case is excluded by Theorem~\ref{allpure},
+and the mixed case by Theorem~\ref{paritysupportfive}, since
+at most four parity generator components could be nonzero.
+\end{proof}
+
+\begin{corollary}\label{rank6threeodd}
+A hypothetical solution having three odd coordinate periods
+has a period subgroup of rank at most five, even allowing
+noncoordinate periods.
+\end{corollary}
+\begin{proof}
+If the full period subgroup has rank at least six, choose
+a rank-six sublattice \(L\) of periods containing the three
+specified odd periods (extend the three independent vectors
+to six using periods of the solution).
+The quotient \(\mathbb Z^7/L\) is isomorphic to
+\(\mathbb Z\times F\) with \(F\) finite. A binary function
+on this quotient is a bi-infinite word on the finite alphabet
+\(\{0,1\}^F\). The cover equation involves finitely many shifts
+in its integer argument, and is therefore a finite-range
+local constraint on this word. A nonempty one-dimensional
+subshift of finite type contains a periodic word: encode
+overlapping blocks of the requisite length by the vertices
+and edges of a finite directed graph; a bi-infinite path
+contains a repeated vertex in its forward half, hence a
+closed walk, whose repetition gives a periodic path with
+all the same local constraints. The periodic word lifts
+to a fully periodic binary solution on \(\mathbb Z^7\)
+preserving \(L\), and therefore all three odd periods.
+As in the previous theorem, this contradicts
+Theorems~\ref{allpure} and~\ref{paritysupportfive}.
+\end{proof}
+
+\begin{remark}
+The one-dimensional periodic-word argument is standard;
+see also the symbolic-dynamical context of Herva--Kari
+\cite{HKdecomp} and Kari, \emph{Expansivity and Periodicity
+in Algebraic Subshifts}, Theory Comput. Syst. 67 (2023),
+976--994, doi:10.1007/s00224-023-10139-7.
+The remaining three-odd-period case must have at most four
+coordinate period directions in total, a period subgroup
+of rank at most five, and at least one nonperiodic
+ternary-line sum in those three odd directions by
+Theorem~\ref{threeoddperiodiclines}. These are necessary
+conditions, not an existence construction.
+\end{remark}
+
 \section{Open directions}
 The smallest index left by these arguments is \(5184\).
 Theorem~\ref{universaltriple} closes the integral
@@ -10819,7 +10915,7 @@ but does not imply integrality of arbitrary parity projections.
 Proposition~\ref{fractionaltriplebox} supplies a necessary box-mass inequality even for fractional opposite differences.
 Proposition~\ref{pointwisedilation} removes the recurrence hypothesis in dilation, and Theorem~\ref{pairtripleinfinite} and Proposition~\ref{localboxinfinite} refine the infinite-lattice reduction into pairs and triples and exact local counts.
 Theorems~\ref{arbitraryresidueboxes} and~\ref{ternarysmoothing} give arbitrary-representative local counts and a dyadic ternary-smoothed configuration, while Proposition~\ref{ramifieddilationcongruences} imposes pointwise congruences at scales divisible by two or three. The sampled torus and smoothed configuration are not established to be exact binary covers.
-Theorems~\ref{independentridgeperiodization} and~\ref{fivecoordinateperiods} give exact binary periodic replacements for independent ridge directions and for configurations with five coordinate periods twelve. They do not establish that arbitrary configurations have independent ridge directions. Theorems~\ref{fouroddtwothree} and~\ref{fiveoddperiods} exclude four odd coordinate periods with two periods three, and five odd coordinate periods without any exponent bound, respectively, even on the full lattice. Theorem~\ref{fouroddall} supersedes these odd-period exclusions: four arbitrary odd coordinate periods are impossible, by the finite dyadic averaging criterion of Theorem~\ref{threeoddperiodiclines}. Three arbitrary odd periods are not yet excluded. The higher parity orders, larger ternary groups, and the
+Theorems~\ref{independentridgeperiodization} and~\ref{fivecoordinateperiods} give exact binary periodic replacements for independent ridge directions and for configurations with five coordinate periods twelve. They do not establish that arbitrary configurations have independent ridge directions. Theorems~\ref{fouroddtwothree} and~\ref{fiveoddperiods} exclude four odd coordinate periods with two periods three, and five odd coordinate periods without any exponent bound, respectively, even on the full lattice. Theorem~\ref{fouroddall} supersedes these odd-period exclusions: four arbitrary odd coordinate periods are impossible, by the finite dyadic averaging criterion of Theorem~\ref{threeoddperiodiclines}. Three arbitrary odd periods are not yet excluded, but Theorem~\ref{fivearbitraryperiods} and Corollary~\ref{rank6threeodd} constrain their additional periods. The higher parity orders, larger ternary groups, and the
 existence question on the full lattice, including aperiodic
 configurations, remain open in this work.
 
