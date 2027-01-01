@@ -11,7 +11,7 @@
 \title[Exact four-neighbour coverings of the seven-dimensional lattice]{Cyclotomic obstructions for exact four-neighbour coverings of the seven-dimensional lattice}
 \author{Idriss Olivier Bado}
 \address{Aix-Marseille University, Marseille, France}
-\date{December 31, 2026. Working draft}
+\date{January 1, 2027. Working draft}
 \setlength{\emergencystretch}{3em}
 \begin{document}
 \begin{abstract}
@@ -10191,6 +10191,159 @@ this step includes Williams \cite{Williams}, Herva--Kari
 No claim of bibliographic priority or of a full existence
 resolution is made.
 
+
+\section{Exact periodic replacement of independent ridge directions}
+
+We give a periodic replacement which preserves binarity, rather than
+averaging a binary configuration into a fractional one.  It applies
+to certain, but not all, of the potentially aperiodic cases.
+
+\begin{lemma}\label{ridgeform}
+Every exact phase component in Proposition~\ref{exactphasecomponents}
+has the form
+\[
+ h_\alpha(x)=\rho_\alpha(x)
+ F_\alpha\big(v_{\alpha,1}\cdot x,\ldots,v_{\alpha,r_\alpha}\cdot x\big),
+ \qquad r_\alpha\le2,
+\]
+where \(\rho_\alpha\) is a character of \(\mathbb Z^7\) of order dividing
+twelve, the vectors \(v_{\alpha,j}\) have disjoint supports within the
+component and entries \(0,\pm1\), each support has size two or three,
+and \(F_\alpha\) is bounded. Conversely, with the same phases, replacing
+\(F_\alpha\) by any bounded function of its \(r_\alpha\) arguments
+preserves all the exact phase relations and hence annihilation by
+\(P_m(T)\) for \(m\) prime to six.
+\end{lemma}
+\begin{proof}
+Choose the point of the phase family obtained by setting each free
+reference parameter to \(1\), and denote its character on the lattice
+by \(\rho_\alpha\). Its coordinates are twelfth roots. After dividing
+the component by this character, the fixed coordinate shifts and
+the oriented differences of block coordinates become periods.
+Their subgroup is the kernel of the map
+\(x\mapsto(v_{\alpha,j}\cdot x)_j\), where \(v_{\alpha,j}\)
+is the vector of orientation signs in its block, zero outside.
+Indeed each block map is onto \(\mathbb Z\), with kernel generated
+by the indicated oriented differences, and the blocks are disjoint.
+This proves the representation. Conversely every function of the
+displayed arguments is invariant under those kernel translations,
+so multiplication by \(\rho_\alpha\) restores the phase relations.
+The fixed contributions and the pair and triple cancellations
+then give \(P_m(T)h_\alpha=0\) directly.
+\end{proof}
+
+\begin{theorem}\label{independentridgeperiodization}
+Suppose a hypothetical binary cover admits a phase decomposition in
+which some signed ridge direction \(v\) is not in the rational linear
+span of the other ridge directions, identifying opposite vectors and
+reversing the corresponding arguments if necessary. Then the
+dependence on \(v\) can be made periodic while preserving the binary
+cover equation, by changing only the functions having \(v\) as an
+argument. More precisely, choose \(w\in\mathbb Z^7\) with
+\(v\cdot w=d>0\) and \(v'\cdot w=0\) for every other direction \(v'\).
+The replacement can have period \(12d\) in the scalar \(v\)-argument.
+
+If the distinct ridge directions in a decomposition are rationally
+linearly independent, a fully periodic binary cover exists.
+For \(r>0\) independent directions, let \(B\) be any nonsingular
+\(r\)-column minor of the matrix with these directions as rows.
+A resulting binary cover can be taken to have period
+\(12|\det B|\) in every coordinate.  When there are no ridge
+directions, the original cover already has coordinate periods twelve.
+\end{theorem}
+\begin{proof}
+Choose the bounded functions in Lemma~\ref{ridgeform}.  Define
+\(R_d(s)\) to be the representative of \(s\bmod 12d\) in
+\(\{0,\ldots,12d-1\}\), and replace every occurrence of the
+\(v\)-argument \(s\) by \(R_d(s)\). The same replacement must
+be used in all components with that direction. The required integer
+vector \(w\) exists by rational linear algebra and clearing
+denominators. For each \(x\) put
+\[
+ x'=x+12kw,\qquad
+ k=\frac{R_d(v\cdot x)-v\cdot x}{12d}\in\mathbb Z.
+\]
+All other ridge arguments are unchanged, and all phase characters
+take the same value at \(x'\) and \(x\). Therefore the sum of the
+modified components, with its original constant, equals the
+original binary value at \(x'\). In particular the modified
+configuration is binary at every site. Lemma~\ref{ridgeform}
+shows independently that every modified nonconstant component
+is annihilated by \(P_m(T)\), so their sum plus \(2/9\) still
+solves the exact equation. No averaging or limit of binary
+values is used.
+
+For the simultaneous assertion, let \(V\) be the \(r\)-by-seven
+integer matrix of the independent directions, and \(D=|\det B|\).
+For each \(x\) replace all arguments \(Vx\) by their coordinatewise
+representatives modulo \(12D\). The difference divided by twelve
+belongs to \(D\mathbb Z^r\), which is contained in \(B\mathbb Z^r\)
+by the adjugate identity. It is thus \(Vz\) for some
+\(z\in\mathbb Z^7\). Taking \(x'=x+12z\) proves binarity as before.
+All modified arguments are periodic under every shift \(12D e_i\),
+as are the phases, proving the period bound.
+\end{proof}
+
+\begin{corollary}\label{fivecoordinateperiods}
+If a binary solution has period \(12e_i\) in five distinct coordinate
+directions, then a binary solution exists with those same five
+periods and with period \(24e_j\) in the two remaining directions.
+If the original solution has period \(12e_i\) in six coordinate
+directions, it already has all seven periods \(12e_i\).
+\end{corollary}
+\begin{proof}
+Relabel so the first five directions are periodic. Apply to each
+exact phase component the commuting invariant-mean projections
+onto the periods \(12e_i\), \(i\le5\). Their composition fixes
+the original \(f\), preserves all exact phase relations, and
+makes every resulting component invariant under these periods.
+In a block containing one of those indices, the exact phase
+relations propagate its period twelve to every other index
+of the block (the phase raised to the twelfth power is one).
+In the ridge representation the corresponding scalar argument
+can consequently be treated as a function of its residue modulo
+twelve. The fixed coordinates likewise carry period twelve.
+Thus the only genuinely free block can be the pair consisting
+of the two remaining indices. Up to overall sign, its two
+possible ridge directions are \(e_6+e_7\) and \(e_6-e_7\).
+For clarity, the periodic scalar arguments of other blocks
+can be absorbed into the period-twelve coefficients; they are
+unchanged by any shift in \(12\mathbb Z^7\).
+The two possible free directions are independent with determinant
+of absolute value two on the last two coordinates. Applying
+the simultaneous representative argument of
+Theorem~\ref{independentridgeperiodization} to these free arguments,
+and using the two-column minor on the last two coordinates,
+preserves the binary equation and the first five periods, and
+gives the two last periods twenty-four. This also covers the
+case of just one free direction, where one may use modulus
+twenty-four rather than twelve. With six initially periodic
+coordinates no free block is possible, since every block has
+size at least two; hence the original function has period
+twelve in every coordinate.
+\end{proof}
+
+\begin{remark}
+For the five-direction corollary, the periodic replacement lives on
+\((\mathbb Z/12\mathbb Z)^5\times(\mathbb Z/24\mathbb Z)^2\),
+a finite mixed group not excluded merely by the previous index
+bounds. No nonexistence of that torus is asserted. The independent
+direction hypothesis in Theorem~\ref{independentridgeperiodization}
+cannot be silently dropped: for example, simultaneous residue
+representatives of \(u,v,u+v\) need not respect the equality
+of their third argument with the sum of the first two.
+The remaining obstruction is to control rationally dependent
+directions and the binary lifts on the indicated mixed tori.
+The method uses the established phase decomposition; related
+periodicity literature includes Herva--Kari \cite{HKdecomp}
+and their \emph{On Forced Periodicity of Perfect Colorings},
+Theory Comput. Syst. 67 (2023), 732--759,
+doi:10.1007/s00224-023-10127-x.
+The latter concerns forced periodicity principally in dimension
+two, and does not by itself yield the replacement theorem here.
+We make no bibliographic priority claim.
+\end{remark}
+
 \section{Open directions}
 The smallest index left by these arguments is \(5184\).
 Theorem~\ref{universaltriple} closes the integral
@@ -10199,7 +10352,7 @@ but does not imply integrality of arbitrary parity projections.
 Proposition~\ref{fractionaltriplebox} supplies a necessary box-mass inequality even for fractional opposite differences.
 Proposition~\ref{pointwisedilation} removes the recurrence hypothesis in dilation, and Theorem~\ref{pairtripleinfinite} and Proposition~\ref{localboxinfinite} refine the infinite-lattice reduction into pairs and triples and exact local counts.
 Theorems~\ref{arbitraryresidueboxes} and~\ref{ternarysmoothing} give arbitrary-representative local counts and a dyadic ternary-smoothed configuration, while Proposition~\ref{ramifieddilationcongruences} imposes pointwise congruences at scales divisible by two or three. The sampled torus and smoothed configuration are not established to be exact binary covers.
-The higher parity orders, larger ternary groups, and the
+Theorems~\ref{independentridgeperiodization} and~\ref{fivecoordinateperiods} give exact binary periodic replacements for independent ridge directions and for configurations with five coordinate periods twelve. They do not establish that arbitrary configurations have independent ridge directions. The higher parity orders, larger ternary groups, and the
 existence question on the full lattice, including aperiodic
 configurations, remain open in this work.
 
