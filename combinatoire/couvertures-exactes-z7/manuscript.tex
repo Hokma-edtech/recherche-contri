@@ -34,7 +34,7 @@ differences of coset means by parity translations. A joint
 argument for two characters and an averaging argument on two
 coordinate directions close the remaining cases. At order 3888,
 a signed ternary four-cube classification and invariant two-direction
-layer marginals eliminate the remaining triple characters. A further degree-two marginal argument excludes nonzero integral opposite-layer differences of triple order-four characters for arbitrary primary group orders. Four arbitrary odd coordinate periods are also excluded without assuming full periodicity. The existence question on
+layer marginals eliminate the remaining triple characters. A further degree-two marginal argument excludes nonzero integral opposite-layer differences of triple order-four characters for arbitrary primary group orders. Four arbitrary odd coordinate periods are also excluded without assuming full periodicity. A triple-correlation Laurent-polynomial argument excludes even a single coordinate period three on the full lattice; every odd coordinate period must consequently be divisible by nine. The existence question on
 the full lattice remains open in this work.
 \end{abstract}
 \maketitle
@@ -10906,6 +10906,279 @@ ternary-line sum in those three odd directions by
 Theorem~\ref{threeoddperiodiclines}. These are necessary
 conditions, not an existence construction.
 \end{remark}
+
+
+\section{Excluding even a single coordinate period three on the full lattice}
+
+The finite cubic obstruction extends to the infinite lattice by a
+Laurent-polynomial argument on a triple correlation. This avoids
+assuming discrete Fourier spectrum or a periodic replacement.
+
+\begin{lemma}\label{infinitepurelineaffine}
+If \(3e_i\) is a period of a binary solution on \(\Z^7\), then
+\(F_i=(I+T_i+T_i^2)f\) has the affine form in
+Lemma~\ref{oddperiodline}, without any other prescribed periods.
+\end{lemma}
+\begin{proof}
+The three positions on each such cycle are pairwise adjacent;
+hence \(F_i\) is binary and \(T_iF_i=F_i\).
+Apply Proposition~\ref{exactphasecomponents} to the centered
+function \(F_i-2/3\) (or apply the line sum to the components
+of \(f-2/9\)). Project the components onto \(T_i\)-invariant
+functions by averaging over the finite \(i\)-cycle on the
+original function, or by an invariant mean over \(\Z e_i\)
+on its bounded components. A block containing \(i\) now has
+all its coordinate translations scalar roots of unity of
+order dividing six and may be treated as fixed. Thus \(i\)
+is fixed with value one. All other blocks cancel in the
+base-1 constraint of Theorem~\ref{pairtripleinfinite}.
+The remaining fixed coordinates must contribute \(-6\).
+If none equals \(-1\), each contributes at least \(-1\),
+with equality only for primitive cube roots (a fixed
+coordinate with sixth power \(-1\) contributes zero to the
+base-1 constraint). Hence all six remaining coordinates are
+fixed primitive cube roots. Every other component has at
+least one fixed value \(-1\) at an index different from \(i\).
+
+Put
+\[
+ g=2^{-6}\prod_{l\ne i}(I+T_l^3)F_i.
+\]
+The product kills every component with a fixed \(-1\), and
+preserves the constant and every all-ternary component.
+Thus \(g\) is 3-periodic, with constant coefficient \(2/3\),
+and each nonconstant frequency is nontrivial in all six
+directions different from \(i\). Also \(F_i-g\) is a finite
+sum of components each invariant under \(T_l^2\) for at
+least one \(l\ne i\) (indeed \(T_l=-I\) on that component).
+
+For a fixed base point \(x\), sample on
+\(x+2\sum_{l\ne i}t_le_l\), with \(t_l\in\{0,1,2\}\).
+For every character of \(\F_3^6\) nontrivial on all six
+coordinates, the unnormalized Fourier coefficient of this
+sample of \(g\) equals that of the corresponding sample of
+\(F_i\): each component of \(F_i-g\) disappears on summing
+against the character in one direction where \(T_l^2=I\).
+These coefficients belong to \(\Z[\omega]\), as \(F_i\) is
+integer-valued. The other nonconstant coefficients of \(g\)
+are zero, and its constant unnormalized coefficient is
+\(2\cdot3^5\). Fourier inversion implies that \(3^6g(x)\)
+is a rational algebraic integer. Since \(g(x)\) is dyadic,
+it follows that \(g(x)\) is an integer. This holds for all
+\(x\). The average is positive, normalized, and includes the
+unshifted \(F_i(x)\); since all its summands are binary,
+\(g(x)\in\{0,1\}\) forces \(F_i(x)=g(x)\).
+
+Finally \(1-F_i\) is binary on \(\F_3^6\) and has sum one
+on every coordinate line, by the above Fourier support.
+The quasigroup argument of Lemma~\ref{purelineaffine} makes
+it the indicator of an affine hyperplane, whose form is
+nonzero on every one of the six generators. This proves the
+claimed affine description.
+\end{proof}
+
+\begin{lemma}\label{complexdilatedcubictable}
+Let \(z_{lj}\in\mathbb C^*\), \(1\le l\le6\), \(1\le j\le3\),
+satisfy
+\[
+ \sum_{l=1}^6 z_{lj}^{\,1+6r}=3
+ \quad(0\le r\le6,\ 1\le j\le3).
+\]
+If the product of the three entries in each row is a common
+cube root of unity \(\eta\), then \(\eta=1\).
+\end{lemma}
+\begin{proof}
+Group each column by the distinct bases \(z_{lj}^6\), including
+the base one for the constant three. There are at most seven
+bases. Vandermonde invertibility shows that the entries in
+\(\mu_6\) sum to three and the entries in each other base
+class sum to zero. At least three entries are in \(\mu_6\)
+by the triangle inequality applied to those roots alone.
+Consequently there are at most three outside entries, and
+if any occur they form one group of two or three entries,
+all in one nonidentity coset of \(\mu_6\) in
+\(\mathbb C^*\).
+
+For completeness, the coset reduction does not require
+the outside entries to be roots of unity or to have modulus
+one. In every row the product of the outside cosets is
+the identity, so a row cannot be outside in just one column.
+If two columns have outside entries, their outside row
+sets are identical and their cosets inverse; divide the
+outside entries by inverse representatives of the cosets.
+If all three columns have outside entries and some row is
+outside in all three, the product of the three cosets is
+trivial. No row can be outside in exactly two, so the
+outside row sets are identical. Choose representatives with
+product one and divide the outside entries by them.
+In either case all row products and column sums are
+unchanged (the outside sums are zero), and all entries
+now lie in \(\mu_6\).
+Exactly one exceptional column is impossible.
+If all three columns are exceptional but no row is outside
+in all three, each outside row belongs to two columns.
+Each column has two or three such rows; all three possible
+pairs of columns must occur, since otherwise one column
+would contain at least four outside rows. Each pair gives
+inverse cosets, so the three cosets coincide and have order
+two. Every outside entry then has square in \(\mu_6\),
+hence belongs to \(\mu_{12}\). In this last case no
+normalization is needed. If there were no outside entries,
+the table was already in \(\mu_6\).
+In all cases Lemma~\ref{cubicprimarytable}, applied to the
+resulting table in \(\mu_{12}\), yields \(\eta=1\).
+\end{proof}
+
+\begin{theorem}\label{infiniteperiodthreeclosed}
+No binary solution of the covering equation on \(\Z^7\)
+has \(3e_i\) as a period, even if all other coordinate
+directions are aperiodic. More generally every odd coordinate
+period of any hypothetical solution is divisible by nine.
+\end{theorem}
+\begin{proof}
+Assume a period \(3e_i\). Work on
+\(G=\Z^7/\langle3e_i\rangle\), write \(a=e_i\) for the
+distinguished image, and use Lemma~\ref{infinitepurelineaffine}.
+Translate the affine empty layer to the origin. Let
+\(u:G\to\F_3\) be its linear form, \(K=\ker u\),
+choose \(b\in G\) with \(u(b)=1\), and put \(h=3b\in K\).
+Orient the six other generators to have \(u(e_l)=1\),
+and write their oriented images as \(b+v_l\), \(v_l\in K\).
+Then \(G\) has layers \(K,K+b,K-b\), the first empty
+and each \(a\)-line in either other layer containing exactly
+one occupied point. Set
+\[
+ A(t)=\sum_{j=0}^2\omega^j f(t+b+ja),\qquad
+ B(t)=\sum_{j=0}^2\omega^j f(t-b+ja)\quad(t\in K).
+\]
+In particular \(A^3=B^3=1\) pointwise.
+Use \(W=T_h\) and, for \(m=1+6r\), put
+\[
+ D_m=\sum_{l=1}^6 T_{m v_l+((m-1)/3)h},\qquad D=D_1.
+\]
+Here the star on a translation polynomial means replacing
+each shift by its inverse. The pointwise dilation identity
+of Proposition~\ref{pointwisedilation} gives
+\[
+ D_mWB=-3A,\qquad D_m^*W^{-1}A=-3B,\qquad
+ D_m A+D_m^* B=0.
+\]
+Indeed on \(K+b\), the six positive \(m\)-steps in the
+other directions reach \(K-b\) with carry
+\(((m-1)/3+1)h\); the negative steps reach the empty
+layer. The two distinguished steps contribute \(1-f\)
+since \(m\equiv1\pmod3\). The six incidences therefore
+have counts zero at the occupied \(a\)-position and
+three at each other position; weighting by \(\omega^j\)
+gives \(-3A\). The reverse move on \(K-b\) gives the
+second identity. On \(K\), positive and negative steps
+have opposite carries \(\pm((m-1)/3)h\) and each
+\(a\)-position needs four incidences, yielding the
+third identity. These arguments use neither a finite
+group nor a Fourier expansion of \(A,B\).
+
+Elimination gives the following polynomial identities on \(B\):
+\[
+ (D_m-D)B=0,\qquad D^*DB=9B,\qquad D^3WB=27B.
+\]
+For the last one, substitute \(A=-DWB/3\) into
+\(DA+D^*B=0\), multiply by \(D\) and use \(D^*DB=9B\).
+
+Choose a translation-invariant mean \(\mathcal M\) on the
+discrete abelian group \(K\). On \(K^3\) define bounded
+triple correlations
+\[
+ C_B(x_1,x_2,x_3)=\mathcal M_t
+       \prod_{j=1}^3 B(t+x_j),\qquad
+ C_A(x_1,x_2,x_3)=\mathcal M_t
+       \prod_{j=1}^3 A(t+x_j).
+\]
+The polynomial identities on \(B\) annihilate \(C_B\)
+in each of its three arguments separately. Diagonal shifts
+\((v,v,v)\), \(v\in K\), act as the identity by invariance
+of the mean. Let \(D^{(j)},W^{(j)}\) denote the operators
+in the \(j\)-th argument and put
+\[
+ R=\frac1{27}\prod_{j=1}^3 D^{(j)}W^{(j)}.
+\]
+Then \(C_A=-RC_B\) and
+\(R^3C_B=(\prod_j W^{(j)})^2 C_B=C_B\).
+
+We show that \(RC_B=C_B\) by an algebraic argument, rather
+than multiplying Fourier coefficients of possibly continuous
+spectra. The complex group algebra of \(K^3\) is a
+finitely generated Laurent-polynomial algebra modulo the
+relations of its finite torsion subgroup. Its complex
+points correspond to triples of homomorphisms
+\(\gamma_j:K\to\mathbb C^*\), not assumed unitary.
+Consider the ideal generated by the three copies of the
+displayed polynomial identities (using \(m=1+6r\),
+\(0\le r\le6\)) and the diagonal shift differences
+for a generating set of \(K\). Each generator annihilates
+\(C_B\). At any common complex zero the diagonal equations
+give \(\prod_j\gamma_j(v)=1\) for all \(v\in K\).
+Write \(w_j=\gamma_j(h)\),
+\(d_j=\sum_l\gamma_j(v_l)\), and \(\beta_j=3/d_j\).
+The cubic equations give \(d_j^3w_j=27\), so
+\(\beta_j^3=w_j\). The equations for \(D_m-D\) read
+\[
+ w_j^{(m-1)/3}\sum_l\gamma_j(v_l)^m=d_j.
+\]
+For \(z_{lj}=\beta_j\gamma_j(v_l)\) these say
+\(\sum_l z_{lj}^{\,m}=3\). Each row product is
+\(\prod_j\beta_j\), whose cube equals \(\prod_j w_j=1\).
+Lemma~\ref{complexdilatedcubictable} yields
+\(\prod_j\beta_j=1\). Therefore \(\prod_jd_j=27\)
+and the Laurent symbol of \(R\) equals one at every
+common complex zero.
+
+The Nullstellensatz (using invertible variables, and
+including the torsion relations) implies that some
+power \((R-I)^n\) belongs to the annihilating ideal.
+Together with \((R^3-I)C_B=0\), it implies
+\((R-I)C_B=0\): the greatest common divisor in
+\(\mathbb C[Y]\) of \((Y-1)^n\) and \(Y^3-1\)
+is \(Y-1\), and the corresponding Bezout identity may
+be evaluated at \(R\). Thus \(C_A=-C_B\).
+At the zero triple the identity reads
+\[
+ 1=\mathcal M(A^3)=-\mathcal M(B^3)=-1,
+\]
+a contradiction. This excludes a single period three
+without any assumption of full periodicity.
+
+Finally if \(p e_i\) is a period with \(p\) odd and
+\(9\nmid p\), write \(p=3^k m\), \(k=0\) or \(1\),
+\(\gcd(m,6)=1\). The sampled function \(x\mapsto f(mx)\)
+is again a binary solution by pointwise dilation and
+has period \(3^k e_i\). Period one is impossible by
+independence and the covering equation, and period
+three has just been excluded.
+\end{proof}
+
+\begin{remark}
+This is an infinite-lattice exclusion, strengthening the
+previous finite primary-group result
+(Theorem~\ref{primitivepurelineclosed}) and the
+four-odd-period results. In particular, the surviving
+three-odd-period case must have all three periods
+divisible by nine. It does not prove that any odd
+coordinate period exists, nor exclude arbitrary periods
+nine or higher. On an odd coordinate cycle, independence
+at all coprime-to-six scales confines occupied positions
+of a line to a single residue modulo three, so its
+three-consecutive-position sums are binary even at higher
+odd periods; however they need not be invariant under the
+unit shift. The affine-projection proof above requires
+that invariance, and does not silently extend to that case.
+No new general finite index is excluded here. Related
+literature rechecked: Williams \cite{Williams},
+Herva--Kari \cite{HKdecomp}, Bespalov et al.\
+\cite{Bespalov}. No bibliographic priority is asserted.
+The argument is an AI-assisted analytic draft, not a
+formally verified proof.
+\end{remark}
+
 
 \section{Open directions}
 The smallest index left by these arguments is \(5184\).
