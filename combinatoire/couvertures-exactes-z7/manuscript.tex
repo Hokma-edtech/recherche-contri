@@ -34,7 +34,7 @@ differences of coset means by parity translations. A joint
 argument for two characters and an averaging argument on two
 coordinate directions close the remaining cases. At order 3888,
 a signed ternary four-cube classification and invariant two-direction
-layer marginals eliminate the remaining triple characters. A further degree-two marginal argument excludes nonzero integral opposite-layer differences of triple order-four characters for arbitrary primary group orders. Four arbitrary odd coordinate periods are also excluded without assuming full periodicity. A triple-correlation Laurent-polynomial argument excludes even a single coordinate period three on the full lattice; every odd coordinate period must consequently be divisible by nine. Coordinate and two-coordinate diagonal periods prime to three are excluded on the full lattice, and the minimal unsigned finite quotient has nonzero, pairwise distinct generator images up to sign, with projective multiplicities at most three. For a minimal homocyclic unsigned quotient of rank three, the distinct-projective-class case reduces to a triangle geometry with three separated maximal socle normals. The existence question on
+layer marginals eliminate the remaining triple characters. A further degree-two marginal argument excludes nonzero integral opposite-layer differences of triple order-four characters for arbitrary primary group orders. Four arbitrary odd coordinate periods are also excluded without assuming full periodicity. A triple-correlation Laurent-polynomial argument excludes even a single coordinate period three on the full lattice; every odd coordinate period must consequently be divisible by nine. Coordinate and two-coordinate diagonal periods prime to three are excluded on the full lattice, and the minimal unsigned finite quotient has nonzero, pairwise distinct generator images up to sign, with projective multiplicities at most three. For a minimal homocyclic unsigned quotient of rank three, the distinct-projective-class case reduces to a triangle geometry with three separated maximal socle normals. In this triangle, every rank-three parity group of exponent at most eight is excluded by a saturated-socle signed Fourier argument. The existence question on
 the full lattice remains open in this work.
 \end{abstract}
 \maketitle
@@ -13105,8 +13105,264 @@ witness cannot lift with \(Q=C_8^3\).
 No general index bound or priority claim is made.
 \end{remark}
 
+
+\section{A saturated-socle obstruction and closure of exponent eight}
+
+\begin{lemma}\label{trianglesignedrigidity}
+In the distinct-projective homocyclic triangle geometry of
+Theorem~\ref{homocyclictriangle}, let \(Z_i\) be the set of
+all maximal unsigned multiplier zeros in normal \(i\), not
+merely those occurring in the support of \(g\).
+Let \(H_i^\ast\subset\widehat Q\) consist of the characters
+trivial on the four low parity generators and equal on
+the three high parity generators \(T_i\). This is a cyclic
+group, since its evaluation at \(q_i\) is injective.
+For every \(\psi\in H_i^\ast\) of order at least four, the
+zero set of its signed multiplier on the unsigned quotient
+\(P'\) is exactly \(Z_i\).
+\end{lemma}
+\begin{proof}
+Write \(n=3^k,d=n/3,\zeta=\exp(2\pi\mathrm i/n)\).
+The three high parity values are the same root \(u\)
+of order at least four, and the four low values are one.
+By linear disjointness of the odd and dyadic cyclotomic
+fields, the coefficient of \(1\) in the signed equation
+separates from the coefficients of \(u,u^{-1}\)
+(for order four these latter two are negatives).
+For a signed zero, with \(X_j=\chi(a_j)\), this gives
+\[
+ 4+\sum_{j\notin T_i}(X_j+X_j^{-1})=0.
+\]
+The polynomial in \(\zeta\) on the left has twelve
+nonnegative terms, including four at exponent zero.
+Divisibility by \(1+X^d+X^{2d}\) implies that its three
+coefficients at \(0,d,2d\) are equal and exhaust the twelve
+terms. Thus every low \(X_j\) is a primitive cube root.
+In particular, the exponents at the two other singleton
+generators are multiples of \(d\); the condition on
+\(a_0=d\epsilon\) then forces the exponent \(t\) at \(e_i\)
+to be a unit modulo three. The three high exponents
+are all congruent to \(t\) modulo \(d\), by the triangle
+generator form.
+
+If \(u\) has order at least eight, \(1,u,u^{-1}\)
+are linearly independent over the odd cyclotomic field,
+so the sum of the three high \(X_j\) is zero.
+If \(u\) has order four, the remaining equation is instead
+\(\sum_{j\in T_i}X_j-\sum_{j\in T_i}X_j^{-1}=0\).
+The two blocks \(t,-t\) modulo \(d\) are distinct
+since \(t\) is a unit and \(d\ge3\). Divisibility by
+the same cyclotomic polynomial forces the three coefficients
+within the first block to be equal, and likewise within
+the second. Hence also in this case
+\(\sum_{j\in T_i}X_j=0\). These conditions give an unsigned
+zero of maximal order and normal \(i\). Conversely every
+such unsigned zero is a signed zero for \(\psi\), by
+Lemma~\ref{arbitraryparitycommon}, since the orientations
+of its three high exponents agree.
+\end{proof}
+
+\begin{theorem}\label{trianglesaturated}
+Under the distinct-projective homocyclic triangle hypotheses,
+let \(D\ge2\) be a power of two for which \(h=Dg\) is integral,
+where \(g=\E_Q f\) is the unsigned projection of a binary
+solution. On each socle coset use the minimum-normalized
+decomposition
+\[
+ h=c_0+\sum_{i=1}^3 U_i,\qquad
+ \min U_i=0,\qquad S_i=\sum_{t\in\F_3}U_i(t).
+\]
+If \(c_0=0\), then every \(S_i\) is divisible by \(D/2\).
+The statement holds without identifying the actual ternary
+group \(P\) with its minimal unsigned quotient \(P'\).
+\end{theorem}
+\begin{proof}
+Let \(\pi:P\to P'\) be the quotient map, and put
+\[
+ \bar f(x,q)=\E_{\pi(p)=x}f(p,q).
+\]
+This is nonnegative with values in
+\(|\ker\pi|^{-1}\Z\) and still satisfies the projected
+translation equation on \(P'\times Q\).
+Let \(\mathcal P_i\) denote Fourier projection in \(x\)
+onto \(Z_i\), and put \(A_i(x,q)=\mathcal P_i\bar f(x,q)\).
+The set \(Z_i\) is stable under every cyclotomic Galois
+automorphism, so the convolution kernel of \(\mathcal P_i\)
+is an integer divided by \(|P'|\): the numerator is a
+Galois-invariant sum of roots of unity, hence a rational
+algebraic integer. Consequently each \(A_i(x,q)\) is
+rational with denominator dividing the odd integer \(|P|\).
+
+For each fixed \(x\), the parity Fourier support of \(A_i\)
+is contained in \(H_i^\ast\), by
+Lemma~\ref{arbitraryparitycommon}. For every
+\(\psi\in H_i^\ast\) of order at least four,
+Lemma~\ref{trianglesignedrigidity} gives the stronger
+identity
+\[
+ \mathcal P_i L_\psi=L_\psi,\qquad
+ L_\psi(x)=\E_Q\bar f(x,q)\overline{\psi(q)}.
+\]
+Choose \(x\) in the given coset at which all three \(U_i\)
+attain their minima independently. Since \(c_0=0\),
+\(g(x)=0\), hence \(\bar f(x,q)=0\) for every \(q\).
+In particular \(L_\psi(x)=0\) for all \(\psi\).
+Thus the parity Fourier expansion of \(A_i(x,\cdot)\)
+at this point has only the trivial character and possibly
+the unique character of order two in the cyclic group
+\(H_i^\ast\). It follows that its average over \(Q\)
+is the average of at most two of its values
+(take any element on which the order-two character is
+negative if that character occurs). Therefore
+\(2\E_Q A_i(x,q)\in |P|^{-1}\Z\).
+
+On the other hand \(\E_Q A_i=\mathcal P_i g\).
+The separated socle decomposition identifies this at
+the chosen minimum with \(-S_i/(3D)\): all other unsigned
+frequencies are constant on the \(i\)-th socle line,
+and the component of normal \(i\) has zero line mean.
+Since \(|P|\) is odd, integrality of
+\(-2|P|S_i/(3D)\) implies \(D\mid2S_i\), as claimed.
+This proof does not assume that signed Fourier modes
+outside the unsigned support are absent; their exclusion
+for the specified characters is exactly the content
+of Lemma~\ref{trianglesignedrigidity}.
+\end{proof}
+
+\begin{corollary}\label{triangleC8closed}
+The distinct-projective homocyclic triangle cannot have
+\(Q=C_8^3\). More generally, in the rank-three parity setting,
+there is no such triangle with \(8g\) integral and all
+coefficients of one maximal normal quarter-integral
+(\(4B_\chi\in\mathcal O\)).
+\end{corollary}
+\begin{proof}
+Relabel the quarter-integral normal as 3.
+The trace is \(w=(4,4,8)\) for \(h=8g\) by
+Theorem~\ref{triangletwoquarter}, and its third line sums
+are even by the odd-order Fourier inversion argument.
+The residue screen and its line-transport conclusion in
+Proposition~\ref{triangleC8residues} require exactly these
+hypotheses (and the triangle geometry), not the parity
+generator normal form. Thus \(S_3=2\) above two residues
+of \(r_3\). Choose any low-trace socle coset with such
+a residue. Then \(3c_0+\sum_i S_i=4\), so \(c_0=0\).
+Theorem~\ref{trianglesaturated} now forces \(4\mid S_3\),
+contradicting \(S_3=2\).
+For \(Q=C_8^3\), exponent quantization gives \(8g\)
+integral, and the remark after
+Theorem~\ref{triangletwononeighth} supplies the
+quarter-integral normal. This closes the case, including
+all 96 geometries left by the earlier signed-fibre screen.
+\end{proof}
+
+\begin{remark}
+Together with the prior rank-three restrictions, this
+excludes every rank-three parity group of exponent at
+most eight in the specified triangle geometry. The new
+saturation argument is analytic; the exponent-eight
+conclusion inherits the small exact residue calculation
+of Proposition~\ref{triangleC8residues}, not the larger
+signed-rank screen of Theorem~\ref{triangleC8signedscreen}.
+The general saturation theorem has no upper bound on the
+parity exponent or rank.
+\end{remark}
+
+\section{First saturation screen at exponent sixteen}
+
+\begin{proposition}\label{triangleC16screen}
+For \(Q=C_{16}^3\) in the same triangle geometry, at most
+189 of the 729 reduced polynomial residue triples can
+survive the necessary low-plane capacity and saturation
+conditions described below. This is not a closure of
+the exponent-sixteen case.
+\end{proposition}
+\begin{proof}
+Take \(D=16\), \(h=16g\) integral by exponent quantization,
+and translate residues so \(w=(8,8,16)\).
+There cannot be common characters of order sixteen
+at all three maximal normals: their evaluations on
+the singleton generators, after taking fifteenth or
+other suitable odd powers to normalize primitive values,
+would give independent coordinate characters, since
+the singleton generators form a basis modulo two by the
+three independent signs and thus a basis of \(C_{16}^3\).
+All three would annihilate \(q_0\), forcing \(q_0=0\),
+contrary to Theorem~\ref{trianglecompulsorysigns}.
+Hence one normal, labelled 3, has
+\(8B_\chi\in\mathcal O\) at all its supported frequencies
+by the common-character averaging argument.
+Its line sums \(S_3\) are even.
+
+The canonical residues \(s_i=S_i\bmod3\) have the same
+transverse affine polynomial form as in
+Proposition~\ref{triangleC8residues}, but the trace now
+satisfies \(w(J)\equiv J^2+2J+2\bmod3\).
+Thus with cyclic indices their formula is
+\[
+ s_i=r_i^2+\ell_i r_i+C_i+(b_i+c_i r_i)v_i,\qquad
+ c_i-c_{i+1}=2,\quad
+ \ell_i=2-b_{i-1}+b_{i+1},\quad \sum_i C_i=2
+ \quad\text{in }\F_3.
+\]
+The least possible integer values of the three line sums
+are \(s_1,s_2,\eta(s_3)\) with \(\eta=(0,4,2)\).
+If these sum to eight on a low plane, they must be
+the actual line sums and \(c_0=0\).
+Each is at most four, and at least one is positive,
+contradicting Theorem~\ref{trianglesaturated}, which
+requires each to be divisible by eight. Reject every
+such pattern. The following complete exact enumeration
+counts the surviving necessary patterns.
+\begin{verbatim}
+from itertools import product
+R = list(product(range(3), repeat=3))
+W = [8,8,16]
+eta = [0,4,2]
+capacity = survivors = 0
+for c0 in range(3):
+    c = [c0,(c0-2)%3,(c0-4)%3]
+    for b in R:
+        L = [(2-b[(i-1)%3]+b[(i+1)%3])%3
+             for i in range(3)]
+        for x,y in product(range(3),repeat=2):
+            C = [x,y,(2-x-y)%3]
+            S = {r:tuple((r[i]**2+L[i]*r[i]+C[i]
+                   +(b[i]+c[i]*r[i])*
+                   (r[(i+1)%3]-r[(i+2)%3]))%3
+                   for i in range(3)) for r in R}
+            assert all(sum(s)%3==W[sum(r)%3]%3
+                       for r,s in S.items())
+            M = {r:s[0]+s[1]+eta[s[2]]
+                 for r,s in S.items()}
+            if any(m>W[sum(r)%3] for r,m in M.items()):
+                continue
+            capacity += 1
+            if any(sum(r)%3!=2 and m==8
+                   for r,m in M.items()):
+                continue
+            survivors += 1
+assert capacity==729 and survivors==189
+\end{verbatim}
+The test counts labelled residue triples, not actual
+configurations or inequivalent geometries. A surviving
+pattern need not have any consistent line arrays or
+binary lift.
+\end{proof}
+
+\begin{remark}
+The remaining task is to exploit nonzero minimum
+\(c_0\) and the corresponding quantitative signed
+fibre constraints; the saturation theorem alone cannot
+be applied there. Related literature checked at the
+bibliographic and abstract level: Williams~\cite{Williams},
+Herva--Kari~\cite{HKdecomp}, and Bespalov et al.~\cite{Bespalov}.
+No priority claim, independent author validation, or full
+compilation is asserted.
+\end{remark}
+
 \section{Open directions}
-The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent. Theorems~\ref{trianglethreequarter} and~\ref{trianglequartertrace}, and Corollary~\ref{triangletwoeight}, strengthen these: in the triangle with rank-three parity all three factors must have order at least four and at least two must have order at least eight. Theorem~\ref{triangletwononeighth} forces two distinct normals to have non-quarter-integral coefficients and excludes $C_8^2\times C_4$ as well. Theorem~\ref{triangleC8normalform} and Proposition~\ref{triangleC8residues} reduce the exponent-eight homocyclic parity group to four labelled parity correction triples and 27 necessary residue patterns; that case is still open. Proposition~\ref{triangleC8exactcapacity} fixes all three line sums and Proposition~\ref{triangleC8edgewitness} constructs an exponent-eight unsigned witness obeying all projected edge inequalities. Theorem~\ref{triangleC8signedscreen} uses signed-fibre vanishing to exclude 800 of 896 necessary labelled geometries uniformly in the ternary exponent; 96 remain after this test. These do not close the full triangle or unrestricted lattice.
+The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent. Theorems~\ref{trianglethreequarter} and~\ref{trianglequartertrace}, and Corollary~\ref{triangletwoeight}, strengthen these: in the triangle with rank-three parity all three factors must have order at least four and at least two must have order at least eight. Theorem~\ref{triangletwononeighth} forces two distinct normals to have non-quarter-integral coefficients and excludes $C_8^2\times C_4$ as well. Theorem~\ref{triangleC8normalform} and Proposition~\ref{triangleC8residues} reduce the exponent-eight homocyclic parity group to four labelled parity correction triples and 27 necessary residue patterns; that case is still open. Proposition~\ref{triangleC8exactcapacity} fixes all three line sums and Proposition~\ref{triangleC8edgewitness} constructs an exponent-eight unsigned witness obeying all projected edge inequalities. Theorem~\ref{triangleC8signedscreen} uses signed-fibre vanishing to exclude 800 of 896 necessary labelled geometries uniformly in the ternary exponent; 96 remain after that historical test. Corollary~\ref{triangleC8closed} now excludes the entire exponent-eight rank-three triangle (including those 96 geometries) using the saturated-socle obstruction in Theorem~\ref{trianglesaturated}. Proposition~\ref{triangleC16screen} starts the exponent-sixteen homocyclic parity case, leaving 189 necessary residue triples. These results do not close the full triangle or unrestricted lattice.
 Theorem~\ref{universaltriple} closes the integral
 triple case uniformly for arbitrary primary groups,
 but does not imply integrality of arbitrary parity projections.
