@@ -12818,8 +12818,295 @@ Herva--Kari \cite{HKdecomp}, Bespalov et al.\ \cite{Bespalov}.
 No priority claim or independent author validation is made.
 \end{remark}
 
+
+\section{Exponent eight: a signed fibre vanishing screen}
+
+\begin{theorem}\label{triangleC8signedscreen}
+Under the hypotheses of Theorem~\ref{triangleC8normalform},
+relabel the first two normals so that its distinguished
+index \(i\) is 1. Write the three rows of ternary corrections
+in the incident--incident--opposite order as
+\[
+ R_1=(\delta_{12,1},\delta_{13,1},\delta_{23,1}),\quad
+ R_2=(\delta_{12,2},\delta_{23,2},\delta_{13,2}),\quad
+ R_3=(\delta_{13,3},\delta_{23,3},\delta_{12,3}),
+\]
+and \(a_0=d(\epsilon_1,\epsilon_2,\epsilon_3)\) with
+\(\epsilon_j\in\{1,2\}\) interpreted modulo three.
+Let \(\alpha=\epsilon_{13}\) denote the binary pair correction
+in Theorem~\ref{triangleC8normalform} (distinct from the
+ternary coordinates \(\epsilon_j\)).
+Among the \(896=2^2\cdot14\cdot8\cdot2\) labelled choices of
+\((R_1,R_2,R_3,\epsilon,\alpha)\) allowed by the previously
+established row and parity conditions, at most 96 survive
+the signed-fibre vanishing test below. This is uniform in
+\(k\ge2\) and does not require the actual ternary group
+\(P\) to equal the minimal unsigned quotient \(P'\).
+In particular no choice with \(\epsilon_1\ne\epsilon_3\)
+survives. The full exponent-eight case is not yet closed.
+\end{theorem}
+\begin{proof}
+The 27 surviving residue patterns in
+Proposition~\ref{triangleC8residues} have \(c_3=0\) and
+\(c_1,c_2\ne0\) in its reduced polynomial notation. Therefore
+normals 1 and 2 must both have two supported phase families,
+which forces \(R_1,R_2\in\{(0,0,1),(0,0,2)\}\) by
+Theorem~\ref{triangledoublephase}. Row 3 has at least one
+allowed family, giving fourteen choices by
+Corollary~\ref{trianglephasecount}. The nonzero coordinates
+of \(a_0/d\) follow from its primitive cube-root evaluations
+under the three maximal normals. The binary correction
+triples with \(i=1\) give exactly the two choices of \(\alpha\).
+This count is of labelled necessary geometries after
+relabeling, not of inequivalent groups or solutions.
+
+Let \(\psi\) be any of the four common signed characters at
+the order-three direction from Theorem~\ref{triangleC8normalform},
+and let \(u=\psi(q_3)\) be its primitive eighth root.
+For the signed Fourier multiplier on \(P'\times Q\), put
+\(X_j=\chi(a_j)\) for a character \(\chi\) of \(P'\).
+The parity values at indices \(0,2,13\) are \(-1,1,1\).
+The other four values are \((-1)^\alpha u^{-1},u,
+-u^{-1},(-1)^{1-\alpha}u\) at indices \(1,3,12,23\),
+respectively. These follow by direct substitution of
+\(\psi(q_1)=(-1)^\alpha u^{-1}\) and
+\(\psi(q_2)=1\) into the normal form.
+For \(\alpha=1\) the third value is still \(-u^{-1}\),
+since \(\epsilon_{12}=1-\alpha\).
+Linear disjointness of the odd cyclotomic field and the
+eighth-root field separates the coefficient of 1 and
+those of \(u,u^{-1}\). The former gives
+\[
+ 4-X_0-X_0^{-1}+X_2+X_2^{-1}
+                       +X_{13}+X_{13}^{-1}=0.
+\]
+If \(X_0\ne1\), it is a primitive cube root and the left
+side is at least one as a real number. Hence \(X_0=1\).
+Then \(2+X_2+X_2^{-1}+X_{13}+X_{13}^{-1}=0\).
+Both \(X_2\) and \(X_{13}\) are primitive cube roots:
+a higher-order root and its inverse would occupy two
+distinct nonzero exponent blocks modulo \(d\), each
+requiring three terms by divisibility by \(\Phi_{3^k}\);
+there are only four nonconstant terms. The remaining
+cube-root possibilities give the assertion directly.
+
+Write characters in exponent coordinates modulo \(n=3^k\),
+so necessarily \(\chi=(t,db,-t+dc)\) with \(b\ne0\).
+Here \(c\) may be zero. Write \(x_j\) for its exponent at
+generator \(a_j\), only within this multiplier calculation.
+The coefficient of \(u\) gives the multiset equalities
+\[
+ \begin{array}{ll}
+ \{x_3,-x_1\}=\{x_{23},-x_{12}\},&\alpha=0,\\
+ \{x_3,x_{23}\}=\{-x_1,-x_{12}\},&\alpha=1.
+ \end{array}
+\]
+Indeed equality of sums of two unit roots of odd order
+implies equality as multisets: the midpoint determines
+the unordered chord unless it is zero, and zero is
+impossible for two roots of odd order. These conditions,
+together with the constant coefficient conditions, are
+also sufficient by substitution. They are identical for
+all four possible \(u\).
+Every exponent in either displayed multiset is congruent
+to \(-t\) modulo \(d\). After subtracting \(-t\) and dividing
+by \(d\), the conditions depend only on \(t\bmod3,b,c\)
+and the fixed corrections; the constant coefficient
+conditions do too. Thus the set \(\mathcal F\) of allowed
+triples \((t\bmod3,b,c)\) can be computed at \(n=9,d=3\),
+using \(t=0,1,2\), for every exponent \(k\).
+
+Now consider the complex signed fibre
+\[
+ L_\psi(x)=\E_{\substack{p\in P:\ \pi(p)=x\\q\in Q}}
+                 f(p,q)\overline{\psi(q)},\qquad x\in P',
+\]
+where \(\pi:P\to P'\) is the quotient map. Averaging over
+its kernel is legitimate because the equation commutes
+with translations. This fibre has the signed multiplier
+support just computed; it vanishes whenever \(h(x)=0\),
+by nonnegativity of \(f\). Fix \(z_0\in\{0,\dots,d-1\}\),
+and let \(x_1-x_3=z_0+dv\) modulo \(n\). On this slice its
+value depends only on \((v,r_2,r_3)\), and is a linear
+combination of the functions
+\[
+ (v,r_2,r_3)\longmapsto
+     \omega^{t_0v+br_2+cr_3},\qquad (t_0,b,c)\in\mathcal F.
+\]
+This follows by grouping the actual Fourier coefficients
+with \(t\equiv t_0\bmod3\), absorbing their factors
+\(\exp(2\pi i t z_0/n)\) into complex coefficients.
+There is no assumption of vanishing of signed modes outside
+the unsigned support.
+
+For every residue triple \(r\) with \(r_1-r_3=z_0\bmod3\)
+and \(\sum_i s_i(r)=w(J(r))\), the constant \(c_0\) in the
+minimum-normalized decomposition is zero, by
+Proposition~\ref{triangleC8exactcapacity}.
+On any socle coset above this triple, choose minima of
+the three separated components to obtain \(h=0\).
+The minimum set of \(U_1\) has at least two points if
+\(s_1\le1\), and at least one otherwise. The minimum set
+of \(U_3\) is the whole three-point line when \(s_3=0\)
+and has two points when \(s_3=2\), since its differences
+are even. The possible differences of two subsets of a
+three-element group with combined size at least four
+fill the group. Thus for the fixed \(z_0,r_2,r_3\),
+the fibre vanishes at every \(v\) unless \(s_1=s_3=2\);
+in that exceptional case at least two values vanish.
+To see that these are points of the specified slice,
+choose \(x_3\bmod d\) with residue \(r_3\), set
+\(x_1\bmod d=x_3+z_0\bmod d\), and then vary the two
+socle digits independently over their minima. A fixed
+carry only translates the set of their differences.
+The second socle digit can independently be chosen at a
+minimum. The fibre value depends on no other coordinates.
+
+For each possible \(\mathcal F\) and each of the 27
+residue patterns, the following finite test examines
+all three residues of \(z_0\) and all choices of the
+potentially missing vanishing point in each exceptional
+row. It computes ranks over \(\mathbb F_7\) by sending
+\(\omega\) to 2. Full column rank there implies full
+complex column rank, because the entries are cyclotomic
+integers and a nonzero minor after reduction cannot have
+been zero before reduction. A geometry passes the
+\emph{exclusion} test if the matrix has full column rank
+in every one of these tests. This forces \(L_\psi=0\)
+on all slices, for each of the four \(\psi\), contradicting
+the required nonintegral unsigned coefficient at \(J\)
+from Theorem~\ref{trianglecompulsorysigns}: without those
+four common signed modes, its unnormalized \(P\)-Fourier
+coefficient is constant in \(q\) and hence integral in
+the cyclotomic ring.
+
+Here is the standalone enumeration and certificate
+verification (all arithmetic is exact).
+\begin{verbatim}
+from itertools import product
+from collections import Counter
+R = list(product(range(3), repeat=3))
+W = [4,4,8]
+eta = [0,4,2]
+patterns = []
+for c0 in range(3):
+    c = [c0,(c0-1)%3,(c0-2)%3]
+    for b in R:
+        L = [(1-b[(i-1)%3]+b[(i+1)%3])%3
+             for i in range(3)]
+        for x,y in product(range(3), repeat=2):
+            C = [x,y,(1-x-y)%3]
+            S = {r:tuple((2*r[i]**2+L[i]*r[i]+C[i]
+                   +(b[i]+c[i]*r[i])*
+                   (r[(i+1)%3]-r[(i+2)%3]))%3
+                   for i in range(3)) for r in R}
+            if all(s[0]+s[1]+eta[s[2]]<=W[sum(r)%3]
+                   for r,s in S.items()):
+                patterns.append(S)
+assert len(patterns)==27
+D = [(0,0,1),(0,0,2)]
+rows = [r for r in R if any(
+    {(b+r[0])%3,(c+r[1])%3}=={1,2}
+    and (b+c+r[2])%3
+    for b,c in product((1,2),repeat=2))]
+assert len(rows)==14
+spec = Counter()
+for r1,r2,r3 in product(D,D,rows):
+    a12 = (1+3*r1[0],1+3*r2[0],3*r3[2])
+    a13 = (1+3*r1[1],3*r2[2],1+3*r3[0])
+    a23 = (3*r1[2],1+3*r2[1],1+3*r3[1])
+    for eps in product((1,2),repeat=3):
+        for alpha in (0,1):
+            F = []
+            for t,b,c in R:
+                x = (t,3*b,(-t+3*c)%9)
+                dot = lambda a:sum(v*w for v,w in zip(a,x))%9
+                if 3*dot(eps)%9 or x[1] not in (3,6):
+                    continue
+                y12,y13,y23 = map(dot,(a12,a13,a23))
+                if y13 not in (3,6):
+                    continue
+                if alpha==0:
+                    ok = sorted([x[2],-x[0]%9]) == \
+                         sorted([y23,-y12%9])
+                else:
+                    ok = sorted([x[2],y23]) == \
+                         sorted([-x[0]%9,-y12%9])
+                if ok:
+                    F.append((t,b,c))
+            if eps[0]!=eps[2]:
+                assert all(t==0 for t,b,c in F)
+            spec[tuple(F)] += 1
+assert sum(spec.values())==896 and len(spec)==14
+def rank(A,p):
+    A = [list(row) for row in A]
+    k = 0
+    for j in range(len(A[0])):
+        i = next((i for i in range(k,len(A)) if A[i][j]),None)
+        if i is None:
+            continue
+        A[i],A[k] = A[k],A[i]
+        A[k] = [v*pow(A[k][j],-1,p)%p for v in A[k]]
+        for i in range(k+1,len(A)):
+            A[i] = [(v-A[i][j]*w)%p for v,w in zip(A[i],A[k])]
+        k += 1
+    return k
+for p,omega in ((7,2),(13,3)):
+    fail = Counter()
+    tested = 0
+    for F in spec:
+        for S in patterns:
+            for z in range(3):
+                V = [(r,s) for r,s in S.items()
+                     if (r[0]-r[2])%3==z
+                     and sum(s)==W[sum(r)%3]]
+                amb = [r for r,s in V if s[0]==s[2]==2]
+                for missing in product(range(3),repeat=len(amb)):
+                    M = dict(zip(amb,missing))
+                    pts = [(v,r[1],r[2]) for r,s in V
+                           for v in range(3)
+                           if r not in M or v!=M[r]]
+                    A = [[pow(omega,sum(x*y for x,y in
+                           zip(a,t))%3,p) for t in F] for a in pts]
+                    k = rank(A,p)
+                    tested += 1
+                    if k<len(F):
+                        fail[F] += 1
+                        assert len(F)-k==1
+    assert tested==10206 and sum(fail.values())==1134
+    assert len(fail)==7
+    assert sum(spec[F] for F in fail)==96
+    assert all(len(F)>2 for F in fail)
+\end{verbatim}
+There are fourteen local support types, and seven pass all
+rank tests. Their multiplicities among the 896 geometries
+sum to 800. The other seven types account for 96 geometries;
+a rank deficiency in this test is not an existence result.
+In particular all types having no unit \(t\) are excluded
+(as checked in the code, their local support consists of
+the two \(t_0=0\) triples). If \(\epsilon_1\ne\epsilon_3\),
+\(X_0=1\) requires \(t=0\bmod3\), proving the stated
+subcase. The computation uses only 27-point matrices and
+does not scale with the actual group order.
+\end{proof}
+
+\begin{remark}
+The rank computation is a computer-assisted exclusion
+certificate, not a formal proof check. The two finite
+fields give the same counts, and in every deficient test
+the observed rank is one below the number of columns.
+The remaining geometries require consistency of those
+one-dimensional kernels between slices and further binary
+constraints. The earlier unsigned edge-compatible witness
+has all \(R_3\) incident corrections zero and opposite
+correction one, with all \(\epsilon_j=1\); its two parity
+correction choices give no unit \(t\), so this particular
+witness cannot lift with \(Q=C_8^3\).
+No general index bound or priority claim is made.
+\end{remark}
+
 \section{Open directions}
-The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent. Theorems~\ref{trianglethreequarter} and~\ref{trianglequartertrace}, and Corollary~\ref{triangletwoeight}, strengthen these: in the triangle with rank-three parity all three factors must have order at least four and at least two must have order at least eight. Theorem~\ref{triangletwononeighth} forces two distinct normals to have non-quarter-integral coefficients and excludes $C_8^2\times C_4$ as well. Theorem~\ref{triangleC8normalform} and Proposition~\ref{triangleC8residues} reduce the exponent-eight homocyclic parity group to four labelled parity correction triples and 27 necessary residue patterns; that case is still open. Proposition~\ref{triangleC8exactcapacity} fixes all three line sums and Proposition~\ref{triangleC8edgewitness} constructs an exponent-eight unsigned witness obeying all projected edge inequalities. These do not close the full triangle or unrestricted lattice.
+The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent. Theorems~\ref{trianglethreequarter} and~\ref{trianglequartertrace}, and Corollary~\ref{triangletwoeight}, strengthen these: in the triangle with rank-three parity all three factors must have order at least four and at least two must have order at least eight. Theorem~\ref{triangletwononeighth} forces two distinct normals to have non-quarter-integral coefficients and excludes $C_8^2\times C_4$ as well. Theorem~\ref{triangleC8normalform} and Proposition~\ref{triangleC8residues} reduce the exponent-eight homocyclic parity group to four labelled parity correction triples and 27 necessary residue patterns; that case is still open. Proposition~\ref{triangleC8exactcapacity} fixes all three line sums and Proposition~\ref{triangleC8edgewitness} constructs an exponent-eight unsigned witness obeying all projected edge inequalities. Theorem~\ref{triangleC8signedscreen} uses signed-fibre vanishing to exclude 800 of 896 necessary labelled geometries uniformly in the ternary exponent; 96 remain after this test. These do not close the full triangle or unrestricted lattice.
 Theorem~\ref{universaltriple} closes the integral
 triple case uniformly for arbitrary primary groups,
 but does not imply integrality of arbitrary parity projections.
