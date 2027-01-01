@@ -34,7 +34,7 @@ differences of coset means by parity translations. A joint
 argument for two characters and an averaging argument on two
 coordinate directions close the remaining cases. At order 3888,
 a signed ternary four-cube classification and invariant two-direction
-layer marginals eliminate the remaining triple characters. A further degree-two marginal argument excludes nonzero integral opposite-layer differences of triple order-four characters for arbitrary primary group orders. Four arbitrary odd coordinate periods are also excluded without assuming full periodicity. A triple-correlation Laurent-polynomial argument excludes even a single coordinate period three on the full lattice; every odd coordinate period must consequently be divisible by nine. Coordinate and two-coordinate diagonal periods prime to three are excluded on the full lattice, and the minimal unsigned finite quotient has nonzero, pairwise distinct generator images up to sign, with projective multiplicities at most three. The existence question on
+layer marginals eliminate the remaining triple characters. A further degree-two marginal argument excludes nonzero integral opposite-layer differences of triple order-four characters for arbitrary primary group orders. Four arbitrary odd coordinate periods are also excluded without assuming full periodicity. A triple-correlation Laurent-polynomial argument excludes even a single coordinate period three on the full lattice; every odd coordinate period must consequently be divisible by nine. Coordinate and two-coordinate diagonal periods prime to three are excluded on the full lattice, and the minimal unsigned finite quotient has nonzero, pairwise distinct generator images up to sign, with projective multiplicities at most three. For a minimal homocyclic unsigned quotient of rank three, the distinct-projective-class case reduces to a triangle geometry with three separated maximal socle normals. The existence question on
 the full lattice remains open in this work.
 \end{abstract}
 \maketitle
@@ -11360,6 +11360,147 @@ and Herva--Kari \cite{HKdecomp}. These arguments are
 AI-assisted working proofs for independent author review.
 \end{remark}
 
+
+
+\section{Homocyclic ternary rank three: a triangle geometry and socle separation}
+
+The projective multiplicity obstruction has a further consequence when
+the minimal unsigned quotient is homocyclic of rank three. It does
+not impose a bound on the parity group.
+
+\begin{theorem}\label{homocyclictriangle}
+Suppose an integer projection \(h\) with mean \(2m/9\), \(3\nmid m\),
+satisfies the projected equation in Section~1, and its minimal
+period quotient is \(P'=(\Z/3^k\Z)^3\), \(k\ge2\). Write
+\(K=P'[3]\), \(d=3^{k-1}\). Then:
+\begin{enumerate}
+\item Every nonprimitive generator belongs to \(K\), and at most one
+such generator exists. If all seven generators are primitive, the
+number of distinct projective classes of their reductions modulo
+three is at most five.
+\item If the nonzero projective reductions are pairwise distinct,
+there is exactly one nonprimitive generator \(a_0\in K\setminus
+\{0\}\). After choosing coordinates and orienting the other six
+generators, their images in \(P'/K\) are
+\[
+ e_1,e_2,e_3,\quad e_1+e_2,\ e_1+e_3,\ e_2+e_3
+ \quad\text{in }(\Z/d\Z)^3 .
+\]
+The order-three Fourier support of \(h\) is contained in the unique
+projective direction \(J(x)=x_1+x_2+x_3\bmod3\), and is nonempty.
+Every higher-order support character has order exactly \(3^k\).
+Its high triple is one of the three sets consisting of singleton
+\(e_i\) and the two pair sums containing \(e_i\).
+\item In the geometry in (2), the restriction of \(h\) to every
+\(K\)-coset is a sum of three integer-valued one-variable functions
+and an integer constant in the socle coordinates. Moreover
+\[
+ (I+T_{a_0}+T_{-a_0})h=3\E_Kh=w(J(x)),
+ \qquad w(0)+w(1)+w(2)=2m,\quad w(j)\in\Z.
+\]
+If \(0\le h\le m\), then \(0\le w(j)\le3m\).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Minimality implies that the restrictions to \(K\) of the
+order-\(3^k\) support characters span \(\widehat K\): otherwise
+a nonzero common annihilator in \(K\) is a period, since all
+lower-order characters are trivial on \(K\). Choose three
+such characters with independent restrictions. Their exponents
+are coordinates on \(P'\), since their matrix is invertible
+modulo three and hence modulo \(3^k\). At a nonprimitive generator
+each of these characters has a primitive cube root as its value
+(Lemma~\ref{cyclo}), so all three coordinates of that generator
+are \(\pm d\), in particular it lies in \(K\). The bound of one
+nonprimitive generator follows from
+Theorem~\ref{unsignedprojectivemultiplicity}.
+
+In these coordinates the reduction matrix modulo three has
+exactly three nonzero entries in each row, by Lemma~\ref{cyclo}.
+If all seven columns are nonzero, at most two have weight at
+least two, because the total weight is nine. At least five
+columns are consequently supported on single coordinate axes.
+They represent at most three projective classes, and the other
+columns add at most two classes. This proves (1).
+
+In the distinct-class situation there must therefore be one
+zero column. Of the six remaining columns at least three have
+weight one, and at most three can have weight one because their
+projective classes are distinct. Thus exactly three have weight
+one (one on each axis) and three have weight two. The row sums
+imply that each pair of axes occurs once among the latter three.
+Orienting columns, the six reductions are represented by
+\(e_i\) and \(e_i+s_{ij}e_j\), \(i<j\), \(s_{ij}\in\{1,-1\}\).
+
+The necessary witness condition from the proof of
+Theorem~\ref{unsignedprojectivemultiplicity} applied to \(a_0\)
+requires a supported order-three character: \(a_0\) cannot be high.
+Its normal has all three coordinates nonzero (by the singleton
+columns), and is nonzero on each pair column. Over \(\F_3\), for
+nonzero \(u_i,u_j\) this is equivalent to \(u_i=s_{ij}u_j\).
+Hence \(s_{12}s_{13}s_{23}=1\). Rescaling coordinate signs and
+orienting the singleton and pair columns makes all pair signs
+positive; the order-three normal is then uniquely projectively
+\((1,1,1)\).
+
+For a higher-order support character, its top order-three power
+has a normal whose evaluation vector on the seven reductions
+has weight exactly three. For a normal of weight two in the
+three coordinates, the two singleton evaluations and the two
+pairs meeting its zero coordinate are nonzero, giving weight
+at least four. For a normal of weight three, the three singleton
+evaluations are nonzero and at least one pair sum is nonzero
+(three nonzero scalars cannot be pairwise opposite).
+Consequently a weight-three evaluation vector must come from
+a coordinate-axis normal, and its high set is precisely the
+stated triple. Also any support character of order between nine
+and \(3^{k-1}\) would annihilate \(K\) and thus \(a_0\), forbidden
+by Lemma~\ref{cyclo}. This excludes all intermediate orders.
+
+Return to the three chosen maximal characters giving the
+coordinate system. Their high exponents in each row, after the
+above orientations, have the same reduction modulo three.
+The three phases in Lemma~\ref{cyclo} therefore have the same
+orientation, so their exponents agree modulo \(d\). Low exponents
+are zero modulo \(d\). Multiplying each coordinate by a unit
+gives the displayed six columns modulo \(d\). The rescaling
+can be chosen to be one modulo three after the orientations
+have made the nonzero reductions equal to \(1\). This completes
+the coordinate description.
+
+On any \(K\)-coset, the order-three characters are constant
+and the maximal characters restrict to the three coordinate
+normals just obtained (each nontrivial on its own coordinate).
+Fourier inversion therefore gives a real additive function of
+the three socle coordinates. It is integer-valued. Choosing a
+basepoint in the coset and varying one socle coordinate at a
+time shows that each additive summand can be normalized to
+vanish at the basepoint and is then integer-valued. The base
+value is an integer too.
+
+Finally the three-point average along \(a_0\) kills every
+maximal character because its value at \(a_0\) is a primitive
+cube root, and fixes the constant and order-three support.
+The same is true of averaging over \(K\). Thus the identity
+for \(w\) holds, its integrality follows from the left side,
+and the mean gives its sum \(2m\). If \(0\le h\le m\), the
+unconditional bounds are immediate. 
+\end{proof}
+
+\begin{remark}
+The distinct-class rank-three case has
+thus been reduced to one coarse ternary normal and three
+maximal socle directions, with a triangle of high triples.
+In particular, the seven primitive columns with no repetitions,
+or with just one repeated pair and all others distinct, are
+excluded in a minimal homocyclic rank-three unsigned quotient.
+Repeated-class geometries, nonhomocyclic rank three, signed
+lifting in the triangle case, and the infinite problem remain
+open. No new universal period-index exclusion is claimed.
+Related literature rechecked: Williams \cite{Williams} and
+Herva--Kari \cite{HKdecomp}. This is an AI-assisted working
+proof, not an assertion of bibliographic priority.
+\end{remark}
 
 \section{Open directions}
 The smallest index left by these arguments is \(5184\).
