@@ -34,7 +34,7 @@ differences of coset means by parity translations. A joint
 argument for two characters and an averaging argument on two
 coordinate directions close the remaining cases. At order 3888,
 a signed ternary four-cube classification and invariant two-direction
-layer marginals eliminate the remaining triple characters. A further degree-two marginal argument excludes nonzero integral opposite-layer differences of triple order-four characters for arbitrary primary group orders. Four arbitrary odd coordinate periods are also excluded without assuming full periodicity. A triple-correlation Laurent-polynomial argument excludes even a single coordinate period three on the full lattice; every odd coordinate period must consequently be divisible by nine. Coordinate and two-coordinate diagonal periods prime to three are excluded on the full lattice, and the minimal unsigned finite quotient has nonzero, pairwise distinct generator images up to sign, with projective multiplicities at most three. For a minimal homocyclic unsigned quotient of rank three, the distinct-projective-class case reduces to a triangle geometry with three separated maximal socle normals. In this triangle, every rank-three parity group of exponent at most eight is excluded by a saturated-socle signed Fourier argument. If the actual ternary group also has rank three, incompatible parity marginals exclude the triangle for every parity group, without an exponent bound. The existence question on
+layer marginals eliminate the remaining triple characters. A further degree-two marginal argument excludes nonzero integral opposite-layer differences of triple order-four characters for arbitrary primary group orders. Four arbitrary odd coordinate periods are also excluded without assuming full periodicity. A triple-correlation Laurent-polynomial argument excludes even a single coordinate period three on the full lattice; every odd coordinate period must consequently be divisible by nine. Coordinate and two-coordinate diagonal periods prime to three are excluded on the full lattice, and the minimal unsigned finite quotient has nonzero, pairwise distinct generator images up to sign, with projective multiplicities at most three. For a minimal homocyclic unsigned quotient of rank three, the distinct-projective-class case reduces to a triangle geometry with three separated maximal socle normals. In this triangle, every rank-three parity group of exponent at most eight is excluded by a saturated-socle signed Fourier argument. If the actual ternary group also has rank three, incompatible parity marginals exclude the triangle for every parity group, without an exponent bound. For actual ternary rank four and parity rank three, an eighth-order marginal argument excludes 22 of the 40 possible mod-three extension spaces of the triangle. The existence question on
 the full lattice remains open in this work.
 \end{abstract}
 \maketitle
@@ -13821,8 +13821,247 @@ extra modes is a necessary further step before using the
 incompatible-marginal proof at higher actual ternary rank.
 \end{remark}
 
+
+\section{Higher actual rank: eighth-order rigidity and a mod-three lift screen}
+
+\begin{lemma}\label{trianglehighorderrigidity}
+Keep the distinct-projective unsigned triangle hypotheses, with
+no bound on the rank of the actual ternary group \(P\).
+For a normal \(i\) define \(H_i^\ast\) as in
+Lemma~\ref{trianglesignedrigidity}. Let \(E_i\) be the set of
+characters of order three on \(P\) whose values on the high
+triple \(T_i\) are \(1,\zeta_3,\zeta_3^2\) in some order,
+and whose four remaining values are primitive cube roots.
+Let \(Z_i^+\) be the set of characters on \(P\) of order at
+least nine whose four low values are primitive cube roots and
+whose three high values sum to zero.
+For every \(\psi\in H_i^\ast\) of order at least eight, its
+signed ternary zero set is exactly \(Z_i^+\cup E_i\).
+At every \(\chi\in Z_i^+\), the common parity characters are
+exactly \(H_i^\ast\).
+\end{lemma}
+\begin{proof}
+Write \(u\) for the common high parity value of \(\psi\).
+Since its order is at least eight, \(1,u,u^{-1}\) are
+linearly independent over the odd cyclotomic field: the
+cyclotomic polynomial of \(u\) has degree at least four
+and retains its degree over this field. Separating these
+three coefficients in the signed equation gives, with
+\(X_j=\chi(a_j)\),
+\[
+ 4+\sum_{j\notin T_i}(X_j+X_j^{-1})=0,\qquad
+ \sum_{j\in T_i}X_j=0.
+\]
+The first identity forces four primitive cube roots by the
+twelve-term block argument of Lemma~\ref{trianglesignedrigidity}
+(the trivial character cannot satisfy it).
+For the second identity, the three nonnegative terms must
+constitute a single cyclotomic block, so they have the form
+\(v,v\zeta_3,v\zeta_3^2\).
+If \(\chi\) has order three this gives precisely \(E_i\).
+Otherwise the \(X_j\) generate the image of \(\chi\), since
+the \(a_j\) generate \(P\). The four low values have order
+three, hence the high block must have order equal to
+\(\operatorname{ord}(\chi)\ge9\); in particular all three
+high values have this order. They have uniform orientation
+in the unsigned classification, so
+Lemma~\ref{arbitraryparitycommon} gives exactly \(H_i^\ast\)
+as their common parity characters. The two separated
+identities also prove the converse.
+\end{proof}
+
+\begin{theorem}\label{trianglehigherclean}
+Suppose the unsigned quotient is the distinct-projective
+homocyclic triangle. Call normal \(i\) clean if \(E_i\) is
+empty. If two distinct clean normals contain respective
+supported coefficients \(B_\chi\) with
+\(4B_\chi\notin\mathcal O\), there is no binary lift, for
+arbitrary actual ternary and parity ranks and exponents.
+
+In particular, if the actual parity rank is three and
+all three normals are clean, the triangle is excluded in
+every actual ternary rank. This applies whenever
+\(a_0\in3P\).
+\end{theorem}
+\begin{proof}
+Use the notation of Theorem~\ref{triangleactualrankthreeclosed}.
+For each of the two clean normals let \(\mathcal P_i^+\)
+project in the actual ternary variable onto \(Z_i^+\), and put
+\(A_i=\mathcal P_i^+ f\).
+The set \(Z_i^+\) is Galois stable (powering by a unit
+preserves the primitive low roots and the high block).
+Consequently \(A_i(p,q)\in |P|^{-1}\Z\).
+By Lemma~\ref{trianglehighorderrigidity}, its parity support
+is contained in \(H_i^\ast\).
+Choose a generator \(\psi_i\) of \(H_i^\ast\), and write
+\(M_i=\E_{\ker\psi_i} f\), with the average taken in the
+parity variable. The non-quarter-integral coefficient
+ensures that \(\psi_i\) has order at least eight: otherwise
+averaging the corresponding \(F_\chi\) over four successive
+shifts by a high generator makes \(4B_\chi\) algebraic
+integral by Lemma~\ref{arbitraryparitycommon}.
+
+Every parity mode in \(H_i^\ast\) of order at least eight
+has all its ternary support in \(Z_i^+\), because \(E_i\)
+is empty. Thus the coefficients of \(A_i\) and \(M_i\) at
+those parity modes coincide pointwise in \(p\).
+If \(\psi_i(q)/\psi_i(q')\) is a fourth power in
+\(\psi_i(Q)\), all parity modes of order dividing four
+cancel, and
+\[
+ M_i(p,q)-M_i(p,q')=A_i(p,q)-A_i(p,q')\in\Z.
+\]
+The left hand side is dyadic and the right hand side has
+odd denominator.
+
+Call the normal active at \(p\) if \(M_i(p,\cdot)\) is
+nonconstant within some coset of the fourth-power subgroup
+of \(\psi_i(Q)\). Activity gives a full and an empty
+\(\psi_i\)-fibre, since \(0\le M_i\le1\) and the difference
+above is integral. If the normal is inactive, the parity
+coefficients of \(M_i\) of order at least eight vanish
+at \(p\), hence those of \(A_i\) do too. Averaging its
+at most four values (one on each fourth-power coset)
+gives \(4|P|H_i(p)\in\Z\), where
+\(H_i=\mathcal P_i^+g\), \(g=\E_Q f\).
+By the unsigned triangle support classification, this
+\(H_i\) is exactly the separated maximal normal component
+pulled back from \(P'\): all supported maximal frequencies
+of this normal belong to \(Z_i^+\), and no supported
+frequencies of the other normals or of order three do.
+
+There is a point of \(P'\) with
+\(4|P|H_i\notin\Z\). Otherwise Fourier transformation on
+\(P\) would give \(4|P|B_\chi\in\mathcal O\) for every
+supported coefficient of this normal. Also
+\(4D B_\chi\in\mathcal O\) for \(D=\exp Q\), by
+Theorem~\ref{arbitraryquant}. Coprimality gives
+\(4B_\chi\in\mathcal O\), contrary to the hypothesis.
+At every lift of this witness the normal is active.
+
+The two cyclic parity groups \(H_i^\ast,H_j^\ast\) have
+trivial intersection, since their order-two words
+\(T_i,T_j\) are distinct. Hence their fibre maps are
+jointly surjective, as in
+Theorem~\ref{triangleactualrankthreeclosed}. Their active
+points cannot be equal or adjacent: at equal points a
+full fibre of one intersects an empty fibre of the other;
+at adjacent points the translate of a full fibre
+intersects a full fibre of the other, contrary to independence.
+The last witness-transport paragraph of that theorem
+uses only the unsigned separated phase forms. It applies
+unchanged to the witnesses \(4|P|H_i\notin\Z\) and
+\(4|P|H_j\notin\Z\): fix the two respective lower
+coordinates, choose the remaining residue to match the
+first transverse difference, translate by zero or plus
+or minus the remaining singleton to match the second,
+and choose the two independent socle coordinates to
+match both values. Thus these witnesses occur at equal
+or adjacent points of \(P'\), and activity holds at
+every lift, a contradiction.
+
+For parity rank three, Theorem~\ref{triangletwononeighth}
+supplies the two non-quarter-integral normals. Finally
+if \(a_0\in3P\), every order-three character annihilates
+\(a_0\), whereas \(a_0\) is low in every \(T_i\).
+All \(E_i\) are then empty.
+\end{proof}
+
+\begin{proposition}\label{triangleactualrankfourclean}
+Suppose \(P\) has rank four and \(P'\) has the
+distinct-projective homocyclic unsigned triangle. Among the
+40 possible extensions of its character evaluation space
+modulo three to dimension four, 22 have all three normals
+clean. These 22 types are excluded for parity rank three
+by Theorem~\ref{trianglehigherclean}. Of the remaining
+18 types, 12 have exactly two nonempty \(E_i\) and six
+have three. This is a count of labelled evaluation spaces,
+not of finite groups or binary configurations.
+\end{proposition}
+\begin{proof}
+Use the coordinate order \(0,1,2,3,12,13,23\).
+The order-dividing-three evaluation space for \(P'\) is
+\[
+ V_0=\{(0,x_1,x_2,x_3,x_1+x_2,x_1+x_3,x_2+x_3):
+                  x\in\F_3^3\}.
+\]
+The seven actual generators give an injective evaluation
+map on \((P/3P)^\vee\); its image \(V\) has dimension
+four and contains \(V_0\). Subtracting a unique element
+of \(V_0\) sets the three singleton coordinates of an
+extra vector to zero. Thus
+\[
+ V=V_0+\F_3(b,0,0,0,c_{12},c_{13},c_{23}),
+\]
+where the nonzero four-tuple is considered up to a
+nonzero scalar. This gives \((3^4-1)/2=40\) extensions.
+For a high triple \(T_i\), \(E_i\ne\varnothing\) if and
+only if some vector of \(V\) has the three distinct
+values \(0,1,2\) there and nonzero entries elsewhere.
+No vector in \(V_0\) qualifies (its index zero is zero).
+Negating a qualifying vector preserves the test, so
+it suffices to use the single extra-vector coset
+\(V_0+(b,0,0,0,c_{12},c_{13},c_{23})\).
+
+The following exact Python enumeration implements only
+this criterion; it was executed with the displayed counts.
+In particular all 13 projective extensions with \(b=0\)
+are clean without computation. When \(b=1\), the 27
+remaining extensions give nine clean, twelve with two
+nonempty sets and six with three.
+\begin{verbatim}
+from itertools import product
+from collections import Counter
+T = [(1,4,5), (2,4,6), (3,5,6)]
+base = [(0,x,y,z,(x+y)%3,(x+z)%3,(y+z)%3)
+        for x,y,z in product(range(3), repeat=3)]
+counts = Counter()
+for c in product(range(3), repeat=4):
+    if not any(c) or next(t for t in c if t) != 1:
+        continue
+    b = (c[0],0,0,0,*c[1:])
+    bad = set()
+    for a in base:
+        v = tuple((u+w)%3 for u,w in zip(a,b))
+        for i,t in enumerate(T):
+            if (sorted(v[j] for j in t) == [0,1,2]
+                and all(v[j] for j in range(7)
+                        if j not in t)):
+                bad.add(i)
+    counts[len(bad)] += 1
+assert counts == {0:22, 2:12, 3:6}
+\end{verbatim}
+The clean test depends solely on the actual mod-three
+evaluation space, so the exclusion is uniform in the
+ternary cyclic exponents and all higher corrections.
+The count is a necessary-geometry screen only; the
+18 unexcluded evaluation spaces need not be realizable
+as binary solutions.
+\end{proof}
+
+\begin{remark}
+The eighth-order argument bypasses the order-four
+counterexample above but identifies a separate obstruction:
+order-three modes \(E_i\) are genuine signed zeros even
+at high parity orders. For nonempty \(E_i\), the odd
+projector onto \(Z_i^+\) need not capture the whole
+higher parity spectrum. Adding \(E_i\) to the projector
+does not immediately repair the proof, since at order
+three the common parity character set need not be
+\(H_i^\ast\). No extension to such contaminated normals
+is asserted. For parity rank greater than three the
+clean-normal criterion is conditional on two
+non-quarter-integral normals, which the present argument
+does not establish uniformly.
+Related work checked on 1 January 2027 includes
+Williams~\cite{Williams} (abstract),
+Herva--Kari~\cite{HKdecomp} and
+Bespalov et al.~\cite{Bespalov}.
+No priority claim or independent author validation is made.
+\end{remark}
+
 \section{Open directions}
-The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent. Theorems~\ref{trianglethreequarter} and~\ref{trianglequartertrace}, and Corollary~\ref{triangletwoeight}, strengthen these: in the triangle with rank-three parity all three factors must have order at least four and at least two must have order at least eight. Theorem~\ref{triangletwononeighth} forces two distinct normals to have non-quarter-integral coefficients and excludes $C_8^2\times C_4$ as well. Theorem~\ref{triangleC8normalform} and Proposition~\ref{triangleC8residues} reduce the exponent-eight homocyclic parity group to four labelled parity correction triples and 27 necessary residue patterns; that case was open at that stage. Proposition~\ref{triangleC8exactcapacity} fixes all three line sums and Proposition~\ref{triangleC8edgewitness} constructs an exponent-eight unsigned witness obeying all projected edge inequalities. Theorem~\ref{triangleC8signedscreen} uses signed-fibre vanishing to exclude 800 of 896 necessary labelled geometries uniformly in the ternary exponent; 96 remain after that historical test. Corollary~\ref{triangleC8closed} now excludes the entire exponent-eight rank-three triangle (including those 96 geometries) using the saturated-socle obstruction in Theorem~\ref{trianglesaturated}. Proposition~\ref{triangleC16screen} starts the exponent-sixteen homocyclic parity case, leaving 189 necessary residue triples. Theorem~\ref{triangleeightuniform} strengthens the closure to every rank-three parity group with $8g$ integral. Theorem~\ref{trianglesixteendenom} forces two non-eighth-integral normals and three non-quarter-integral normals when $16g$ is integral. Corollary~\ref{triangleC16normalform} gives the four correction triples at $Q=C_{16}^3$; the remaining 189 residue patterns were open at that stage. Theorem~\ref{triangleactualrankthreeclosed} now excludes the entire distinct-projective triangle whenever the actual ternary rank is three, for arbitrary parity rank and exponent. The triangle with actual ternary rank at least four and the unrestricted lattice remain open.
+The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent. Theorems~\ref{trianglethreequarter} and~\ref{trianglequartertrace}, and Corollary~\ref{triangletwoeight}, strengthen these: in the triangle with rank-three parity all three factors must have order at least four and at least two must have order at least eight. Theorem~\ref{triangletwononeighth} forces two distinct normals to have non-quarter-integral coefficients and excludes $C_8^2\times C_4$ as well. Theorem~\ref{triangleC8normalform} and Proposition~\ref{triangleC8residues} reduce the exponent-eight homocyclic parity group to four labelled parity correction triples and 27 necessary residue patterns; that case was open at that stage. Proposition~\ref{triangleC8exactcapacity} fixes all three line sums and Proposition~\ref{triangleC8edgewitness} constructs an exponent-eight unsigned witness obeying all projected edge inequalities. Theorem~\ref{triangleC8signedscreen} uses signed-fibre vanishing to exclude 800 of 896 necessary labelled geometries uniformly in the ternary exponent; 96 remain after that historical test. Corollary~\ref{triangleC8closed} now excludes the entire exponent-eight rank-three triangle (including those 96 geometries) using the saturated-socle obstruction in Theorem~\ref{trianglesaturated}. Proposition~\ref{triangleC16screen} starts the exponent-sixteen homocyclic parity case, leaving 189 necessary residue triples. Theorem~\ref{triangleeightuniform} strengthens the closure to every rank-three parity group with $8g$ integral. Theorem~\ref{trianglesixteendenom} forces two non-eighth-integral normals and three non-quarter-integral normals when $16g$ is integral. Corollary~\ref{triangleC16normalform} gives the four correction triples at $Q=C_{16}^3$; the remaining 189 residue patterns were open at that stage. Theorem~\ref{triangleactualrankthreeclosed} now excludes the entire distinct-projective triangle whenever the actual ternary rank is three, for arbitrary parity rank and exponent. Theorem~\ref{trianglehigherclean} further excludes every triangle with two clean non-quarter-integral normals, including all actual ternary ranks with parity rank three and $a_0\in3P$. Proposition~\ref{triangleactualrankfourclean} excludes 22 of 40 labelled mod-three extension spaces in actual ternary rank four with parity rank three. The contaminated higher-rank cases, other geometries and unrestricted lattice remain open.
 Theorem~\ref{universaltriple} closes the integral
 triple case uniformly for arbitrary primary groups,
 but does not imply integrality of arbitrary parity projections.
