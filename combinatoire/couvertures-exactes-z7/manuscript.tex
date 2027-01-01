@@ -10344,6 +10344,59 @@ two, and does not by itself yield the replacement theorem here.
 We make no bibliographic priority claim.
 \end{remark}
 
+
+\begin{corollary}\label{pairridgeperiod24}
+If all distinct genuinely free ridge directions in an exact phase
+decomposition are pair directions and are rationally linearly
+independent, a binary solution exists with period \(24e_i\) for
+every \(i\). More generally, for independent pair and triple
+directions the bound of Theorem~\ref{independentridgeperiodization}
+can be replaced by \(12D_{2,3}\), where
+\(D_{2,3}=2^{v_2(D)}3^{v_3(D)}\) and \(D\le46\).
+\end{corollary}
+\begin{proof}
+In the pair case view the rows of \(V\) as signed edges of a
+multigraph on the seven coordinates, permitting the two distinct
+sign types of the same pair of vertices. The equations for its
+integer image are \(x_i\pm x_j=b_e\), after orienting rows.
+Independence implies that every connected component has at most
+as many edges as vertices, so each nontrivial component is a tree
+or a tree attached to a single cycle (including a two-edge cycle).
+On a tree any integral right-hand sides are attainable by choosing
+the first vertex value and solving successively along its edges.
+On a cycle the successive substitutions give an equation
+\(x_i=\epsilon x_i+c\), where \(\epsilon\in\{1,-1\}\)
+and \(c\) is an integral signed sum of its right-hand sides.
+The case \(\epsilon=1\) would give a nontrivial linear dependency
+of the cycle equations and is excluded. If every right-hand side
+is even, \(c\) is even, so \(\epsilon=-1\) gives an integer
+starting value. The attached trees can then be solved as above.
+Consequently \(2\mathbb Z^r\subseteq V\mathbb Z^7\),
+regardless of the number of components. The representative
+construction of Theorem~\ref{independentridgeperiodization}
+therefore works with modulus twenty-four, even when the particular
+minor determinant is larger than two.
+
+In the general independent case, Hadamard's inequality on a
+nonsingular \(r\)-column minor gives
+\(D\le 3^{r/2}\le 3^{7/2}<47\).
+Write \(D=D_{2,3}m\), where \(\gcd(m,6)=1\).
+Starting from the periodic solution \(F\) of coordinate period
+\(12D\), the dilated configuration \(F(mx)\) is binary and
+solves the equation by Proposition~\ref{pointwisedilation}.
+It has coordinate period \(12D_{2,3}\), as asserted.
+\end{proof}
+
+For the dependent case the elementary obstruction to the above
+replacement already arises among permitted pair directions:
+\(v_1=e_1-e_2,\ v_2=e_2-e_3,\ v_3=e_1-e_3=v_1+v_2\).
+At \(x=(46,23,0,0,0,0,0)\), the arguments are \(23,23,46\);
+their representatives modulo twenty-four are \(23,23,22\).
+No lattice point has these three latter arguments simultaneously.
+Thus the binarity proof via a common original site genuinely
+requires a compatibility hypothesis, and this counterexample
+concerns the replacement method, not the existence of covers.
+
 \section{Open directions}
 The smallest index left by these arguments is \(5184\).
 Theorem~\ref{universaltriple} closes the integral
