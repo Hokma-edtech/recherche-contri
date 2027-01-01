@@ -12639,8 +12639,187 @@ Herva--Kari \cite{HKdecomp}, and Bespalov et al.\ \cite{Bespalov}.
 No priority claim or independent author validation is made.
 \end{remark}
 
+
+\section{Exponent eight: exact line capacities and an edge-compatible unsigned witness}
+
+\begin{proposition}\label{triangleC8exactcapacity}
+Under Proposition~\ref{triangleC8residues}, the sums of the
+minimum-normalized socle components satisfy \(S_i=s_i\) for
+all three normals, on every socle coset. In particular,
+\(S_1,S_2\le2\) even above the high trace plane.
+For a fixed \(i\in\{1,2\}\) and fixed \(x_i\) modulo \(d\),
+consider the three transverse differences \(v_i=r_{i+1}-r_{i+2}\)
+and the three socle coordinates \(u_i\).
+If the reduced affine function \(s_i\) is nonconstant in \(v_i\),
+the three columns of the minimum-normalized component
+\(U_i(u_i,v_i)\), ordered by their sums \(0,1,2\), are
+\[
+ 0,\qquad E,\qquad {\bf1}-E,
+\]
+where \(E\) is one of the three coordinate unit vectors.
+If \(s_i\) is constant with value \(s\), the matrix \(U_i\)
+has all row and column sums equal to \(s\).
+\end{proposition}
+\begin{proof}
+For \(i=1,2\), fix \(x_i\bmod d\) and \(v_i\).
+The line of values of \(H_i\) is unchanged when the two
+transverse residues are changed preserving \(v_i\), since
+both possible phase families have the form in
+Proposition~\ref{trianglepositivetrace}. The normals 1 and 2
+must indeed have both families, since the surviving reduced
+polynomials have nonzero transverse slope for some \(r_i\).
+The two choices of low trace \(J=0,1\) determine two distinct
+values of \(r_3\): the sum and difference of the two transverse
+residues determine them bijectively, and varying their sum
+changes each. At least one of these two choices has \(S_3=2\),
+by Proposition~\ref{triangleC8residues}. On that low coset
+\(3c_0+S_1+S_2+S_3=4\), so \(S_i\le2\).
+Transporting the same line back proves the bound globally.
+Its residue now determines it uniquely, and the assertion
+for normal 3 is already in Proposition~\ref{triangleC8residues}.
+
+For fixed \(x_i\bmod d\), put \(G_i=3H_i=3U_i-S_i\).
+The two phase families express \(G_i(u,v)\) as a sum
+of zero-mean functions of \(u+v\) and \(u-v\); hence its
+row and column sums are zero. When \(s_i\) is nonconstant,
+its three canonical residues are \(0,1,2\).
+The zero column of \(U_i\) gives a zero column of \(G_i\);
+the column of sum one is a unit vector \(E\), with
+\(G_i=3E-{\bf1}\). The remaining column of \(G_i\) is its
+negative by the row-sum condition, so the column of sum two
+is \({\bf1}-E\). In the constant case, the row and column
+identities for \(G_i\) immediately give the asserted
+row and column sums for \(U_i\).
+\end{proof}
+
+\begin{proposition}\label{triangleC8edgewitness}
+For each \(k\ge2\), there is an explicit integer projection
+\(h:(\Z/3^k\Z)^3\to\{0,1,\ldots,6\}\) with minimal period
+quotient equal to the full group, mean \(16/9\), and
+\[
+ 4h(x)+\sum_{i=0,1,2,3,12,13,23}
+       (h(x+a_i)+h(x-a_i))=32,\qquad
+ h(x)+h(x+a_i)\le8.
+\]
+Here the summation has seven terms indexed by
+\(\{0,1,2,3,12,13,23\}\).
+It has the trace and exact capacity pattern of
+Propositions~\ref{triangleC8residues} and
+\ref{triangleC8exactcapacity}, with even differences
+along \(K_3\).
+In particular the necessary unsigned conditions, even
+augmented by all projected edge inequalities, do not
+close the exponent-eight case. This is not a binary lift.
+\end{proposition}
+\begin{proof}
+Let \(n=3^k,d=n/3\), take the singleton generators \(e_i\),
+\(a_0=d(e_1+e_2+e_3)\) and
+\(a_{ij}=e_i+e_j+de_l\) for the remaining index \(l\).
+Write \(r_i=x_i\bmod3\), \(u_i=\lfloor x_i/d\rfloor\)
+using the standard representative, and \(v_i=r_{i+1}-r_{i+2}\)
+with cyclic indices, all viewed modulo three.
+Define \(G_i(x)=M_{i,r_i}(u_i,v_i)\), with matrices indexed
+by \(u_i\) (row) and \(v_i\) (column), using
+\[
+ A=\begin{pmatrix}0&-2&2\\0&1&-1\\0&1&-1\end{pmatrix},
+ \quad B=\begin{pmatrix}2&-2&0\\-1&1&0\\-1&1&0\end{pmatrix},
+ \quad C=\begin{pmatrix}4&-2&-2\\-2&-2&4\\-2&4&-2\end{pmatrix},
+ \quad D=\begin{pmatrix}-2&0&2\\1&0&-1\\1&0&-1\end{pmatrix}.
+\]
+The three lists \((M_{i,0},M_{i,1},M_{i,2})\) are
+\((0,A,B),(C,D,A),(C,C,0)\), where \(0\) is the zero matrix.
+With \(w=(4,4,8)\), put
+\[
+ h(x)=\bigl(w(J(x))+G_1(x)+G_2(x)+G_3(x)\bigr)/3.
+\]
+The row and column sums of the matrices vanish. Over the
+ternary square this means that their only possible Fourier
+frequencies are the two diagonal families with both coordinates
+nonzero, so each \(G_i\) is a sum of two functions of
+\(x_i\pm d v_i\) with zero mean along \(K_i\). The same
+cyclotomic verification as in
+Proposition~\ref{triangleunsignedwitness} gives the projected
+equation: the six normalized maximal phase families and the
+order-three direction \(J\) are unsigned zeros. The constant
+mean is \((4+4+8)/9\). Each \(G_i\) is nonzero with a
+nontrivial socle restriction on its own axis, giving minimality
+as in that proposition. The third matrices are even, so the
+differences along \(K_3\) are even (division by three preserves
+evenness of an integer). Their minimum-normalized line sums are
+\(2,2,0\) according to \(r_3\), and the other line sums are
+in \(\{0,1,2\}\).
+
+For completeness, the following exact finite check verifies
+integrality, the range and the edge inequalities. It suffices
+to test \(n=9,27\): for every \(k\ge3\), each coordinate of
+an edge increment is \(0,1\) or \(d\). The pairs of local
+states \((r,u)\) before and after such an increment can be
+reproduced at \(n=27\). For increment \(1\), the carry into
+\(u\) can occur only when \(r=2\); at \(d=9\) both carry and
+no carry are possible for \(r=2\), and for \(r=0,1\) the carry is always absent. More explicitly, choose the within-block representative
+\(8\) for a carry, and \(r\) for no carry. For increment \(d\)
+the top digit increases by one with residue unchanged, and
+for increment zero the state is unchanged. Coordinates may
+be chosen independently. Negative increments follow by
+reversing edges. Single-vertex states also all occur at
+\(n=27\). Thus this check covers every exponent, not just
+the first two.
+\begin{verbatim}
+from itertools import product
+Z = ((0,0,0),)*3
+A = ((0,-2,2),(0,1,-1),(0,1,-1))
+B = ((2,-2,0),(-1,1,0),(-1,1,0))
+C = ((4,-2,-2),(-2,-2,4),(-2,4,-2))
+D = ((-2,0,2),(1,0,-1),(1,0,-1))
+M = ((Z,A,B),(C,D,A),(C,C,Z))
+for n in (9,27):
+    d = n//3
+    def H(x):
+        r = [t%3 for t in x]
+        u = [t//d for t in x]
+        v = [(r[(i+1)%3]-r[(i+2)%3])%3 for i in range(3)]
+        num = [4,4,8][sum(r)%3]+sum(
+            M[i][r[i]][u[i]][v[i]] for i in range(3))
+        assert num%3==0
+        return num//3
+    V = list(product(range(n), repeat=3))
+    a = [(d,d,d),(1,0,0),(0,1,0),(0,0,1),
+         (1,1,d),(1,d,1),(d,1,1)]
+    h = {x:H(x) for x in V}
+    assert min(h.values())==0 and max(h.values())==6
+    assert sum(h.values())*9==16*n**3
+    def shift(x,b,sgn):
+        return tuple((t+sgn*s)%n for t,s in zip(x,b))
+    assert all(4*h[x]+sum(h[shift(x,b,1)]+h[shift(x,b,-1)]
+               for b in a)==32 for x in V)
+    maxima = [max(h[x]+h[shift(x,b,1)] for x in V) for b in a]
+    assert maxima == ([7,6,7,8,8,6,7] if n==9
+                      else [7,6,7,8,8,6,8])
+\end{verbatim}
+Finally the line residues of the witness agree with the
+surviving reduced polynomial for \(c=(2,1,0)\), \(b=(0,0,0)\),
+\(\ell=(1,1,1)\), \(C=(0,2,2)\) in the notation of
+Proposition~\ref{triangleC8residues}, as is seen by taking
+the minimum of each column and subtracting it.
+\end{proof}
+
+\begin{remark}
+The exact-capacity refinement is analytic. The witness
+shows that even imposing all projected edge inequalities
+at the exponent-eight scale is insufficient. It does not
+assert compatibility with the signed Fourier components
+or with the idempotence identity of a binary function.
+The next step must exploit such signed constraints (including
+the vanishing of every signed fibre coefficient at a zero
+of \(h\)); the previous 27-pattern screen is still only a
+necessary test. Related literature rechecked at the abstract
+and bibliographic level: Williams \cite{Williams},
+Herva--Kari \cite{HKdecomp}, Bespalov et al.\ \cite{Bespalov}.
+No priority claim or independent author validation is made.
+\end{remark}
+
 \section{Open directions}
-The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent. Theorems~\ref{trianglethreequarter} and~\ref{trianglequartertrace}, and Corollary~\ref{triangletwoeight}, strengthen these: in the triangle with rank-three parity all three factors must have order at least four and at least two must have order at least eight. Theorem~\ref{triangletwononeighth} forces two distinct normals to have non-quarter-integral coefficients and excludes $C_8^2\times C_4$ as well. Theorem~\ref{triangleC8normalform} and Proposition~\ref{triangleC8residues} reduce the exponent-eight homocyclic parity group to four labelled parity correction triples and 27 necessary residue patterns; that case is still open. These do not close the full triangle or unrestricted lattice.
+The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent. Theorems~\ref{trianglethreequarter} and~\ref{trianglequartertrace}, and Corollary~\ref{triangletwoeight}, strengthen these: in the triangle with rank-three parity all three factors must have order at least four and at least two must have order at least eight. Theorem~\ref{triangletwononeighth} forces two distinct normals to have non-quarter-integral coefficients and excludes $C_8^2\times C_4$ as well. Theorem~\ref{triangleC8normalform} and Proposition~\ref{triangleC8residues} reduce the exponent-eight homocyclic parity group to four labelled parity correction triples and 27 necessary residue patterns; that case is still open. Proposition~\ref{triangleC8exactcapacity} fixes all three line sums and Proposition~\ref{triangleC8edgewitness} constructs an exponent-eight unsigned witness obeying all projected edge inequalities. These do not close the full triangle or unrestricted lattice.
 Theorem~\ref{universaltriple} closes the integral
 triple case uniformly for arbitrary primary groups,
 but does not imply integrality of arbitrary parity projections.
