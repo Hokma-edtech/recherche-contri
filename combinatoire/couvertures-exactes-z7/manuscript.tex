@@ -15426,6 +15426,357 @@ and parity normal-form restrictions and to
 control lower-order marginal differences.
 \end{remark}
 
+
+\section{Higher homocyclic parity exponents: two maximal axes}
+
+\begin{proposition}\label{triangleTwoFullAxesGeneral}
+In the distinct-projective unsigned triangle, let
+\(Q=C_n^3\), \(n\ge16\) a power of two, and suppose that two
+of the maximal normal character groups \(H_1^\ast,H_2^\ast\)
+have order \(n\). Write \(d_3=|H_3^\ast|\) and assume
+\(d_3\ge4\). In the oriented singleton basis the parity
+generators have the form
+\[
+ q_0=c_0q_3,\qquad q_{ij}=q_i+q_j+c_{ij}q_3,\qquad
+ d_3=\gcd(n,c_0,c_{12},c_{13},c_{23}).
+\]
+Necessarily \(c_0\ne0\), \(d_3<n\). A nontrivial common
+character at the unsigned order-three normal \(J\) exists
+if and only if there is a power of two \(M\mid n\), \(M>d_3\),
+and an index \(i\in\{1,2\}\) (write \(j\) for the other)
+such that
+\[
+ c_0\equiv M/2\pmod M,\qquad
+ c_{ij}\equiv c_{j3}\equiv c_{i3}+M/2\pmod M.
+\]
+Here existence refers solely to the common signed zero at
+\(J\), not to a binary lift. The pair \((M,i)\) is unique.
+The number of labelled coefficient quadruples with fixed
+\(d_3\) and \(M\) passing this necessary condition is
+\[
+ \begin{cases}
+ 4(n/M)^4,&M=2d_3,\\
+ (M/d_3)(n/M)^4,&M\ge4d_3.
+ \end{cases}
+\]
+\end{proposition}
+\begin{proof}
+The independent highest signs of the three nontrivial
+normal groups give a singleton basis modulo two and hence
+in \(C_n^3\). The two full-order normal characters are the
+first two coordinate characters, by the high triple and
+low-index identities of Lemma~\ref{arbitraryparitycommon}.
+The third normal consists precisely of the third coordinate
+characters annihilating all four correction coefficients.
+This gives the normal form and gcd. Theorem~\ref{trianglecompulsorysigns}
+requires \(q_0\ne0\), and Theorem~\ref{triangletwoquarter}
+requires every nontrivial common character at \(J\) to
+take value \(-1\) on \(q_0\), with highest sign of weight four.
+
+For a common character of order \(M\), the highest sign
+is the sum of two high-triple signs. If the sum were
+\(T_1+T_2\), the two low singleton/pair indices would be
+3 and 12. Both their values must be one: in the six
+oriented values from Lemma~\ref{signcodecommon}, the four
+highest-order roots already occupy the two opposite pairs.
+But the value one at singleton 3 contradicts the value
+\(-1\) at \(q_0=c_0q_3\). Hence the sign is \(T_i+T_3\).
+The value \(u\) at singleton 3 is primitive of order \(M\),
+and the remaining positive-sign indices \(j,i3\) have
+value one. Since \(d_3\mid c_0\), the identity \(u^{c_0}=-1\)
+requires \(M>d_3\) and \(c_0=M/2\bmod M\).
+The values at singletons \(j,i\) are respectively
+\(1,u^{-1-c_{i3}}\).
+The four remaining oriented values (singleton orientation
+positive, pair orientation negative at \(J\)) are
+\[
+ u^{-1-c_{i3}},\quad u,\quad
+ u^{1+c_{i3}-c_{ij}},\quad u^{-1-c_{j3}}.
+\]
+All the correction coefficients are divisible by \(d_3\).
+The exponents of these four roots lie in two classes
+\(-1,1\bmod d_3\), distinct since \(d_3\ge4\).
+In the signed integral cyclotomic basis opposite roots have
+exponents differing by \(M/2\), a multiple of \(d_3\).
+Thus the two roots in each class must be opposite.
+This is equivalent to the stated pair of congruences.
+Conversely these congruences, the two values one and
+\(u^{c_0}=-1\) give the common signed zero equation at \(J\).
+The valuation of the nonzero \(c_0\bmod n\) determines
+\(M=2^{1+v_2(c_0)}\), and the congruences for \(i=1,2\)
+are mutually exclusive.
+
+For counting, modulo \(M\), fix \(c_0=M/2\), choose
+which of \(i=1,2\) is special, and choose \(c_{i3}\) among
+the multiples of \(d_3\); the other two corrections are
+determined. Each of the four coefficients has \(n/M\)
+lifts. For \(M=2d_3\) the gcd is automatically \(d_3\).
+For \(M\ge4d_3\) it is exactly \(d_3\) if and only if
+\(c_{i3}/d_3\) is odd. This yields the two formulas.
+\end{proof}
+
+\begin{remark}
+For \(n=32\), the two-full-axis case has the following
+necessary labelled coefficient counts, grouped by the
+order \(M\) of the common character at \(J\):
+\[
+\begin{array}{c|rrr|r}
+d_3&M=8&M=16&M=32&\text{total}\\\hline
+4&1024&64&8&1096\\
+8&0&64&4&68\\
+16&0&0&4&4
+\end{array}
+\]
+These were also checked by exhaustive integer enumeration
+of the four coefficients modulo 32. In particular the
+previous four-correction normal form at exponent 32
+is compulsory in the subcase \(d_3=16\), not in the
+other two subcases. The counts are not counts of
+solutions or of full ternary/parity geometries.
+\end{remark}
+
+\begin{lemma}\label{triangleUniformTopMask}
+Suppose \(n\ge16\) is a power of two and the two-full-axis
+normal form in Proposition~\ref{triangleTwoFullAxesGeneral}
+has \(d_3=n/2\). Put \(m=n/2\).
+Then \(q_0=mq_3\) and
+\(q_{ij}=q_i+q_j+m\epsilon_{ij}q_3\), with the four
+correction triples
+\((1,0,1),(1,1,0),(0,1,0),(0,0,1)\).
+In the necessary mod-three mask of signed parity
+frequencies \(s=(x,y,z)\in(\Z/n\Z)^3\):
+\begin{enumerate}
+\item the top sign \(111\) is absent;
+\item top signs \(100,010\) consist exactly of the odd
+frequencies on the first and second coordinate axes;
+\item top sign \(001\) is absent for the first two
+correction triples. For \((0,1,0)\) its frequencies
+satisfy \(x=m\), and for \((0,0,1)\) they satisfy \(y=m\).
+\end{enumerate}
+The mask is necessary for every actual ternary rank and
+exponent. The result holds at all such parity exponents,
+not just the finite tests at 16, 32 and 64.
+\end{lemma}
+\begin{proof}
+The four correction triples follow from
+Proposition~\ref{triangleTwoFullAxesGeneral} with \(M=n\).
+Reduce the signed zero equation at a prime above three,
+so every ternary root becomes one. Write
+\(E(t)=\omega^t+\omega^{-t}\), with \(\omega\) a primitive
+\(n\)-th root. In the mod-three signed basis
+\(1,\omega,\ldots,\omega^{m-1}\), with \(\omega^m=-1\),
+the necessary mask is
+\[
+ 4+2(-1)^z+E(x)+E(y)+E(z)
+ +E(x+y+ma)+E(x+z+mb)+E(y+z+mc)=0,
+\]
+where \((a,b,c)=\epsilon\) and the equality is in
+\(\Z[\omega]/3\Z[\omega]\).
+Even and odd basis powers separate. For an odd exponent
+\(t\), \(E(t)\) has two distinct nonconstant basis positions.
+The supports of two such vectors are equal or disjoint,
+and when equal the vectors differ only by sign.
+A sum of three odd-exponent vectors is zero modulo three
+only if all three vectors are equal: otherwise either a
+support is unpaired or the three signs do not sum to zero.
+Equality \(E(t)=E(t')\) for odd exponents is equivalent
+to \(t'\equiv\pm t\bmod n\).
+
+For sign \(100\), the three odd exponents are
+\(x,x+y,x+z\), hence \(y,z\in\{0,-2x\}\bmod n\).
+The constant term \(4+2=6\) vanishes modulo three.
+If exactly one of \(y,z\) is \(-2x\), the even
+part includes two copies of \(E(-2x)\) and one of \(E(0)\);
+if both are \(-2x\), it includes two copies of
+\(E(-2x)\) and one of \(E(-4x)\).
+Neither vanishes: \(E(-2x)\) has two distinct
+nonconstant positions, disjoint from the basis positions
+of \(E(0)\) or \(E(-4x)\), by their different
+2-adic valuations (the last vector may be zero).
+Thus \(y=z=0\). Conversely the resulting axis
+frequency has mask \(6+6+3E(x)=0\bmod3\).
+Exchanging \(x,y\) gives sign \(010\).
+
+For sign \(111\), the odd vectors are \(E(x),E(y),E(z)\),
+so \(x,y,z\) are each congruent to \(\pm z\bmod n\).
+If their signs agree, all three even pair exponents
+are \(\pm2z\bmod m\), so no constant cancels the
+constant \(4-2=2\). If exactly two signs agree,
+one pair exponent is \(\pm2z\bmod m\) and two are
+zero modulo \(m\). The single nonconstant vector
+cannot cancel. This excludes \(111\).
+
+For sign \(001\), the three odd exponents are
+\(z,x+z+mb,y+z+mc\), so
+\[
+ x=-2zA+mb,\quad y=-2zB+mc,\qquad A,B\in\{0,1\}.
+\]
+If \(A=B=1\), no even exponent is zero modulo \(m\),
+so the constant 2 cannot cancel. If \(A=B=0\),
+the constant equation is
+\(2+2((-1)^b+(-1)^c+(-1)^{a+b+c})=0\bmod3\);
+of the four triples this holds precisely for
+\((0,1,0),(0,0,1)\).
+If \(A=1,B=0\), cancellation of the constant requires
+\(c=1\), and the two nonconstant vectors cancel if and
+only if \(a+c\) is odd, hence \(a=0\).
+The only allowed triple is \((0,0,1)\), with \(y=m\).
+The case \(A=0,B=1\) gives \((0,1,0)\), with \(x=m\).
+This proves all assertions. The signed basis remains a
+basis modulo three because the odd and dyadic cyclotomic
+fields are linearly disjoint, and reduction on the odd
+field sending its roots to one can be realized in the
+tensor product with \(\Z[\omega]/3\Z[\omega]\).
+\end{proof}
+
+\begin{corollary}\label{triangleUniformLowPlane}
+Under the hypotheses of Lemma~\ref{triangleUniformTopMask},
+on the two low trace planes \(W(J)=1/2\), at least one
+fixed full-order normal has integral opposite marginal
+differences for all actual ternary points and all parity
+coordinates. For the first two corrections both normals
+do; for the last two choose respectively normal 1 or 2.
+An active point of that normal at threshold \(n/2\)
+cannot be equal or adjacent to an active low-plane point
+of the other full-order normal at the same threshold.
+\end{corollary}
+\begin{proof}
+Use the top binary cube \(q+m\sum b_iq_i\) exactly as in
+Lemmas~\ref{triangleC16lowbinary} and
+\ref{triangleC16oneintegrallow}.
+The uniform mask gives \(w_{111}=0\), pure axis
+singleton Walsh sums \(w_{e_i}=4d_i\) for \(i=1,2\)
+(where \(d_i\) here denotes the opposite marginal
+difference), and either \(w_{001}=0\) or the sign change
+of \(w_{001}\) on translation by the indicated singleton.
+The binary congruence
+\(w_{100}+w_{010}+w_{001}=0\bmod4\)
+and evenness of all Walsh sums therefore give the same
+constant residue modulo four of the selected axis sum.
+The half-odd-integral case would force \(g(p)\ge1/4\).
+The opposite differences change by integers on \(3P\)
+cosets by Lemma~\ref{trianglehighorderrigidity} and the
+odd-denominator Fourier projector argument in
+Lemma~\ref{triangleC16lowbinary}, since order \(n\ge16\).
+The low-plane coset mean \(1/6\) contradicts that case.
+
+For the adjacency claim, an active selected normal gives
+a full and an empty opposite fibre. Independence forces
+an empty fibre at an adjacent point, and the opposite
+integrality there forces both opposite fibres to be
+constant binary fibres. Average the joint marginal over
+these two fibres as in Lemma~\ref{triangleC16emptyopposite}.
+Any mixed frequency with odd second coordinate and
+nonzero even first coordinate (or the reverse) is
+excluded by the pure singleton mask of
+Lemma~\ref{triangleUniformTopMask}. Hence the average
+has exactly the other axis marginal's order-\(n\)
+coefficients, all zero because it is constant. This is
+the required inactivity.
+\end{proof}
+
+\begin{remark}
+The new corollary gives the exact Walsh and adjacent
+activity obstruction uniformly in \(n\) for the
+two-full-axis subcase with third normal order \(n/2\).
+It does not force the two needed odd line sums when
+\(n\ge32\), as the even-representative witness of
+Remark~\ref{triangleC32next} shows.
+\end{remark}
+
+\section{Denominator capacity screen at exponent thirty-two}
+
+\begin{proposition}\label{triangleC32denomscreen}
+For \(Q=C_{32}^3\), let \(D_i=|H_i^\ast|\) and reorder
+the normals so that \(D_1\ge D_2\ge D_3\).
+The following list of triples is necessary:
+\[
+ (32,32,4),(32,32,8),(32,32,16),
+ (32,16,4),(32,16,8),(32,16,16),
+ (32,8,8),(16,16,8),(16,16,16).
+\]
+No binary lift is asserted for any triple.
+\end{proposition}
+\begin{proof}
+Use \(h=32g\), \(w=(16,16,32)\) after translating
+residues. The common-character averaging argument gives
+\(D_i B_\chi\) integral at every supported frequency
+of normal \(i\); hence \(m_i=32/D_i\) divides the
+minimum-normalized line sum \(S_i\).
+The same 729 polynomial residue triples as in
+Theorem~\ref{trianglesixteendenom}, multiplied by two
+in \(\F_3\), apply by coefficient comparison to the doubled
+trace. For each residue point \(r\) the least possible
+line sums are \(M_i=m_i[m_i^{-1}s_i(r)]_3\).
+Their sum cannot exceed the trace, and equality requires
+every \(M_i\) to be divisible by 16, by
+Theorem~\ref{trianglesaturated}.
+The following exact calculation checks the four minimal
+forbidden divisibility patterns; it also counts the three
+maximal surviving patterns in the componentwise order.
+\begin{verbatim}
+from itertools import product
+R=list(product(range(3),repeat=3))
+W=(16,16,32)
+patterns=[]
+for t in range(3):
+    c=[(t-2*i)%3 for i in range(3)]
+    for b in R:
+        L=[(2-b[(i-1)%3]+b[(i+1)%3])%3
+           for i in range(3)]
+        for x,y in product(range(3),repeat=2):
+            C=[x,y,(2-x-y)%3]
+            S=[tuple(2*(r[i]**2+L[i]*r[i]+C[i]
+                   +(b[i]+c[i]*r[i])*
+                   (r[(i+1)%3]-r[(i+2)%3]))%3
+                   for i in range(3)) for r in R]
+            assert all(sum(s)%3==W[sum(r)%3]%3
+                       for r,s in zip(R,S))
+            patterns.append(S)
+assert len(patterns)==729
+for m,expected in [
+ ((1,1,16),0),((1,4,8),0),((2,2,8),0),((2,4,4),0),
+ ((1,2,8),27),((1,4,4),189),((2,2,4),189)]:
+    count=0
+    for S in patterns:
+        for r,s in zip(R,S):
+            M=[v*((u*pow(v,-1,3))%3)
+               for v,u in zip(m,s)]
+            w=W[sum(r)%3]
+            if sum(M)>w or (sum(M)==w and
+                            any(a%16 for a in M)):
+                break
+        else:
+            count+=1
+    assert count==expected
+\end{verbatim}
+Increasing a divisibility requirement to a multiple cannot
+turn an impossible pattern into a possible one.
+Thus \(m_3\le8\); if \(m_3=8\), necessarily \(m_1=1\)
+and \(m_2\le2\). If \(m_3\le4\), either \(m_1=1\)
+or \(m_2\le2\). Finally \((m_1,m_2,m_3)=(1,1,1)\)
+is impossible: the three full-order normal characters
+are independent coordinates and all annihilate \(q_0\),
+contrary to Theorem~\ref{trianglecompulsorysigns}.
+Listing the remaining powers of two gives the claim.
+\end{proof}
+
+\begin{remark}
+The exact screen was executed on 1 January 2027 in
+integer arithmetic. It leaves nine normal-order triples,
+of which the first three are described by
+Proposition~\ref{triangleTwoFullAxesGeneral}.
+The next unresolved step is to exploit the lower-order
+marginals in these geometries (in particular the cases
+with no full-order normal or only one), or to rule out
+the extra correction coefficients in the two-full-axis
+cases. The higher exponent, other unsigned geometries
+and aperiodic problem are not closed. The related
+literature \cite{Williams,HKdecomp,Bespalov} was rechecked
+at the bibliographic and abstract level; no originality
+claim or independent validation is made.
+\end{remark}
+
 \section{Open directions}
 The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent. Theorems~\ref{trianglethreequarter} and~\ref{trianglequartertrace}, and Corollary~\ref{triangletwoeight}, strengthen these: in the triangle with rank-three parity all three factors must have order at least four and at least two must have order at least eight. Theorem~\ref{triangletwononeighth} forces two distinct normals to have non-quarter-integral coefficients and excludes $C_8^2\times C_4$ as well. Theorem~\ref{triangleC8normalform} and Proposition~\ref{triangleC8residues} reduce the exponent-eight homocyclic parity group to four labelled parity correction triples and 27 necessary residue patterns; that case was open at that stage. Proposition~\ref{triangleC8exactcapacity} fixes all three line sums and Proposition~\ref{triangleC8edgewitness} constructs an exponent-eight unsigned witness obeying all projected edge inequalities. Theorem~\ref{triangleC8signedscreen} uses signed-fibre vanishing to exclude 800 of 896 necessary labelled geometries uniformly in the ternary exponent; 96 remain after that historical test. Corollary~\ref{triangleC8closed} now excludes the entire exponent-eight rank-three triangle (including those 96 geometries) using the saturated-socle obstruction in Theorem~\ref{trianglesaturated}. Proposition~\ref{triangleC16screen} starts the exponent-sixteen homocyclic parity case, leaving 189 necessary residue triples. Theorem~\ref{triangleeightuniform} strengthens the closure to every rank-three parity group with $8g$ integral. Theorem~\ref{trianglesixteendenom} forces two non-eighth-integral normals and three non-quarter-integral normals when $16g$ is integral. Corollary~\ref{triangleC16normalform} gives the four correction triples at $Q=C_{16}^3$; the remaining 189 residue patterns were open at that stage. Theorem~\ref{triangleactualrankthreeclosed} now excludes the entire distinct-projective triangle whenever the actual ternary rank is three, for arbitrary parity rank and exponent. Theorem~\ref{trianglehigherclean} further excludes every triangle with two clean non-quarter-integral normals, including all actual ternary ranks with parity rank three and $a_0\in3P$. Proposition~\ref{triangleactualrankfourclean} excludes 22 of 40 labelled mod-three extension spaces in actual ternary rank four with parity rank three. Corollary~\ref{trianglehigherallrankscreen} gives the analogous complete screen at ranks five through seven. Theorem~\ref{triangleshiftseparation} gives a separating parity translation criterion for contaminated normals and excludes them in combination with a clean non-quarter-integral normal. Proposition~\ref{triangleC16shiftscreen} excludes six additional rank-four and nine additional rank-five extension spaces for each $C_{16}^3$ parity correction triple. Theorem~\ref{triangletransverseseparation} removes the clean-normal requirement by exact transverse socle invariance, and allows different separation thresholds. Proposition~\ref{triangleC16thresholdscreen} excludes 90 of the 211 higher-rank extension spaces for each \(C_{16}^3\) correction triple (35 more than the earlier screen). Theorem~\ref{triangleC16twocorrectionsclosed} closes two entire exponent-sixteen correction triples without separation, via the top-cube low-trace obstruction. Theorem~\ref{triangleC16allcorrectionsclosed} closes the other two correction triples by a single integral low-plane marginal and an adjacent-point joint-marginal obstruction. Higher parity exponents and ranks, other unsigned geometries and the unrestricted lattice remain open.
 Theorem~\ref{universaltriple} closes the integral
