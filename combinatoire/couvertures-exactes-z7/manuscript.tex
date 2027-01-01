@@ -10397,6 +10397,202 @@ Thus the binarity proof via a common original site genuinely
 requires a compatibility hypothesis, and this counterexample
 concerns the replacement method, not the existence of covers.
 
+
+\section{Odd coordinate periods and binary ternary-line projections}
+
+The following obstructions apply to configurations on the full lattice,
+without assuming a finite-index period lattice. They use the exact
+phase decomposition rather than a periodic replacement of dependent
+ridge arguments.
+
+\begin{lemma}\label{oddperiodline}
+Suppose a binary solution has odd coordinate periods
+\(p_k e_k\) in at least four distinct directions, and one of these
+directions, say \(i\), has period \(3e_i\). Then
+\[
+ F_i=(I+T_i+T_i^2)f
+\]
+is fully periodic and is of the form
+\[
+ F_i(x)=\mathbf1_{\{u_i(x)\ne c_i\}},
+ \qquad
+ u_i:\mathbb Z^7/3\mathbb Z^7\longrightarrow\mathbb F_3,
+ \quad u_i(e_i)=0,\quad u_i(e_l)\ne0\ (l\ne i).
+\]
+\end{lemma}
+\begin{proof}
+The three terms defining \(F_i\) are pairwise independent occupied
+positions on a three-cycle, so \(F_i\) is binary, invariant under
+\(T_i\), and satisfies \(A_mF_i=12\) at every admissible scale
+\(m\) prime to six. Its centered function \(F_i-2/3\) is annihilated
+by the same homogeneous dilation polynomials as \(f-2/9\).
+The proof of Proposition~\ref{exactphasecomponents} therefore
+applies to it without change.
+
+Apply the commuting invariant-mean projections onto \(T_i\)
+and onto each of the specified odd coordinate periods to each
+component. These projections preserve the exact phase relations,
+and their composition fixes the entire centered function.
+A component with a fixed coordinate incompatible with a prescribed
+period vanishes. A block containing a prescribed periodic coordinate
+becomes periodic in all of its coordinates, since the ratios of
+the oriented translations have order two or three.
+In particular a block containing \(i\) can be treated as fixed
+twelfth-root coordinates: invariance under \(T_i\), together with
+the block relations, forces each of its translations to be a
+scalar root of unity of order dividing twelve.
+
+We claim no block avoiding all four specified directions can remain
+in a nonzero component. Such a block has size two or three. If
+there are two blocks after the refinement at \(i\), the fixed
+coordinates number at most three and include \(i\), of value one.
+Their contribution to the multiplier other than its constant
+four is at least \(2-2-2=-2\); both blocks cancel. This cannot
+give the required \(-4\). If there is only one block, all four
+specified directions are fixed outside it. At \(i\) the
+contribution is two; the other three specified directions have
+fixed twelfth roots of odd order, hence cube roots, each
+contributing at least \(-1\). There is at most one further fixed
+direction, contributing at least \(-2\). The total is therefore
+at least \(-3\), again impossible. Thus every block of every
+nonzero component meets a periodic direction. There are finitely
+many components, so their sum \(F_i\) is fully periodic.
+
+We justify the affine assertion without assuming periodicity of
+\(f\). Choose a common coordinate period \(L\) of \(F_i\) divisible
+by three and write the torus \((\mathbb Z/L\mathbb Z)^7=P\times Q\)
+with \(P\) its 3-primary part and \(Q\) its prime-to-three part.
+Let \(a_l,q_l\) be the generator images. Every Fourier mode of
+\(F_i\) is trivial on the combined generator \(e_i\), hence on
+both \(a_i\) and \(q_i\) separately, since the orders are coprime.
+The unsigned projection \(g=\mathbb E_Q F_i\) has mean \(2/3\).
+For each nonconstant Fourier mode of \(g\), Lemma~\ref{cyclo}
+forces order three and unique annihilated index \(i\).
+At such an unsigned frequency \(\chi\), a mixed frequency
+\((\chi,\psi)\) in the support of \(F_i\) must have
+\(\psi(q_i)=1\). Orient the six remaining indices to make
+\(\chi(a_l)=\omega\). The multiplier equation reads
+\(6+c\omega+\overline c\,\omega^2=0\), where \(c\) is the
+sum of the six oriented values of \(\psi(q_l)\).
+The minimal polynomial of \(\omega\) over the cyclotomic field
+of exponent \(\exp Q\) is \(1+X+X^2\), since \(3\nmid\exp Q\).
+Consequently \(c=6\), and the triangle equality forces all six
+values to be one. The generators span \(Q\), so \(\psi\) is
+trivial. (At the constant unsigned frequency the same conclusion
+need not hold and is not used.)
+
+Thus for each nonzero nonconstant unsigned Fourier coefficient,
+its unnormalized value on \(P\) is the same as that of the
+integer-valued slice \(F_i(\cdot,q)\) for every \(q\); it is an
+algebraic integer. The constant coefficient of \(g\) is
+\(2|P|/3\), also integral. Fourier inversion shows that
+\(|P|g(p)\) is a rational algebraic integer and hence an integer.
+Because \(g(p)\) has denominator dividing \(|Q|\) and
+\(\gcd(|P|,|Q|)=1\), \(g\) is integer-valued.
+Binarity then implies \(F_i(p,q)=g(p)\) for every \(q\).
+All its nonconstant modes have order three, with unique
+annihilated coordinate \(i\). Thus \(h_i=1-F_i\) descends to the
+ternary torus, is binary and has sum one on every coordinate
+line in the six remaining directions. The quasigroup argument
+of Lemma~\ref{purelineaffine} proves that \(h_i\) is the
+indicator of an affine hyperplane whose defining linear form
+is nonzero on those six generators. This proves the assertion.
+\end{proof}
+
+\begin{theorem}\label{fouroddtwothree}
+No binary solution on \(\mathbb Z^7\) can have odd coordinate
+periods in four distinct directions if two of those directions
+have period three. In particular, four coordinate periods three
+are impossible even for configurations not known to be fully
+periodic.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{oddperiodline} to the two period-three directions
+\(i,j\). The resulting forms are independent, as each is zero
+on its own generator and nonzero on the other. Translate and
+rescale their values so that, on the quotient by
+\(3\mathbb Ze_i+3\mathbb Ze_j\), the coordinates are
+\((x,y,z)\in\mathbb F_3^2\times\mathbb Z^5\),
+the distinguished steps are \((1,0,0),(0,1,0)\), and the
+empty rows and columns are \(x=0,y=0\).
+For fixed \(z\), the occupied positions are one of the two
+permutation matrices on the nonzero two-by-two square.
+Write \(b(z)\in\{1,-1\}\) for the common product \(xy\) at its
+two occupied positions.
+
+Every remaining step has the form
+\((\alpha_l,\beta_l,v_l)\) with \(\alpha_l,\beta_l\ne0\)
+and \(v_l\) the corresponding coordinate vector in \(\mathbb Z^5\).
+Write \(\sigma_l=\alpha_l\beta_l\).
+The independence and the equation at \((0,0,z)\) give respectively
+\[
+ \neg\{b(z)=b(z+v_l)=\sigma_l\},\qquad
+ \sum_l\big(\mathbf1_{\{b(z+v_l)=\sigma_l\}}+
+           \mathbf1_{\{b(z-v_l)=\sigma_l\}}\big)=4 .
+\]
+The first assertion follows by comparing the points
+\((\alpha_l,\beta_l,z)\) and \((-\alpha_l,-\beta_l,z+v_l)\);
+their difference in the two ternary coordinates equals
+\((\alpha_l,\beta_l)\). If both signs occur among the five
+\(\sigma_l\), take a translation-invariant mean in \(z\).
+The first assertion bounds each sign's density by \(1/2\),
+so both equal \(1/2\), and the second assertion gives \(5=4\).
+If all signs equal \(\sigma\), the second assertion forces
+some \(z\) with \(b(z)=\sigma\). At that \(z\), a square point
+with \(xy=-\sigma\) has precisely two occupied neighbors
+in the distinguished directions, and none in the other
+directions: either sign of any such step makes one ternary
+coordinate zero. This contradicts the required four.
+\end{proof}
+
+\begin{theorem}\label{fiveoddperiods}
+No binary solution on \(\mathbb Z^7\) can have odd coordinate
+periods in five distinct directions (with no restriction on
+the odd periods).
+\end{theorem}
+\begin{proof}
+Apply the invariant-mean projections onto the five prescribed
+periods to the exact phase decomposition of \(f-2/9\), as
+above. A block meeting a prescribed direction becomes periodic
+in all its coordinates. Any block avoiding all five must be
+the pair on the two remaining coordinates. If it is the only
+block, the five fixed coordinates are odd-order twelfth roots,
+hence cube roots. Their contribution \(3a-5\), where \(a\) is
+the number equal to one, cannot equal \(-4\). If a second
+block is present, at most three fixed coordinates remain,
+all among the five specified directions and all cube roots.
+Their contribution is at least \(-3\), again impossible.
+Thus every nonzero component is fully periodic, and so is \(f\).
+
+Take coordinate periods \(L_k\) for \(f\), keeping the original
+odd periods in the five directions. Let \(m\) be the prime-to-six
+part of their least common multiple. The function \(f(mx)\)
+is still a binary solution by Proposition~\ref{pointwisedilation},
+and has coordinate periods \(L_k/\gcd(L_k,m)\), involving only
+the primes two and three. In particular the five original odd
+periods remain odd. On this finite coordinate torus the five
+corresponding generator images have zero 2-primary components.
+The pure ternary case is impossible by Theorem~\ref{allpure};
+otherwise Theorem~\ref{paritysupportfive} requires at least
+five nonzero 2-primary generator components, whereas there
+are at most two. This contradiction proves the theorem.
+\end{proof}
+
+\begin{remark}
+These two exclusions do not assume independent ridge directions.
+They do not rule out an arbitrary configuration with four odd
+periods, or one with fewer odd coordinate periods. The affine
+projection argument requires a genuine period three in the
+distinguished direction; an odd period of higher order is not
+silently identified with period three. No new exclusion of a
+general finite index is claimed. The step uses the phase
+decomposition and finite-quotient obstructions of this draft;
+the literature rechecked includes Williams \cite{Williams},
+Herva--Kari \cite{HKdecomp} and Bespalov et al.\ \cite{Bespalov}.
+No bibliographic priority is asserted. This is an AI-assisted
+analytic draft proof, not a formal verification.
+\end{remark}
+
 \section{Open directions}
 The smallest index left by these arguments is \(5184\).
 Theorem~\ref{universaltriple} closes the integral
@@ -10405,7 +10601,7 @@ but does not imply integrality of arbitrary parity projections.
 Proposition~\ref{fractionaltriplebox} supplies a necessary box-mass inequality even for fractional opposite differences.
 Proposition~\ref{pointwisedilation} removes the recurrence hypothesis in dilation, and Theorem~\ref{pairtripleinfinite} and Proposition~\ref{localboxinfinite} refine the infinite-lattice reduction into pairs and triples and exact local counts.
 Theorems~\ref{arbitraryresidueboxes} and~\ref{ternarysmoothing} give arbitrary-representative local counts and a dyadic ternary-smoothed configuration, while Proposition~\ref{ramifieddilationcongruences} imposes pointwise congruences at scales divisible by two or three. The sampled torus and smoothed configuration are not established to be exact binary covers.
-Theorems~\ref{independentridgeperiodization} and~\ref{fivecoordinateperiods} give exact binary periodic replacements for independent ridge directions and for configurations with five coordinate periods twelve. They do not establish that arbitrary configurations have independent ridge directions. The higher parity orders, larger ternary groups, and the
+Theorems~\ref{independentridgeperiodization} and~\ref{fivecoordinateperiods} give exact binary periodic replacements for independent ridge directions and for configurations with five coordinate periods twelve. They do not establish that arbitrary configurations have independent ridge directions. Theorems~\ref{fouroddtwothree} and~\ref{fiveoddperiods} exclude four odd coordinate periods with two periods three, and five odd coordinate periods without any exponent bound, respectively, even on the full lattice. The higher parity orders, larger ternary groups, and the
 existence question on the full lattice, including aperiodic
 configurations, remain open in this work.
 
