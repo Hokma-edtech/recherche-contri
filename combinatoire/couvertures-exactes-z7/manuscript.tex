@@ -34,7 +34,7 @@ differences of coset means by parity translations. A joint
 argument for two characters and an averaging argument on two
 coordinate directions close the remaining cases. At order 3888,
 a signed ternary four-cube classification and invariant two-direction
-layer marginals eliminate the remaining triple characters. A further degree-two marginal argument excludes nonzero integral opposite-layer differences of triple order-four characters for arbitrary primary group orders. Four arbitrary odd coordinate periods are also excluded without assuming full periodicity. A triple-correlation Laurent-polynomial argument excludes even a single coordinate period three on the full lattice; every odd coordinate period must consequently be divisible by nine. Coordinate and two-coordinate diagonal periods prime to three are excluded on the full lattice, and the minimal unsigned finite quotient has nonzero, pairwise distinct generator images up to sign, with projective multiplicities at most three. For a minimal homocyclic unsigned quotient of rank three, the distinct-projective-class case reduces to a triangle geometry with three separated maximal socle normals. In this triangle, every rank-three parity group of exponent at most eight is excluded by a saturated-socle signed Fourier argument. The existence question on
+layer marginals eliminate the remaining triple characters. A further degree-two marginal argument excludes nonzero integral opposite-layer differences of triple order-four characters for arbitrary primary group orders. Four arbitrary odd coordinate periods are also excluded without assuming full periodicity. A triple-correlation Laurent-polynomial argument excludes even a single coordinate period three on the full lattice; every odd coordinate period must consequently be divisible by nine. Coordinate and two-coordinate diagonal periods prime to three are excluded on the full lattice, and the minimal unsigned finite quotient has nonzero, pairwise distinct generator images up to sign, with projective multiplicities at most three. For a minimal homocyclic unsigned quotient of rank three, the distinct-projective-class case reduces to a triangle geometry with three separated maximal socle normals. In this triangle, every rank-three parity group of exponent at most eight is excluded by a saturated-socle signed Fourier argument. If the actual ternary group also has rank three, incompatible parity marginals exclude the triangle for every parity group, without an exponent bound. The existence question on
 the full lattice remains open in this work.
 \end{abstract}
 \maketitle
@@ -13568,8 +13568,226 @@ arguments; independent author review and complete
 compilation remain pending.
 \end{remark}
 
+
+\section{Exclusion of the full actual-rank-three triangle by incompatible parity marginals}
+
+\begin{lemma}\label{triangleactualrankrigidity}
+Suppose the actual ternary group \(P\) has rank three and the
+minimal unsigned quotient \(P'\) has the distinct-projective
+homocyclic triangle of Theorem~\ref{homocyclictriangle}.
+Keep the generator orientations of that theorem, and distinguish
+the actual ternary generators \(a_j\in P\) from their images in
+\(P'\). Define \(H_i^\ast\) as in
+Lemma~\ref{trianglesignedrigidity}, on the actual parity group
+\(Q\). There is a Galois-stable set \(Z_i^{\rm act}\subset\widehat P\)
+such that every \(\psi\in H_i^\ast\) of order at least four has
+exactly \(Z_i^{\rm act}\) as its signed zero set on \(P\).
+At every \(\chi\in Z_i^{\rm act}\), the common parity characters
+are precisely \(H_i^\ast\).
+\end{lemma}
+\begin{proof}
+The quotient map induces an isomorphism \(P/3P\to P'/3P'\),
+because it is surjective between three-dimensional spaces.
+In particular the actual singleton generators generate \(P\),
+\(a_0\in3P\), and \(a_{ij}-a_i-a_j\in3P\).
+Let \(\chi\) be a signed zero for such a \(\psi\), with common
+high parity value \(u\), and put \(X_j=\chi(a_j)\).
+The same cyclotomic coefficient separation as in
+Lemma~\ref{trianglesignedrigidity} gives
+\[
+ 4+\sum_{j\notin T_i}(X_j+X_j^{-1})=0.
+\]
+Indeed \(1,u,u^{-1}\) are linearly independent over the odd
+cyclotomic field for order at least eight, and \(1,u\) are
+independent when \(u^{-1}=-u\).
+The twelve nonnegative cyclotomic terms in the displayed equation
+force every low \(X_j\) to be a primitive cube root, by the block
+argument of that lemma. Since \(a_0\) is low and belongs to \(3P\),
+\(\chi\) has order \(3^s\) with \(s\ge2\).
+
+Use a primitive \(3^s\)-th root to express the \(X_j\) as powers.
+The exponents at the other two singletons are multiples of
+\(3^{s-1}\), while the exponent at singleton \(i\) is a unit
+modulo three, since the singletons generate \(P\). The congruences
+\(a_{ij}-a_i-a_j\in3P\) show that all three high exponents have
+the same nonzero reduction modulo three.
+If \(u\) has order at least eight, the remaining signed equation
+forces \(\sum_{j\in T_i}X_j=0\). If \(u\) has order four it gives
+\(\sum_{j\in T_i}(X_j-X_j^{-1})=0\). The positive and negative
+exponents occupy disjoint residue classes modulo three. In the
+cyclotomic divisibility test by
+\(1+X^{3^{s-1}}+X^{2\cdot3^{s-1}}\), every block lies entirely
+within one residue class modulo three. Hence each of the two sums
+vanishes separately in the order-four case as well.
+
+Define \(Z_i^{\rm act}\) by these low and high conditions:
+four primitive cube roots at the low indices, and a zero sum of
+three high roots of order at least nine with identical nonzero
+exponent reductions modulo three. Such a triple is exactly one
+cyclotomic block, by the three-term coefficient test. It is
+therefore an unsigned zero with high triple \(T_i\) and uniform
+orientation. Conversely these conditions make the signed equation
+zero for every stated \(\psi\). The set is stable under Galois
+automorphisms, since all conditions are preserved by powering by
+units. Lemma~\ref{arbitraryparitycommon} identifies its common
+parity characters exactly as \(H_i^\ast\).
+\end{proof}
+
+\begin{theorem}\label{triangleactualrankthreeclosed}
+There is no binary solution with actual ternary group \(P\) of
+rank three whose minimal unsigned quotient is the distinct-projective
+homocyclic triangle of Theorem~\ref{homocyclictriangle}.
+The parity group \(Q\) may have arbitrary rank and exponent,
+and \(P\) need not be homocyclic or equal to \(P'\).
+\end{theorem}
+\begin{proof}
+Let \(g=\E_Q f\) and let \(D=\exp Q\); then \(h=Dg\) is integral
+by Theorem~\ref{arbitraryquant}. Work after the prime-to-six
+reduction. The three cyclic character groups \(H_i^\ast\)
+are nontrivial by Theorem~\ref{trianglecompulsorysigns}.
+Any two intersect trivially: their unique characters of order
+two have distinct sign words \(T_i,T_j\), and any nontrivial
+intersection of cyclic 2-groups would contain their common
+order-two character.
+
+Let \(\mathcal P_i\) be Fourier projection in the actual
+ternary variable onto \(Z_i^{\rm act}\), and set
+\(A_i(p,q)=\mathcal P_i f(p,q)\). Its values belong to
+\(|P|^{-1}\Z\), since its projection kernel has Galois-invariant
+integer numerator, exactly as in Theorem~\ref{trianglesaturated}.
+For fixed \(p\), its parity spectrum is contained in
+\(H_i^\ast\) by Lemma~\ref{triangleactualrankrigidity}.
+Choose a generator \(\psi_i\) of this cyclic character group
+and let \(M_i(p,q)=\E_{v\in\ker\psi_i} f(p,q+v)\).
+The parity spectrum of \(M_i\) is also contained in \(H_i^\ast\).
+For every character in this group of order at least four,
+its coefficient in \(M_i\) is identical to that in \(A_i\),
+since the entire signed ternary zero set is \(Z_i^{\rm act}\).
+Consequently for any two \(q,q'\) with
+\(\psi_i(q)/\psi_i(q')\) a square in \(\psi_i(Q)\),
+\[
+ M_i(p,q)-M_i(p,q')=A_i(p,q)-A_i(p,q')\in\Z.
+\]
+Here the order-one and order-two modes cancel, and the left side
+is dyadic while the right side has odd denominator.
+If \(H_i^\ast\) has order two, this assertion is vacuous for
+distinct character values but the argument below still applies.
+
+Call a normal active at \(p\) if \(M_i(p,\cdot)\) is not constant
+on each of its two parity classes of character values. Since
+\(0\le M_i\le1\), activity gives one full and one empty fibre of
+\(\psi_i\), on which the binary function is respectively one
+and zero. For \(i\ne j\) the map
+\(Q\to\psi_i(Q)\times\psi_j(Q)\) is surjective: its dual is
+injective because the two cyclic character groups intersect
+trivially. Thus every fibre of \(\psi_j\) meets every fibre of
+\(\psi_i\). In particular different normals cannot be active
+at the same \(p\), since a full fibre would meet an empty one.
+They cannot be active at \(p\) and \(p+a_l\) or \(p-a_l\)
+either: independence transports the full \(i\)-fibre at \(p\)
+to a forbidden (empty) fibre at the neighboring point, translated
+by the corresponding \(q_l\) or \(-q_l\). A full \(j\)-fibre
+there would intersect it.
+
+Write \(H_i=\mathcal P_i g\). By the unsigned support
+classification this is precisely the separated normal component
+on \(P'\), pulled back to \(P\). If normal \(i\) is inactive
+at \(p\), all parity modes of \(M_i\) of order at least four
+vanish there, hence so do those of \(A_i\). Averaging the at most
+two remaining values of \(A_i(p,\cdot)\) gives
+\[
+ 2H_i(p)\in |P|^{-1}\Z.
+\]
+Thus any point of \(P'\) where \(2|P|H_i\notin\Z\) guarantees
+activity at every lift to \(P\).
+Call a normal half-integral when every supported coefficient
+\(B_\chi=\sum_{p\in P}g(p)\overline{\chi(p)}\) in that normal
+satisfies \(2B_\chi\in\mathcal O\).
+A non-half-integral normal has a guaranteed-activity point:
+otherwise \(2|P|H_i\) is integer everywhere, implying
+\(2|P|B_\chi\in\mathcal O\) by Fourier transformation.
+Also \(2DB_\chi\in\mathcal O\) by integrality of \(Dg\);
+Bezout's identity for the coprime integers \(|P|,D\) then
+gives \(2B_\chi\in\mathcal O\), a contradiction.
+
+In fact at least two normals are non-half-integral, even without
+a parity-rank restriction. Choose a trace plane with
+\(W(J)=3\E_Kg\le2/3\) (the three values sum to two).
+On each socle coset there,
+\(h=c_0+\sum_i U_i\), with minimum-normalized integer \(U_i\),
+and \(3c_0+\sum_i S_i=DW(J)\le2D/3\).
+For a half-integral normal, differences of \(2g\) along its
+socle direction are integers by odd-order Fourier inversion,
+as in Theorem~\ref{triangletwoquarter}. Thus \(S_i\) is a
+multiple of \(D/2\), so it is either zero or \(D/2\) on this
+plane. Its canonical residue \(s_i=S_i\bmod3\) has at most
+two values. By transverse affineness and line transport from
+Proposition~\ref{trianglepositivetrace}, this forces \(s_i\)
+to depend only on its own coordinate residue everywhere.
+If two normals were half-integral, the mixed forward difference
+in their two residue coordinates would annihilate all three
+\(s_i\) (the third is affine in the transverse difference),
+but not \(w(J)=DW(J)\), since the latter difference is
+\(\sum_J w(J)=2D\ne0\bmod3\). This proves the assertion.
+
+Finally, any two non-half-integral normals \(i,j\) can be forced
+to be active at the same point or at neighboring points, using
+only their known unsigned phase forms. Let \(l\) be the remaining
+index, and write \(d=3^{k-1}\), \(r_t=x_t\bmod3\).
+For normal \(i\), choose a guaranteed-activity witness and
+fix its lower coordinate \(x_i\bmod d\). In the double-family
+case also fix the transverse residue \(r_j-r_l\) from that
+witness (reversing its sign if the cyclic orientation requires).
+Then a suitable choice of the \(i\)-th socle coordinate reproduces
+its value of \(H_i\). In the single-family case no transverse
+constraint is needed: at fixed \(x_i\bmod d\) any change of
+transverse residues can be compensated by the \(i\)-th socle
+coordinate. This is exactly the phase description in
+Proposition~\ref{trianglepositivetrace}. Do the same for
+normal \(j\), specifying its lower coordinate and, in the
+double-family case, the transverse residue \(r_l-r_i\)
+at a second point \(y\).
+
+Set the lower \(i\)- and \(j\)-coordinates of \(x\) to these
+prescribed values. Choose \(r_l\) to meet the first transverse
+constraint if present. The singleton generator \(a_l\) has
+image \(e_l\) modulo \(d\). Hence \(y=x+\delta a_l\) for
+\(\delta\in\{0,1,-1\}\) has the same lower \(j\)-coordinate
+and can attain any desired second transverse difference
+\(r_l(y)-r_i(y)\). Choose \(\delta\) accordingly (or zero if
+there is no second constraint). Now vary the \(i\)- and
+\(j\)-th socle coordinates of \(x\) independently to reproduce
+the two witness values at \(x\) and \(y\), respectively;
+neither variation changes the lower coordinates or transverse
+residues, and the \(j\)-coordinate shift at \(y\) is fixed.
+Thus normal \(i\) is guaranteed active at \(x\) and normal \(j\)
+at \(y\). Lift \(x\) to any \(p\in P\); \(p+\delta a_l\)
+is a lift of \(y\). This contradicts the same-point or
+neighboring-point incompatibility proved above.
+\end{proof}
+
+\begin{remark}
+This analytic obstruction removes the actual-rank-three
+distinct-projective triangle for every parity group, including
+\(C_{16}^3\), and also permits a proper unsigned quotient of the
+same ternary rank. It uses no residue enumeration. It does not
+exclude a rank-three minimal unsigned quotient arising from an
+actual ternary group of rank at least four: the induced map
+modulo three then has a kernel, and the congruences in
+Lemma~\ref{triangleactualrankrigidity} need not hold. In
+particular the averaged lift to \(P'\) has odd denominators;
+one cannot infer full and empty fibres from unit marginal
+differences there. The remaining higher-actual-rank triangle,
+repeated projective classes, and other ternary quotient
+geometries remain open. Related literature checked at the
+bibliographic and abstract level on 1 January 2027:
+Williams~\cite{Williams}, Herva--Kari~\cite{HKdecomp},
+Bespalov et al.~\cite{Bespalov}. No originality claim,
+independent author validation, or complete compilation is made.
+\end{remark}
+
 \section{Open directions}
-The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent. Theorems~\ref{trianglethreequarter} and~\ref{trianglequartertrace}, and Corollary~\ref{triangletwoeight}, strengthen these: in the triangle with rank-three parity all three factors must have order at least four and at least two must have order at least eight. Theorem~\ref{triangletwononeighth} forces two distinct normals to have non-quarter-integral coefficients and excludes $C_8^2\times C_4$ as well. Theorem~\ref{triangleC8normalform} and Proposition~\ref{triangleC8residues} reduce the exponent-eight homocyclic parity group to four labelled parity correction triples and 27 necessary residue patterns; that case is still open. Proposition~\ref{triangleC8exactcapacity} fixes all three line sums and Proposition~\ref{triangleC8edgewitness} constructs an exponent-eight unsigned witness obeying all projected edge inequalities. Theorem~\ref{triangleC8signedscreen} uses signed-fibre vanishing to exclude 800 of 896 necessary labelled geometries uniformly in the ternary exponent; 96 remain after that historical test. Corollary~\ref{triangleC8closed} now excludes the entire exponent-eight rank-three triangle (including those 96 geometries) using the saturated-socle obstruction in Theorem~\ref{trianglesaturated}. Proposition~\ref{triangleC16screen} starts the exponent-sixteen homocyclic parity case, leaving 189 necessary residue triples. Theorem~\ref{triangleeightuniform} strengthens the closure to every rank-three parity group with $8g$ integral. Theorem~\ref{trianglesixteendenom} forces two non-eighth-integral normals and three non-quarter-integral normals when $16g$ is integral. Corollary~\ref{triangleC16normalform} gives the four correction triples at $Q=C_{16}^3$; the remaining 189 residue patterns and their signed binary lifts are open. These results do not close the full triangle or unrestricted lattice.
+The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent. Theorems~\ref{trianglethreequarter} and~\ref{trianglequartertrace}, and Corollary~\ref{triangletwoeight}, strengthen these: in the triangle with rank-three parity all three factors must have order at least four and at least two must have order at least eight. Theorem~\ref{triangletwononeighth} forces two distinct normals to have non-quarter-integral coefficients and excludes $C_8^2\times C_4$ as well. Theorem~\ref{triangleC8normalform} and Proposition~\ref{triangleC8residues} reduce the exponent-eight homocyclic parity group to four labelled parity correction triples and 27 necessary residue patterns; that case was open at that stage. Proposition~\ref{triangleC8exactcapacity} fixes all three line sums and Proposition~\ref{triangleC8edgewitness} constructs an exponent-eight unsigned witness obeying all projected edge inequalities. Theorem~\ref{triangleC8signedscreen} uses signed-fibre vanishing to exclude 800 of 896 necessary labelled geometries uniformly in the ternary exponent; 96 remain after that historical test. Corollary~\ref{triangleC8closed} now excludes the entire exponent-eight rank-three triangle (including those 96 geometries) using the saturated-socle obstruction in Theorem~\ref{trianglesaturated}. Proposition~\ref{triangleC16screen} starts the exponent-sixteen homocyclic parity case, leaving 189 necessary residue triples. Theorem~\ref{triangleeightuniform} strengthens the closure to every rank-three parity group with $8g$ integral. Theorem~\ref{trianglesixteendenom} forces two non-eighth-integral normals and three non-quarter-integral normals when $16g$ is integral. Corollary~\ref{triangleC16normalform} gives the four correction triples at $Q=C_{16}^3$; the remaining 189 residue patterns were open at that stage. Theorem~\ref{triangleactualrankthreeclosed} now excludes the entire distinct-projective triangle whenever the actual ternary rank is three, for arbitrary parity rank and exponent. The triangle with actual ternary rank at least four and the unrestricted lattice remain open.
 Theorem~\ref{universaltriple} closes the integral
 triple case uniformly for arbitrary primary groups,
 but does not imply integrality of arbitrary parity projections.
