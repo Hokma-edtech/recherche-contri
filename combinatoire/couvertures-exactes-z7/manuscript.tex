@@ -12442,8 +12442,205 @@ the same induction as Corollary~\ref{trianglefiltration}.
 The present proofs do not close all rank-three parity groups.
 \end{remark}
 
+
+\section{The homocyclic parity group of exponent eight: normal form and residue screen}
+
+\begin{theorem}\label{triangleC8normalform}
+Under the triangle hypotheses, suppose the actual parity group is
+\(Q=C_8^3\). Relabel so that the first two maximal normals admit
+order-eight common characters and the third does not, as in the
+remark following Theorem~\ref{triangletwononeighth}. After the
+same orientations of generators as in Theorem~\ref{homocyclictriangle},
+the three singleton parity generators \(q_1,q_2,q_3\) form a basis
+of \(Q\), and
+\[
+ q_0=4q_3,\qquad q_{ij}=q_i+q_j+\epsilon_{ij}q_0,
+ \qquad \epsilon_{ij}\in\{0,1\}.
+\]
+There is a unique \(i\in\{1,2\}\), with the other index denoted \(j\),
+such that
+\[
+ \epsilon_{ij}=\epsilon_{j3}=1-\epsilon_{i3}.
+\]
+In particular only four of the eight correction triples survive
+the common-character condition, or two up to interchanging the
+first two normals. At the order-three unsigned direction all
+nontrivial common characters are the four odd powers of one
+character of order eight. Their highest sign is \(T_i+T_3\).
+\end{theorem}
+\begin{proof}
+Choose common characters of order eight at normals 1 and 2 and
+of order four at normal 3; existence follows from the preceding
+theorems. At any maximal unsigned frequency the three high
+ternary exponents have the same nonzero reduction modulo three
+in the oriented triangle coordinates. Hence the cyclotomic
+orientations of the high triple in Lemma~\ref{arbitraryparitycommon}
+can all be chosen equal. The chosen parity character at normal
+\(i\) is therefore one at the four low generators and takes a
+common primitive root at \(q_i,q_{ij},q_{il}\). The three highest
+signs evaluate on the singleton generators as the identity
+matrix. Thus the singletons form a basis modulo \(2Q\), and
+hence a basis of the homocyclic group \(Q\).
+
+Expressing generators in this basis, the first two chosen
+characters read off the first two coordinates modulo eight;
+the third reads off the third coordinate modulo four (up to
+multiplication by units). They all annihilate \(q_0\); consequently
+\(q_0\in\{0,4q_3\}\). The existence of a common character nontrivial
+on \(q_0\), by Theorem~\ref{trianglecompulsorysigns}, rules out zero.
+The same evaluations on each pair generator give precisely
+the displayed correction form.
+
+Let \(\psi\) be a nontrivial common character at the order-three
+unsigned direction \(J\). By Theorem~\ref{triangletwoquarter},
+\(\psi(q_0)=-1\) and its highest sign has weight four. Thus
+\(u=\psi(q_3)\) is primitive of order eight, and the sign is
+\(T_i+T_3\) for one of \(i=1,2\); these are the only weight-four
+words of the rank-three code containing singleton 3.
+The other singleton \(j\) and the pair index \(i3\) are the
+two positive-sign indices among the six nonexceptional indices.
+Lemma~\ref{signcodecommon} says that the six oriented values
+are two ones and two opposite pairs. Since the four negative
+sign indices have full order eight, the other two values
+must both be one. In particular
+\[
+ \psi(q_j)=\psi(q_{i3})=1,\qquad
+ \psi(q_i)=(-1)^{\epsilon_{i3}}u^{-1}.
+\]
+The orientation at \(J\) is positive on singletons and negative
+on pair generators. Put \(\alpha=\epsilon_{i3}\),
+\(\beta=\epsilon_{ij}\), \(\gamma=\epsilon_{j3}\).
+The four full-order oriented values are therefore
+\[
+ (-1)^\alpha u^{-1},\quad u,\quad
+ (-1)^{\alpha+\beta}u,\quad (-1)^\gamma u^{-1}.
+\]
+The roots \(u,u^{-1}\) are linearly independent over
+\(\mathbb Q\), since their ratio has order four. Their sum can
+vanish only if \(\alpha+\beta=1\bmod2\) and
+\(\gamma=1-\alpha\). Conversely these relations make the
+common-character equation hold for every primitive eighth root
+\(u\), using the displayed singleton evaluations. The two
+choices of \(i\) are mutually exclusive, as they prescribe
+different exceptional pair corrections. There are consequently
+four admissible labelled correction triples. The four possible
+values of \(u\) give exactly the four odd powers of a single
+character, because the singletons form a basis.
+This is a condition on common signed zeros, not on all signed
+Fourier frequencies of the binary lift.
+\end{proof}
+
+\begin{proposition}\label{triangleC8residues}
+In the setting of Theorem~\ref{triangleC8normalform}, put \(h=8g\)
+and translate the ternary residues so that its trace has
+\(w(0)=w(1)=4,w(2)=8\). Let \(S_i\) be the sum of the three
+minimum-normalized nonnegative integer values of the \(i\)-th
+separated socle component on a socle coset, and set
+\(s_i=S_i\bmod3\) with canonical representatives in \(\{0,1,2\}\).
+Among the 729 triples of reduced polynomial functions of the
+required transverse affine form satisfying the modular trace
+identity, at most 27 satisfy the following necessary
+nonnegative capacity condition on all residue points:
+\[
+ s_1(r)+s_2(r)+\eta(s_3(r))\le w(J(r)),\qquad
+ \eta(0)=0,\quad\eta(1)=4,\quad\eta(2)=2.
+\]
+In every one of the 27 triples, \(s_3\) depends only on \(r_3\),
+and its three values are \(0,2,2\) in some order.
+Thus the third socle component vanishes on every coset
+above one fixed residue of \(r_3\), and has \(S_3=2\)
+on every coset above each of the other two residues.
+\end{proposition}
+\begin{proof}
+The exponent quantization theorem gives \(h=8g\) integral.
+All coefficients at normal 3 have \(4B_\chi\in\mathcal O\)
+by the remark following Theorem~\ref{triangletwononeighth}.
+The odd-order Fourier inversion argument therefore gives
+even integer differences of \(h\) along \(K_3\), and \(S_3\)
+is even. The trace is as stated by Theorem~\ref{triangletwoquarter}.
+Since \(3c_0+\sum_i S_i=w(J)\) on each coset with \(c_0\ge0\),
+the capacity inequality follows by choosing the least
+nonnegative representative, and the least even representative
+for \(S_3\). The \(s_i=-\gamma_i\) are well-defined on the residue
+cube and have the transverse affine form established above.
+
+Here is a finite exact calculation, including its complete
+enumeration rule. All polynomial coefficients in the following
+paragraph are over \(\F_3\). Write
+\(v_i=r_{i+1}-r_{i+2}\) with cyclic indices. Since
+\(w(J)\equiv 2J^2+J+1\), coefficient comparison in
+\(\sum_i s_i=w(J)\) shows
+\[
+ s_i=2r_i^2+\ell_i r_i+C_i+(b_i+c_i r_i)v_i,
+ \quad c_i-c_{i+1}=1,\quad
+ \ell_i=1-b_{i-1}+b_{i+1},\quad \sum_i C_i=1.
+\]
+Indeed the cubic terms force the transverse coefficient to
+be affine in \(r_i\), and the pure squares, mixed terms,
+linear terms and constant terms give the respective identities.
+There are \(3\cdot3^3\cdot3^2=729\) choices. The following
+standalone Python code uses only integer arithmetic and
+enumerates all these choices and all 27 residue points.
+\begin{verbatim}
+from itertools import product
+from collections import Counter
+R = list(product(range(3), repeat=3))
+W = [4,4,8]
+eta = [0,4,2]
+counts = Counter()
+tested = 0
+for c0 in range(3):
+    c = [c0,(c0-1)%3,(c0-2)%3]
+    for b in R:
+        L = [(1-b[(i-1)%3]+b[(i+1)%3])%3
+             for i in range(3)]
+        for x,y in product(range(3), repeat=2):
+            C = [x,y,(1-x-y)%3]
+            tested += 1
+            S = {}
+            for r in R:
+                s = tuple((2*r[i]**2+L[i]*r[i]+C[i]
+                   +(b[i]+c[i]*r[i])*
+                   (r[(i+1)%3]-r[(i+2)%3]))%3
+                   for i in range(3))
+                w = W[sum(r)%3]
+                assert sum(s)%3 == w%3
+                if s[0]+s[1]+eta[s[2]] > w:
+                    break
+                S[r] = s
+            if len(S)==27:
+                assert c[2]==0 and b[2]==0
+                t = tuple(S[(0,0,z)][2] for z in range(3))
+                assert sorted(t)==[0,2,2]
+                counts[t] += 1
+assert tested==729
+assert counts=={(0,2,2):9,(2,0,2):9,(2,2,0):9}
+\end{verbatim}
+On either low plane, \(S_3\) is even and at most four.
+The residues zero and two therefore force \(S_3=0\) and
+\(S_3=2\), respectively. The line transport in
+Proposition~\ref{trianglepositivetrace} reproduces every
+\(K_3\)-line on a low plane while preserving \(r_3\)
+and the minimum-normalized sum. Hence the same conclusions
+hold on all socle cosets. The calculation is a screen of
+necessary conditions only: it does not construct \(h\) or
+a binary solution.
+\end{proof}
+
+\begin{remark}
+The parity normal form is an analytic result; the residue
+screen is a reproducible finite calculation. The 27 surviving
+residue patterns do not establish a lift, and the case
+\(C_8^3\) is not closed. The next task is to use binary-lift
+conditions on signed frequencies outside the common unsigned
+support, together with the now unique order-three highest sign.
+Related literature rechecked: Williams \cite{Williams},
+Herva--Kari \cite{HKdecomp}, and Bespalov et al.\ \cite{Bespalov}.
+No priority claim or independent author validation is made.
+\end{remark}
+
 \section{Open directions}
-The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent. Theorems~\ref{trianglethreequarter} and~\ref{trianglequartertrace}, and Corollary~\ref{triangletwoeight}, strengthen these: in the triangle with rank-three parity all three factors must have order at least four and at least two must have order at least eight. Theorem~\ref{triangletwononeighth} forces two distinct normals to have non-quarter-integral coefficients and excludes $C_8^2\times C_4$ as well. These do not close the full triangle or unrestricted lattice.
+The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent. Theorems~\ref{trianglethreequarter} and~\ref{trianglequartertrace}, and Corollary~\ref{triangletwoeight}, strengthen these: in the triangle with rank-three parity all three factors must have order at least four and at least two must have order at least eight. Theorem~\ref{triangletwononeighth} forces two distinct normals to have non-quarter-integral coefficients and excludes $C_8^2\times C_4$ as well. Theorem~\ref{triangleC8normalform} and Proposition~\ref{triangleC8residues} reduce the exponent-eight homocyclic parity group to four labelled parity correction triples and 27 necessary residue patterns; that case is still open. These do not close the full triangle or unrestricted lattice.
 Theorem~\ref{universaltriple} closes the integral
 triple case uniformly for arbitrary primary groups,
 but does not imply integrality of arbitrary parity projections.
