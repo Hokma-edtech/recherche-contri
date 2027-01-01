@@ -34,7 +34,7 @@ differences of coset means by parity translations. A joint
 argument for two characters and an averaging argument on two
 coordinate directions close the remaining cases. At order 3888,
 a signed ternary four-cube classification and invariant two-direction
-layer marginals eliminate the remaining triple characters. A further degree-two marginal argument excludes nonzero integral opposite-layer differences of triple order-four characters for arbitrary primary group orders. Four arbitrary odd coordinate periods are also excluded without assuming full periodicity. A triple-correlation Laurent-polynomial argument excludes even a single coordinate period three on the full lattice; every odd coordinate period must consequently be divisible by nine. Coordinate and two-coordinate diagonal periods prime to three are excluded on the full lattice, and the minimal unsigned finite quotient has nonzero, pairwise distinct generator images up to sign, with projective multiplicities at most three. For a minimal homocyclic unsigned quotient of rank three, the distinct-projective-class case reduces to a triangle geometry with three separated maximal socle normals. In this triangle, every rank-three parity group of exponent at most eight is excluded by a saturated-socle signed Fourier argument. If the actual ternary group also has rank three, incompatible parity marginals exclude the triangle for every parity group, without an exponent bound. For actual ternary rank four and parity rank three, an eighth-order marginal argument excludes 22 of the 40 possible mod-three extension spaces of the triangle. Transverse socle invariance removes the clean-normal hypothesis for separating parity shifts, and a variable-threshold screen excludes 90 of 211 higher-rank extension spaces for homocyclic parity of exponent sixteen. A mixed-character obstruction and a same-coset exact certificate show that one separating normal suffices at this exponent, raising the total to 102 of 211. A mod-three top-cube mask, a single integral marginal on the low trace planes and an exact capacity obstruction close the entire distinct-projective homocyclic triangle at parity group $C_{16}^3$, in all actual ternary ranks. The existence question on
+layer marginals eliminate the remaining triple characters. A further degree-two marginal argument excludes nonzero integral opposite-layer differences of triple order-four characters for arbitrary primary group orders. Four arbitrary odd coordinate periods are also excluded without assuming full periodicity. A triple-correlation Laurent-polynomial argument excludes even a single coordinate period three on the full lattice; every odd coordinate period must consequently be divisible by nine. Coordinate and two-coordinate diagonal periods prime to three are excluded on the full lattice, and the minimal unsigned finite quotient has nonzero, pairwise distinct generator images up to sign, with projective multiplicities at most three. For a minimal homocyclic unsigned quotient of rank three, the distinct-projective-class case reduces to a triangle geometry with three separated maximal socle normals. In this triangle, every rank-three parity group of exponent at most eight is excluded by a saturated-socle signed Fourier argument. If the actual ternary group also has rank three, incompatible parity marginals exclude the triangle for every parity group, without an exponent bound. For actual ternary rank four and parity rank three, an eighth-order marginal argument excludes 22 of the 40 possible mod-three extension spaces of the triangle. Transverse socle invariance removes the clean-normal hypothesis for separating parity shifts, and a variable-threshold screen excludes 90 of 211 higher-rank extension spaces for homocyclic parity of exponent sixteen. A mixed-character obstruction and a same-coset exact certificate show that one separating normal suffices at this exponent, raising the total to 102 of 211. A mod-three top-cube mask, a single integral marginal on the low trace planes and an exact capacity obstruction close the entire distinct-projective homocyclic triangle at parity group $C_{16}^3$, in all actual ternary ranks. At parity exponent thirty-two, a new top-cube mask and exact screen impose affine-hyperplane restrictions on low trace cubes for 872 labelled two-full-axis correction quadruples. The existence question on
 the full lattice remains open in this work.
 \end{abstract}
 \maketitle
@@ -15775,6 +15775,277 @@ and aperiodic problem are not closed. The related
 literature \cite{Williams,HKdecomp,Bespalov} was rechecked
 at the bibliographic and abstract level; no originality
 claim or independent validation is made.
+\end{remark}
+
+\section{The top-cube affine constraint at exponent thirty-two}
+
+\begin{lemma}\label{triangleTop111General}
+Under Proposition~\ref{triangleTwoFullAxesGeneral}, for every
+\(n=2^a\ge16\) and \(d_3\ge4\), the necessary parity mask
+contains no frequency of top sign \(111\).
+Moreover, in the plane of parity frequencies \(z=0\),
+there is no zero with one odd coordinate among \(x,y\)
+and the other nonzero even coordinate.
+\end{lemma}
+\begin{proof}
+Put \(m=n/2\), \(E(t)=\omega^t+\omega^{-t}\) for a primitive
+\(n\)-th root. Reduction of all ternary roots to one at
+three gives the necessary mask
+\[
+ 4+E(c_0z)+E(x)+E(y)+E(z)+E(x+y+c_{12}z)
+ +E(x+(1+c_{13})z)+E(y+(1+c_{23})z)=0\bmod3.
+\]
+Use the signed basis \(1,\omega,\ldots,\omega^{m-1}\).
+All four corrections are divisible by four, and \(c_0\ne0\).
+For \(x,y,z\) odd, the odd basis contribution consists
+exactly of \(E(x),E(y),E(z)\). These vectors have two
+positions, with equal or disjoint supports, and equality
+of their supports allows only equal or opposite vectors.
+A sum of three such vectors vanishes modulo three only
+if the three vectors are equal. Thus \(x,y,z\) agree up
+to sign modulo \(n\). If exactly two signs agree, their
+pair exponent has valuation one, while the other two
+pair exponents and \(c_0z\) are divisible by four. Its
+nonzero basis vector cannot be cancelled (the self-negative
+exponents are multiples of four since \(n\ge16\)).
+If all signs agree, the three pair exponents have
+valuation one, so none has a constant contribution.
+The constant term \(4+E(c_0z)\) has constant coefficient
+either \(4\) or \(2\), since \(c_0z\ne0\bmod n\).
+Neither is zero modulo three. This proves the first claim.
+
+When \(z=0\), the mask is
+\(8+2E(x)+2E(y)+E(x+y)=0\bmod3\).
+If \(y\) is odd and \(x\) is even, the odd basis forces
+\(E(x+y)=E(y)\), hence \(x=0\) or \(x=-2y\bmod n\).
+The latter leaves a nonzero valuation-one even vector
+\(2E(x)\), which cannot cancel the constant 8.
+Exchange \(x,y\) for the other case.
+\end{proof}
+
+\begin{proposition}\label{triangleC32affinescreen}
+In the two-full-axis \(Q=C_{32}^3\) cases of
+Proposition~\ref{triangleC32denomscreen}, among the 1168
+labelled parity correction quadruples, the following
+necessary conditions hold on both low trace planes:
+\begin{enumerate}
+\item For 1102 quadruples, at least one of the full-axis
+marginals has integral opposite differences, uniformly
+in the actual ternary group.
+\item For 876 quadruples, both full-axis marginals have
+integral opposite differences. On every top binary cube
+above a low trace point, a binary restriction is constant,
+an affine hyperplane indicator, an antipodal pair indicator,
+or the complement of an antipodal pair indicator.
+\item For 872 of these quadruples, the antipodal alternatives
+are excluded, so every such cube is constant or an affine
+hyperplane indicator. This is a pointwise constraint on
+the original binary function, not merely on its unsigned
+projection.
+\end{enumerate}
+The counts are counts of coefficient quadruples satisfying
+sufficient mask criteria for these conclusions, not counts
+of realizable lifts or excluded geometries.
+\end{proposition}
+\begin{proof}
+Write \(S_a\) for the necessary mask frequencies of top
+sign \(a\in\F_2^3\), and \(w_a\) for the unnormalized Walsh
+sums on the top cube \(q+16\sum b_iq_i\). By
+Lemma~\ref{triangleTop111General}, \(w_{111}=0\), so
+every Walsh sum is even and
+\(w_{100}+w_{010}+w_{001}=0\bmod4\), as in
+Lemma~\ref{triangleC16oneintegrallow}.
+
+For \(i=1,2\) use the following sufficient mask test:
+\(S_{e_i}\) lies on axis \(i\), and for each of the other
+two singleton signs its frequencies have \(i\)-coordinate
+identically zero or identically 16 (the empty set is allowed).
+Then \(w_{e_i}=4d_i\), with \(d_i\) the opposite marginal
+difference, and depends only on its own parity coordinate
+at fixed \(p\). The other two singleton sums are invariant
+or change sign under \(q\mapsto q+q_i\). Being even,
+their residues modulo four are unchanged in either case.
+Consequently \(w_{e_i}\bmod4\) is constant across all \(q\).
+The alternative to integral \(d_i\) at \(p\) is that all
+\(d_i(p,q)\) are half-odd-integral, requiring \(g(p)\ge1/4\).
+This alternative persists on \(p+3P\): the proof of
+Lemma~\ref{triangleC16oneintegrallow} applies using
+Lemma~\ref{trianglehighorderrigidity} at order 32, and
+the Galois-stable odd-denominator projector. In detail the
+order-three exceptional contribution cancels in a
+\(3P\)-difference; the remaining marginal difference has
+both an odd and a dyadic denominator. The average of
+\(g\) on this coset on a low plane is \(1/6\), excluding
+the half-odd-integral case. This proves the sufficiency
+of the mask test independently of actual ternary rank.
+
+When both axes pass, all three singleton sums are zero
+modulo four. For any two distinct singleton signs \(a,b\),
+the pointwise identity modulo four of the product of
+their signs gives
+\[
+ w_{a+b}\equiv w_a+w_b-w_0\pmod4 .
+\]
+If a pair sign is missing, this forces \(w_0\equiv0\bmod4\).
+Even without a missing pair sign, \(w_0\) is even.
+For \(w_0=2\), each singleton sum is zero, so the two
+occupied vertices differ in all three coordinates, hence
+are antipodal. For \(w_0=6\) apply the same argument to
+the complement. For \(w_0=4\), the congruences show that
+all nonconstant Walsh coefficients are multiples of four
+(including the vanishing triple coefficient). Parseval
+gives \(\sum_{a\ne0} w_a^2=8\cdot4-4^2=16\).
+Exactly one is nonzero, equal to \(4\) or \(-4\).
+Walsh inversion gives precisely an affine hyperplane
+indicator. The cases \(w_0=0,8\) are constant.
+
+Here is the exact exhaustive check of the sufficient
+criteria, run in integer arithmetic on 1 January 2027
+(C++17). It evaluates the entire modulo-three mask, not
+only candidate singleton frequencies. The columns count
+all quadruples, at least one good axis, both good axes,
+and both good axes with a missing pair sign.
+\begin{verbatim}
+#include <array>
+#include <map>
+#include <set>
+#include <iostream>
+#include <numeric>
+using namespace std;
+int main(){
+ constexpr int n=32,m=16;
+ map<pair<int,int>,array<int,4>> counts;
+ for(int c0=4;c0<n;c0+=4)
+ for(int a=0;a<n;a+=4)
+ for(int b=0;b<n;b+=4)
+ for(int c=0;c<n;c+=4){
+  int d=gcd(gcd(gcd(gcd(n,c0),a),b),c);
+  int M=2*(c0&-c0);
+  if(!((a-c)%M==0 && (a-b-M/2)%M==0 ||
+       (a-b)%M==0 && (a-c-M/2)%M==0))continue;
+  array<set<array<int,3>>,8> S;
+  for(int x=0;x<n;x++)
+  for(int y=0;y<n;y++)
+  for(int z=0;z<n;z++){
+   int v[m]={4};
+   int ex[]={c0*z,x,y,z,x+y+a*z,
+             x+(1+b)*z,y+(1+c)*z};
+   for(int t:ex){
+    t%=n;
+    for(int u:{t,(n-t)%n})
+     v[u%m]+=(u<m?1:-1);
+   }
+   bool ok=true;
+   for(int k:v)if(k%3){ok=false;break;}
+   if(ok)S[(x%2)*4+(y%2)*2+z%2].insert({x,y,z});
+  }
+  if(!S[7].empty())return 1;
+  bool good[2]={true,true};
+  for(int i=0;i<2;i++){
+   int s=i==0?4:2,t=i==0?2:4;
+   for(auto u:S[s])if(u[1-i]||u[2])good[i]=false;
+   for(int k:{t,1}){
+    set<int> A;
+    for(auto u:S[k])A.insert(u[i]);
+    if(A.size()>1||(!A.empty()&&*A.begin()!=0
+                              &&*A.begin()!=m))
+     good[i]=false;
+   }
+  }
+  int ng=good[0]+good[1];
+  auto &r=counts[{d,M}];
+  r[0]++;r[1]+=ng>=1;r[2]+=ng==2;
+  r[3]+=(ng==2&&(S[3].empty()||S[5].empty()
+                               ||S[6].empty()));
+ }
+ for(auto [k,v]:counts){
+  cout<<k.first<<","<<k.second<<": ";
+  for(int a:v)cout<<a<<" ";
+  cout<<"\n";
+ }
+}
+\end{verbatim}
+The output is
+\[
+\begin{array}{c|r|r|r|r|r}
+ d_3&M&\text{all}&\ge1&2&2+\text{missing pair}\\\hline
+4&8&1024&992&784&784\\
+4&16&64&64&64&64\\
+4&32&8&6&6&6\\
+8&16&64&32&16&16\\
+8&32&4&4&4&0\\
+16&32&4&4&2&2\\\hline
+&&1168&1102&876&872
+\end{array}
+\]
+This proves the stated implications. A separate enumeration
+using the four possible sign choices for each odd triple
+of exponents reproduced the two good-axis columns.
+\end{proof}
+
+\begin{corollary}\label{triangleC32lowgraph}
+For the 872 quadruples in the last column, consider the
+graph on low trace points \((p,q+Q[2])\) with edges induced
+by the original generators. A full top cube has no occupied
+neighbouring cube. Any two adjacent half-occupied cubes
+must have the same nonzero affine normal \(a\), and opposite
+phases after identifying the cubes by the generator
+translation. In particular the affine normal is constant
+on every connected component of the induced graph of
+half-occupied low trace cubes.
+\end{corollary}
+\begin{proof}
+Independence forces the two occupied subsets, identified by
+the generator translation, to be disjoint. Distinct
+nonzero affine normals in \(\F_2^3\) are independent, so
+their two affine equations have two common solutions.
+Equal normals instead require opposite right-hand sides.
+Changing the representative of a top cube changes only
+its phase, not its normal. A full cube excludes every
+nonempty neighbour. The connected-component statement
+follows along paths.
+\end{proof}
+
+\begin{remark}[A limitation of the preceding capacity approach]
+The second statement of Lemma~\ref{triangleTop111General}
+extends the joint-marginal obstruction of
+Lemma~\ref{triangleC16emptyopposite} to all the two-full-axis
+quadruples, wherever the first marginal has integral
+opposite differences. Indeed averaging two opposite fibres
+kills odd first-axis modes, and the lemma kills the
+remaining nontrivial mixed modes with odd second-axis
+frequency. Thus the previous low-plane paired activity
+obstruction applies to the 1102 sufficient-test quadruples
+at threshold 16. But the old capacity test alone cannot
+close any of their residue patterns at this threshold.
+To see this, let \(m_3=32/d_3\in\{2,4,8\}\).
+For each surviving residue pattern in
+Proposition~\ref{triangleC32denomscreen}, choose least
+nonnegative residues for the line sums, subject to
+\(m_3\mid S_3\), and make all entries of one full normal
+even by adding three to its entries equal to one.
+This assignment respects the dependence on
+\((r_i,r_{i+1}-r_{i+2})\). For \(m_3\le4\) the sum
+is at most \(4+2+8=14\), strictly less than either trace.
+For \(m_3=8\), the only new case is \(S_3=16\).
+On a low plane both other minima must then already be
+zero (by the original capacity test), and the saturation
+test is preserved. On a high plane the sum is at most
+22, less than 32. All other sums are at most 14.
+All changes preserve the modulo-three trace congruence.
+Thus these relaxed assignments obey capacity and the
+paired noncoincidence condition, whichever normal is
+made even. They need not be realized by actual line
+functions or by a binary lift. An independent exact
+enumeration gave 27,729,729 surviving residue patterns
+for \(m_3=8,4,2\), respectively, before and after this
+additional relaxed test. A new argument using the
+actual affine-cube graph or the lower-order parity
+modes is required. No exponent-thirty-two case is
+claimed closed here. The related literature
+\cite{Williams,HKdecomp,Bespalov} was rechecked at
+bibliographic and abstract level on 1 January 2027;
+no priority claim or independent validation is made.
 \end{remark}
 
 \section{Open directions}
