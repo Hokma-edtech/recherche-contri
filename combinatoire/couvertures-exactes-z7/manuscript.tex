@@ -13361,8 +13361,215 @@ No priority claim, independent author validation, or full
 compilation is asserted.
 \end{remark}
 
+
+\section{Strengthened saturation and the exponent-sixteen parity normal form}
+
+\begin{theorem}\label{triangleeightuniform}
+Under the distinct-projective homocyclic triangle hypotheses,
+with actual parity rank three, \(8g\) cannot be integral.
+There is no bound on the actual parity exponent in this statement.
+\end{theorem}
+\begin{proof}
+If \(h=8g\) is integral, Theorem~\ref{triangletwoquarter}
+gives \(w=(4,4,8)\) after translating the residues.
+Let \(s_i\in\{0,1,2\}\) be the canonical residues of \(S_i\)
+modulo three as in Proposition~\ref{triangleC8residues},
+but impose no divisibility of any \(S_i\) by two.
+On either low plane, \(\sum_i s_i\le4\) and
+\(\sum_i s_i\equiv1\bmod3\). If the sum is four, then
+\(S_i=s_i\) for all \(i\) and \(c_0=0\), since
+\(3c_0+\sum_i S_i=4\). Theorem~\ref{trianglesaturated}
+forces each \(S_i\) to be a multiple of four, impossible
+for three numbers at most two summing to four.
+Thus \(\sum_i s_i=1\) everywhere on a low plane.
+For fixed \(r_i\) on this plane the transverse difference
+\(v_i=r_{i+1}-r_{i+2}\) ranges over \(\F_3\).
+Since the affine function \(s_i\) never takes the value two,
+its transverse slope is zero. This holds for every \(r_i\)
+and every \(i\). Therefore all three reduced functions
+depend only on their own coordinates throughout the residue
+cube. The mixed forward difference of
+\(\sum_i s_i=w(J)\bmod3\) in distinct coordinates now
+gives \(0=\sum_j w(j)=16\bmod3\), a contradiction.
+\end{proof}
+
+\begin{theorem}\label{trianglesixteendenom}
+Under the same rank-three hypotheses, if \(16g\) is
+integral then at least two distinct maximal normals have
+a supported coefficient \(B_\chi\) with
+\(8B_\chi\notin\mathcal O\), and each of the three normals
+has a supported coefficient with \(4B_\chi\notin\mathcal O\).
+\end{theorem}
+\begin{proof}
+Take \(D=16\), \(w=(8,8,16)\). If a normal has all
+coefficients \(8B_\chi\in\mathcal O\), odd-order Fourier
+inversion makes all socle differences of \(h\) even
+(as in Proposition~\ref{triangleC16screen}), so \(2\mid S_i\).
+If it has all \(4B_\chi\in\mathcal O\), the same reasoning
+gives \(4\mid S_i\).
+More generally prescribe \(m_i\in\{1,2,4\}\) with
+\(m_i\mid S_i\) on every coset. The least nonnegative
+representative respecting both divisibility and the reduced
+residue \(s_i\) is
+\[
+ M_i=m_i\bigl[m_i^{-1}s_i\bigr]_3,
+\]
+where brackets mean the canonical integer representative
+in \(\{0,1,2\}\) and inversion is in \(\F_3\).
+Necessarily \(\sum_i M_i\le w(J)\).
+If equality holds, then \(c_0=0\) and \(S_i=M_i\),
+so Theorem~\ref{trianglesaturated} forces \(8\mid M_i\)
+for every \(i\). These are necessary tests on every residue
+point, since every residue point has a socle coset above it.
+
+The polynomial parameterization of the 729 triples is
+exactly that in Proposition~\ref{triangleC16screen}.
+The following integer-only enumeration checks the three
+divisibility patterns. The first reproduces the previous
+189-pattern result; the other two are stronger obstructions.
+The test is applied also to the high trace plane (where
+equality would impose the same saturation condition).
+\begin{verbatim}
+from itertools import product
+R = list(product(range(3), repeat=3))
+W = [8,8,16]
+for m in ((1,1,2),(1,2,2),(1,1,4)):
+    capacity = survivors = tested = 0
+    for t in range(3):
+        c = [(t-2*i)%3 for i in range(3)]
+        for b in R:
+            L = [(2-b[(i-1)%3]+b[(i+1)%3])%3
+                 for i in range(3)]
+            for x,y in product(range(3),repeat=2):
+                C = [x,y,(2-x-y)%3]
+                tested += 1
+                S = {r:tuple((r[i]**2+L[i]*r[i]+C[i]
+                       +(b[i]+c[i]*r[i])*
+                       (r[(i+1)%3]-r[(i+2)%3]))%3
+                       for i in range(3)) for r in R}
+                assert all(sum(s)%3==W[sum(r)%3]%3
+                           for r,s in S.items())
+                M = {r:tuple(v*((s*pow(v,-1,3))%3)
+                       for s,v in zip(ss,m))
+                     for r,ss in S.items()}
+                if any(sum(v)>W[sum(r)%3]
+                       for r,v in M.items()):
+                    continue
+                capacity += 1
+                if any(sum(v)==W[sum(r)%3] and
+                       any(a%8 for a in v)
+                       for r,v in M.items()):
+                    continue
+                survivors += 1
+    assert tested==729
+    assert (capacity,survivors)=={
+        (1,1,2):(729,189),
+        (1,2,2):(729,0),
+        (1,1,4):(27,0)}[m]
+\end{verbatim}
+Two eighth-integral normals could be labelled 2 and 3,
+giving the impossible pattern \((1,2,2)\).
+One quarter-integral normal could be labelled 3,
+giving the impossible pattern \((1,1,4)\).
+The conclusion follows. This is an exact finite certificate
+conditional only on the preceding analytic triangle and
+saturation results, not on a search of binary configurations.
+\end{proof}
+
+\begin{corollary}\label{triangleC16normalform}
+If \(Q=C_{16}^3\) in the rank-three triangle setting,
+then exactly two maximal normals admit common characters
+of order sixteen, and the remaining normal admits common
+characters of order eight but not sixteen.
+After relabelling the first two as 1 and 2, the singleton
+parity generators form a basis and
+\[
+ q_0=8q_3,\qquad q_{ij}=q_i+q_j+\epsilon_{ij}q_0,
+ \quad\epsilon_{ij}\in\{0,1\}.
+\]
+There is a unique \(i\in\{1,2\}\), with other index \(j\),
+such that
+\[
+ \epsilon_{ij}=\epsilon_{j3}=1-\epsilon_{i3}.
+\]
+At the order-three unsigned direction the nontrivial common
+characters are exactly the eight odd powers of one character
+of order sixteen. Thus only four labelled correction triples
+are possible (two up to interchanging 1 and 2).
+\end{corollary}
+\begin{proof}
+Exponent quantization gives \(16g\) integral. As in
+Theorem~\ref{triangletwononeighth}, if all common characters
+at a maximal normal have order dividing \(2^s\), then
+\(2^sB_\chi\) is integral for all its supported \(\chi\)
+by the \(2^s\)-shift average along a high generator.
+Theorem~\ref{trianglesixteendenom} therefore forces two
+order-sixteen normals and an order-at-least-eight character
+at the third. Three order-sixteen normals are impossible
+by the independent coordinate character argument in
+Proposition~\ref{triangleC16screen}. Choose characters
+of orders sixteen, sixteen, eight, respectively.
+Their highest signs are \(T_1,T_2,T_3\) and evaluate on the
+singleton generators as the identity; the singletons form
+a basis modulo two and hence a basis of \(C_{16}^3\).
+The three chosen characters, normalized by odd powers,
+read the respective coordinates modulo sixteen, sixteen
+and eight. Indeed the high orientations agree in the
+triangle, and the other singleton values are one.
+All three annihilate \(q_0\), so \(q_0\in\{0,8q_3\}\).
+The required common character nontrivial at \(q_0\) excludes
+zero. Evaluating the pair generators gives the displayed
+corrections.
+
+For a nontrivial common character \(\psi\) at \(J\),
+Theorem~\ref{triangletwoquarter} gives \(\psi(q_0)=-1\)
+and a highest sign of weight four. Consequently
+\(u=\psi(q_3)\) is primitive of order sixteen, and the
+highest sign is \(T_i+T_3\) for one \(i\in\{1,2\}\).
+The two positive-sign values at the other singleton \(j\)
+and the pair \(i3\) must be one by Lemma~\ref{signcodecommon}:
+the four full-order values use both opposite pairs.
+Put \(\alpha=\epsilon_{i3}\), \(\beta=\epsilon_{ij}\),
+\(\gamma=\epsilon_{j3}\). Then
+\(\psi(q_j)=1,\ \psi(q_i)=(-1)^\alpha u^{-1}\).
+In the orientation at \(J\) the four remaining values are
+\[
+ (-1)^\alpha u^{-1},\quad u,\quad
+ (-1)^{\alpha+\beta}u,\quad (-1)^\gamma u^{-1}.
+\]
+They must sum to zero. Since \(u,u^{-1}\) are linearly
+independent over \(\Q\) (their ratio has order eight),
+this is equivalent to \(\beta=\gamma=1-\alpha\).
+Conversely these equations give the common-character
+multiset in Lemma~\ref{signcodecommon} and the signed
+multiplier equation at \(J\), for each primitive \(u\).
+The conditions for the two choices of \(i\) are mutually
+exclusive, because the exceptional correction is at
+different pair indices. Since the singletons are a basis,
+the eight values of \(u\) yield exactly the eight odd
+powers of a single character.
+\end{proof}
+
+\begin{remark}
+The exponent-eight quantization obstruction is analytic
+and uniform in the actual rank-three parity exponent.
+The exponent-sixteen denominator obstruction uses a finite
+exact enumeration, independently run in integer arithmetic
+on 1 January 2027. The parity normal form follows
+analytically from it. The 189 residue triples for the
+remaining \((1,1,2)\) pattern are not ruled out here:
+nonzero minima and signed binary lifting remain the
+obstacle. No universal new period-index bound is claimed.
+Literature checked at bibliographic and abstract level:
+Williams~\cite{Williams} (arXiv:2612.19418, submitted
+11 December 2026), Herva--Kari~\cite{HKdecomp}, and
+Bespalov et al.~\cite{Bespalov}. AI-assisted working
+arguments; independent author review and complete
+compilation remain pending.
+\end{remark}
+
 \section{Open directions}
-The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent. Theorems~\ref{trianglethreequarter} and~\ref{trianglequartertrace}, and Corollary~\ref{triangletwoeight}, strengthen these: in the triangle with rank-three parity all three factors must have order at least four and at least two must have order at least eight. Theorem~\ref{triangletwononeighth} forces two distinct normals to have non-quarter-integral coefficients and excludes $C_8^2\times C_4$ as well. Theorem~\ref{triangleC8normalform} and Proposition~\ref{triangleC8residues} reduce the exponent-eight homocyclic parity group to four labelled parity correction triples and 27 necessary residue patterns; that case is still open. Proposition~\ref{triangleC8exactcapacity} fixes all three line sums and Proposition~\ref{triangleC8edgewitness} constructs an exponent-eight unsigned witness obeying all projected edge inequalities. Theorem~\ref{triangleC8signedscreen} uses signed-fibre vanishing to exclude 800 of 896 necessary labelled geometries uniformly in the ternary exponent; 96 remain after that historical test. Corollary~\ref{triangleC8closed} now excludes the entire exponent-eight rank-three triangle (including those 96 geometries) using the saturated-socle obstruction in Theorem~\ref{trianglesaturated}. Proposition~\ref{triangleC16screen} starts the exponent-sixteen homocyclic parity case, leaving 189 necessary residue triples. These results do not close the full triangle or unrestricted lattice.
+The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent. Theorems~\ref{trianglethreequarter} and~\ref{trianglequartertrace}, and Corollary~\ref{triangletwoeight}, strengthen these: in the triangle with rank-three parity all three factors must have order at least four and at least two must have order at least eight. Theorem~\ref{triangletwononeighth} forces two distinct normals to have non-quarter-integral coefficients and excludes $C_8^2\times C_4$ as well. Theorem~\ref{triangleC8normalform} and Proposition~\ref{triangleC8residues} reduce the exponent-eight homocyclic parity group to four labelled parity correction triples and 27 necessary residue patterns; that case is still open. Proposition~\ref{triangleC8exactcapacity} fixes all three line sums and Proposition~\ref{triangleC8edgewitness} constructs an exponent-eight unsigned witness obeying all projected edge inequalities. Theorem~\ref{triangleC8signedscreen} uses signed-fibre vanishing to exclude 800 of 896 necessary labelled geometries uniformly in the ternary exponent; 96 remain after that historical test. Corollary~\ref{triangleC8closed} now excludes the entire exponent-eight rank-three triangle (including those 96 geometries) using the saturated-socle obstruction in Theorem~\ref{trianglesaturated}. Proposition~\ref{triangleC16screen} starts the exponent-sixteen homocyclic parity case, leaving 189 necessary residue triples. Theorem~\ref{triangleeightuniform} strengthens the closure to every rank-three parity group with $8g$ integral. Theorem~\ref{trianglesixteendenom} forces two non-eighth-integral normals and three non-quarter-integral normals when $16g$ is integral. Corollary~\ref{triangleC16normalform} gives the four correction triples at $Q=C_{16}^3$; the remaining 189 residue patterns and their signed binary lifts are open. These results do not close the full triangle or unrestricted lattice.
 Theorem~\ref{universaltriple} closes the integral
 triple case uniformly for arbitrary primary groups,
 but does not imply integrality of arbitrary parity projections.
