@@ -34,7 +34,7 @@ differences of coset means by parity translations. A joint
 argument for two characters and an averaging argument on two
 coordinate directions close the remaining cases. At order 3888,
 a signed ternary four-cube classification and invariant two-direction
-layer marginals eliminate the remaining triple characters. A further degree-two marginal argument excludes nonzero integral opposite-layer differences of triple order-four characters for arbitrary primary group orders. Four arbitrary odd coordinate periods are also excluded without assuming full periodicity. A triple-correlation Laurent-polynomial argument excludes even a single coordinate period three on the full lattice; every odd coordinate period must consequently be divisible by nine. Coordinate and two-coordinate diagonal periods prime to three are excluded on the full lattice, and the minimal unsigned finite quotient has nonzero, pairwise distinct generator images up to sign, with projective multiplicities at most three. For a minimal homocyclic unsigned quotient of rank three, the distinct-projective-class case reduces to a triangle geometry with three separated maximal socle normals. In this triangle, every rank-three parity group of exponent at most eight is excluded by a saturated-socle signed Fourier argument. If the actual ternary group also has rank three, incompatible parity marginals exclude the triangle for every parity group, without an exponent bound. For actual ternary rank four and parity rank three, an eighth-order marginal argument excludes 22 of the 40 possible mod-three extension spaces of the triangle. Transverse socle invariance removes the clean-normal hypothesis for separating parity shifts, and a variable-threshold screen excludes 90 of 211 higher-rank extension spaces for homocyclic parity of exponent sixteen. The existence question on
+layer marginals eliminate the remaining triple characters. A further degree-two marginal argument excludes nonzero integral opposite-layer differences of triple order-four characters for arbitrary primary group orders. Four arbitrary odd coordinate periods are also excluded without assuming full periodicity. A triple-correlation Laurent-polynomial argument excludes even a single coordinate period three on the full lattice; every odd coordinate period must consequently be divisible by nine. Coordinate and two-coordinate diagonal periods prime to three are excluded on the full lattice, and the minimal unsigned finite quotient has nonzero, pairwise distinct generator images up to sign, with projective multiplicities at most three. For a minimal homocyclic unsigned quotient of rank three, the distinct-projective-class case reduces to a triangle geometry with three separated maximal socle normals. In this triangle, every rank-three parity group of exponent at most eight is excluded by a saturated-socle signed Fourier argument. If the actual ternary group also has rank three, incompatible parity marginals exclude the triangle for every parity group, without an exponent bound. For actual ternary rank four and parity rank three, an eighth-order marginal argument excludes 22 of the 40 possible mod-three extension spaces of the triangle. Transverse socle invariance removes the clean-normal hypothesis for separating parity shifts, and a variable-threshold screen excludes 90 of 211 higher-rank extension spaces for homocyclic parity of exponent sixteen. A mixed-character obstruction and a same-coset exact certificate show that one separating normal suffices at this exponent, raising the total to 102 of 211. The existence question on
 the full lattice remains open in this work.
 \end{abstract}
 \maketitle
@@ -14602,6 +14602,281 @@ classification of binary configurations. Bibliographic and
 abstract checks on 1 January 2027: Williams~\cite{Williams},
 Herva--Kari~\cite{HKdecomp}, Bespalov et al.~\cite{Bespalov}.
 No priority or independent verification claim is made.
+\end{remark}
+
+
+\section{One separating normal suffices at exponent sixteen}
+
+\begin{lemma}\label{triangleC16mixedmask}
+In the parity normal form of Corollary~\ref{triangleC16normalform},
+let \(i\ne j\), with \(|H_j^\ast|=16\). No mixed character
+\(\rho=\alpha\beta\), where
+\[
+ 1\ne\alpha\in H_i^\ast,\quad
+ \operatorname{ord}(\alpha)\le8,\quad
+ \beta\in H_j^\ast,\quad\operatorname{ord}(\beta)=16,
+\]
+has a signed ternary zero on any actual 3-group \(P\).
+\end{lemma}
+\begin{proof}
+Normalize the cyclic character generators as coordinate characters,
+using the singleton basis in Corollary~\ref{triangleC16normalform}.
+Write \(\omega=\zeta_{16}\); the exponents of \(\rho\) at
+singletons \(i,j,l\), where \(l\) is the remaining index,
+are \(s,t,0\), respectively, with \(s\ne0\) even and \(t\)
+odd modulo sixteen. The third coordinate exponent is even
+or zero (since \(j\ne3\)); thus \(\rho(q_0)=1\). The correction
+terms in the pair generators disappear, giving exponents
+\(s+t,s,t\) at the pairs \(ij,il,jl\), respectively.
+
+Write \(X_v=\chi(a_v)\) for any ternary character. The
+powers \(1,\omega,\ldots,\omega^7\) are independent over
+the odd cyclotomic field, and \(\omega^{u+8}=-\omega^u\).
+If \(s\not\equiv0,4\bmod8\), the two generators of exponent
+\(s\) contribute to a nonself-inverse, nonconstant even
+basis class; no other generator contributes there. The
+vanishing coefficient requires \(X_i+X_{il}=0\), impossible
+for odd-order roots. If \(s\equiv4\bmod8\), the odd exponent
+\(s+t\) is congruent to neither \(t\) nor \(-t\bmod8\).
+Its coefficient is a single nonzero root, also impossible.
+Finally \(s=8\) gives an odd basis coefficient proportional
+to \(X_j+X_{jl}-X_{ij}\). It cannot vanish: in the ring of
+3-power cyclotomic integers reduction at a prime over three
+sends every 3-power root to one, giving \(1+1-1=1\).
+This proves the assertion, including the trivial ternary
+character, without a bound on the exponent or rank of \(P\).
+\end{proof}
+
+\begin{lemma}\label{triangleC16samepoint}
+In the same normal form, put \(h=16g\). For each of the
+five pairs \((i,m)=(1,4),(2,4),(3,4),(1,8),(2,8)\),
+there exists a socle coset and an index \(j\ne i\) with
+\(|H_j^\ast|=16\) on which
+\[
+ (16/m)\nmid S_i,\qquad 2\nmid S_j.
+\]
+In particular the two required nonintegral line variations
+can be found on the same socle coset; no translation of a
+line to an adjacent coset is needed.
+\end{lemma}
+\begin{proof}
+Use the trace \(w=(8,8,16)\), translated as in
+Proposition~\ref{triangleC16screen}, and the same 729
+reduced polynomial triples. The line transport in
+Proposition~\ref{trianglepositivetrace} proves that
+\(S_i\le8\) on every coset, since each line can be
+reproduced on a low trace plane. Also \(S_3\) is even
+by the common-character averaging argument for the
+order-eight normal. Fix the lower singleton coordinates
+\(x_i\bmod d\) to representatives \(r_i=0,1,2\).
+For each normal, its line sum now depends only on its own
+residue \(r_i\) and the transverse difference
+\(v_i=r_{i+1}-r_{i+2}\) (cyclic indexing), by the phase
+forms in Proposition~\ref{trianglepositivetrace}.
+For a single family it does not depend on \(v_i\) at all,
+because changing the phase only permutes the three entries.
+Allow arbitrary such dependence in the enumeration.
+
+Each of the nine triples of possible line sums (indexed
+by \(i,r_i\)) belongs to \(\{0,\ldots,8\}^3\), with even
+entries for \(i=3\), and is prescribed modulo three by the
+residue polynomial. On every residue point, the sum of
+the three actual line sums is at most \(w(J)\); equality
+requires all three sums to be divisible by eight by
+Theorem~\ref{trianglesaturated}. The following exact
+integer enumeration shows that no assignment obeying
+these necessary conditions avoids the claimed coincidence
+for any of the five pairs. In particular it does not
+assume that the least possible line sums are the actual
+ones. The code was executed on 1 January 2027.
+\begin{verbatim}
+from itertools import product
+R=list(product(range(3),repeat=3))
+W=[8,8,16]
+eta=[0,4,2]
+levels=[(0,4),(1,4),(2,4),(0,8),(1,8)]
+keys=[[(3*i+r[i],(r[(i+1)%3]-r[(i+2)%3])%3)
+       for i in range(3)] for r in R]
+tested=0
+for t in range(3):
+    c=[(t-2*i)%3 for i in range(3)]
+    for b in R:
+        L=[(2-b[(i-1)%3]+b[(i+1)%3])%3
+           for i in range(3)]
+        for x,y in product(range(3),repeat=2):
+            C=[x,y,(2-x-y)%3]
+            ms=[]; opts=[]
+            for i in range(3):
+                for ri in range(3):
+                    res=tuple((ri**2+L[i]*ri+C[i]
+                         +(b[i]+c[i]*ri)*v)%3
+                         for v in range(3))
+                    ms.append(tuple(eta[s] if i==2
+                                    else s for s in res))
+                    opts.append([s for s in product(
+                        range(0,9,2 if i==2 else 1),
+                        repeat=3)
+                        if all(a%3==bb for a,bb
+                               in zip(s,res))])
+            def capacity(a):
+                for r,key in zip(R,keys):
+                    vals=[a.get(k,ms[k])[v] for k,v in key]
+                    w=W[sum(r)%3]
+                    if sum(vals)>w or (sum(vals)==w
+                                       and any(v%8 for v in vals)):
+                        return False
+                return True
+            if not capacity({}): continue
+            tested+=1
+            order=sorted(range(9),key=lambda k:len(opts[k]))
+            for i,m in levels:
+                js=[j for j in (0,1) if j!=i]
+                def check(a):
+                    if not capacity(a): return False
+                    for key in keys:
+                        ki,vi=key[i]
+                        if ki in a and a[ki][vi]%(16//m):
+                            for j in js:
+                                kj,vj=key[j]
+                                if kj in a and a[kj][vj]%2:
+                                    return False
+                    return True
+                def search(a,h):
+                    if h==9: return True
+                    k=order[h]
+                    for s in opts[k]:
+                        a[k]=s
+                        if check(a) and search(a,h+1):
+                            return True
+                    a.pop(k,None)
+                    return False
+                assert not search({},0)
+assert tested==189
+\end{verbatim}
+The capacity pruning on a partial assignment is safe:
+unassigned entries are replaced by their pointwise minima.
+If the sum already exceeds the trace, no completion can
+work; if it equals the trace, all entries are forced to
+those minima, and the saturation test is necessary.
+The other pruning test is applied only to assigned
+entries. Thus the search proves the stated implication,
+not existence of any of the 189 unsigned residue triples.
+\end{proof}
+
+\begin{theorem}\label{triangleC16onesep}
+In the triangle geometry with \(Q=C_{16}^3\) and
+arbitrary actual ternary rank and exponent, a single
+separable normal at any of the five thresholds of
+Lemma~\ref{triangleC16samepoint} excludes a binary lift.
+The other normal need not be separable.
+\end{theorem}
+\begin{proof}
+Choose the separating normal \(i\) at threshold \(m\)
+and use Lemma~\ref{triangleC16samepoint} to find the
+common socle coset and the order-sixteen normal \(j\).
+Retain \(A_i^+,C_i,H_i,M_i\) from
+Theorem~\ref{triangletransverseseparation}.
+For any normal \(u\), at any power-of-two threshold \(m_u\ge4\)
+less than its character-group order, call it inactive
+at \(p\) if the coefficients of \(M_u(p,\cdot)\) of order
+greater than \(m_u\) all vanish. The two-point inactivity
+test in Theorem~\ref{triangletransverseseparation} does
+not use separation: for \(p,p'\) both inactive with
+\(p-p'\in3P\), the exceptional terms \(C_u\) coincide and
+the corresponding high parity coefficients of
+\(A_u^+(p,\cdot)-A_u^+(p',\cdot)\) vanish. Its average,
+after multiplication by \(m_u|P|\), is integral.
+In particular
+\[
+ m_u|P|(H_u(p)-H_u(p'))\in\Z.
+\]
+
+Since \(S_i\) is not divisible by \(16/m\), some line
+difference of \(m|P|H_i\) is nonintegral: otherwise all
+differences of \(h\) on that line, and thus all its
+minimum-normalized entries and their sum, would be
+multiples of \(16/m\). The same argument applies to \(j\)
+at threshold eight because \(S_j\) is odd. Lift a
+basepoint of the common coset to \(p\in P\), and put
+\(b_s=d a_s\). The two-point test gives an active point
+\(p+u b_i\) on its \(i\)-line. Separation ensures that
+on some coset of the \(m\)-th powers in the image of
+\(\psi_i\), all \(M_i\) values are zero or one and both
+occur. Indeed all their differences are integers and
+one is nonzero. Hence every individual fibre of \(\psi_i\)
+in this class is entirely empty or entirely occupied.
+
+Consider the joint marginal \(N_{ij}\) obtained by
+averaging \(f\) on the kernel of
+\(Q\longrightarrow\psi_i(Q)\times\psi_j(Q)\).
+The map is surjective because \(H_i^\ast\cap H_j^\ast=1\).
+Average \(N_{ij}\) in its first coordinate over the
+saturated class just found. The result is constant
+in its second coordinate, by the full or empty fibre
+property. On the other hand this averaging kills all
+first-coordinate characters of order greater than \(m\).
+For every second-coordinate character of order sixteen,
+the mixed characters with first-coordinate order at
+most \(m\le8\) and nontrivial are absent by
+Lemma~\ref{triangleC16mixedmask}. Thus the coefficient
+at any order-sixteen second-coordinate character of
+this average equals the corresponding coefficient of
+\(M_j\), with normalized Fourier conventions. It is
+zero. This proves inactivity of \(j\) at threshold
+eight whenever \(i\) is active at threshold \(m\).
+
+The transverse invariance proof in
+Theorem~\ref{triangletransverseseparation} applies to
+\(i\) along \(b_j\). Consequently \(i\) is active at
+all three points \(p+u b_i+v b_j\), \(v=0,1,2\).
+The preceding argument makes \(j\) inactive at all
+three points. The \(j\)-line retains its nonintegral
+difference under this \(i\)-socle shift, by the unsigned
+separated phase forms. All differences of these three
+points belong to \(3P\), so the two-point test for
+\(j\) contradicts that nonintegrality. No independence
+argument across adjacent cosets is used; this is why
+the same-coset certificate is essential.
+\end{proof}
+
+\begin{corollary}\label{triangleC16onescreen}
+For each of the four parity correction triples, the
+numbers of labelled extension spaces excluded in ranks
+four through seven are now \(34,63,5,0\), respectively.
+This excludes 102 of 211 spaces, 12 more than
+Proposition~\ref{triangleC16thresholdscreen}.
+\end{corollary}
+\begin{proof}
+Use the same exact enumeration and the five
+normal/threshold pairs in Proposition~\ref{triangleC16thresholdscreen}.
+Replace the final condition on \texttt{normalall} by
+\texttt{len(normalall)>=1}. The code was rerun in integer
+arithmetic for all four correction triples. The new
+counts were \(34,63,5,0\) in every case; the old counts
+\(32,54,4,0\) were reproduced. The preceding theorem
+justifies this replacement. The 109 remaining spaces
+have no separating normal at these tested thresholds,
+not necessarily a realizable projection or binary lift.
+\end{proof}
+
+\begin{remark}
+The mixed-character mask and the joint-marginal
+implication are analytic. The same-coset coincidence
+and geometry counts are finite exact certificates.
+The next obstacle is to produce saturation or an
+alternative obstruction when all three normals fail
+separation. As an additional negative test, merely
+requiring each of the least line-sum triples to be
+realizable by a nonnegative integer three-by-three
+matrix with equal row sums and a zero in every column
+does not eliminate any of the 189 residue triples:
+all their least triples pass this test (also with
+even entries for the third normal).
+The related literature of Williams~\cite{Williams},
+Herva--Kari~\cite{HKdecomp}, and Bespalov et al.~\cite{Bespalov}
+was checked again on 1 January 2027 at bibliographic
+and abstract level. No priority claim, independent
+validation or complete compilation is made.
 \end{remark}
 
 \section{Open directions}
