@@ -11502,6 +11502,151 @@ Herva--Kari \cite{HKdecomp}. This is an AI-assisted working
 proof, not an assertion of bibliographic priority.
 \end{remark}
 
+
+\section{A phase-multiplicity obstruction in the homocyclic triangle}
+
+The separation in Theorem~\ref{homocyclictriangle} can be
+strengthened using integrality modulo three. The following
+necessary condition concerns the socle corrections to the
+six primitive generators and is independent of the parity order.
+
+\begin{theorem}\label{triangledoublephase}
+Under the hypotheses and the distinct-projective-class geometry of
+Theorem~\ref{homocyclictriangle}, choose the three singleton
+generators as the basis of \(P'=(\Z/3^k\Z)^3\), \(k\ge2\).
+Write \(d=3^{k-1}\) and the three pair generators as
+\[
+ a_{ij}=e_i+e_j+d\delta_{ij},\qquad
+ \delta_{ij}\in\F_3^3,\quad 1\le i<j\le3.
+\]
+Use symmetric subscripts for \(\delta\). For at least two distinct
+indices \(i\), with \(\{i,j,l\}=\{1,2,3\}\), it is necessary that
+\[
+ \delta_{ij,i}=\delta_{il,i}=0,\qquad
+ \delta_{jl,i}\ne0.
+\]
+Moreover, for each of at least two such indices, both normalized
+maximal character families with exponents
+\[
+ e_i+d(e_j-e_l),\qquad e_i-d(e_j-e_l)
+\]
+must actually occur in the Fourier support, up to multiplication
+by a unit modulo \(3^k\).
+\end{theorem}
+\begin{proof}
+The basis change is legitimate since the singleton matrix is
+invertible modulo three; its reduction is the identity and it
+preserves the pair-sum description modulo \(d\).
+Use the standard character coordinates in this basis and put
+\(\zeta=\exp(2\pi i/3^k)\), \(\omega=\zeta^d\).
+By Theorem~\ref{homocyclictriangle}, each maximal supported
+character has a unique socle normal \(i\). Its values on \(e_j,e_l\)
+are primitive cube roots, and its value on \(e_i\) has order
+\(3^k\). Normalize the character by a unit power so that the
+latter value is \(\zeta\). Since \(h\) is integer-valued,
+Fourier support is stable under such Galois powers. The normalized
+character is thus uniquely specified by
+\[
+ \chi(e_j)=\omega^b,\quad\chi(e_l)=\omega^c,\qquad
+ b,c\in\{1,-1\}.
+\]
+The high triple is \(e_i,a_{ij},a_{il}\).
+Its phases, after division by \(\zeta\), are
+\(1,\omega^{b+A},\omega^{c+B}\), where
+\(A=\delta_{ij,i}\), \(B=\delta_{il,i}\).
+They must be distinct: the orientations in Lemma~\ref{cyclo}
+are consistent because these three exponents have the same
+nonzero residue modulo three. The remaining low pair \(a_{jl}\)
+has value \(\omega^{b+c+C}\), where \(C=\delta_{jl,i}\).
+Consequently
+\[
+ \{b+A,c+B\}=\{1,-1\},\qquad b+c+C\ne0.
+\]
+If \(A\ne0\) or \(B\ne0\), at most one pair \((b,c)\) satisfies
+the first constraint: a nonzero \(A\), for example, forces
+\(b=A\), and then determines \(c\). If \(A=B=0\), both candidates
+are \((1,-1)\) and \((-1,1)\), and the second constraint permits
+them exactly when \(C\ne0\).
+Other low constraints, including the exceptional generator,
+can only remove candidates.
+
+It remains to show that at least two normals actually need both
+families. Let \(K_i=\langle d e_i\rangle\), and use normalized
+averages \(E_{K_i}\) on the three-point subgroups. Decompose
+\[
+ h=h_0+H_1+H_2+H_3,\quad
+ h_0=w(J)/3,\quad H_i=h-E_{K_i}h,\quad
+ J(x)=x_1+x_2+x_3\bmod3.
+\]
+These equalities follow from the separated Fourier normals and the
+identity for \(w\) in Theorem~\ref{homocyclictriangle}.
+Each \(G_i=3H_i\) is integer-valued, since
+\(G_i=3h-\sum_{t\in K_i}T_t h\).
+Every character in \(H_i\) is trivial on \(3e_j\) for \(j\ne i\).
+Also \(3h=w(J)+\sum_iG_i\); translating this equality by \(3e_i\)
+shows that \(G_i\bmod3\) is invariant under \(3e_i\).
+Thus \(G_i\bmod3\) defines a function \(g_i\) on \(\F_3^3\) and
+\[
+ w(r_1+r_2+r_3)+g_1(r)+g_2(r)+g_3(r)=0
+ \quad\text{in }\F_3.
+\]
+For a fixed normal \(i\), the three low directions
+\(e_j,e_l,a_{jl}\) have primitive cube-root values on every
+character of \(H_i\). Their three-term translation sums on
+\(G_i\) are zero. Reducing modulo three shows that for fixed
+\(r_i\) the function \(g_i\) has zero sums on all lines in
+directions \(e_j,e_l,e_j+e_l\) of the two-variable plane.
+Every function on \(\F_3^2\) has a unique reduced polynomial of
+individual degrees at most two. The first two line-sum conditions
+force individual degrees at most one (the sums of \(1,t,t^2\)
+over \(\F_3\) are \(0,0,-1\)). The diagonal line-sum condition
+then kills the coefficient of \(r_jr_l\).
+In particular \(g_i\) is affine in the two transverse variables
+for every fixed \(r_i\).
+
+If only one normalized family \((b,c)\) occurs for normal \(i\),
+then on its entire support
+\(T_{e_j}H_i=T_{bd e_i}H_i\) and
+\(T_{e_l}H_i=T_{cd e_i}H_i\); the identities hold for all
+unit powers of the normalized character. Because \(d\) is divisible
+by three, the corresponding \(g_i\) depends only on \(r_i\).
+The same conclusion holds if the support for that normal is empty.
+
+Suppose at most one normal needs both families. Choose the two
+other normals \(i,j\). The mixed forward difference in \(r_i,r_j\)
+of each of \(g_1,g_2,g_3\) vanishes: for the two single-family
+normals this is because they depend on their own coordinates,
+and for the remaining normal it follows from the transverse
+affineness just proved. On the other hand the mixed difference of
+\(w(r_1+r_2+r_3)\) is
+\[
+ w(t+2)-2w(t+1)+w(t)=\sum_{s\in\F_3}w(s)=2m\ne0
+ \quad\text{in }\F_3,
+\]
+using \(3\nmid m\). This contradicts the reduced integrality
+identity. Hence at least two normals require two actually
+supported normalized families, and the preceding phase
+classification gives the claimed conditions.
+\end{proof}
+
+\begin{remark}
+The theorem excludes every triangle correction pattern having
+at most one row with zero incident corrections and a nonzero
+opposite correction. It does not exclude all such patterns:
+for example the correction vectors
+\(\delta_{12}=e_3,\delta_{13}=e_2,\delta_{23}=e_1\)
+meet the necessary conditions for all three rows. This is a
+statement about candidate phase geometry, not a construction of
+a binary cover or even of an integer projection. The remaining
+task is to combine the double-family requirement with the signed
+Fourier constraints and binary lifting. No new global period-index
+bound or novelty claim is made. Related literature rechecked:
+Williams \cite{Williams}, Herva--Kari \cite{HKdecomp}, and
+Bespalov et al.\ \cite{Bespalov}. AI-assisted working proof for
+independent author review.
+\end{remark}
+
+
 \section{Open directions}
 The smallest index left by these arguments is \(5184\).
 Theorem~\ref{universaltriple} closes the integral
