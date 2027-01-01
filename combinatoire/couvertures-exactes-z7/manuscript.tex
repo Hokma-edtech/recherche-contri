@@ -15339,6 +15339,93 @@ counts are not needed in the closure proof.
 No novelty or independent validation claim is made.
 \end{remark}
 
+
+\section{Preliminary tests beyond exponent sixteen}
+
+\begin{remark}\label{triangleC32next}
+The preceding closure does not show that the parity
+normal form of Corollary~\ref{triangleC16normalform}
+remains compulsory at larger exponent. As a conditional
+test only, suppose \(Q=C_n^3\), \(n=32\) or \(64\),
+the singleton generators form its basis,
+\(q_0=(n/2)q_3\), and the pair corrections have the
+same four triples as at exponent sixteen. The same
+modulo-three mask computation with the signed basis
+\(1,\omega,\ldots,\omega^{n/2-1}\) gives
+\[
+\begin{array}{c|rr}
+n & \epsilon=(1,0,1),(1,1,0)&
+\epsilon=(0,1,0),(0,0,1)\\\hline
+32&669&765\\
+64&2381&2573
+\end{array}
+\]
+necessary parity frequencies. In all eight tests
+the top signs are the same as at exponent sixteen,
+the two singleton signs \(100,010\) still have
+pure axis frequencies, and the singleton sign
+\(001\), when present, has its indicated coordinate
+equal to \(n/2\).
+The following was executed in bounded exact integer
+arithmetic (NumPy):
+\begin{verbatim}
+import numpy as np
+from itertools import product
+for n in [32,64]:
+    P=np.array(list(product(range(n),repeat=3)))
+    B=np.concatenate([np.eye(n//2,dtype=np.int8),
+                     -np.eye(n//2,dtype=np.int8)])
+    for eps in [(1,0,1),(0,1,0),(1,1,0),(0,0,1)]:
+        a,b,c=eps
+        q=np.array([(0,0,n//2),(1,0,0),(0,1,0),(0,0,1),
+             (1,1,n//2*a),(1,0,1+n//2*b),(0,1,1+n//2*c)])
+        good=[]
+        for j in range(0,len(P),8192):
+            p=P[j:j+8192]
+            z=p@q.T%n
+            A=(B[z]+B[-z%n]).sum(axis=1)
+            A[:,0]+=4
+            good.extend(p[np.all(A%3==0,axis=1)])
+        good=np.array(good)
+        first=eps in [(1,0,1),(1,1,0)]
+        assert len(good)=={32:(669,765),
+                          64:(2381,2573)}[n][not first]
+        signs={tuple(s%2) for s in good}
+        if first:
+            assert signs=={(0,0,0),(1,0,0),(0,1,0),
+                (1,1,0),(1,0,1) if eps==(1,0,1) else (0,1,1)}
+        else:
+            assert signs==set(product(range(2),repeat=3))-{(1,1,1)}
+        for a,i in [([1,0,0],0),([0,1,0],1)]:
+            S=good[np.all(good%2==a,axis=1)]
+            assert len(S)==n//2
+            assert all(np.all(S[:,j]==0)
+                       for j in range(3) if j!=i)
+        m=good[np.all(good%2==[0,0,1],axis=1)]
+        if len(m):
+            assert np.all(m[:,0 if eps==(0,1,0) else 1]==n//2)
+\end{verbatim}
+Thus the top-cube integral-marginal argument can
+be transported to these conditional normal forms
+on the low trace planes. This does not suffice
+to transplant the capacity closure. For \(h=32g\),
+the trace is \(w=(16,16,32)\); the analogue of the
+line-sum residue test permits taking all three
+\(S_i\) to be the least even nonnegative
+representatives of their prescribed residues,
+in \(\{0,2,4\}\). Their sum is at most 12,
+strictly smaller than every trace, with the
+correct residue modulo three. Hence they pass
+the capacity and zero-minimum saturation filters,
+and trivially avoid all pairs of odd line sums.
+This is a counterexample to the sufficiency of
+that relaxed screening condition at exponent
+32, not a projection or binary covering.
+The next task is to derive stronger denominator
+and parity normal-form restrictions and to
+control lower-order marginal differences.
+\end{remark}
+
 \section{Open directions}
 The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent. Theorems~\ref{trianglethreequarter} and~\ref{trianglequartertrace}, and Corollary~\ref{triangletwoeight}, strengthen these: in the triangle with rank-three parity all three factors must have order at least four and at least two must have order at least eight. Theorem~\ref{triangletwononeighth} forces two distinct normals to have non-quarter-integral coefficients and excludes $C_8^2\times C_4$ as well. Theorem~\ref{triangleC8normalform} and Proposition~\ref{triangleC8residues} reduce the exponent-eight homocyclic parity group to four labelled parity correction triples and 27 necessary residue patterns; that case was open at that stage. Proposition~\ref{triangleC8exactcapacity} fixes all three line sums and Proposition~\ref{triangleC8edgewitness} constructs an exponent-eight unsigned witness obeying all projected edge inequalities. Theorem~\ref{triangleC8signedscreen} uses signed-fibre vanishing to exclude 800 of 896 necessary labelled geometries uniformly in the ternary exponent; 96 remain after that historical test. Corollary~\ref{triangleC8closed} now excludes the entire exponent-eight rank-three triangle (including those 96 geometries) using the saturated-socle obstruction in Theorem~\ref{trianglesaturated}. Proposition~\ref{triangleC16screen} starts the exponent-sixteen homocyclic parity case, leaving 189 necessary residue triples. Theorem~\ref{triangleeightuniform} strengthens the closure to every rank-three parity group with $8g$ integral. Theorem~\ref{trianglesixteendenom} forces two non-eighth-integral normals and three non-quarter-integral normals when $16g$ is integral. Corollary~\ref{triangleC16normalform} gives the four correction triples at $Q=C_{16}^3$; the remaining 189 residue patterns were open at that stage. Theorem~\ref{triangleactualrankthreeclosed} now excludes the entire distinct-projective triangle whenever the actual ternary rank is three, for arbitrary parity rank and exponent. Theorem~\ref{trianglehigherclean} further excludes every triangle with two clean non-quarter-integral normals, including all actual ternary ranks with parity rank three and $a_0\in3P$. Proposition~\ref{triangleactualrankfourclean} excludes 22 of 40 labelled mod-three extension spaces in actual ternary rank four with parity rank three. Corollary~\ref{trianglehigherallrankscreen} gives the analogous complete screen at ranks five through seven. Theorem~\ref{triangleshiftseparation} gives a separating parity translation criterion for contaminated normals and excludes them in combination with a clean non-quarter-integral normal. Proposition~\ref{triangleC16shiftscreen} excludes six additional rank-four and nine additional rank-five extension spaces for each $C_{16}^3$ parity correction triple. Theorem~\ref{triangletransverseseparation} removes the clean-normal requirement by exact transverse socle invariance, and allows different separation thresholds. Proposition~\ref{triangleC16thresholdscreen} excludes 90 of the 211 higher-rank extension spaces for each \(C_{16}^3\) correction triple (35 more than the earlier screen). Theorem~\ref{triangleC16twocorrectionsclosed} closes two entire exponent-sixteen correction triples without separation, via the top-cube low-trace obstruction. Theorem~\ref{triangleC16allcorrectionsclosed} closes the other two correction triples by a single integral low-plane marginal and an adjacent-point joint-marginal obstruction. Higher parity exponents and ranks, other unsigned geometries and the unrestricted lattice remain open.
 Theorem~\ref{universaltriple} closes the integral
