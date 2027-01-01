@@ -34,7 +34,7 @@ differences of coset means by parity translations. A joint
 argument for two characters and an averaging argument on two
 coordinate directions close the remaining cases. At order 3888,
 a signed ternary four-cube classification and invariant two-direction
-layer marginals eliminate the remaining triple characters. A further degree-two marginal argument excludes nonzero integral opposite-layer differences of triple order-four characters for arbitrary primary group orders. Four arbitrary odd coordinate periods are also excluded without assuming full periodicity. A triple-correlation Laurent-polynomial argument excludes even a single coordinate period three on the full lattice; every odd coordinate period must consequently be divisible by nine. Coordinate and two-coordinate diagonal periods prime to three are excluded on the full lattice, and the minimal unsigned finite quotient has nonzero, pairwise distinct generator images up to sign, with projective multiplicities at most three. For a minimal homocyclic unsigned quotient of rank three, the distinct-projective-class case reduces to a triangle geometry with three separated maximal socle normals. In this triangle, every rank-three parity group of exponent at most eight is excluded by a saturated-socle signed Fourier argument. If the actual ternary group also has rank three, incompatible parity marginals exclude the triangle for every parity group, without an exponent bound. For actual ternary rank four and parity rank three, an eighth-order marginal argument excludes 22 of the 40 possible mod-three extension spaces of the triangle. Transverse socle invariance removes the clean-normal hypothesis for separating parity shifts, and a variable-threshold screen excludes 90 of 211 higher-rank extension spaces for homocyclic parity of exponent sixteen. A mixed-character obstruction and a same-coset exact certificate show that one separating normal suffices at this exponent, raising the total to 102 of 211. A mod-three top-cube mask, a single integral marginal on the low trace planes and an exact capacity obstruction close the entire distinct-projective homocyclic triangle at parity group $C_{16}^3$, in all actual ternary ranks. At parity exponent thirty-two, a new top-cube mask and exact screen impose affine-hyperplane restrictions on low trace cubes for 872 labelled two-full-axis correction quadruples. A rational trace obstruction forces additional genuine parity periods in 1112 of the 1168 labelled two-full-axis correction quadruples at exponent 32, leaving 56 in a full stabilizer quotient; analogous exact screens at exponents 64, 128 and 256 leave 104, 200 and 392 respectively. The existence question on
+layer marginals eliminate the remaining triple characters. A further degree-two marginal argument excludes nonzero integral opposite-layer differences of triple order-four characters for arbitrary primary group orders. Four arbitrary odd coordinate periods are also excluded without assuming full periodicity. A triple-correlation Laurent-polynomial argument excludes even a single coordinate period three on the full lattice; every odd coordinate period must consequently be divisible by nine. Coordinate and two-coordinate diagonal periods prime to three are excluded on the full lattice, and the minimal unsigned finite quotient has nonzero, pairwise distinct generator images up to sign, with projective multiplicities at most three. For a minimal homocyclic unsigned quotient of rank three, the distinct-projective-class case reduces to a triangle geometry with three separated maximal socle normals. In this triangle, every rank-three parity group of exponent at most eight is excluded by a saturated-socle signed Fourier argument. If the actual ternary group also has rank three, incompatible parity marginals exclude the triangle for every parity group, without an exponent bound. For actual ternary rank four and parity rank three, an eighth-order marginal argument excludes 22 of the 40 possible mod-three extension spaces of the triangle. Transverse socle invariance removes the clean-normal hypothesis for separating parity shifts, and a variable-threshold screen excludes 90 of 211 higher-rank extension spaces for homocyclic parity of exponent sixteen. A mixed-character obstruction and a same-coset exact certificate show that one separating normal suffices at this exponent, raising the total to 102 of 211. A mod-three top-cube mask, a single integral marginal on the low trace planes and an exact capacity obstruction close the entire distinct-projective homocyclic triangle at parity group $C_{16}^3$, in all actual ternary ranks. At parity exponent thirty-two, a new top-cube mask and exact screen impose affine-hyperplane restrictions on low trace cubes for 872 labelled two-full-axis correction quadruples. A rational trace obstruction forces additional genuine parity periods in 1112 of the 1168 labelled two-full-axis correction quadruples at exponent 32, leaving 56 in a full stabilizer quotient; analogous exact screens at exponents 64, 128 and 256 leave 104, 200 and 392 respectively. The exact trace-survivor count is then proved uniformly as $3n/2+8$ for every dyadic $n\ge16$, with three explicit coefficient families and a single-ridge signed difference constraint on the generic family. The existence question on
 the full lattice remains open in this work.
 \end{abstract}
 \maketitle
@@ -16276,9 +16276,9 @@ print(sorted(out.items()))
 \end{proof}
 
 \begin{remark}
-The observed survivor counts at these four exponents
-agree with \(3n/2+8\). This is an empirical pattern, not
-an established formula for arbitrary \(n\).
+At this stage the observed survivor counts at these four exponents
+agreed with \(3n/2+8\). The subsequent Theorem~\ref{triangleTraceUniform}
+proves this formula uniformly.
 The principal improvement is a restriction on the
 \emph{full stabilizer quotient} rather than merely on
 Walsh cube shapes or integer projections. At exponent
@@ -16293,8 +16293,240 @@ retrieved in this check. No priority or independent
 validation claim is made.
 \end{remark}
 
+
+\section{An exact uniform classification of the trace survivors}
+
+\begin{theorem}\label{triangleTraceUniform}
+Keep the hypotheses and the labelled coefficient conventions of
+Propositions~\ref{triangleTwoFullAxesGeneral} and
+\ref{triangleTracePeriodCounts}. Put \(m=n/2\), \(t=c_0\), and
+\((a,b,c)=(c_{12},c_{13},c_{23})\), with all congruences below
+taken modulo \(n\). For every power of two \(n\ge16\), the
+quadruples admitting an odd third coordinate in the joint
+mod-three mask and trace-inequality test are exactly the
+following, up to interchanging \(b,c\) (and the first two axes):
+\begin{enumerate}
+\item \(t=m,\quad b=a,\quad c=a+m,\quad 4\mid a\).
+\item \(t\ne m,\quad a=m\pm t,\quad b=a,\quad c=m\).
+\item \(t=m/2\) or \(3m/2\), and either
+\[
+ (a,b,c)=(0,0,s)\quad\text{or}\quad(s,-s,0),
+ \qquad s\in\{m/2,3m/2\}.
+\]
+\end{enumerate}
+As always \(t\ne0\) and the corrections are divisible by four.
+The number of labelled survivors is therefore exactly
+\[
+                  R(n)=3n/2+8 .
+\]
+This is a classification of a necessary spectral test, not
+of signed zeros for a prescribed ternary group or of binary lifts.
+\end{theorem}
+\begin{proof}
+By the odd-unit normalization used in
+Proposition~\ref{triangleTracePeriodCounts}, set \(z=1\).
+Write \(E(u)=\omega^u+\omega^{-u}\) in the signed dyadic
+basis and reduce coefficients modulo three. Nonzero
+vectors \(E(u)\) have identical or disjoint support
+(except for the two constant vectors, which also have
+identical support). Equal or opposite vectors arise
+precisely from \(u\mapsto\pm u\) or \(u\mapsto m\pm u\),
+respectively, for nonzero vectors. The only zero vectors
+are \(u=m/2,3m/2\). These facts follow directly from
+\(\omega^m=-1\); the constant vectors have coefficient
+\(\pm2\), still nonzero modulo three. In particular all
+odd exponents \(u\equiv1\bmod4\) index distinct signed
+basis vectors by their residue modulo \(m\), with
+opposite signs for the two lifts modulo \(n\).
+The case \(x,y\) both odd is excluded by
+Lemma~\ref{triangleTop111General}.
+
+If \(t=m\), the common-character congruence in
+Proposition~\ref{triangleTwoFullAxesGeneral} has \(M=n\)
+and gives precisely family (1). For the displayed
+orientation take \(x=0,y=m-1-a\). The exponent list is
+\[
+             m,0,m-1-a,1,m-1,1+a,0.
+\]
+The four odd terms cancel in opposite pairs, the
+constant coefficient is six and the trace bound holds
+with equality. Thus every such quadruple survives.
+
+Suppose now \(t\ne m\), so that \(t\) gives no constant
+coefficient. The exponent \(1\) also does not contribute
+to the constant coefficient. Let \(p_+,p_-\) be as in
+Lemma~\ref{triangleTracePeriod}. The mask requires
+\(p_--p_+\equiv2\bmod3\) and the trace bound is
+\(p_++2p_-\ge4\).
+
+If \(x,y\) are even, the only possible constants are
+\(x,y,x+y+a\). The three odd vectors
+\(E(1),E(x+1+b),E(y+1+c)\) must all be equal:
+three signed vectors with equal or disjoint supports
+can sum to zero modulo three only if all three coincide.
+Consequently \(x+b,y+c\in\{0,-2\}\bmod n\).
+The two count conditions leave only two negative
+constants and no positive constants, or one negative
+and two positive constants. In the latter case \(x,y\)
+are constants and hence multiples of four, so
+\(b=-x,c=-y\); also \(a\in\{0,m\}\).
+But \(M=2^{1+v_2(t)}\mid m\), and the common-character
+congruences cannot hold with \(a,b,c\) all zero modulo
+\(M\). In the former case \(x=y=m\) would similarly
+force \(b=c=m\), contradicting those congruences.
+Up to exchange the remaining possibility is
+\(y=x+y+a=m\), hence \(x=-a\).
+Now \(x,y\) are multiples of four, so \(b=a,c=m\).
+The remaining even contribution is \(E(t)+E(a)\);
+its vanishing modulo three is equivalent to
+\(a=m\pm t\), including the self-negative case
+\(t=m/2,3m/2\). These corrections satisfy the common
+congruences since \(a\equiv M/2\bmod M\) and \(m\equiv0\bmod M\).
+Conversely \(x=-a,y=m\) gives the mask and two negative
+constants. This proves family (2), and also uniqueness
+of the even-even witness in the displayed orientation.
+
+It remains to consider \(x\) even and \(y\) odd, or the
+exchange of these. The only possible constants are
+\(x,y+1+c\). The two count conditions force both to be
+\(m\). Thus \(x=m,y=m-1-c\). The remaining even
+term is \(E(t)\), forcing \(t=m/2\) or \(3m/2\) and
+\(M=m\). The odd equation becomes
+\[
+ E(1)+E(1+c-a)=E(1+c)+E(1+b)\pmod3 .
+\]
+All four exponents displayed here are \(1\bmod4\), so
+we can compare signed basis vectors by their residue
+modulo \(m\). If \(a=c\bmod m\) and \(b=c+m/2\bmod m\),
+the left side is supported on at most one class while
+the right side has two distinct nonzero classes.
+This is impossible. The other common congruence gives
+\(a=b\bmod m,\ c=b+m/2\bmod m\). The two supports
+on the left are distinct, so matching supports gives
+\(b=0\) or \(m/2\bmod m\). In the first case matching
+signs forces \(a=b=0\bmod n\), leaving \(c=m/2\) or
+\(3m/2\). In the second case matching signs forces
+\(c=0,\ b=-a\bmod n\), leaving \(a=m/2\) or \(3m/2\).
+Each satisfies the mask, the two negative constants,
+and the common congruence with the indicated witness.
+This proves family (3).
+
+The three families are disjoint, also after the
+indicated exchange (within each displayed family the
+exchange changes the quadruple). Family (1) has \(n/2\)
+labelled quadruples. Family (2) has four for each of
+\(n/4-2\) choices of \(t\). Family (3) has eight for
+each of two choices of \(t\). Summing gives the formula.
+An independent exact comparison of the explicit sets
+with the earlier candidate-point enumeration was
+executed at \(n=16,32,64\); the symmetric differences
+were empty (counts \(32,56,104\)).
+\end{proof}
+
+\begin{proposition}\label{triangleTraceGenericRidge}
+In family (2) of Theorem~\ref{triangleTraceUniform},
+use its displayed orientation \(b=a,c=m\).
+Every odd-\(z\) signed zero has
+\[
+ (x,y,z)=z(-a,m,1)\pmod n .
+\]
+Write \(\psi(q)=\omega^{-a q^{(1)}+m q^{(2)}+q^{(3)}}\)
+in the singleton coordinates and let \(h=(n/2)q_3\).
+The integer difference
+\[
+                   D(p,q)=f(p,q)-f(p,q+h)
+\]
+depends, for fixed \(p\), only on \(\psi(q)\).
+For each Fourier mode of \(D\), its ternary character
+\(\chi\) satisfies
+\[
+ \chi(a_2)=\chi(a_{12})=1,\qquad
+ \chi(a_0)=\chi(a_1)^\epsilon,\qquad
+ \chi(a_3)+\chi(a_{13})+\chi(a_{23})=0,
+\]
+where \(\epsilon=1\) if \(a=m-t\), and \(\epsilon=-1\)
+if \(a=m+t\). In particular \(D\) has pure ternary
+periods \(a_2,a_{12},a_0-\epsilon a_1\).
+Moreover for every \(p,q\) with \(D(p,q)\ne0\),
+\[
+ D(p+a_v,q+q_v)=D(p-a_v,q-q_v)=0,
+ \qquad v\in\{3,13,23\}.
+\]
+These conclusions are uniform in the actual ternary
+rank and exponent.
+\end{proposition}
+\begin{proof}
+The uniqueness of the normalized witness follows from
+the proof of Theorem~\ref{triangleTraceUniform} and
+the disjointness of the three families. Odd-unit scaling
+gives the asserted line. Fourier transformation of the
+opposite difference kills all even-\(z\) modes, and every
+remaining parity character is a power of \(\psi\).
+This gives the asserted dependence. Normalize \(z=1\)
+by applying a parity-field Galois automorphism fixing
+the ternary field; linear disjointness justifies this.
+The exponent list is
+\[
+                   t,-a,m,1,m,1,1 .
+\]
+The constant coefficient of the exact signed spectral
+equation is
+\(4-\chi(a_2)-\chi(a_2)^{-1}
+-\chi(a_{12})-\chi(a_{12})^{-1}=0\).
+Each pair is real and at most two, proving the first
+two identities. The \(t,-a\) pair is disjoint in support
+from the odd and constant classes. If \(t\ne m/2,3m/2\),
+comparing its coefficients immediately gives
+\(\chi(a_0)=\chi(a_1)^\epsilon\). In the self-negative
+case the equality is
+\(\alpha-\alpha^{-1}=\gamma-\gamma^{-1}\), with
+\(\alpha=\chi(a_0),\gamma=\chi(a_1)^\epsilon\).
+Factoring gives
+\((\alpha-\gamma)(1+1/(\alpha\gamma))=0\);
+the second factor cannot vanish for roots of odd order.
+The odd coefficient gives the displayed three-term sum.
+Its three unit complex numbers are necessarily a
+rotated set of cube roots of unity (divide by one,
+then use the unit modulus of the other two).
+The periods follow by Fourier inversion.
+
+For the final assertion, put \(I=\{3,13,23\}\).
+In each remaining mode the three parity values on
+\(q_v,\ v\in I\), are equal, and the sum of the
+three ternary values is zero. Therefore
+\[
+ \sum_{v\in I}D(p+a_v,q+q_v)=0,\qquad
+ \sum_{v\in I}D(p-a_v,q-q_v)=0
+\]
+by Fourier inversion, the inverse identity following
+also by conjugation. If \(D(p,q)=1\) then \(f(p,q)=1\).
+Independence forces \(f(p\pm a_v,q\pm q_v)=0\).
+Every summand is thus nonpositive and each sum is zero,
+so all summands vanish. If \(D(p,q)=-1\), apply the
+same reasoning at \(q+h\) and use \(D(p,q+h)=-D(p,q)\).
+This proves the claim.
+\end{proof}
+
+\begin{remark}
+The earlier empirical formula for the necessary trace
+screen is now a theorem. The generic family (2) has
+\(n-8\) labelled quadruples; its residual signed
+opposite difference has a single parity ridge and
+three pure ternary periods, together with a pointwise
+vanishing condition in the remaining triple directions.
+The condition is not yet a contradiction: a nonzero
+ridge can have zero values at neighbouring points.
+Families (1) and (3) have not been eliminated, and
+the other normal-order patterns and descended groups
+still require work. No construction or general
+nonexistence claim is made. Related literature
+\cite{Williams,HKdecomp,Bespalov} was checked again at
+bibliographic and abstract level on 1 January 2027.
+No originality claim or independent validation is made.
+\end{remark}
+
 \section{Open directions}
-The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent. Theorems~\ref{trianglethreequarter} and~\ref{trianglequartertrace}, and Corollary~\ref{triangletwoeight}, strengthen these: in the triangle with rank-three parity all three factors must have order at least four and at least two must have order at least eight. Theorem~\ref{triangletwononeighth} forces two distinct normals to have non-quarter-integral coefficients and excludes $C_8^2\times C_4$ as well. Theorem~\ref{triangleC8normalform} and Proposition~\ref{triangleC8residues} reduce the exponent-eight homocyclic parity group to four labelled parity correction triples and 27 necessary residue patterns; that case was open at that stage. Proposition~\ref{triangleC8exactcapacity} fixes all three line sums and Proposition~\ref{triangleC8edgewitness} constructs an exponent-eight unsigned witness obeying all projected edge inequalities. Theorem~\ref{triangleC8signedscreen} uses signed-fibre vanishing to exclude 800 of 896 necessary labelled geometries uniformly in the ternary exponent; 96 remain after that historical test. Corollary~\ref{triangleC8closed} now excludes the entire exponent-eight rank-three triangle (including those 96 geometries) using the saturated-socle obstruction in Theorem~\ref{trianglesaturated}. Proposition~\ref{triangleC16screen} starts the exponent-sixteen homocyclic parity case, leaving 189 necessary residue triples. Theorem~\ref{triangleeightuniform} strengthens the closure to every rank-three parity group with $8g$ integral. Theorem~\ref{trianglesixteendenom} forces two non-eighth-integral normals and three non-quarter-integral normals when $16g$ is integral. Corollary~\ref{triangleC16normalform} gives the four correction triples at $Q=C_{16}^3$; the remaining 189 residue patterns were open at that stage. Theorem~\ref{triangleactualrankthreeclosed} now excludes the entire distinct-projective triangle whenever the actual ternary rank is three, for arbitrary parity rank and exponent. Theorem~\ref{trianglehigherclean} further excludes every triangle with two clean non-quarter-integral normals, including all actual ternary ranks with parity rank three and $a_0\in3P$. Proposition~\ref{triangleactualrankfourclean} excludes 22 of 40 labelled mod-three extension spaces in actual ternary rank four with parity rank three. Corollary~\ref{trianglehigherallrankscreen} gives the analogous complete screen at ranks five through seven. Theorem~\ref{triangleshiftseparation} gives a separating parity translation criterion for contaminated normals and excludes them in combination with a clean non-quarter-integral normal. Proposition~\ref{triangleC16shiftscreen} excludes six additional rank-four and nine additional rank-five extension spaces for each $C_{16}^3$ parity correction triple. Theorem~\ref{triangletransverseseparation} removes the clean-normal requirement by exact transverse socle invariance, and allows different separation thresholds. Proposition~\ref{triangleC16thresholdscreen} excludes 90 of the 211 higher-rank extension spaces for each \(C_{16}^3\) correction triple (35 more than the earlier screen). Theorem~\ref{triangleC16twocorrectionsclosed} closes two entire exponent-sixteen correction triples without separation, via the top-cube low-trace obstruction. Theorem~\ref{triangleC16allcorrectionsclosed} closes the other two correction triples by a single integral low-plane marginal and an adjacent-point joint-marginal obstruction. Proposition~\ref{triangleTracePeriodCounts} gives an additional period screen for the two-full-axis homocyclic parity models at exponents 32, 64, 128 and 256; nonminimal models descend rather than being excluded. Higher parity exponents and ranks, other unsigned geometries and the unrestricted lattice remain open.
+The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent. Theorems~\ref{trianglethreequarter} and~\ref{trianglequartertrace}, and Corollary~\ref{triangletwoeight}, strengthen these: in the triangle with rank-three parity all three factors must have order at least four and at least two must have order at least eight. Theorem~\ref{triangletwononeighth} forces two distinct normals to have non-quarter-integral coefficients and excludes $C_8^2\times C_4$ as well. Theorem~\ref{triangleC8normalform} and Proposition~\ref{triangleC8residues} reduce the exponent-eight homocyclic parity group to four labelled parity correction triples and 27 necessary residue patterns; that case was open at that stage. Proposition~\ref{triangleC8exactcapacity} fixes all three line sums and Proposition~\ref{triangleC8edgewitness} constructs an exponent-eight unsigned witness obeying all projected edge inequalities. Theorem~\ref{triangleC8signedscreen} uses signed-fibre vanishing to exclude 800 of 896 necessary labelled geometries uniformly in the ternary exponent; 96 remain after that historical test. Corollary~\ref{triangleC8closed} now excludes the entire exponent-eight rank-three triangle (including those 96 geometries) using the saturated-socle obstruction in Theorem~\ref{trianglesaturated}. Proposition~\ref{triangleC16screen} starts the exponent-sixteen homocyclic parity case, leaving 189 necessary residue triples. Theorem~\ref{triangleeightuniform} strengthens the closure to every rank-three parity group with $8g$ integral. Theorem~\ref{trianglesixteendenom} forces two non-eighth-integral normals and three non-quarter-integral normals when $16g$ is integral. Corollary~\ref{triangleC16normalform} gives the four correction triples at $Q=C_{16}^3$; the remaining 189 residue patterns were open at that stage. Theorem~\ref{triangleactualrankthreeclosed} now excludes the entire distinct-projective triangle whenever the actual ternary rank is three, for arbitrary parity rank and exponent. Theorem~\ref{trianglehigherclean} further excludes every triangle with two clean non-quarter-integral normals, including all actual ternary ranks with parity rank three and $a_0\in3P$. Proposition~\ref{triangleactualrankfourclean} excludes 22 of 40 labelled mod-three extension spaces in actual ternary rank four with parity rank three. Corollary~\ref{trianglehigherallrankscreen} gives the analogous complete screen at ranks five through seven. Theorem~\ref{triangleshiftseparation} gives a separating parity translation criterion for contaminated normals and excludes them in combination with a clean non-quarter-integral normal. Proposition~\ref{triangleC16shiftscreen} excludes six additional rank-four and nine additional rank-five extension spaces for each $C_{16}^3$ parity correction triple. Theorem~\ref{triangletransverseseparation} removes the clean-normal requirement by exact transverse socle invariance, and allows different separation thresholds. Proposition~\ref{triangleC16thresholdscreen} excludes 90 of the 211 higher-rank extension spaces for each \(C_{16}^3\) correction triple (35 more than the earlier screen). Theorem~\ref{triangleC16twocorrectionsclosed} closes two entire exponent-sixteen correction triples without separation, via the top-cube low-trace obstruction. Theorem~\ref{triangleC16allcorrectionsclosed} closes the other two correction triples by a single integral low-plane marginal and an adjacent-point joint-marginal obstruction. Proposition~\ref{triangleTracePeriodCounts} gives an additional period screen for the two-full-axis homocyclic parity models at exponents 32, 64, 128 and 256; nonminimal models descend rather than being excluded. Theorem~\ref{triangleTraceUniform} now classifies all the trace survivors in three explicit families uniformly in the exponent; Proposition~\ref{triangleTraceGenericRidge} supplies a single-ridge and neighbouring-point obstruction for the generic family. Higher parity exponents and ranks, other unsigned geometries and the unrestricted lattice remain open.
 Theorem~\ref{universaltriple} closes the integral
 triple case uniformly for arbitrary primary groups,
 but does not imply integrality of arbitrary parity projections.
