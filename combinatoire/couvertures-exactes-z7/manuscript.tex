@@ -11990,8 +11990,167 @@ This is an AI-assisted working proof, with no priority claim
 or independent author validation yet.
 \end{remark}
 
+
+\section{Two compulsory non-half-integral normals in rank-three parity}
+
+\begin{theorem}\label{triangletwoquarter}
+Under the triangle hypotheses of Theorem~\ref{trianglecompulsorysigns},
+suppose the actual parity group \(Q\) has rank three. Put
+\(W=3\E_Kg\), as in that theorem. Then its three values, in some
+order, are \(1/2,1/2,1\). At least two distinct maximal normals
+\(i\) have a supported coefficient \(B_\chi\) for which
+\(2B_\chi\notin\mathcal O\).
+In particular each of these two normals admits a common signed
+character of order at least four.
+
+If moreover \(Q=C_{2^a}\times C_{2^b}\times C_2\), \(a\ge b\ge2\),
+then \(q_0\in4Q\) and every nontrivial common signed character at
+the order-three unsigned direction has order at least eight.
+Consequently the entire triangle case with \(Q=C_4^2\times C_2\)
+is impossible.
+\end{theorem}
+
+\begin{proof}
+The sign code has dimension three and contains the three independent
+words \(T_i\), by Theorem~\ref{trianglecompulsorysigns}; it is
+therefore exactly their span. Its words vanish at the exceptional
+index \(0\), and its nonzero weights are three and four.
+In particular \(q_0\in2Q\). By Lemma~\ref{signcodecommon},
+every nontrivial common signed character at an order-three
+unsigned frequency must take the value \(-1\) on \(q_0\),
+have order at least four, and have highest sign of weight four.
+Indeed the cases \(t\ge2\) of that lemma either yield a sign
+containing \(0\) or a sign of weight two; for \(t=1\) the
+case \(s=1\) contains \(0\), and the remaining case has weight
+two or four. Here \(s,t\) have the meanings in that lemma.
+
+For each order-three supported unsigned frequency, averaging
+\(F_\chi(q)\) over the two shifts \(q,q+q_0\) therefore gives
+\(2B_\chi=F_\chi(q)+F_\chi(q+q_0)\in\mathcal O\).
+This also holds for the constant coefficient. The Fourier support
+of \(W\) consists only of the constant and order-three direction,
+by Theorem~\ref{homocyclictriangle}. Fourier inversion on the
+actual odd-order group \(P\) thus gives
+\(|P|\,2W\in\mathcal O\cap\mathbb Q=\mathbb Z\).
+The values of \(W\) are dyadic by the three-term trace identity,
+so \(2W\) is integral. Proposition~\ref{trianglepositivetrace},
+applied to \(h=|Q|g\), gives \(W(s)>0\) for each \(s\).
+Their sum is two. The claimed triple follows.
+
+Write \(m=|Q|\), \(h=mg\), \(w=mW\), and use the separated
+components \(H_i=h-E_{K_i}h\), \(G_i=3H_i\), and reduced functions
+\(\gamma_i=G_i\bmod3\) of the proof of
+Theorem~\ref{triangledoublephase}. In particular they satisfy
+\[
+ w(r_1+r_2+r_3)+\sum_i\gamma_i(r)=0\quad\text{in }\F_3.
+\]
+Call a normal half-integral for this proof if all its supported
+coefficients satisfy \(2B_\chi\in\mathcal O\).
+For such a normal, Fourier inversion on \(P\) shows that every
+difference of \(2g\) along \(K_i\) is an integer: only its own
+normal contributes, and the rational difference is dyadic.
+Thus every difference of \(h\) along \(K_i\) is a multiple
+of \(m/2\).
+
+Fix a residue \(J_0\) with \(W(J_0)=1/2\).
+On every \(K\)-coset above this residue use the nonnegative
+integer decomposition from Proposition~\ref{trianglepositivetrace},
+\(h=c_0+\sum_i U_i\), with each \(U_i\) of minimum zero.
+The trace identity now gives
+\[
+ 3c_0+\sum_i\sum_{t\in\F_3}U_i(t)=m/2.
+\]
+For a half-integral normal the values of \(U_i\) are
+multiples of \(m/2\), so their sum is either zero or \(m/2\).
+Consequently \(\gamma_i\) takes only the two values \(0,-m/2\)
+modulo three on the entire residue plane \(J=J_0\), since
+\(G_i=3U_i-\sum_tU_i(t)\) on the coset.
+
+If only one normalized phase family of normal \(i\) is supported,
+\(\gamma_i\) already depends only on \(r_i\), as in
+Theorem~\ref{triangledoublephase}. Otherwise the explicit
+two-family formula in Proposition~\ref{trianglepositivetrace}
+shows that it depends only on \(r_i,r_j-r_l\); the transverse
+affineness of \(\gamma_i\) was established in
+Theorem~\ref{triangledoublephase}. For fixed \(r_i\) and
+\(J=J_0\), the difference \(r_j-r_l\) ranges freely over \(\F_3\).
+An affine function on this field with at most two values is
+constant. Thus every half-integral normal has \(\gamma_i\)
+depending only on \(r_i\), on the whole residue cube.
+
+If two distinct normals \(i,j\) were half-integral, the mixed
+forward difference in their residue coordinates would annihilate
+all three \(\gamma\) terms (for the third one by transverse
+affineness). On the \(w\) term it gives
+\(\sum_s w(s)=2m\ne0\pmod3\). This contradiction proves that
+at least two normals are not half-integral. If every nontrivial
+common signed character at any given unsigned frequency in
+such a normal had order at most two, averaging over two shifts
+by a high generator would make \(2B_\chi\) integral, by
+Lemma~\ref{arbitraryparitycommon}. Thus each of the two
+non-half-integral normals admits a common character of order
+at least four.
+
+Now suppose \(Q=C_{2^a}\times C_{2^b}\times C_2\) as stated.
+Choose such common characters for two normals, and take powers
+to obtain order-four characters \(\psi_i,\psi_j\).
+Their squares are the independent signs \(T_i,T_j\); both
+characters annihilate \(q_0\) because index \(0\) is low in
+each maximal normal. The restrictions of these two order-four
+characters to \(2Q/4Q\) are independent signs: evaluating at
+\(2q\) is equivalent to evaluating their squares at \(q\).
+Since \(2Q/4Q\) has dimension two, their common kernel there
+is zero. As \(q_0\in2Q\), this proves \(q_0\in4Q\).
+Every character of order dividing four is trivial on \(4Q\).
+But a nontrivial common signed character at the order-three
+direction takes value \(-1\) on \(q_0\), and such a character
+exists by Theorem~\ref{trianglecompulsorysigns}. Its order
+must therefore be at least eight. This is impossible when
+\(a=b=2\).
+\end{proof}
+
+\begin{corollary}\label{trianglefiltration}
+In the rank-three parity setting \(Q=C_{2^a}\times C_{2^b}\times C_2\),
+suppose two distinct maximal normals admit common characters
+of respective orders \(2^{u},2^{v}\), with \(u,v\ge2\).
+Then \(q_0\in2^{\min(u,v)}Q\). In particular every nontrivial
+common signed character at the order-three unsigned direction
+has order strictly greater than \(2^{\min(u,v)}\).
+\end{corollary}
+\begin{proof}
+Let \(r=\min(u,v)\). The highest signs of the two characters
+are independent. For each \(2\le t\le r\), power them down
+to order \(2^t\). Their restrictions to
+\(2^{t-1}Q/2^t Q\) are independent, since their values on
+\(2^{t-1}q\) are the two original highest signs on \(q\).
+The quotient has dimension at most two (and independence
+forces dimension two), so its common kernel is trivial.
+Starting with \(q_0\in2Q\), inductively use that both characters
+and their powers annihilate \(q_0\) to obtain
+\(q_0\in2^tQ\) for every \(t\le r\).
+The last assertion follows from the required value \(-1\) on
+\(q_0\) proved in Theorem~\ref{triangletwoquarter}.
+\end{proof}
+
+\begin{remark}
+For rank-three \(Q\) of exponent four, the same restriction
+argument shows that \(Q=C_4^3\) can have at most two normals
+admitting order-four common characters: three independent
+highest signs would force \(q_0=0\), contrary to the
+order-three common-character condition. Thus in this case
+exactly two normals are non-half-integral and the third
+has no order-four common character. This is not an exclusion
+of \(C_4^3\). The groups with exponent at least eight and
+larger rank are also not closed here. The new argument uses
+only the previously derived triangle decomposition and the
+binary-lift integrality of partial Fourier sums, not a finite
+search. Related literature rechecked: Williams \cite{Williams},
+Herva--Kari \cite{HKdecomp}, and Bespalov et al.\ \cite{Bespalov}.
+No priority or independent validation claim is made.
+\end{remark}
+
 \section{Open directions}
-The smallest index left by these arguments is \(5184\). Theorem~\ref{trianglecompulsorysigns} excludes elementary parity and rank-three parity with cyclic double subgroup in the homocyclic distinct-projective triangle; it does not close the full triangle or unrestricted lattice.
+The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent; these do not close the full triangle or unrestricted lattice.
 Theorem~\ref{universaltriple} closes the integral
 triple case uniformly for arbitrary primary groups,
 but does not imply integrality of arbitrary parity projections.
