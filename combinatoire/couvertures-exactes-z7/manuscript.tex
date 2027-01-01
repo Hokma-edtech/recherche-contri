@@ -14139,8 +14139,286 @@ argument at parity rank three. The other columns
 are not asserted to admit binary lifts.
 \end{proof}
 
+
+\section{Exceptional signed modes: separating parity translations}
+
+\begin{theorem}\label{triangleshiftseparation}
+Keep the triangle hypotheses and notation of
+Theorem~\ref{trianglehigherclean}. For a normal \(i\) with
+\(|H_i^\ast|\ge8\), choose a generator \(\psi_i\) of
+\(H_i^\ast\). Call the normal separable if there exists
+\(v_i\in Q\) such that
+\(\psi_i(v_i)\) generates the fourth-power subgroup of
+\(\psi_i(Q)\), and
+\[
+ \rho(v_i)=1\quad\text{whenever }\rho\notin H_i^\ast
+ \text{ is a signed zero at some }\chi\in E_i .
+\]
+Clean normals are separable. Suppose two distinct normals
+\(i,j\) each have a supported coefficient
+\(4B_\chi\notin\mathcal O\). If \(i\) is separable and
+\(j\) is clean, there is no binary lift, without a bound
+on the actual primary ranks or exponents.
+\end{theorem}
+\begin{proof}
+For the separable normal put \(A_i^+=\mathcal P_{Z_i^+}f\),
+\(C_i=\mathcal P_{E_i}f\), and \(A_i=A_i^++C_i\),
+where the projectors act only in the actual ternary variable.
+Both sets are Galois stable, so each of these functions
+has values in \(|P|^{-1}\Z\). The parity support of
+\(A_i^+\) is contained in \(H_i^\ast\), by
+Lemma~\ref{trianglehighorderrigidity}. Let
+\(M_i=\E_{\ker\psi_i}f\), with the average in the parity
+variable. The entire ternary spectrum of every parity
+mode in \(H_i^\ast\) of order at least eight is in
+\(Z_i^+\cup E_i\). Thus the differences of \(M_i\)
+under the parity shift \(v_i\) agree with those of \(A_i\):
+outside \(H_i^\ast\) the only possible modes in \(A_i\)
+are annihilated by \(v_i\) by definition, and within
+\(H_i^\ast\) all modes of order dividing four cancel.
+Consequently
+\[
+ M_i(p,q+v_i)-M_i(p,q)=
+ A_i(p,q+v_i)-A_i(p,q)\in\Z.
+\]
+Indeed the left side is dyadic and the right side has
+odd denominator. As \(v_i\) generates the fourth-power
+image, these integer differences hold within every
+fourth-power coset of character values. Activity means
+that \(M_i\) is nonconstant on one such coset, and entails
+a full and an empty fibre. As in
+Theorem~\ref{trianglehigherclean}, distinct active normals
+cannot occur at the same or adjacent ternary points
+whenever both have this integer-difference property:
+the two character maps are jointly surjective, since
+their cyclic groups have trivial intersection.
+
+The new feature is a two-point inactivity test. Suppose
+\(p,\tilde p\) are both inactive for normal \(i\) and
+\(p-\tilde p\in3P\). All parity coefficients of \(M_i\)
+of order at least eight vanish at both points. Their
+coefficients in \(A_i^+\) are therefore the negatives of
+the corresponding coefficients in \(C_i\). Since
+\(C_i(p,q)=C_i(\tilde p,q)\) (all its ternary characters
+have order three), the high parity coefficients of
+\(A_i^+(p,\cdot)-A_i^+(\tilde p,\cdot)\) vanish.
+This difference has parity support in \(H_i^\ast[4]\).
+Averaging its at most four values gives
+\[
+ 4|P|\bigl(H_i(p)-H_i(\tilde p)\bigr)\in\Z,\qquad
+ H_i=\E_Q A_i^+=\mathcal P_{Z_i^+}g.
+\]
+Notice that the same assertion for a single inactive
+point is not established for a contaminated normal.
+
+There exists a line parallel to \(K_i=\langle de_i\rangle\)
+in \(P'\), \(d=3^{k-1}\), on which a difference of
+\(4|P|H_i\) is nonintegral. Otherwise all the differences
+on every such line are integral. The line mean is zero,
+so three times every value is integral; the values are
+dyadic (the odd rational denominator of the projector
+is removed by \(|P|\)), hence every value is integral.
+Fourier transformation and Bezout with \(\exp Q\),
+as in Theorem~\ref{trianglehigherclean}, would give
+\(4B_\chi\in\mathcal O\) throughout that normal.
+Choose a nonintegral difference between two points
+\(x,x+b'\) of such a line, \(b'\in K_i\).
+For clean normal \(j\), choose its guaranteed-activity
+witness \(4|P|H_j(y)\notin\Z\) as in that theorem.
+
+The unsigned phase forms of
+Proposition~\ref{trianglepositivetrace} allow these
+witnesses to be arranged with \(y=x+\delta e_l\),
+where \(l\) is the third singleton and
+\(\delta\in\{0,1,-1\}\). Explicitly fix the lower
+\(i\)-coordinate of the first line and the lower
+\(j\)-coordinate of the second witness. In a double
+family fix the respective transverse differences.
+Choose \(r_l\) to satisfy the first constraint and
+\(\delta\) to satisfy the second. In a single family
+a change of transverse residues is absorbed in the
+own socle coordinate. Choose the two own socle
+coordinates independently. This reproduces the
+first line difference and the second witness.
+Moreover \(H_j(y+b')=H_j(y)\), because the \(i\)-th
+socle shift changes no residue and no \(j\)-coordinate.
+Take any lift \(p\) of \(x\), and a lift \(b\in3P\)
+of \(b'\), possible since \(b'\in3P'\) and the
+quotient map is surjective. The two points
+\(p+\delta a_l,p+b+\delta a_l\) are guaranteed active
+for the clean normal \(j\). (The oriented singleton
+has image \(e_l\).)
+Thus \(p,p+b\) must both be inactive for \(i\).
+The two-point inactivity test contradicts the
+chosen nonintegral difference. This proves the theorem.
+\end{proof}
+
+\begin{remark}\label{triangleshiftgrid}
+If both normals are separable, another sufficient
+condition is that each has a socle line on which the
+three values of \(4|P|H_i\), respectively \(4|P|H_j\),
+are pairwise distinct modulo one. Transport the two
+lines by the same phase argument. Lift their socle
+steps \(b_i,b_j\) into \(3P\) and consider the nine
+points \(p+u b_i+v b_j\), \(u,v\in\{0,1,2\}\),
+and their translates by \(\delta a_l\).
+On each \(i\)-line at most one of the three points
+can be inactive by the two-point test, and similarly
+on each translated \(j\)-line. At least six indices
+are active for each normal, so some common index
+gives a forbidden equal or adjacent pair.
+This conditional criterion does not establish the
+required pairwise-distinct residues for all lifts.
+\end{remark}
+
+\begin{proposition}\label{triangleC16shiftscreen}
+For \(Q=C_{16}^3\) in the triangle geometry,
+the separability criterion excludes six additional
+labelled actual-rank-four extension spaces and nine
+additional rank-five spaces for each of the four
+parity correction triples of
+Corollary~\ref{triangleC16normalform}. The total counts
+excluded by the clean and separating-shift criteria
+are respectively \(28/40,26/130,1/40,0/1\) in actual
+ternary ranks four, five, six, seven.
+These are necessary geometry screens, not a count
+of binary configurations.
+\end{proposition}
+\begin{proof}
+Every normal is non-quarter-integral by
+Theorem~\ref{trianglesixteendenom}. Use the four parity
+normal forms of Corollary~\ref{triangleC16normalform},
+with singleton basis and coordinates modulo sixteen.
+For an exceptional ternary evaluation vector \(v\)
+with unique zero at \(j\), the signed-zero condition
+is exactly
+\[
+ \sum_{t\ne j}z_t^{\epsilon_t}
+   =4+z_j+z_j^{-1},
+ \qquad \epsilon_t=1\ (v_t=1),\quad
+ \epsilon_t=-1\ (v_t=2),
+\]
+by Lemma~\ref{arbitraryparitycommon}.
+All tests can therefore be performed in the signed
+integer basis \(1,\zeta_{16},\ldots,\zeta_{16}^7\);
+no numerical complex comparisons enter.
+For each normal enumerate all possible translations in
+\(Q\) whose image generates the fourth-power subgroup.
+For every exceptional vector remove translations on
+which any extraneous signed character is nontrivial.
+Intersect these translation sets over the exceptional
+vectors present in an extension space. The criterion
+is exactly nonemptiness of this intersection. The
+following self-contained integer enumeration (using
+NumPy only for bounded integer array operations)
+was executed with the asserted counts for each
+correction triple.
+\begin{verbatim}
+import numpy as np
+from itertools import product
+T=[(1,4,5),(2,4,6),(3,5,6)]
+base=[(0,x,y,z,(x+y)%3,(x+z)%3,(y+z)%3)
+      for x,y,z in product(range(3),repeat=3)]
+pts=[v for v in product(range(3),repeat=4)
+     if any(v) and next(x for x in v if x)==1]
+def vectors(S):
+    return {tuple((a+b)%3 for a,b in
+                  zip(v,(c[0],0,0,0,*c[1:])))
+            for c in S for v in base}
+def exceptional(v,i):
+    t=T[i]
+    return (sorted(v[j] for j in t)==[0,1,2]
+            and all(v[j] for j in range(7) if j not in t))
+spaces=[{frozenset({(0,0,0,0)})}]
+for d in range(1,5):
+    spaces.append({
+        frozenset(tuple((u+t*v)%3 for u,v in zip(x,p))
+                  for x in S for t in range(3))
+        for S in spaces[-1] for p in pts if p not in S})
+n=16
+P=np.array(list(product(range(n),repeat=3)),dtype=np.int64)
+for eps in [(1,0,1),(0,1,0),(1,1,0),(0,0,1)]:
+    q=np.array([(0,0,8),(1,0,0),(0,1,0),(0,0,1),
+                (1,1,8*eps[0]),(1,0,1+8*eps[1]),
+                (0,1,1+8*eps[2])])
+    z=P@q.T%n
+    H=[]
+    for t in T:
+        low=[j for j in range(7) if j not in t]
+        H.append(np.all(z[:,low]==0,axis=1)
+                 &np.all(z[:,t]==z[:,t[0],None],axis=1))
+    assert [h.sum() for h in H]==[16,16,8]
+    B=np.eye(n//2,dtype=np.int8)
+    B=np.concatenate((B,-B),axis=0)
+    Z={}
+    for v in product(range(3),repeat=7):
+        if not any(exceptional(v,i) for i in range(3)):
+            continue
+        j=v.index(0)
+        ix=[k for k in range(7) if k!=j]
+        s=np.array([1 if v[k]==1 else -1 for k in ix])
+        Z[v]=np.all(B[(z[:,ix]*s)%n].sum(axis=1)
+                    ==4*B[0]+B[z[:,j]]+B[-z[:,j]%n],
+                    axis=1)
+    tests=[]
+    for i in range(3):
+        t=T[i]
+        size=int(H[i].sum())
+        gen=P[np.where(H[i] & (z[:,t[0]]==n//size))[0][0]]
+        images=P@gen%n
+        cand=P[np.gcd(images,n)==4*n//size]
+        good={}
+        for v,zz in Z.items():
+            if exceptional(v,i):
+                ext=P[zz&~H[i]]
+                good[v]=np.all(ext@cand.T%n==0,axis=0)
+        tests.append((cand,good))
+    for r,ss in enumerate(spaces[1:],4):
+        excluded=new=0
+        for S in ss:
+            vset=vectors(S)
+            goodnorm=[]; clean=[]
+            for i,(cand,good) in enumerate(tests):
+                vv=[v for v in vset if v in good]
+                if not vv: clean.append(i)
+                ok=np.ones(len(cand),dtype=bool)
+                for v in vv: ok &=good[v]
+                if ok.any(): goodnorm.append(i)
+            closed=any(i!=j for i in clean for j in goodnorm)
+            excluded+=closed
+            new+=closed and len(clean)<2
+        assert (excluded,new)=={
+            4:(28,6),5:(26,9),6:(1,0),7:(0,0)}[r]
+\end{verbatim}
+The subspace enumeration is exhaustive by the argument
+of Corollary~\ref{trianglehigherallrankscreen}. Each
+dot product is computed modulo sixteen with bounded
+integer entries, and the coefficient test uses exact
+integers. Clean normals meet the translation condition
+vacuously. The new exclusions use a clean normal and
+a distinct separable normal, and do not rely on the
+unproved hypotheses of Remark~\ref{triangleshiftgrid}.
+In particular the screen does not exclude all
+geometries with two separable contaminated normals.
+\end{proof}
+
+\begin{remark}
+The separate high and exceptional projectors are necessary
+in the two-point test: averaging the union projector at
+a single inactive point can retain extraneous parity
+modes and does not establish quarter-integrality.
+The next problem is to remove the clean-normal hypothesis
+or force sufficiently many distinct socle values for
+two separable contaminated normals. The present screen
+only concerns the \(C_{16}^3\) parity normal forms.
+Literature checked on 1 January 2027 at abstract and
+bibliographic level includes Williams~\cite{Williams},
+Herva--Kari~\cite{HKdecomp}, and Bespalov et al.~\cite{Bespalov}.
+No originality claim or independent validation is made.
+\end{remark}
+
 \section{Open directions}
-The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent. Theorems~\ref{trianglethreequarter} and~\ref{trianglequartertrace}, and Corollary~\ref{triangletwoeight}, strengthen these: in the triangle with rank-three parity all three factors must have order at least four and at least two must have order at least eight. Theorem~\ref{triangletwononeighth} forces two distinct normals to have non-quarter-integral coefficients and excludes $C_8^2\times C_4$ as well. Theorem~\ref{triangleC8normalform} and Proposition~\ref{triangleC8residues} reduce the exponent-eight homocyclic parity group to four labelled parity correction triples and 27 necessary residue patterns; that case was open at that stage. Proposition~\ref{triangleC8exactcapacity} fixes all three line sums and Proposition~\ref{triangleC8edgewitness} constructs an exponent-eight unsigned witness obeying all projected edge inequalities. Theorem~\ref{triangleC8signedscreen} uses signed-fibre vanishing to exclude 800 of 896 necessary labelled geometries uniformly in the ternary exponent; 96 remain after that historical test. Corollary~\ref{triangleC8closed} now excludes the entire exponent-eight rank-three triangle (including those 96 geometries) using the saturated-socle obstruction in Theorem~\ref{trianglesaturated}. Proposition~\ref{triangleC16screen} starts the exponent-sixteen homocyclic parity case, leaving 189 necessary residue triples. Theorem~\ref{triangleeightuniform} strengthens the closure to every rank-three parity group with $8g$ integral. Theorem~\ref{trianglesixteendenom} forces two non-eighth-integral normals and three non-quarter-integral normals when $16g$ is integral. Corollary~\ref{triangleC16normalform} gives the four correction triples at $Q=C_{16}^3$; the remaining 189 residue patterns were open at that stage. Theorem~\ref{triangleactualrankthreeclosed} now excludes the entire distinct-projective triangle whenever the actual ternary rank is three, for arbitrary parity rank and exponent. Theorem~\ref{trianglehigherclean} further excludes every triangle with two clean non-quarter-integral normals, including all actual ternary ranks with parity rank three and $a_0\in3P$. Proposition~\ref{triangleactualrankfourclean} excludes 22 of 40 labelled mod-three extension spaces in actual ternary rank four with parity rank three. Corollary~\ref{trianglehigherallrankscreen} gives the analogous complete screen at ranks five through seven. The contaminated higher-rank cases, other geometries and unrestricted lattice remain open.
+The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent. Theorems~\ref{trianglethreequarter} and~\ref{trianglequartertrace}, and Corollary~\ref{triangletwoeight}, strengthen these: in the triangle with rank-three parity all three factors must have order at least four and at least two must have order at least eight. Theorem~\ref{triangletwononeighth} forces two distinct normals to have non-quarter-integral coefficients and excludes $C_8^2\times C_4$ as well. Theorem~\ref{triangleC8normalform} and Proposition~\ref{triangleC8residues} reduce the exponent-eight homocyclic parity group to four labelled parity correction triples and 27 necessary residue patterns; that case was open at that stage. Proposition~\ref{triangleC8exactcapacity} fixes all three line sums and Proposition~\ref{triangleC8edgewitness} constructs an exponent-eight unsigned witness obeying all projected edge inequalities. Theorem~\ref{triangleC8signedscreen} uses signed-fibre vanishing to exclude 800 of 896 necessary labelled geometries uniformly in the ternary exponent; 96 remain after that historical test. Corollary~\ref{triangleC8closed} now excludes the entire exponent-eight rank-three triangle (including those 96 geometries) using the saturated-socle obstruction in Theorem~\ref{trianglesaturated}. Proposition~\ref{triangleC16screen} starts the exponent-sixteen homocyclic parity case, leaving 189 necessary residue triples. Theorem~\ref{triangleeightuniform} strengthens the closure to every rank-three parity group with $8g$ integral. Theorem~\ref{trianglesixteendenom} forces two non-eighth-integral normals and three non-quarter-integral normals when $16g$ is integral. Corollary~\ref{triangleC16normalform} gives the four correction triples at $Q=C_{16}^3$; the remaining 189 residue patterns were open at that stage. Theorem~\ref{triangleactualrankthreeclosed} now excludes the entire distinct-projective triangle whenever the actual ternary rank is three, for arbitrary parity rank and exponent. Theorem~\ref{trianglehigherclean} further excludes every triangle with two clean non-quarter-integral normals, including all actual ternary ranks with parity rank three and $a_0\in3P$. Proposition~\ref{triangleactualrankfourclean} excludes 22 of 40 labelled mod-three extension spaces in actual ternary rank four with parity rank three. Corollary~\ref{trianglehigherallrankscreen} gives the analogous complete screen at ranks five through seven. Theorem~\ref{triangleshiftseparation} gives a separating parity translation criterion for contaminated normals and excludes them in combination with a clean non-quarter-integral normal. Proposition~\ref{triangleC16shiftscreen} excludes six additional rank-four and nine additional rank-five extension spaces for each $C_{16}^3$ parity correction triple. The remaining contaminated higher-rank cases, other geometries and unrestricted lattice remain open.
 Theorem~\ref{universaltriple} closes the integral
 triple case uniformly for arbitrary primary groups,
 but does not imply integrality of arbitrary parity projections.
