@@ -12138,9 +12138,10 @@ argument shows that \(Q=C_4^3\) can have at most two normals
 admitting order-four common characters: three independent
 highest signs would force \(q_0=0\), contrary to the
 order-three common-character condition. Thus in this case
-exactly two normals are non-half-integral and the third
-has no order-four common character. This is not an exclusion
-of \(C_4^3\). The groups with exponent at least eight and
+exactly two normals would be non-half-integral and the third
+would have no order-four common character. This historical
+restriction is superseded by Theorem~\ref{trianglethreequarter},
+which excludes \(C_4^3\). The groups with exponent at least eight and
 larger rank are also not closed here. The new argument uses
 only the previously derived triangle decomposition and the
 binary-lift integrality of partial Fourier sums, not a finite
@@ -12364,8 +12365,85 @@ No priority claim is made. AI-assisted working proof, pending
 independent author review.
 \end{remark}
 
+
+\begin{theorem}\label{triangletwononeighth}
+Under the rank-three triangle hypotheses, at least two
+distinct maximal normals contain coefficients satisfying
+\(4B_\chi\notin\mathcal O\). In particular each of these
+normals has a common signed character of order at least
+eight. If \(Q=C_{2^a}\times C_{2^b}\times C_4\), \(a\ge b\ge3\),
+then \(q_0\in8Q\), and the common signed characters at
+the order-three unsigned direction have order at least
+sixteen. Consequently \(C_8^2\times C_4\) is excluded.
+\end{theorem}
+\begin{proof}
+By the preceding results it is enough to consider \(m=|Q|\)
+divisible by four. Suppose two normals, say 2 and 3,
+have every coefficient \(4B_\chi\in\mathcal O\).
+The odd-order Fourier inversion and dyadic-denominator
+argument of Theorem~\ref{triangletwoquarter}, now multiplied
+by four, shows that all their socle differences of \(h=mg\)
+are multiples of \(D=m/4\).
+On either low plane \(w=m/2=2D\) the nonnegative decomposition
+therefore has \(S_2,S_3\in\{0,D,2D\}\), with
+\(S_2+S_3\le2D\).
+
+Since \(3\nmid D\), define \(s_i\in\{0,1,2\}\) as the
+canonical representatives of \(-D^{-1}\gamma_i\) in
+\(\F_3\), for all three normals, including normal 1.
+The modular trace identity and the transverse affine forms
+give
+\[
+ s_i=A_i(r_i)+B_i(r_i)v_i\quad\bmod3,\qquad
+ \sum_i s_i=D^{-1}w(J)\quad\bmod3.
+\]
+The right side takes the residues of \(2,2,4\).
+On a low plane \(s_2=S_2/D\) and \(s_3=S_3/D\)
+are ordinary integers with \(s_2+s_3\le2\).
+The modular identity forces the canonical representative
+\(s_1=2-s_2-s_3\), hence the integer sum of the three
+functions is two at every point of that plane.
+The polynomial and reflection argument in the proof of
+Theorem~\ref{trianglequartertrace} uses only these
+canonical-residue properties, and yields the same
+contradiction. This proves the claimed two distinct normals,
+without an assumption that \(8g\) is integral.
+
+If one of these normals had only common characters of order
+at most four at its nonintegral frequencies, the four-shift
+average would imply \(4B_\chi\in\mathcal O\) there,
+a contradiction. Choose two such characters and power them
+down to order eight. Their highest signs \(T_i,T_j\) are
+independent and both characters annihilate \(q_0\).
+By Corollary~\ref{triangletwoeight}, \(q_0\in4Q\).
+In the stated family the vector space \(4Q/8Q\) has
+dimension two. The restrictions of the order-eight
+characters to it are independent, by evaluation at
+\(4q\), so their common kernel there is zero.
+Hence \(q_0\in8Q\). A character taking value \(-1\) at
+\(q_0\) must have order at least sixteen. This excludes
+\(C_8^2\times C_4\).
+\end{proof}
+
+\begin{remark}
+If \(Q=C_8^3\), exactly two maximal normals can have
+common characters of order eight. At least two are compulsory
+by Theorem~\ref{triangletwononeighth}. Three independent
+highest signs of order-eight common characters would
+force \(q_0=0\), using their restrictions to \(4Q\),
+which is impossible. Thus the remaining third normal has
+all coefficients \(4B_\chi\in\mathcal O\), while the first
+two are not quarter-integral. This is a reduction, not a
+closure of \(C_8^3\). In the family with third factor
+\(C_4\), the stronger filtration argument also gives
+\(q_0\in2^rQ\) when two normals have common characters
+of orders at least \(2^r\), for any \(r\ge3\), by
+the same induction as Corollary~\ref{trianglefiltration}.
+The present proofs do not close all rank-three parity groups.
+\end{remark}
+
 \section{Open directions}
-The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent. Theorems~\ref{trianglethreequarter} and~\ref{trianglequartertrace}, and Corollary~\ref{triangletwoeight}, strengthen these: in the triangle with rank-three parity all three factors must have order at least four and at least two must have order at least eight. These do not close the full triangle or unrestricted lattice.
+The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent. Theorems~\ref{trianglethreequarter} and~\ref{trianglequartertrace}, and Corollary~\ref{triangletwoeight}, strengthen these: in the triangle with rank-three parity all three factors must have order at least four and at least two must have order at least eight. Theorem~\ref{triangletwononeighth} forces two distinct normals to have non-quarter-integral coefficients and excludes $C_8^2\times C_4$ as well. These do not close the full triangle or unrestricted lattice.
 Theorem~\ref{universaltriple} closes the integral
 triple case uniformly for arbitrary primary groups,
 but does not imply integrality of arbitrary parity projections.
