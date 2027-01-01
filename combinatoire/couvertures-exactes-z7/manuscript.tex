@@ -10593,6 +10593,224 @@ No bibliographic priority is asserted. This is an AI-assisted
 analytic draft proof, not a formal verification.
 \end{remark}
 
+
+\section{Three periodic line sums and the exclusion of four odd periods}
+
+The fractional-part cube obstruction can be applied on the infinite
+lattice using a finite parity average of the original binary function.
+Crucially, only the three line sums, not the original configuration,
+have to be fully periodic.
+
+\begin{theorem}\label{threeoddperiodiclines}
+Suppose \(f\) is a binary solution on \(\Z^7\) with odd coordinate
+periods \(p_i e_i\) in three distinct directions \(i\in I\).
+If each of the integer-valued functions
+\[
+ L_i f=(I+T_i+T_i^2)f,\qquad i\in I,
+\]
+has a full-rank period lattice, then no such solution exists.
+\end{theorem}
+\begin{proof}
+Choose a common coordinate period \(M\) of all the line sums,
+divisible by the three given odd periods and by three.
+We can first reduce to the case \(M=2^s3^t\) and \(p_i\) powers of
+three as follows. Write \(M=2^s3^t m\), \(\gcd(m,6)=1\).
+The function \(f'(x)=f(mx)\) solves the equation by
+Proposition~\ref{pointwisedilation}. To see that its line sums
+remain periodic, note that \((I+T_i^m+T_i^{2m})\) is divisible
+by \(I+T_i+T_i^2\) in \(\mathbb Z[T_i]\), since \(m\) is prime
+to three. Therefore \(L_i f'(x)\) is the sampling at \(mx\) of
+an integer linear combination of translates of \(L_i f\), all
+\(M\)-periodic. It has coordinate period \(M/m\).
+The odd periods of \(f'\) are \(p_i/\gcd(p_i,m)\).
+A period one in any coordinate is impossible by independence
+and the equation, so the surviving odd periods are at least
+three. Relabel \(f'\) as \(f\).
+
+For the periodic line sums use the coordinate torus \(G\) with
+periods \(p_i\) in the three given directions and \(M\) in the
+other four. Write \(G=P\times Q\) for its primary decomposition.
+In particular \(q_i=0\) for \(i\in I\) and
+\(Q=(\mathbb Z/2^s\mathbb Z)^4\) on the other coordinates.
+Define the finite positive average on the \emph{original}
+infinite configuration
+\[
+ h(x)=2^{-4s}\!
+ \sum_{0\le j_l<2^s,\ l\notin I}
+ f\left(x+3^t\sum_{l\notin I}j_l e_l\right).
+\]
+Thus \(0\le h\le1\) and \(h\) is dyadic rational pointwise.
+The averaging set includes zero and, when \(s\ge1\), each
+\(3^t e_l\) for \(l\notin I\). For periodic functions on \(G\)
+this averaging operator is precisely the projection onto \(Q\)-invariant
+functions. It is not asserted to be a projection on \(f\) itself.
+
+Fix \(i\in I\) and let \(D_i=T_i^3-I=(T_i-I)L_i\).
+Both \(L_i f\) and \(D_i f\) are integer-valued and periodic on \(G\).
+Their equations are \(A_1L_i f=12\) and \(A_1D_i f=0\).
+In particular all their nonconstant Fourier modes on \(G\)
+are multiplier zeros. Also their modes with \(i\)-coordinate
+a primitive cube root vanish: this follows by applying the
+finite \(p_i\)-cycle Fourier projection in direction \(i\) to
+\(L_i f\) or \(D_i f\), since their defining polynomials vanish
+at both primitive cube roots. This argument uses the given
+period of \(f\) in direction \(i\), not full periodicity of \(f\).
+
+For either periodic function \(H=L_i f,D_i f\), consider an
+unsigned nonconstant frequency \(\chi\) which is not killed by
+the preceding observation. If its unsigned multiplier is zero,
+Lemma~\ref{cyclo} says either it has order three and annihilates
+\(a_i\), or it has higher order and \(i\) is in its high triple.
+In either case \(q_i=0\) and Lemma~\ref{arbitraryparitycommon}
+force every common signed zero \((\chi,\psi)\) to have
+\(\psi=1\). Consequently the unnormalized unsigned Fourier
+coefficient of \(H\) at such a frequency is the same as that
+of any one of the integer slices \(H(\cdot,q)\) on \(P\);
+it is an algebraic integer. All other nonconstant unsigned
+coefficients are zero. The constant unnormalized coefficient
+is either \(2|P|/3\) or zero, by summing the equation of \(H\);
+it too is integral. Fourier inversion gives
+\(|P|\mathbb E_Q H\in\mathbb Z\), since the values are rational
+algebraic integers. As the average is dyadic and \(|P|\) odd,
+it follows that \(\mathbb E_Q H\) is integer-valued. In terms
+of the infinite function \(h\), we have proved
+\[
+ L_i h\in\mathbb Z,\qquad D_i h\in\mathbb Z
+ \quad (i\in I).
+\]
+
+Let \(E_i\) denote averaging over the full finite \(p_i\)-cycle
+in direction \(i\). For any distinct \(i,j\in I\) we also have
+\[
+ E_iE_j h=2/9.
+\]
+Indeed, \(E_i f=\frac13 E_i L_i f\) is fully periodic on \(G\);
+hence \(E_iE_j h\) is the unsigned average of the periodic
+function \(E_iE_j f\). It satisfies \(A_1 E_iE_j f=4\).
+Its unsigned nonconstant modes would have to be zeros
+trivial on both \(a_i,a_j\), excluded by Lemma~\ref{cyclo}.
+Its constant mode is \(2/9\) by the equation on \(G\).
+
+Write \(r=h-\lfloor h\rfloor\). The integrality just proved
+means \(r\) is invariant under \(3e_i\) and every three-term
+\(i\)-line sum of \(r\) is a nonnegative integer.
+Let \(K\) be the finite group of shifts in the three prescribed
+coordinate cycles generated by their \(3e_i\), and set
+\(u=\mathbb E_K h\). We have \(0\le r\le u\le1\): if \(r\)
+is positive on a \(K\)-orbit, the bounds on \(h\) imply
+\(h=r\) throughout that orbit.
+For any base point \(x\), form the \(3\)-by-\(3\)-by-\(3\)
+arrays of \(r,u\) at \(x+\sum_{i\in I} b_i e_i\),
+\(b_i\in\{0,1,2\}\). Every coordinate line of \(r\) has integral
+sum and every coordinate plane of \(u\) has sum two, because
+averaging the three shifts in each of the two plane directions
+after averaging \(K\) is the full average \(E_iE_j\) (and the
+third \(K\)-average preserves the constant).
+The cube argument of Theorem~\ref{threesafe} now applies:
+in a plane with a positive entry of \(r\), each nonempty row
+or column has at least two positive entries and integer sum
+at least one. Since \(r\le u\) and the plane sum of \(u\)
+is two, precisely two rows and two columns are nonempty,
+their four intersections are positive, and \(u=r\) throughout
+that plane. Starting at any positive entry, relabel the three
+axes so that each of its coordinate lines has positive labels
+0 and 1. The planes through this entry and then the planes
+at first or second coordinate 1 force the plane at third
+coordinate 2 to vanish except possibly at \((2,2,2)\).
+Its sum is then at most one, a contradiction.
+Thus \(h\) is binary everywhere.
+
+When \(s\ge1\), binarity of the finite positive average forces
+all its summands to equal \(h(x)\). In particular
+\(f(x+3^t e_l)=f(x)\) for every \(l\notin I\), since both
+shifts occur in the averaging set. Together with the three
+given odd periods this is impossible by Theorem~\ref{fiveoddperiods}.
+If \(s=0\), the average is the identity and the above binarity
+conclusion alone gives no extra periods. In this case enlarge
+\(M\) by a factor two \emph{before} the argument (which leaves
+all its hypotheses valid), so \(s\ge1\). This proves the theorem.
+\end{proof}
+
+\begin{theorem}\label{fouroddall}
+No binary solution on the full lattice has odd coordinate
+periods in four distinct directions, with arbitrary odd periods.
+Consequently any hypothetical solution has odd coordinate
+periods in at most three directions.
+\end{theorem}
+\begin{proof}
+Use the exact phase components of Proposition~\ref{exactphasecomponents},
+applying commuting invariant-mean projections onto the four
+given odd periods. Their composition fixes \(f-2/9\).
+Each block meeting one of the prescribed directions becomes
+periodic in all its coordinates, with a common period obtained
+by multiplying the prescribed period by six. The fixed indices
+are periodic of period twelve. A component which is not
+fully periodic must therefore have a block avoiding all four
+prescribed directions. Call this a free block.
+
+A free triple uses all three remaining indices. Any second
+block then leaves at most two fixed indices, both among
+the four odd directions, whose fixed contributions to the
+base-1 equation are each at least \(-1\); they cannot sum
+to \(-4\). A free pair uses two of the three remaining indices.
+If there is a second pair, it cannot use two odd directions:
+the exact opposite-phase relation would, on taking a common
+odd multiple of their prescribed periods, give \(h_\alpha=-h_\alpha\).
+It must therefore use the one remaining non-odd index and
+one odd index, leaving three odd fixed indices, whose
+base-1 contributions total at least \(-3\). If the second
+block is a triple, there are two fixed indices, at least one
+odd, with combined base-1 contribution at least \(-3\).
+These possibilities are all inconsistent with the base-1
+equation of Theorem~\ref{pairtripleinfinite}. Thus any
+nonzero component with a free block has just that block.
+
+In a free-triple component the four odd fixed coordinates
+must all be primitive cube roots: each is an odd-order
+twelfth root, and four such base-1 contributions can sum to
+\(-4\) only if each equals \(-1\).
+In a free-pair component there is one further fixed index.
+If \(a\) of the four odd fixed values are one, their total
+contribution is \(3a-4\). The further index either has
+sixth power one and contribution in \(\{-2,-1,1,2\}\),
+or has sixth power minus one and contributes zero to base 1.
+The base-1 equation requires its contribution to be \(-3a\),
+so only the second case with \(a=0\) is possible.
+(The base-\(-1\) constraint then makes this further value
+\(\pm i\).) Again the four odd fixed values are all primitive
+cube roots.
+
+It follows that every component with a free block is
+annihilated by each of the four ternary-line polynomials
+\(L_i=I+T_i+T_i^2\) in the prescribed odd directions.
+All remaining components have a common full-rank period
+lattice, since there are finitely many and their coordinate
+periods divide a common multiple of twelve and the prescribed
+periods multiplied by six. Hence each \(L_i f\) is fully
+periodic. Applying Theorem~\ref{threeoddperiodiclines} to
+any three of the four directions gives the contradiction.
+\end{proof}
+
+\begin{remark}
+The preceding proof extends the finite fractional-part cube
+argument to an infinite configuration without an invariant
+mean over its nonperiodic directions: the average defining
+\(h\) is genuinely finite and dyadic, which is essential
+for the integrality inference. The theorem does not establish
+that an arbitrary solution has even one odd coordinate
+period. With only three given odd periods, a free pair can
+leave one odd fixed value equal to one, two odd fixed values
+primitive cube roots and two remaining fixed values equal
+to minus one; this is an actual common spectral-zero family
+(the fixed sum is \(-4\)). Thus the same annihilation of all
+three line sums is not automatic. No construction of a
+binary cover follows from that spectral example. Related
+literature rechecked: Williams \cite{Williams},
+Herva--Kari \cite{HKdecomp} and Bespalov et al.\ \cite{Bespalov}.
+No bibliographic priority is claimed for this AI-assisted
+draft argument.
+\end{remark}
+
 \section{Open directions}
 The smallest index left by these arguments is \(5184\).
 Theorem~\ref{universaltriple} closes the integral
@@ -10601,7 +10819,7 @@ but does not imply integrality of arbitrary parity projections.
 Proposition~\ref{fractionaltriplebox} supplies a necessary box-mass inequality even for fractional opposite differences.
 Proposition~\ref{pointwisedilation} removes the recurrence hypothesis in dilation, and Theorem~\ref{pairtripleinfinite} and Proposition~\ref{localboxinfinite} refine the infinite-lattice reduction into pairs and triples and exact local counts.
 Theorems~\ref{arbitraryresidueboxes} and~\ref{ternarysmoothing} give arbitrary-representative local counts and a dyadic ternary-smoothed configuration, while Proposition~\ref{ramifieddilationcongruences} imposes pointwise congruences at scales divisible by two or three. The sampled torus and smoothed configuration are not established to be exact binary covers.
-Theorems~\ref{independentridgeperiodization} and~\ref{fivecoordinateperiods} give exact binary periodic replacements for independent ridge directions and for configurations with five coordinate periods twelve. They do not establish that arbitrary configurations have independent ridge directions. Theorems~\ref{fouroddtwothree} and~\ref{fiveoddperiods} exclude four odd coordinate periods with two periods three, and five odd coordinate periods without any exponent bound, respectively, even on the full lattice. The higher parity orders, larger ternary groups, and the
+Theorems~\ref{independentridgeperiodization} and~\ref{fivecoordinateperiods} give exact binary periodic replacements for independent ridge directions and for configurations with five coordinate periods twelve. They do not establish that arbitrary configurations have independent ridge directions. Theorems~\ref{fouroddtwothree} and~\ref{fiveoddperiods} exclude four odd coordinate periods with two periods three, and five odd coordinate periods without any exponent bound, respectively, even on the full lattice. Theorem~\ref{fouroddall} supersedes these odd-period exclusions: four arbitrary odd coordinate periods are impossible, by the finite dyadic averaging criterion of Theorem~\ref{threeoddperiodiclines}. Three arbitrary odd periods are not yet excluded. The higher parity orders, larger ternary groups, and the
 existence question on the full lattice, including aperiodic
 configurations, remain open in this work.
 
