@@ -11774,8 +11774,224 @@ construction; the proof is an AI-assisted working argument.
 \end{remark}
 
 
+
+\section{Triangle geometry: compulsory parity words and a quarter-denominator obstruction}
+
+In this section the unsigned period quotient is the distinct-projective
+homocyclic triangle of Theorem~\ref{homocyclictriangle}, and the
+singleton basis and orientation are those of
+Theorem~\ref{triangledoublephase}. Write \(T_i\) for the three-element
+index set consisting of singleton \(i\) and the two pairs incident
+to \(i\) (in this section only, \(T_i\) denotes an index set, not a
+translation). The index \(0\) denotes the exceptional generator.
+
+\begin{proposition}\label{trianglepositivetrace}
+Let \(h\) be a nonnegative integer projection in the triangle
+geometry with mean \(2m/9\), \(m\) a positive integer prime to
+three. Then the integer trace \(w(J)=3\E_Kh\) of
+Theorem~\ref{homocyclictriangle} satisfies
+\[
+ w(0),w(1),w(2)\ge2.
+\]
+In particular no such integer projection exists with \(m=1\) or
+\(m=2\).
+\end{proposition}
+\begin{proof}
+Write \(h=w(J)/3+\sum_i H_i\) as in the proof of
+Theorem~\ref{triangledoublephase}. The support classification in
+that proof gives the following explicit form for each \(H_i\).
+A single normalized family gives
+\[
+ H_i(x)=F_i(x_i+d(br_j+cr_l)),
+ \qquad r_s=x_s\bmod3,
+\]
+where \(b,c\in\{1,-1\}\) and \(F_i\) is a real function on
+\(\Z/3^k\Z\). If both families occur then
+\[
+ H_i(x)=F_i^+(x_i+d(r_j-r_l))+
+        F_i^-(x_i-d(r_j-r_l)).
+\]
+This follows directly by grouping Fourier characters that are unit
+multiples of each normalized frequency. Each \(H_i\) is nonzero
+by minimality and has mean zero along \(K_i=\langle de_i\rangle\).
+In particular some difference along \(K_i\) is nonzero.
+
+For any prescribed value of \(J\), the variation of \(H_i\) along
+a given \(K_i\)-line can be reproduced on a line in that residue
+class of \(J\). In the single-family case, change the transverse
+residues to give the desired sum and compensate their change of
+\(br_j+cr_l\) by a translation of \(x_i\) by a multiple of \(d\).
+This preserves \(r_i\) because \(3\mid d\). In the double-family
+case preserve \(r_j-r_l\) and choose \(r_j+r_l\) to give the
+desired \(J\); these two linear constraints are independent over
+\(\F_3\). In either case the entire line of \(H_i\) values is
+preserved (with a suitable choice of its initial point). If \(w\)
+vanished at some \(J\), nonnegativity would force \(h=0\) on every
+\(K\)-coset there. All the separated \(K_i\)-variations would vanish
+on these cosets, contrary to the transport just proved.
+
+Suppose next \(w(J_0)=1\). On any \(K\)-coset with \(J=J_0\),
+separation and integrality express \(h\) as a nonnegative integer
+constant \(c_0\) plus three nonnegative integer functions \(U_i\)
+of the individual ternary socle coordinates. Indeed subtract the
+minimum of each separated term, and take \(c_0\) to be the
+minimum of \(h\) on the coset; differences of each separated
+term are integral since \(h\) is integral. The mean identity gives
+\[
+ 3c_0+\sum_i\sum_{t\in\F_3}U_i(t)=1.
+\]
+Thus \(c_0=0\) and exactly one \(U_i\) has total one, while the
+other two vanish. The zero-mean normalization gives
+\(G_i=3H_i=3U_i-\sum_t U_i(t)\) on the coset, and so
+\(G_i\bmod3\) takes only the values \(0,-1\) there.
+
+Use the reduced functions \(g_i=G_i\bmod3\) from the proof of
+Theorem~\ref{triangledoublephase}. They are well-defined on
+\(\F_3^3\), are affine in the two transverse residues for fixed
+\(r_i\), and a single-family \(g_i\) depends only on \(r_i\).
+A double-family \(g_i\) depends only on \(r_i,r_j-r_l\), by the
+displayed formula for \(H_i\) (use a fixed representative of
+\(x_i\) for each \(r_i\)). At fixed \(r_i\) on \(J=J_0\), the
+difference \(r_j-r_l\) ranges freely through \(\F_3\). An affine
+function of this difference with values only \(0,-1\) must be
+constant: a nonconstant affine function is surjective onto
+\(\F_3\). Consequently every double-family \(g_i\) also depends
+only on \(r_i\) on the whole residue cube. But
+\[
+ w(r_1+r_2+r_3)+\sum_i g_i(r)=0\pmod3
+\]
+has a nonzero mixed forward difference in any two distinct
+coordinates on its first term, equal to \(\sum_s w(s)=2m\)
+modulo three, while the other terms have zero mixed differences.
+This contradiction proves the proposition.
+\end{proof}
+
+\begin{theorem}\label{trianglecompulsorysigns}
+Suppose a mixed binary solution has the above minimal unsigned
+triangle quotient \(P'\), with actual primary groups \(P,Q\).
+Write \(g=\E_Q f\), and \(B_\chi=\sum_{p\in P}
+g(p)\overline{\chi(p)}\), \(\mathcal O=\Z[\zeta_{\exp P}]\),
+using the actual \(P\) even if \(P'\) is a proper quotient.
+Then:
+\begin{enumerate}
+\item Each of the three maximal socle normals contains an
+unsigned coefficient \(B_\chi\notin\mathcal O\). In particular
+the parity sign code contains all three words with supports
+\(T_1,T_2,T_3\), which are linearly independent.
+\item The order-three unsigned direction \(J\) also contains
+a coefficient \(B_\chi\notin\mathcal O\). In particular a common
+signed character is nontrivial on \(q_0\).
+\item The function \(2g\) is not integer-valued everywhere.
+There is no lift with elementary \(Q\) of any rank. There is
+also no lift with \(\operatorname{rank} Q\le2\), or with
+\(\operatorname{rank} Q=3\) and \(2Q\) cyclic (including the
+trivial subgroup).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Normalize the decomposition and trace of
+Proposition~\ref{trianglepositivetrace} by taking \(h=|Q|g\)
+and dividing by \(|Q|\). Thus \(g=W(J)/3+\sum_i H_i\),
+\(W=3\E_Kg\) is dyadic with sum two, and the three \(H_i\)
+retain the line transport property just proved. Suppose all
+coefficients in normal \(i\) are algebraic integral. For any
+\(b\in K_i\), the difference \(g(x+b)-g(x)\) is integral:
+only normal \(i\) contributes, so after multiplication by
+\(|P|\) the difference is a rational algebraic integer by
+Fourier inversion, and its denominator is a power of two.
+Here and below translations in \(P'\) may be represented by
+arbitrary lifts in \(P\), since \(g\) factors through \(P'\).
+Minimality supplies a nonzero such difference, necessarily
+\(1\) or \(-1\) by \(0\le g\le1\).
+
+Choose \(J\) with \(W(J)\le2/3\). Transport the same
+difference of \(H_i\) to this \(J\). On its \(K\)-coset the
+difference of \(g\) is independent of both other socle
+coordinates, by separation. The larger of its two values
+must be one for every choice of those coordinates, and
+therefore \(\E_Kg\ge1/3\), whereas \(W(J)/3\le2/9\).
+This contradiction proves the first nonintegrality assertion.
+By Lemmas~\ref{arbitraryparitycommon} and~\ref{signcodecommon},
+a nonintegral coefficient requires a nontrivial common signed
+character, whose highest sign power has support \(T_i\).
+Independence of the three sign words follows by inspecting
+the three singleton indices.
+
+If all order-three coefficients were integral, the differences
+\(W(s)-W(t)\) would be integers. Indeed the projected
+order-three part of \(g\) has precisely the constant and
+\(J\)-frequencies; multiply the differences by \(3|P|\)
+in the inverse formula and use their dyadic denominators.
+All three values of \(W\) would then have the same dyadic
+fractional part \(u\); their sum two implies \(3u\) is an
+integer, hence \(u=0\). A nonnegative integer triple summing
+to two has a zero, contrary to Proposition~\ref{trianglepositivetrace}
+applied to \(|Q|g\). Thus the order-three direction requires
+a nontrivial common signed character, necessarily nontrivial
+on \(q_0\) by Lemma~\ref{arbitraryparitycommon}.
+
+If \(2g\) were integral, apply Proposition~\ref{trianglepositivetrace}
+to \(h=2g\), \(m=2\). Its trace sums to four, impossible
+with all three entries at least two. This excludes all
+elementary \(Q\) by Theorem~\ref{arbitraryquant}. The three
+independent sign words exclude rank at most two.
+
+Finally suppose the rank is three and \(2Q\) is cyclic.
+The sign code is exactly the span of the three \(T_i\).
+All its words vanish at index \(0\); its nonzero weights
+are three and four, since a sum of two distinct triples
+has weight four and the sum of all three consists of
+the singleton indices. For any nontrivial common signed
+character at \(J\), the classification in
+Lemma~\ref{signcodecommon} therefore forces
+\(\operatorname{ord}(\psi(q_0))=2\) and
+\(\operatorname{ord}(\psi)>2\), with highest sign power
+of weight four. In fact order at least four at \(q_0\)
+would give a highest sign containing \(0\), or a word
+of weight two. Thus averaging the \(P\)-Fourier coefficient
+over two successive shifts by \(q_0\) makes twice every
+order-three unsigned coefficient integral.
+
+If \(2Q\) is trivial this already contradicts existence
+of the common character at \(J\). Otherwise \(Q\) has
+exactly one cyclic direct factor of order at least four.
+Every character of order at least four has the same
+highest nontrivial sign power: it is the sign of that
+factor. By the common character at \(J\), this sign has
+weight four. Hence no common signed character at a
+maximal unsigned frequency can have order at least four,
+because its highest sign would have weight three.
+Averaging over two shifts by any high generator, as in
+Theorem~\ref{arbitraryquant}, makes twice every maximal
+unsigned coefficient integral. The constant coefficient
+is already integral and all other unsigned coefficients
+vanish. Fourier inversion on the odd-order \(P\) now
+gives \(2g\) integral everywhere, the contradiction
+already proved.
+\end{proof}
+
+\begin{remark}
+The conclusion is uniform in the ternary exponent and does not
+assume that the full ternary quotient equals its unsigned quotient.
+For example, the rank-three parity group \(C_{2^s}\times C_2^2\)
+is excluded for every \(s\ge1\) in this triangle geometry.
+Any remaining rank-three parity group must have at least two
+cyclic factors of order at least four. Its order-three common
+characters are nontrivial on \(q_0\), with value \(-1\) there,
+and have highest signs of weight four. At least one maximal
+normal must have a common character of order at least four,
+since otherwise the same two-shift argument would give \(2g\)
+integral. The previous unsigned witness with \(m=16\) is not
+contradicted by the trace bound. The non-distinct projective
+geometries and larger mixed parity groups are not closed here.
+Related literature rechecked: Williams \cite{Williams},
+Herva--Kari \cite{HKdecomp}, Bespalov et al.\ \cite{Bespalov}.
+This is an AI-assisted working proof, with no priority claim
+or independent author validation yet.
+\end{remark}
+
 \section{Open directions}
-The smallest index left by these arguments is \(5184\).
+The smallest index left by these arguments is \(5184\). Theorem~\ref{trianglecompulsorysigns} excludes elementary parity and rank-three parity with cyclic double subgroup in the homocyclic distinct-projective triangle; it does not close the full triangle or unrestricted lattice.
 Theorem~\ref{universaltriple} closes the integral
 triple case uniformly for arbitrary primary groups,
 but does not imply integrality of arbitrary parity projections.
