@@ -19606,6 +19606,223 @@ assistance; no priority or formal verification
 claim is made.
 \end{remark}
 
+\section{Integral decomposition of the two-odd signed graphs}
+
+\begin{theorem}\label{triangleTopPairComponents}
+Assume the hypotheses of Corollary~\ref{triangleTopCubeSignedGraph}
+(in particular all actual top cubes are affine hyperplanes,
+full or empty). Fix a top sign with exactly two odd
+singleton coordinates \(i,j\), and denote its remaining
+coordinate by \(k\).
+Write \(U=U_a\) and \(b_1=(a_0,q_0)\),
+\(b_2=(a_k,q_k)\), \(b_3=(a_{ij},q_{ij})\) for the
+three even-exponent directions. Put \(H=\langle b_1,b_2,b_3\rangle\).
+Then \(U\) has period \(12b_l\) for each \(l\), and
+\[
+ U=A+B_1+B_2+B_3
+\]
+with integer-valued components of range contained in
+\(\{-1,0,1\}\). The Fourier support of \(A\) consists
+of the two-odd zeros having values \((-1,-1,\pm i)\)
+on \((b_1,b_2,b_3)\), in any order.
+The support of \(B_l\) consists of those having value
+\(-1\) on \(b_l\) and primitive cube-root values
+on the other two directions. Their physical supports
+are disjoint, and no two different supports can be
+adjacent at any dilation prime to six.
+In fact on each \(H\)-coset at most one of the four
+functions is nonzero. Each component is itself
+a signed eigenfunction with exactly four opposite-sign
+neighbours at each active point at every such dilation.
+\end{theorem}
+\begin{proof}
+By Corollary~\ref{triangleGeneralPairTernary}, each
+Fourier character of \(U\) has one of the two
+stated types on the three indicated directions,
+including the actual ternary factors.
+Consequently \(12b_l\) is a period.
+Let \(T_v U(x)=U(x+v)\), and put
+\[
+ P_l=\tfrac13(I+T_{4b_l}+T_{8b_l}),\qquad
+ A=P_1P_2P_3U,\qquad B=U-A .
+\]
+On the spectrum of \(U\) these are genuine projections.
+\(A\) has the first spectral type; \(B\)
+has the second with arbitrary position of the
+negative constant. In particular \(A\in27^{-1}\Z\)
+pointwise.
+On the eight shifts \(v=\sum_l6\epsilon_l b_l\),
+\(\epsilon_l\in\{0,1\}\), the function \(B\) is constant,
+while the sum of the eight values of \(A(x+v)\) is
+zero: each Fourier mode of \(A\) is negated by
+the shift in its unique quarter direction.
+As \(A(x+v)-A(x)=U(x+v)-U(x)\) is integral,
+we have \(8A(x)\in\Z\). Coprimality with 27
+proves \(A\in\Z\) and \(B\in\Z\).
+If \(A\) is nonzero anywhere on this eight-term orbit,
+it assumes both a positive and a negative integer
+value there. Since \(U=A+B\) stays between minus one
+and one and \(B\) is constant there, \(B=0\) on the
+orbit and the values of \(A\) lie between minus one
+and one. On the other orbits \(A=0\).
+Thus \(A,B\) have disjoint supports and the desired range.
+
+Put \(B_l=P_lB\). It projects exactly to the modes
+with negative constant at \(l\); the other two
+components average to zero under \(P_l\). Also
+\[
+ 2B_l=B-T_{3b_l}B .
+\]
+Thus \(B_l\) has denominator dividing both 2 and 3,
+and is integral. The three shifts \(3b_l\) negate
+the corresponding component and preserve the others.
+All eight independent sign choices are attained by
+composing these shifts, as identities on functions;
+independence of the group generators is not needed.
+Since \(B\) has modulus at most one, the sum of the
+absolute values of the three integer components
+at each point is at most one.
+
+For adjacent points \(x,y\) at any permitted dilation,
+\(U(x)U(y)\le0\) by the preceding signed graph result.
+If \(A(x)\ne0\) and \(B(y)\ne0\), translate both
+points by all 27 sums \(\sum_l4t_lb_l\), \(0\le t_l<3\).
+The first value stays equal to \(A(x)\), while at
+the second point the \(A\)-part stays zero and the
+\(B\)-part has mean zero. The product inequality
+forces every one of these \(B\)-values to be zero,
+a contradiction. If instead \(B_l(x)\ne0\) and
+\(B_m(y)\ne0\) for distinct \(l,m\), average the
+product inequality on the three shifts \(4t b_l\).
+\(B_l\) stays fixed, so all other components vanish
+at the translates of \(x\). At \(y\) the \(A\)-part
+and \(B_l\)-part stay zero, and the other two
+components have mean zero. Again the inequality
+forces zero at \(y\), a contradiction. Translation
+preserves adjacency even when the cyclic groups intersect.
+
+For the stronger assertion on \(H\)-cosets, fix a
+basepoint and pull back the functions along the map
+\((u_1,u_2,u_3)\mapsto x+\sum_lu_lb_l\).
+The pullback factors through \((\Z/12)^3\) because
+\(12b_l\) are periods (they need not be zero in the
+group). Use the independent residues
+\(r\in(\Z/4)^3\), \(s\in(\Z/3)^3\) by the Chinese
+remainder theorem. On this product \(A\) depends
+only on \(r\); \(B_l=(-1)^{r_l}V_l(s_m,s_n)\), where
+\(\{l,m,n\}=\{1,2,3\}\) and \(V_l\) has zero sum
+in each variable separately. If \(A\) and \(B_l\)
+were both nonzero on the coset, their supports
+would meet by independently choosing \(r,s\).
+If \(B_l,B_m\) were both nonzero, the projections
+of their supports onto the common ternary coordinate
+\(s_n\) each have size at least two by the separate
+zero-sum condition. These projections intersect.
+At an intersecting value independently choose the
+remaining two coordinates to get both nonzero,
+contradicting disjointness.
+
+All four projections commute with the dilated
+adjacency operators, hence each inherits eigenvalue
+minus four. By disjointness and nonadjacency, at
+a nonzero point of any component its nonzero
+neighbours are exactly those of \(U\), with opposite sign.
+\end{proof}
+
+\begin{corollary}\label{triangleTopPairMass}
+On an \(H\)-coset where \(A\) is nonzero, its support
+has relative density at least \(1/2\). On one where
+\(B_l\) is nonzero, its support has relative density
+\(4/9\) or \(6/9\). Consequently the mean of \(f\)
+over \(H+E\) on these cosets is respectively at
+least \(1/4\), or at least \(2/9\) or \(1/3\).
+If this mean is exactly \(2/9\) on a coset on which
+\(U\) is nonzero, the only possible type is a cubic
+component \(B_l\) whose two-variable pattern has
+four nonzero entries forming a signed rectangle.
+Every top cube based on the inactive part of that
+\(H\)-coset must be empty.
+\end{corollary}
+\begin{proof}
+In the order-four pullback of the preceding proof,
+multiply \(A\) by \((-1)^{r_1+r_2+r_3}\). Its spectrum
+gives an additive form \(\sum_l W_l(r_l)\), with
+\(W_l(r_l+2)=-W_l(r_l)\).
+The difference of two values obtained by adding
+2 in coordinate \(l\) shows \(2W_l\) is integral.
+The independent sign choices and the bound on
+\(A\) give \(\sum_l\max|W_l|\le1\).
+Thus at most two terms are nonzero. If only one
+is nonzero it is integral and has at least two
+nonzero values in its four-point domain.
+If two are nonzero each has maximum modulus \(1/2\).
+Integrality of the sum for every independently
+chosen pair forces both to have modulus \(1/2\)
+at every point; otherwise choosing a nonzero
+value of the other gives a half-integer.
+The sum is then nonzero on precisely half the
+product. In all cases the support density is at
+least \(1/2\).
+
+For \(B_l\) the signed \(3\)-by-\(3\) array has zero
+row and column sums. Each nonempty row has one plus
+and one minus entry, and there must be at least two
+nonempty rows. Hence there are four or six entries.
+In the four-entry case the active rows use the
+same two columns by zero column sums, and the signs alternate.
+
+The uniform pullback averages agree with averages
+on \(H\)-cosets: periods \(12b_l\) allow passage
+to the quotient by their subgroup, and every fibre
+of the surjective group map from \((\Z/12)^3\) to
+that quotient has the same size.
+At each active point the \(E\)-cube has density
+\(1/2\), by Corollary~\ref{triangleTopCubeSignedGraph}.
+Elsewhere its density is nonnegative.
+Averaging first over \(E\) then over \(H\) is the
+same as averaging over \(H+E\).
+The asserted bounds and equality statement follow.
+\end{proof}
+
+\begin{remark}
+These results are uniform in both primary exponents
+and apply in particular to the 8319 affine-only
+matrices in Proposition~\ref{triangleTopCubeLocal32}.
+They do not prove that the \(H+E\) marginal is
+identically \(2/9\); that would need a separate
+spectral argument. Nor does the signed equation
+on the three even directions alone rule out the
+components: on \((\Z/4)^3\), the function
+\((-1)^{r_1+r_2}\cos(\pi r_3/2)\) is a nonzero
+first-type example; on
+\(\Z/2\times(\Z/3)^2\), the function
+\((-1)^r(\mathbf1_{s+t=0}-\mathbf1_{s+t=1})\)
+is a nonzero second-type example. Both have
+exactly four opposite neighbours at active points
+in their three-direction signed graphs, but are
+not binary covers of the seven-dimensional lattice.
+If the exceptional direction has \(a\cdot h_0=1\),
+the cubic components must vanish, since each
+would have a nonzero neighbour along that direction.
+In that case all four opposite neighbours must
+lie in the two nonexceptional even directions,
+forcing \(U\) to be negated by both corresponding
+translations. Thus the quarter direction of \(A\)
+must be the exceptional one.
+
+The next step is to compare the coset mass bounds
+with actual unsigned and mixed marginal spectra,
+and to treat one-odd signs and nonaffine cubes
+separately. No entire additional matrix, minimum
+index or unrestricted case is claimed closed here.
+The related references \cite{Williams,HKdecomp,Bespalov}
+were checked at bibliographic and abstract level
+on 2 January 2027. The proof was developed with
+ChatGPT (OpenAI) assistance and remains a working-draft
+argument for author review; no independent formal
+verification or originality claim is made.
+\end{remark}
+
 \section{Open directions}
 The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent. Theorems~\ref{trianglethreequarter} and~\ref{trianglequartertrace}, and Corollary~\ref{triangletwoeight}, strengthen these: in the triangle with rank-three parity all three factors must have order at least four and at least two must have order at least eight. Theorem~\ref{triangletwononeighth} forces two distinct normals to have non-quarter-integral coefficients and excludes $C_8^2\times C_4$ as well. Theorem~\ref{triangleC8normalform} and Proposition~\ref{triangleC8residues} reduce the exponent-eight homocyclic parity group to four labelled parity correction triples and 27 necessary residue patterns; that case was open at that stage. Proposition~\ref{triangleC8exactcapacity} fixes all three line sums and Proposition~\ref{triangleC8edgewitness} constructs an exponent-eight unsigned witness obeying all projected edge inequalities. Theorem~\ref{triangleC8signedscreen} uses signed-fibre vanishing to exclude 800 of 896 necessary labelled geometries uniformly in the ternary exponent; 96 remain after that historical test. Corollary~\ref{triangleC8closed} now excludes the entire exponent-eight rank-three triangle (including those 96 geometries) using the saturated-socle obstruction in Theorem~\ref{trianglesaturated}. Proposition~\ref{triangleC16screen} starts the exponent-sixteen homocyclic parity case, leaving 189 necessary residue triples. Theorem~\ref{triangleeightuniform} strengthens the closure to every rank-three parity group with $8g$ integral. Theorem~\ref{trianglesixteendenom} forces two non-eighth-integral normals and three non-quarter-integral normals when $16g$ is integral. Corollary~\ref{triangleC16normalform} gives the four correction triples at $Q=C_{16}^3$; the remaining 189 residue patterns were open at that stage. Theorem~\ref{triangleactualrankthreeclosed} now excludes the entire distinct-projective triangle whenever the actual ternary rank is three, for arbitrary parity rank and exponent. Theorem~\ref{trianglehigherclean} further excludes every triangle with two clean non-quarter-integral normals, including all actual ternary ranks with parity rank three and $a_0\in3P$. Proposition~\ref{triangleactualrankfourclean} excludes 22 of 40 labelled mod-three extension spaces in actual ternary rank four with parity rank three. Corollary~\ref{trianglehigherallrankscreen} gives the analogous complete screen at ranks five through seven. Theorem~\ref{triangleshiftseparation} gives a separating parity translation criterion for contaminated normals and excludes them in combination with a clean non-quarter-integral normal. Proposition~\ref{triangleC16shiftscreen} excludes six additional rank-four and nine additional rank-five extension spaces for each $C_{16}^3$ parity correction triple. Theorem~\ref{triangletransverseseparation} removes the clean-normal requirement by exact transverse socle invariance, and allows different separation thresholds. Proposition~\ref{triangleC16thresholdscreen} excludes 90 of the 211 higher-rank extension spaces for each \(C_{16}^3\) correction triple (35 more than the earlier screen). Theorem~\ref{triangleC16twocorrectionsclosed} closes two entire exponent-sixteen correction triples without separation, via the top-cube low-trace obstruction. Theorem~\ref{triangleC16allcorrectionsclosed} closes the other two correction triples by a single integral low-plane marginal and an adjacent-point joint-marginal obstruction. Proposition~\ref{triangleTracePeriodCounts} gives an additional period screen for the two-full-axis homocyclic parity models at exponents 32, 64, 128 and 256; nonminimal models descend rather than being excluded. Theorem~\ref{triangleTraceUniform} now classifies all the trace survivors in three explicit families uniformly in the exponent; Proposition~\ref{triangleTraceGenericRidge} supplies a single-ridge and neighbouring-point obstruction for the generic family. Theorem~\ref{triangleGenericRidgeClosed} now eliminates that entire family in a full stabilizer quotient by an exact marginal saturation and a twisted unsigned-frequency argument. Theorem~\ref{triangleExceptionalRidgeClosed} eliminates all sixteen exceptional candidates by a pair-ridge average with constant even part, leaving only family (1). Theorem~\ref{triangleFirstSingleRidge} and Proposition~\ref{triangleFirstSingleScreen} close its nondegenerate single-ridge cases and reduce the two-full-axis screen to ten labelled corrections at each tested exponent from 32 through 1024. Theorem~\ref{triangleDegenerateRidgeClosed} eliminates the degenerate single ridge $a=n/2$ at every dyadic exponent by a two-subgroup absolute-mass bound, leaving eight labelled corrections at the six tested exponents. Theorem~\ref{triangleMinusFourClosed} eliminates the $a=n-4$ two-ridge correction under the exact screen hypothesis verified at those six exponents, leaving six labelled corrections. Theorem~\ref{triangleQuarterRidgesClosed} reduces this to two labelled corrections at the tested exponents, via strict mass bounds on the two auxiliary ridges and independent quarter shifts. Theorem~\ref{triangleFirstUniformWitnesses} now proves the complete first-family witness classification uniformly in the dyadic exponent, so the two residual corrections in this particular minimal-quotient family are the two orientations of \(a=0\) for every \(n\ge32\). Proposition~\ref{triangleZeroPairJointMass} forces exactly one occupied vertex per active four-point orbit and restricts activity of the quarter pair to a joint marginal equality set; Theorem~\ref{triangleZeroPairClosed} now eliminates the simultaneous quarter pair by reduction modulo two after odd-denominator ternary projection; the other five ridges of the zero correction remain open. Proposition~\ref{triangleZeroHalfResidual} shows that the $(-2,m,1)$ ridge is half-integral, with activity constant modulo four and subject to a single order-three marginal bound. Theorem~\ref{triangleZeroSecondPairClosed} strengthens this to parity-uniform activity and eliminates both remaining quarter ridges, leaving only $A,B,F$. Proposition~\ref{triangleZeroThreeRidges} gives half-integrality of the two remaining base ridges and a pointwise dichotomy on every active parity of $F$. Theorem~\ref{triangleZeroBaseAClosed} eliminates $A$ uniformly; Proposition~\ref{triangleZeroTwoRidgeActivity} constrains the common half-integral activity of the last two ridges $B,F$. Proposition~\ref{triangleZeroJointBF} gives a stronger joint-marginal bound, conditional closure for $H_F$-invariant $B$, and compulsory sign variation; Lemma~\ref{triangleZeroBSpectrum} reduces the remaining $B$ spectrum to six annihilators. Theorem~\ref{triangleZeroLastBFClosed} now eliminates both last ridges using cyclic marginals and additive separability, and Corollary~\ref{triangleTwoFullAxesClosed} closes the two-full-axis homocyclic family uniformly. Proposition~\ref{triangleGeneralCommonCongruences} begins the remaining homocyclic cases by a uniform modular test at the order-three unsigned normal for arbitrary normal orders. Theorem~\ref{triangleGeneralTop36} gives a uniform 36-candidate top-order period screen for arbitrary correction rows; Corollary~\ref{triangleGeneralPairTernary} classifies the exact two-odd signed zero constraints, and Proposition~\ref{triangleGeneralC32TopScreen} reduces the six remaining exponent-32 triples to 11100 labelled matrices. Proposition~\ref{triangleGeneralOneTernary} completes the top-order ternary root classification, and Proposition~\ref{triangleGeneralRankFour32} excludes 972 labelled matrix--rank-four evaluation-space pairs at exponent 32 by a leading-word screen. Homocyclic models with fewer than two full normal orders, nonhomocyclic groups, higher ranks, other unsigned geometries and the unrestricted lattice remain open.
 Theorem~\ref{universaltriple} closes the integral
