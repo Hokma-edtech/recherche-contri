@@ -19401,6 +19401,211 @@ is made. These draft arguments and computations were
 developed with ChatGPT (OpenAI) assistance.
 \end{remark}
 
+
+\section{A local binary screen using dilated top cubes}
+
+\begin{proposition}\label{triangleTopCubeDilationScreen}
+Keep the assumptions of Theorem~\ref{triangleGeneralTop36}.
+Identify \(E=Q[2]\) with \(\F_2^3\) using the singleton
+basis. Let \(S\subseteq\F_2^3\setminus\{0\}\) be its
+retained top signs, or any smaller valid necessary mask.
+For each generator \(q_v\) of order \(o_v\), put
+\[
+ h_v=\begin{cases}(o_v/2)q_v\in E,&o_v\ge4,\\
+ 0,&o_v\le2.\end{cases}
+\]
+The six nonexceptional \(h_v\) are the distinct vectors
+\(1,2,4,3,5,6\), in bit notation.
+Let \(\mathcal B_0\) be the subsets \(A\subseteq E\)
+whose nonconstant Walsh support lies in \(S\).
+Recursively delete \(A\in\mathcal B_j\) unless one
+can select \(B_{v,+},B_{v,-}\in\mathcal B_j\) with
+\[
+ A\cap B_{v,\pm}=A\cap(B_{v,\pm}+h_v)=\varnothing,\qquad
+ \sum_{v,\pm}|B_{v,\pm}|=32-4|A|.
+\]
+Every actual top cube lies in the terminal set
+\(\mathcal B_\infty\). If the union of its nonconstant
+Walsh supports does not span \(\F_2^3\), the full
+stabilizer quotient is impossible.
+\end{proposition}
+\begin{proof}
+At basepoint \(x=(p,q)\), put
+\(A=\{b\in E:f(x+b)=1\}\). The top sign projection
+is its Walsh coefficient, so \(A\in\mathcal B_0\).
+Let \(B_{v,\pm}\) be the subsets based at
+\(x\pm(a_v,q_v)\). Ordinary independence gives the
+first disjointness. If \(o_v\ge4\), choose a positive
+integer \(t\equiv1\pmod{\exp P}\) and
+\(t\equiv1+o_v/2\pmod{o_v}\), with \((t,6)=1\).
+The Chinese remainder theorem permits this, since
+\(o_v\) is a power of two and the exponent of \(P\)
+is a power of three. Proposition~\ref{pointwisedilation}
+gives independence at the dilated steps. The same
+neighbouring cube is shifted by \(h_v\) (for either
+sign, since \(2h_v=0\)). This gives the second
+disjointness; for \(o_v\le2\) it is redundant.
+Summing \eqref{eq} over \(x+E\) gives the displayed
+sum, retaining multiplicities even when neighbours
+coincide. Induction proves the assertion for each
+\(\mathcal B_j\); independent choices of neighbouring
+subsets only relax actual compatibility. The final
+span test follows by Walsh inversion: a nonzero
+annihilator of the union would be a global period.
+\end{proof}
+
+\begin{lemma}\label{triangleTopCubeAffineDilation}
+If \(111\notin S\) and the mask permits no two-point
+subset, every actual top cube is empty, full, or
+an affine hyperplane. More generally, a nonaffine
+four-point cube requires at least one two-point
+neighbour.
+\end{lemma}
+\begin{proof}
+Absence of \(111\) makes all occupied counts even.
+A four-point subset not an affine plane has trivial
+translation stabilizer: invariance under a nonzero
+translation would make it a union of two parallel
+pairs, an affine plane. For such a half cube \(A\),
+a half neighbour must equal its complement.
+In any of the six nonexceptional directions the
+second disjointness then requires \(A+h_v=A\),
+impossible. Full or six-point neighbours cannot be
+disjoint from \(A\). If no two-point neighbours
+occur, only the two exceptional neighbours can
+be occupied, contributing at most eight, whereas
+the required total is sixteen. This proves the
+general assertion. If the mask permits no two-point
+subset, it also permits no six-point subset by
+complementation, completing the proof.
+\end{proof}
+
+\begin{remark}
+The nonconstant Walsh support of a two-point subset
+with difference \(d\ne0\) is \(d^\perp\setminus\{0\}\).
+For a nonaffine four-point subset it is an affine
+plane of four signs not containing zero, as seen by
+reducing to \(\{0,e_1,e_2,e_3\}\).
+A six-point cube (complement of a pair of difference
+\(d\)) can have nonempty neighbours only in
+directions with \(h_v\in\{0,d\}\), each of size at
+most two. The required total eight forces \(d\) to
+be a singleton vector and \(h_0\in\{0,d\}\):
+absence of \(111\) forces \(d\cdot111=1\), and the
+six nonexceptional directions include each nonzero
+vector other than \(111\) once. This checks part
+of the local screen analytically.
+\end{remark}
+
+\begin{proposition}\label{triangleTopCubeLocal32}
+Apply Proposition~\ref{triangleTopCubeDilationScreen}
+to the six families surviving Proposition~
+\ref{triangleGeneralC32TopScreen}, before the additional
+ternary-space tests. In the table, affine means every
+terminal cube is empty, full or an affine hyperplane;
+pruned means at least one pattern was deleted. The
+last three columns count matrices permitting a terminal
+pattern of the indicated size or nonaffine type.
+\[
+\begin{array}{c|r|r|r|r|r|r}
+(d_1,d_2,d_3)&\text{matrices}&\text{affine}&\text{pruned}
+ &2&6&4\text{ nonaffine}\\\hline
+(32,16,4)&658&341&40&317&300&12\\
+(32,16,8)&472&246&54&226&210&24\\
+(32,16,16)&68&28&22&40&33&9\\
+(32,8,8)&5126&4344&682&782&392&32\\
+(16,16,8)&4206&3036&734&1170&786&52\\
+(16,16,16)&570&324&198&246&135&15\\\hline
+\text{total}&11100&8319&1730&2781&1856&144
+\end{array}
+\]
+No full matrix is rejected by this local screen alone.
+\end{proposition}
+\begin{proof}
+Enumerate the correction matrices and masks as in
+Proposition~\ref{triangleGeneralC32TopScreen}.
+For each mask and \(h_0\) enumerate the 256 binary
+subsets and compute integer Walsh sums. For each
+subset and direction collect the possible neighbour
+cardinalities under the two disjointness tests.
+Starting with the sum set \(\{0\}\), add these
+cardinalities twice per direction, truncating above
+\(32-4|A|\). Delete the subset if the target is
+absent; repeat to a fixed point.
+For the exceptional column \(c_0\), put
+\(d_0=\gcd(n,c_{0,1},c_{0,2},c_{0,3})\).
+If \(d_0<n/2\), \(h_0\) has coordinates
+\(c_{0,i}/d_0\bmod2\); otherwise it is zero.
+The calculation was executed in exact integer
+JavaScript arithmetic on 2 January 2027.
+The companion file \texttt{top\_cube\_local\_screen.cpp}
+implements the recurrence with a bitset of reachable
+sums; it has not been compiled in this run.
+Before the local test the affine counts were
+333, 238, 26, 4092, 2852, 294, totaling 7835.
+The local screen thus adds 484 affine-only matrices.
+The terminal support union equals the input mask
+in every tested case, explaining the absence of
+full matrix exclusions.
+\end{proof}
+
+\begin{corollary}\label{triangleTopCubeSignedGraph}
+For the 8319 affine-only matrices, define
+\[
+ U_a(x)=\tfrac14\sum_{b\in E}(-1)^{a\cdot b}f(x+b)
+ \quad(a\in S).
+\]
+Then \(U_a\in\{-1,0,1\}\), at most one \(U_a\)
+is nonzero at each point, and \(2\E_E f\) is integral.
+At a point with \(U_a(x)\ne0\), exactly four of the
+fourteen neighbours at every positive dilation
+\(t\) prime to six have value \(-U_a(x)\) and
+the same normal \(a\); all others are empty cubes.
+No such occupied neighbour can occur in a
+direction with \(a\cdot h_v=1\).
+At a zero of \(U_a\), its nonzero neighbours
+have equal positive and negative counts.
+\end{corollary}
+\begin{proof}
+The Walsh formula on an affine hyperplane gives the
+signed values; empty and full cubes give zero.
+At a half cube independence precludes a full
+neighbour; any half neighbour must be complementary,
+hence has the same normal and opposite signed value
+when based at the neighbouring point. Summing the
+dilated equation over the cube gives sixteen
+occupied neighbour vertices, hence four half
+neighbours. The shift \(h_v\) is available at
+scale \(t\) as well: take a unit \(t'\) equal to
+\(t\) modulo \(\exp P\) and \(t+o_v/2\) modulo
+\(o_v\) when \(o_v\ge4\). Disjointness then rules
+out \(a\cdot h_v=1\). Finally nonconstant Walsh
+projection of the dilated equation annihilates its
+constant right side, proving the last assertion.
+\end{proof}
+
+\begin{remark}
+For each sign in the last corollary, products at
+dilated neighbouring points are nonpositive and
+vanish in forbidden directions. Its spectral
+weights therefore obey directional nonpositive
+correlation inequalities and equalities in the
+forbidden directions. Averaging over units modulo
+the group exponent replaces each real character
+value by the normalized Ramanujan trace
+\(\mu(o)/\varphi(o)\) for its order \(o\).
+These constraints can be combined with the exact
+ternary classification in the preceding section.
+No original binary solution has been constructed
+and no full matrix has been excluded here.
+The related literature \cite{Williams,HKdecomp,Bespalov}
+was rechecked at bibliographic and abstract level
+on 2 January 2027. These draft derivations and
+computations were developed with ChatGPT (OpenAI)
+assistance; no priority or formal verification
+claim is made.
+\end{remark}
+
 \section{Open directions}
 The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent. Theorems~\ref{trianglethreequarter} and~\ref{trianglequartertrace}, and Corollary~\ref{triangletwoeight}, strengthen these: in the triangle with rank-three parity all three factors must have order at least four and at least two must have order at least eight. Theorem~\ref{triangletwononeighth} forces two distinct normals to have non-quarter-integral coefficients and excludes $C_8^2\times C_4$ as well. Theorem~\ref{triangleC8normalform} and Proposition~\ref{triangleC8residues} reduce the exponent-eight homocyclic parity group to four labelled parity correction triples and 27 necessary residue patterns; that case was open at that stage. Proposition~\ref{triangleC8exactcapacity} fixes all three line sums and Proposition~\ref{triangleC8edgewitness} constructs an exponent-eight unsigned witness obeying all projected edge inequalities. Theorem~\ref{triangleC8signedscreen} uses signed-fibre vanishing to exclude 800 of 896 necessary labelled geometries uniformly in the ternary exponent; 96 remain after that historical test. Corollary~\ref{triangleC8closed} now excludes the entire exponent-eight rank-three triangle (including those 96 geometries) using the saturated-socle obstruction in Theorem~\ref{trianglesaturated}. Proposition~\ref{triangleC16screen} starts the exponent-sixteen homocyclic parity case, leaving 189 necessary residue triples. Theorem~\ref{triangleeightuniform} strengthens the closure to every rank-three parity group with $8g$ integral. Theorem~\ref{trianglesixteendenom} forces two non-eighth-integral normals and three non-quarter-integral normals when $16g$ is integral. Corollary~\ref{triangleC16normalform} gives the four correction triples at $Q=C_{16}^3$; the remaining 189 residue patterns were open at that stage. Theorem~\ref{triangleactualrankthreeclosed} now excludes the entire distinct-projective triangle whenever the actual ternary rank is three, for arbitrary parity rank and exponent. Theorem~\ref{trianglehigherclean} further excludes every triangle with two clean non-quarter-integral normals, including all actual ternary ranks with parity rank three and $a_0\in3P$. Proposition~\ref{triangleactualrankfourclean} excludes 22 of 40 labelled mod-three extension spaces in actual ternary rank four with parity rank three. Corollary~\ref{trianglehigherallrankscreen} gives the analogous complete screen at ranks five through seven. Theorem~\ref{triangleshiftseparation} gives a separating parity translation criterion for contaminated normals and excludes them in combination with a clean non-quarter-integral normal. Proposition~\ref{triangleC16shiftscreen} excludes six additional rank-four and nine additional rank-five extension spaces for each $C_{16}^3$ parity correction triple. Theorem~\ref{triangletransverseseparation} removes the clean-normal requirement by exact transverse socle invariance, and allows different separation thresholds. Proposition~\ref{triangleC16thresholdscreen} excludes 90 of the 211 higher-rank extension spaces for each \(C_{16}^3\) correction triple (35 more than the earlier screen). Theorem~\ref{triangleC16twocorrectionsclosed} closes two entire exponent-sixteen correction triples without separation, via the top-cube low-trace obstruction. Theorem~\ref{triangleC16allcorrectionsclosed} closes the other two correction triples by a single integral low-plane marginal and an adjacent-point joint-marginal obstruction. Proposition~\ref{triangleTracePeriodCounts} gives an additional period screen for the two-full-axis homocyclic parity models at exponents 32, 64, 128 and 256; nonminimal models descend rather than being excluded. Theorem~\ref{triangleTraceUniform} now classifies all the trace survivors in three explicit families uniformly in the exponent; Proposition~\ref{triangleTraceGenericRidge} supplies a single-ridge and neighbouring-point obstruction for the generic family. Theorem~\ref{triangleGenericRidgeClosed} now eliminates that entire family in a full stabilizer quotient by an exact marginal saturation and a twisted unsigned-frequency argument. Theorem~\ref{triangleExceptionalRidgeClosed} eliminates all sixteen exceptional candidates by a pair-ridge average with constant even part, leaving only family (1). Theorem~\ref{triangleFirstSingleRidge} and Proposition~\ref{triangleFirstSingleScreen} close its nondegenerate single-ridge cases and reduce the two-full-axis screen to ten labelled corrections at each tested exponent from 32 through 1024. Theorem~\ref{triangleDegenerateRidgeClosed} eliminates the degenerate single ridge $a=n/2$ at every dyadic exponent by a two-subgroup absolute-mass bound, leaving eight labelled corrections at the six tested exponents. Theorem~\ref{triangleMinusFourClosed} eliminates the $a=n-4$ two-ridge correction under the exact screen hypothesis verified at those six exponents, leaving six labelled corrections. Theorem~\ref{triangleQuarterRidgesClosed} reduces this to two labelled corrections at the tested exponents, via strict mass bounds on the two auxiliary ridges and independent quarter shifts. Theorem~\ref{triangleFirstUniformWitnesses} now proves the complete first-family witness classification uniformly in the dyadic exponent, so the two residual corrections in this particular minimal-quotient family are the two orientations of \(a=0\) for every \(n\ge32\). Proposition~\ref{triangleZeroPairJointMass} forces exactly one occupied vertex per active four-point orbit and restricts activity of the quarter pair to a joint marginal equality set; Theorem~\ref{triangleZeroPairClosed} now eliminates the simultaneous quarter pair by reduction modulo two after odd-denominator ternary projection; the other five ridges of the zero correction remain open. Proposition~\ref{triangleZeroHalfResidual} shows that the $(-2,m,1)$ ridge is half-integral, with activity constant modulo four and subject to a single order-three marginal bound. Theorem~\ref{triangleZeroSecondPairClosed} strengthens this to parity-uniform activity and eliminates both remaining quarter ridges, leaving only $A,B,F$. Proposition~\ref{triangleZeroThreeRidges} gives half-integrality of the two remaining base ridges and a pointwise dichotomy on every active parity of $F$. Theorem~\ref{triangleZeroBaseAClosed} eliminates $A$ uniformly; Proposition~\ref{triangleZeroTwoRidgeActivity} constrains the common half-integral activity of the last two ridges $B,F$. Proposition~\ref{triangleZeroJointBF} gives a stronger joint-marginal bound, conditional closure for $H_F$-invariant $B$, and compulsory sign variation; Lemma~\ref{triangleZeroBSpectrum} reduces the remaining $B$ spectrum to six annihilators. Theorem~\ref{triangleZeroLastBFClosed} now eliminates both last ridges using cyclic marginals and additive separability, and Corollary~\ref{triangleTwoFullAxesClosed} closes the two-full-axis homocyclic family uniformly. Proposition~\ref{triangleGeneralCommonCongruences} begins the remaining homocyclic cases by a uniform modular test at the order-three unsigned normal for arbitrary normal orders. Theorem~\ref{triangleGeneralTop36} gives a uniform 36-candidate top-order period screen for arbitrary correction rows; Corollary~\ref{triangleGeneralPairTernary} classifies the exact two-odd signed zero constraints, and Proposition~\ref{triangleGeneralC32TopScreen} reduces the six remaining exponent-32 triples to 11100 labelled matrices. Proposition~\ref{triangleGeneralOneTernary} completes the top-order ternary root classification, and Proposition~\ref{triangleGeneralRankFour32} excludes 972 labelled matrix--rank-four evaluation-space pairs at exponent 32 by a leading-word screen. Homocyclic models with fewer than two full normal orders, nonhomocyclic groups, higher ranks, other unsigned geometries and the unrestricted lattice remain open.
 Theorem~\ref{universaltriple} closes the integral
