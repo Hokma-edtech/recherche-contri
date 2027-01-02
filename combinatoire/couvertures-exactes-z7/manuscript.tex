@@ -34,7 +34,7 @@ differences of coset means by parity translations. A joint
 argument for two characters and an averaging argument on two
 coordinate directions close the remaining cases. At order 3888,
 a signed ternary four-cube classification and invariant two-direction
-layer marginals eliminate the remaining triple characters. A further degree-two marginal argument excludes nonzero integral opposite-layer differences of triple order-four characters for arbitrary primary group orders. Four arbitrary odd coordinate periods are also excluded without assuming full periodicity. A triple-correlation Laurent-polynomial argument excludes even a single coordinate period three on the full lattice; every odd coordinate period must consequently be divisible by nine. Coordinate and two-coordinate diagonal periods prime to three are excluded on the full lattice, and the minimal unsigned finite quotient has nonzero, pairwise distinct generator images up to sign, with projective multiplicities at most three. For a minimal homocyclic unsigned quotient of rank three, the distinct-projective-class case reduces to a triangle geometry with three separated maximal socle normals. In this triangle, every rank-three parity group of exponent at most eight is excluded by a saturated-socle signed Fourier argument. If the actual ternary group also has rank three, incompatible parity marginals exclude the triangle for every parity group, without an exponent bound. For actual ternary rank four and parity rank three, an eighth-order marginal argument excludes 22 of the 40 possible mod-three extension spaces of the triangle. Transverse socle invariance removes the clean-normal hypothesis for separating parity shifts, and a variable-threshold screen excludes 90 of 211 higher-rank extension spaces for homocyclic parity of exponent sixteen. A mixed-character obstruction and a same-coset exact certificate show that one separating normal suffices at this exponent, raising the total to 102 of 211. A mod-three top-cube mask, a single integral marginal on the low trace planes and an exact capacity obstruction close the entire distinct-projective homocyclic triangle at parity group $C_{16}^3$, in all actual ternary ranks. At parity exponent thirty-two, a new top-cube mask and exact screen impose affine-hyperplane restrictions on low trace cubes for 872 labelled two-full-axis correction quadruples. A rational trace obstruction forces additional genuine parity periods in 1112 of the 1168 labelled two-full-axis correction quadruples at exponent 32, leaving 56 in a full stabilizer quotient; analogous exact screens at exponents 64, 128 and 256 leave 104, 200 and 392 respectively. The exact trace-survivor count is then proved uniformly as $3n/2+8$ for every dyadic $n\ge16$, with three explicit coefficient families and a single-ridge signed difference constraint on the generic family. A saturated-sign marginal and a twisted cyclotomic contradiction then eliminate the entire generic family in a full stabilizer quotient, leaving at most $n/2+16$ labelled trace-survivor candidates. A second exact joint marginal excludes the sixteen exceptional candidates as well, leaving at most $n/2$ labelled corrections in the two-full-axis homocyclic screen. A further joint-marginal argument closes every nondegenerate single-ridge correction in this last family, and an exact screen leaves at most ten labelled corrections at each tested exponent from 32 through 1024. A two-subgroup absolute-mass argument closes the degenerate single ridge uniformly; an independent-ridge half-integrality obstruction closes the $a=n-4$ correction at the six tested exponents, leaving at most six labelled corrections in this screen. The existence question on
+layer marginals eliminate the remaining triple characters. A further degree-two marginal argument excludes nonzero integral opposite-layer differences of triple order-four characters for arbitrary primary group orders. Four arbitrary odd coordinate periods are also excluded without assuming full periodicity. A triple-correlation Laurent-polynomial argument excludes even a single coordinate period three on the full lattice; every odd coordinate period must consequently be divisible by nine. Coordinate and two-coordinate diagonal periods prime to three are excluded on the full lattice, and the minimal unsigned finite quotient has nonzero, pairwise distinct generator images up to sign, with projective multiplicities at most three. For a minimal homocyclic unsigned quotient of rank three, the distinct-projective-class case reduces to a triangle geometry with three separated maximal socle normals. In this triangle, every rank-three parity group of exponent at most eight is excluded by a saturated-socle signed Fourier argument. If the actual ternary group also has rank three, incompatible parity marginals exclude the triangle for every parity group, without an exponent bound. For actual ternary rank four and parity rank three, an eighth-order marginal argument excludes 22 of the 40 possible mod-three extension spaces of the triangle. Transverse socle invariance removes the clean-normal hypothesis for separating parity shifts, and a variable-threshold screen excludes 90 of 211 higher-rank extension spaces for homocyclic parity of exponent sixteen. A mixed-character obstruction and a same-coset exact certificate show that one separating normal suffices at this exponent, raising the total to 102 of 211. A mod-three top-cube mask, a single integral marginal on the low trace planes and an exact capacity obstruction close the entire distinct-projective homocyclic triangle at parity group $C_{16}^3$, in all actual ternary ranks. At parity exponent thirty-two, a new top-cube mask and exact screen impose affine-hyperplane restrictions on low trace cubes for 872 labelled two-full-axis correction quadruples. A rational trace obstruction forces additional genuine parity periods in 1112 of the 1168 labelled two-full-axis correction quadruples at exponent 32, leaving 56 in a full stabilizer quotient; analogous exact screens at exponents 64, 128 and 256 leave 104, 200 and 392 respectively. The exact trace-survivor count is then proved uniformly as $3n/2+8$ for every dyadic $n\ge16$, with three explicit coefficient families and a single-ridge signed difference constraint on the generic family. A saturated-sign marginal and a twisted cyclotomic contradiction then eliminate the entire generic family in a full stabilizer quotient, leaving at most $n/2+16$ labelled trace-survivor candidates. A second exact joint marginal excludes the sixteen exceptional candidates as well, leaving at most $n/2$ labelled corrections in the two-full-axis homocyclic screen. A further joint-marginal argument closes every nondegenerate single-ridge correction in this last family, and an exact screen leaves at most ten labelled corrections at each tested exponent from 32 through 1024. A two-subgroup absolute-mass argument closes the degenerate single ridge uniformly; an independent-ridge half-integrality obstruction closes the $a=n-4$ correction at the six tested exponents, leaving at most six labelled corrections in this screen. Two independent quarter shifts in a three-ridge decomposition close both quarter corrections at the tested exponents, leaving only the two orientations of $a=0$. The existence question on
 the full lattice remains open in this work.
 \end{abstract}
 \maketitle
@@ -17307,8 +17307,142 @@ residual cases, where pairwise surjectivity need not
 imply joint surjectivity of all ridge arguments.
 \end{remark}
 
+
+\section{Three ridges with independent quarter shifts}
+
+\begin{theorem}\label{triangleQuarterRidgesClosed}
+In the orientation of family (1) of
+Theorem~\ref{triangleTraceUniform}, let \(n\ge32\),
+\(h=n/4\), and \(a=h\) or \(3h\).
+Suppose that the normalized odd-third-coordinate
+witnesses of the joint screen are exactly
+\[
+ (0,m-1-a,1),\quad (a,m-1+a,1),\quad (m-1,m,1).
+\]
+Then \(f=T_{mq_3}f\).
+This screen hypothesis holds at each of the six
+tested exponents \(32,64,128,256,512,1024\).
+\end{theorem}
+\begin{proof}
+Let \(r_A,r_B,r_C\) denote the three characters written
+as additive ridge maps into \(C_n\), in the order
+displayed above. Their odd-frequency supports are
+disjoint (normalize the third coordinate to one).
+Write \(D=A+B+C\) for the real odd opposite difference
+decomposed along the three ridges; each summand is
+the average of \(D\) over its own parity kernel and
+is antiperiodic under a ridge shift by \(m\).
+For ridge \(A\), the subgroup and even-frequency
+argument of Theorem~\ref{triangleFirstSingleRidge}
+still applies to its marginal, giving
+\(|A|\le2/3\).
+
+On ridge \(B\) the exponent list is
+\[
+ (m,a,m-1+a,1,m-1-a,m+1,m).
+\]
+The constant coefficient forces
+\(\chi(a_0)=\chi(a_{23})=1\).
+The self-negative basis class \(a\) has coefficient
+proportional to \(\chi(a_1)-\chi(a_1)^{-1}\),
+forcing \(\chi(a_1)=1\) because the root has odd order.
+The two other distinct nonconstant basis classes
+give \(\chi(a_3)=\chi(a_{13})\) and
+\(\chi(a_2)=\chi(a_{12})\).
+(The two odd classes are disjoint since \(h\ge8\).)
+Hence \(B\) is invariant under
+\[
+ H_B=\langle a_0,a_{23},a_1,a_3-a_{13},a_2-a_{12}\rangle.
+\]
+On ridge \(C\) the list is
+\[
+ (m,m-1,m,1,a-1,m+a,a+1).
+\]
+The constant and self-negative classes similarly
+force \(\chi(a_0)=\chi(a_2)=\chi(a_{13})=1\).
+The two odd opposite pairs have exponents summing
+to \(m\), giving inverse ternary values:
+\(\chi(a_1)=\chi(a_3)^{-1}\),
+\(\chi(a_{12})=\chi(a_{23})^{-1}\).
+Thus \(C\) is invariant under
+\[
+ H_C=\langle a_0,a_2,a_{13},a_1+a_3,a_{12}+a_{23}\rangle.
+\]
+These coefficient comparisons hold for every odd
+ridge power, by dyadic Galois normalization.
+
+Both subgroups contain \(a_0\) and have surjective
+image under \(J\) (via \(a_1\) or \(a_2\)).
+Consequently \(\E_{H_B}g=\E_{H_C}g=2/9\).
+For either subgroup, on even ridge frequency \(z\)
+the signed multiplier is
+\[
+ 8+2(-1)^{z/2}
+          +2(U+U^{-1}+V+V^{-1}),
+\]
+where the dyadic exponents of the two signed roots
+are odd multiples of \(z\). The constant eight
+includes the contribution of both constant-class
+generators, and the self-negative generator
+contributes \(2(-1)^{z/2}\).
+For \(z\notin\{0,m\}\) the relative dyadic trace
+kills the two signed pairs, leaving at least six.
+At \(z=m\) the first two terms sum to ten
+and the last terms are at least minus eight.
+Thus the even parts of the two averaged marginals
+are just \(2/9\), giving the strict bounds
+\[
+                     |B|\le4/9,\qquad |C|\le4/9.
+\]
+
+We do not assume the three ridge maps jointly
+surject onto \(C_n^3\). Rather, the map
+\[
+ q\longmapsto(r_A(q),r_C(q),q^{(1)}+2q^{(2)}\bmod4)
+\]
+surjects onto \(C_n^2\times C_4\).
+Indeed \(r_C-r_A=(m-1)q^{(1)}+(a+1)q^{(2)}\).
+For any fixed value of this difference, choose
+\(q^{(2)}\), then solve uniquely for \(q^{(1)}\)
+since \(m-1\) is odd. Modulo four the solution
+satisfies \(q^{(1)}\equiv q^{(2)}-(r_C-r_A)\),
+so \(q^{(1)}+2q^{(2)}\) attains every residue.
+Finally \(q^{(3)}\) sets \(r_A\) arbitrarily.
+As \(r_B-r_A=a(q^{(1)}+2q^{(2)})\), this
+permits shifting \(r_B\) by \(m\) with \(r_A,r_C\)
+fixed, or shifting \(r_C\) by \(m\) with \(r_A,r_B\)
+fixed. Subtracting the corresponding integer
+values of \(D\) shows \(2B,2C\in\Z\).
+Their strict bounds imply \(B=C=0\).
+Now \(A=D\) is integer-valued, and \(|A|\le2/3\)
+forces \(A=0\).
+
+For the finite screen, we repeated the exact full-grid
+loop in Theorem~\ref{triangleMinusFourClosed}, replacing
+the choice of \(a\) by each of \(h,3h\), and asserting
+\[
+ \operatorname{set}(\mathrm{out})=
+ \{(0,(m-1-a)\bmod n),(a,(m-1+a)\bmod n),(m-1,m)\}.
+\]
+All twelve assertions passed on 2 January 2027.
+The witness classification at untested higher exponents
+is not claimed.
+\end{proof}
+
+\begin{remark}
+Theorems~\ref{triangleDegenerateRidgeClosed},
+\ref{triangleMinusFourClosed} and
+\ref{triangleQuarterRidgesClosed} leave only the two
+orientations of the correction \(a=0\) at the six
+tested exponents. Its seven normalized witnesses
+cannot be assumed to have independently variable
+ridge arguments. The quarter-shift proof explicitly
+avoids this stronger and false assumption for
+three ridges.
+\end{remark}
+
 \section{Open directions}
-The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent. Theorems~\ref{trianglethreequarter} and~\ref{trianglequartertrace}, and Corollary~\ref{triangletwoeight}, strengthen these: in the triangle with rank-three parity all three factors must have order at least four and at least two must have order at least eight. Theorem~\ref{triangletwononeighth} forces two distinct normals to have non-quarter-integral coefficients and excludes $C_8^2\times C_4$ as well. Theorem~\ref{triangleC8normalform} and Proposition~\ref{triangleC8residues} reduce the exponent-eight homocyclic parity group to four labelled parity correction triples and 27 necessary residue patterns; that case was open at that stage. Proposition~\ref{triangleC8exactcapacity} fixes all three line sums and Proposition~\ref{triangleC8edgewitness} constructs an exponent-eight unsigned witness obeying all projected edge inequalities. Theorem~\ref{triangleC8signedscreen} uses signed-fibre vanishing to exclude 800 of 896 necessary labelled geometries uniformly in the ternary exponent; 96 remain after that historical test. Corollary~\ref{triangleC8closed} now excludes the entire exponent-eight rank-three triangle (including those 96 geometries) using the saturated-socle obstruction in Theorem~\ref{trianglesaturated}. Proposition~\ref{triangleC16screen} starts the exponent-sixteen homocyclic parity case, leaving 189 necessary residue triples. Theorem~\ref{triangleeightuniform} strengthens the closure to every rank-three parity group with $8g$ integral. Theorem~\ref{trianglesixteendenom} forces two non-eighth-integral normals and three non-quarter-integral normals when $16g$ is integral. Corollary~\ref{triangleC16normalform} gives the four correction triples at $Q=C_{16}^3$; the remaining 189 residue patterns were open at that stage. Theorem~\ref{triangleactualrankthreeclosed} now excludes the entire distinct-projective triangle whenever the actual ternary rank is three, for arbitrary parity rank and exponent. Theorem~\ref{trianglehigherclean} further excludes every triangle with two clean non-quarter-integral normals, including all actual ternary ranks with parity rank three and $a_0\in3P$. Proposition~\ref{triangleactualrankfourclean} excludes 22 of 40 labelled mod-three extension spaces in actual ternary rank four with parity rank three. Corollary~\ref{trianglehigherallrankscreen} gives the analogous complete screen at ranks five through seven. Theorem~\ref{triangleshiftseparation} gives a separating parity translation criterion for contaminated normals and excludes them in combination with a clean non-quarter-integral normal. Proposition~\ref{triangleC16shiftscreen} excludes six additional rank-four and nine additional rank-five extension spaces for each $C_{16}^3$ parity correction triple. Theorem~\ref{triangletransverseseparation} removes the clean-normal requirement by exact transverse socle invariance, and allows different separation thresholds. Proposition~\ref{triangleC16thresholdscreen} excludes 90 of the 211 higher-rank extension spaces for each \(C_{16}^3\) correction triple (35 more than the earlier screen). Theorem~\ref{triangleC16twocorrectionsclosed} closes two entire exponent-sixteen correction triples without separation, via the top-cube low-trace obstruction. Theorem~\ref{triangleC16allcorrectionsclosed} closes the other two correction triples by a single integral low-plane marginal and an adjacent-point joint-marginal obstruction. Proposition~\ref{triangleTracePeriodCounts} gives an additional period screen for the two-full-axis homocyclic parity models at exponents 32, 64, 128 and 256; nonminimal models descend rather than being excluded. Theorem~\ref{triangleTraceUniform} now classifies all the trace survivors in three explicit families uniformly in the exponent; Proposition~\ref{triangleTraceGenericRidge} supplies a single-ridge and neighbouring-point obstruction for the generic family. Theorem~\ref{triangleGenericRidgeClosed} now eliminates that entire family in a full stabilizer quotient by an exact marginal saturation and a twisted unsigned-frequency argument. Theorem~\ref{triangleExceptionalRidgeClosed} eliminates all sixteen exceptional candidates by a pair-ridge average with constant even part, leaving only family (1). Theorem~\ref{triangleFirstSingleRidge} and Proposition~\ref{triangleFirstSingleScreen} close its nondegenerate single-ridge cases and reduce the two-full-axis screen to ten labelled corrections at each tested exponent from 32 through 1024. Theorem~\ref{triangleDegenerateRidgeClosed} eliminates the degenerate single ridge $a=n/2$ at every dyadic exponent by a two-subgroup absolute-mass bound, leaving eight labelled corrections at the six tested exponents. Theorem~\ref{triangleMinusFourClosed} eliminates the $a=n-4$ two-ridge correction under the exact screen hypothesis verified at those six exponents, leaving six labelled corrections. Higher parity exponents and ranks, other unsigned geometries and the unrestricted lattice remain open.
+The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent. Theorems~\ref{trianglethreequarter} and~\ref{trianglequartertrace}, and Corollary~\ref{triangletwoeight}, strengthen these: in the triangle with rank-three parity all three factors must have order at least four and at least two must have order at least eight. Theorem~\ref{triangletwononeighth} forces two distinct normals to have non-quarter-integral coefficients and excludes $C_8^2\times C_4$ as well. Theorem~\ref{triangleC8normalform} and Proposition~\ref{triangleC8residues} reduce the exponent-eight homocyclic parity group to four labelled parity correction triples and 27 necessary residue patterns; that case was open at that stage. Proposition~\ref{triangleC8exactcapacity} fixes all three line sums and Proposition~\ref{triangleC8edgewitness} constructs an exponent-eight unsigned witness obeying all projected edge inequalities. Theorem~\ref{triangleC8signedscreen} uses signed-fibre vanishing to exclude 800 of 896 necessary labelled geometries uniformly in the ternary exponent; 96 remain after that historical test. Corollary~\ref{triangleC8closed} now excludes the entire exponent-eight rank-three triangle (including those 96 geometries) using the saturated-socle obstruction in Theorem~\ref{trianglesaturated}. Proposition~\ref{triangleC16screen} starts the exponent-sixteen homocyclic parity case, leaving 189 necessary residue triples. Theorem~\ref{triangleeightuniform} strengthens the closure to every rank-three parity group with $8g$ integral. Theorem~\ref{trianglesixteendenom} forces two non-eighth-integral normals and three non-quarter-integral normals when $16g$ is integral. Corollary~\ref{triangleC16normalform} gives the four correction triples at $Q=C_{16}^3$; the remaining 189 residue patterns were open at that stage. Theorem~\ref{triangleactualrankthreeclosed} now excludes the entire distinct-projective triangle whenever the actual ternary rank is three, for arbitrary parity rank and exponent. Theorem~\ref{trianglehigherclean} further excludes every triangle with two clean non-quarter-integral normals, including all actual ternary ranks with parity rank three and $a_0\in3P$. Proposition~\ref{triangleactualrankfourclean} excludes 22 of 40 labelled mod-three extension spaces in actual ternary rank four with parity rank three. Corollary~\ref{trianglehigherallrankscreen} gives the analogous complete screen at ranks five through seven. Theorem~\ref{triangleshiftseparation} gives a separating parity translation criterion for contaminated normals and excludes them in combination with a clean non-quarter-integral normal. Proposition~\ref{triangleC16shiftscreen} excludes six additional rank-four and nine additional rank-five extension spaces for each $C_{16}^3$ parity correction triple. Theorem~\ref{triangletransverseseparation} removes the clean-normal requirement by exact transverse socle invariance, and allows different separation thresholds. Proposition~\ref{triangleC16thresholdscreen} excludes 90 of the 211 higher-rank extension spaces for each \(C_{16}^3\) correction triple (35 more than the earlier screen). Theorem~\ref{triangleC16twocorrectionsclosed} closes two entire exponent-sixteen correction triples without separation, via the top-cube low-trace obstruction. Theorem~\ref{triangleC16allcorrectionsclosed} closes the other two correction triples by a single integral low-plane marginal and an adjacent-point joint-marginal obstruction. Proposition~\ref{triangleTracePeriodCounts} gives an additional period screen for the two-full-axis homocyclic parity models at exponents 32, 64, 128 and 256; nonminimal models descend rather than being excluded. Theorem~\ref{triangleTraceUniform} now classifies all the trace survivors in three explicit families uniformly in the exponent; Proposition~\ref{triangleTraceGenericRidge} supplies a single-ridge and neighbouring-point obstruction for the generic family. Theorem~\ref{triangleGenericRidgeClosed} now eliminates that entire family in a full stabilizer quotient by an exact marginal saturation and a twisted unsigned-frequency argument. Theorem~\ref{triangleExceptionalRidgeClosed} eliminates all sixteen exceptional candidates by a pair-ridge average with constant even part, leaving only family (1). Theorem~\ref{triangleFirstSingleRidge} and Proposition~\ref{triangleFirstSingleScreen} close its nondegenerate single-ridge cases and reduce the two-full-axis screen to ten labelled corrections at each tested exponent from 32 through 1024. Theorem~\ref{triangleDegenerateRidgeClosed} eliminates the degenerate single ridge $a=n/2$ at every dyadic exponent by a two-subgroup absolute-mass bound, leaving eight labelled corrections at the six tested exponents. Theorem~\ref{triangleMinusFourClosed} eliminates the $a=n-4$ two-ridge correction under the exact screen hypothesis verified at those six exponents, leaving six labelled corrections. Theorem~\ref{triangleQuarterRidgesClosed} reduces this to two labelled corrections at the tested exponents, via strict mass bounds on the two auxiliary ridges and independent quarter shifts. Higher parity exponents and ranks, other unsigned geometries and the unrestricted lattice remain open.
 Theorem~\ref{universaltriple} closes the integral
 triple case uniformly for arbitrary primary groups,
 but does not imply integrality of arbitrary parity projections.
