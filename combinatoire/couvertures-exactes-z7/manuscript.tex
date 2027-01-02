@@ -17018,8 +17018,152 @@ eliminating it and the other multiple-witness cases
 is the next task. No binary construction is obtained.
 \end{remark}
 
+
+\section{The degenerate single ridge: a two-subgroup obstruction}
+
+\begin{theorem}\label{triangleDegenerateRidgeClosed}
+Under the hypotheses of Theorem~\ref{triangleTraceUniform},
+family (1) with \(a=m=n/2\) satisfies \(f=T_{mq_3}f\)
+for every dyadic \(n\ge16\), in either orientation.
+In particular it cannot occur in a full binary stabilizer quotient.
+\end{theorem}
+\begin{proof}
+We use the orientation \(t=m,b=m,c=0\). First we show that
+the sole normalized odd-third-coordinate witness of the joint
+mask and trace test is \((x,y,z)=(0,-1,1)\), uniformly in \(n\).
+Put \(E(u)=\omega^u+\omega^{-u}\), interpreted in the signed
+dyadic basis modulo three. The list of exponents is
+\[
+ (m,x,y,1,x+y+m,x+1+m,y+1).
+\]
+Both \(x,y\) odd are excluded by Lemma~\ref{triangleTop111General}.
+If both are even, the three odd vectors in the mask must all
+coincide. Thus \(x\in\{m,m-2\}\), \(y\in\{0,-2\}\).
+The two choices with \(x=m-2\) fail the trace inequality,
+and \((m,0)\) fails the constant coefficient modulo three.
+For \((m,-2)\) the constant coefficient vanishes but the
+remaining even contribution \(2E(-2)\) is nonzero modulo three.
+
+If \(x,y\) have opposite parity, there are two even exponents
+besides \(m\): they are \(y,x+1+m\) if \(x\) is odd, and
+\(x,y+1\) otherwise. The constant-coefficient congruence and
+trace inequality require either both to be zero, or one to
+equal \(m\) and the other to have zero vector \(E\).
+The zero-vector exponents are \(m/2,3m/2\), since the even
+part has no further contributions. For clarity write \(h\)
+for either of these two values; \(E(h-1)=-E(h+1)\).
+If \(x\) is odd, the two-zero case is \((m-1,0)\),
+whose odd sum is \(2E(1)\). The one-negative cases are
+\((h-1-m,m)\) and \((-1,h)\), whose odd sums are respectively
+\(2E(x)\) and \(2E(1)+2E(h+1)\).
+If \(y\) is odd, the two-zero case \((0,-1)\) passes.
+The one-negative cases are \((m,h-1)\) and \((h,m-1)\),
+whose odd sums are respectively \(2E(h-1)+2E(1)\) and
+\(-2E(h+1)\). All displayed nonzero sums have nonzero
+signed-basis reduction: in the two-vector cases the
+supports are disjoint since \(n\ge16\).
+This proves uniqueness. Direct full \((x,y)\)-grid screens
+in integer arithmetic at \(n=16,32,64,128,256,512,1024\)
+also return exactly \((0,n-1)\) at each exponent.
+
+Let \(r(q)=-q^{(2)}+q^{(3)}\). The odd opposite
+difference \(D=f-T_{mq_3}f\) is invariant under the parity
+kernel of \(r\). As in the preceding remark, at each of its
+spectral modes the ternary character annihilates \(a_0\);
+the roots at indices \(1,23\) are primitive cube roots.
+The exact odd coefficient equality is
+\[
+ \chi(a_3)+\chi(a_2)^{-1}
+   =\chi(a_{13})+\chi(a_{12})^{-1}.
+\]
+The common sum is nonzero (the roots have odd order),
+so the two unordered pairs coincide. Hence every such
+mode annihilates at least one of the two subgroups
+\[
+ H_1=\langle a_0,a_3-a_{13},a_2-a_{12}\rangle,\qquad
+ H_2=\langle a_0,a_3+a_{12},a_2+a_{13}\rangle
+ \quad\text{of }P.
+\]
+There is no assertion that all modes choose the same subgroup.
+
+For \(i=1,2\) let \(M_i\) be the average of \(f\) over
+\(H_i\) and the parity kernel of \(r\).
+On the parity ridge the generator exponents are
+\((m,0,-1,1,m-1,m+1,0)\).
+For characters trivial on \(H_i\), the multiplier at ridge
+frequency \(z\) has in both cases the form
+\[
+ 4+2(-1)^z+X+X^{-1}+Y+Y^{-1}
+       +(1+(-1)^z)(U+U^{-1}+V+V^{-1}),
+\]
+where \(X=\chi(a_1),Y=\chi(a_{23})\) and the dyadic
+parts of \(U,V\) have exponents \(z,-z\) (up to inversion).
+Indeed for \(H_1\) the cancelling pairs are
+\((3,13),(2,12)\), and for \(H_2\) they are
+\((3,12),(2,13)\) with inverse ternary values.
+For even \(z\notin\{0,m\}\) the relative dyadic trace
+kills the last two terms, leaving at least \(2\).
+For \(z=m\) the multiplier has the form
+\[
+ 6+X+X^{-1}+Y+Y^{-1}-2(R+R^{-1}+S+S^{-1})
+\]
+with ternary roots \(R,S\). The ternary trace argument
+of Theorem~\ref{triangleFirstSingleRidge} excludes its
+vanishing: the only trace pairs are \((-2,2)\) and
+\((2,4)\), and in either case an odd-order root would
+have to sum with its inverse to zero.
+Consequently the even ridge component of \(M_i\) is
+exactly \(\E_{H_i}g\), where \(g=\E_Q f\).
+Using the pointwise binary inequality
+\(\lvert D\rvert\le f+T_{mq_3}f\) and the ridge
+invariance of \(D\) yields, for all \(p,q\),
+\[
+       \E_{H_i}|D|(p,q)\le 2\E_{H_i}g(p).
+\]
+
+Both subgroups contain \(a_0\); the unsigned three-point
+trace is \(W(J)/3\) by Theorem~\ref{homocyclictriangle},
+where \(W\) takes values \(1/2,1/2,1\) by
+Theorem~\ref{triangletwoquarter}. This gives the bound
+\(\E_{H_2}|D|\le2/3\).
+For \(H_1\) there is a stronger bound: in the unsigned
+triangle \(J(a_3-a_{13})=-1\) in \(\F_3\).
+The image \(J(H_1)\) is therefore all of \(\F_3\).
+Averaging \(W(J)/3\) over \(H_1\) gives \(2/9\),
+and thus \(\E_{H_1}|D|\le4/9\).
+
+For any \(v\in H_2\), the difference
+\(D(p+v,q)-D(p,q)\) is invariant under \(H_1\):
+modes trivial on \(H_2\) disappear and the others
+are trivial on \(H_1\). Its value is an integer.
+Averaging the triangle inequality over \(H_1\) gives
+\[
+ |D(p+v,q)-D(p,q)|
+ \le \E_{H_1}|D|(p+v,q)+\E_{H_1}|D|(p,q)
+ \le8/9.
+\]
+The integer difference must vanish. Thus \(D\) is
+invariant under \(H_2\) itself even if its original
+spectrum mixed both alternatives. Finally
+\(\lvert D\rvert=\E_{H_2}|D|\le2/3\) and integrality
+give \(D=0\), as required.
+\end{proof}
+
+\begin{remark}
+This eliminates the two labelled \(a=n/2\) corrections
+at every exponent, not just the tested ones.
+At exponents \(32,64,128,256,512,1024\), the remaining
+upper bound from Proposition~\ref{triangleFirstSingleScreen}
+is now eight labelled corrections, with
+\(a\in\{0,n/4,3n/4,n-4\}\) in the displayed orientation.
+The other multiple-ridge cases, the uniform single-witness
+screen outside the tested exponents, and nonhomocyclic
+parity descents remain open. No binary construction or
+general nonexistence conclusion follows.
+\end{remark}
+
 \section{Open directions}
-The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent. Theorems~\ref{trianglethreequarter} and~\ref{trianglequartertrace}, and Corollary~\ref{triangletwoeight}, strengthen these: in the triangle with rank-three parity all three factors must have order at least four and at least two must have order at least eight. Theorem~\ref{triangletwononeighth} forces two distinct normals to have non-quarter-integral coefficients and excludes $C_8^2\times C_4$ as well. Theorem~\ref{triangleC8normalform} and Proposition~\ref{triangleC8residues} reduce the exponent-eight homocyclic parity group to four labelled parity correction triples and 27 necessary residue patterns; that case was open at that stage. Proposition~\ref{triangleC8exactcapacity} fixes all three line sums and Proposition~\ref{triangleC8edgewitness} constructs an exponent-eight unsigned witness obeying all projected edge inequalities. Theorem~\ref{triangleC8signedscreen} uses signed-fibre vanishing to exclude 800 of 896 necessary labelled geometries uniformly in the ternary exponent; 96 remain after that historical test. Corollary~\ref{triangleC8closed} now excludes the entire exponent-eight rank-three triangle (including those 96 geometries) using the saturated-socle obstruction in Theorem~\ref{trianglesaturated}. Proposition~\ref{triangleC16screen} starts the exponent-sixteen homocyclic parity case, leaving 189 necessary residue triples. Theorem~\ref{triangleeightuniform} strengthens the closure to every rank-three parity group with $8g$ integral. Theorem~\ref{trianglesixteendenom} forces two non-eighth-integral normals and three non-quarter-integral normals when $16g$ is integral. Corollary~\ref{triangleC16normalform} gives the four correction triples at $Q=C_{16}^3$; the remaining 189 residue patterns were open at that stage. Theorem~\ref{triangleactualrankthreeclosed} now excludes the entire distinct-projective triangle whenever the actual ternary rank is three, for arbitrary parity rank and exponent. Theorem~\ref{trianglehigherclean} further excludes every triangle with two clean non-quarter-integral normals, including all actual ternary ranks with parity rank three and $a_0\in3P$. Proposition~\ref{triangleactualrankfourclean} excludes 22 of 40 labelled mod-three extension spaces in actual ternary rank four with parity rank three. Corollary~\ref{trianglehigherallrankscreen} gives the analogous complete screen at ranks five through seven. Theorem~\ref{triangleshiftseparation} gives a separating parity translation criterion for contaminated normals and excludes them in combination with a clean non-quarter-integral normal. Proposition~\ref{triangleC16shiftscreen} excludes six additional rank-four and nine additional rank-five extension spaces for each $C_{16}^3$ parity correction triple. Theorem~\ref{triangletransverseseparation} removes the clean-normal requirement by exact transverse socle invariance, and allows different separation thresholds. Proposition~\ref{triangleC16thresholdscreen} excludes 90 of the 211 higher-rank extension spaces for each \(C_{16}^3\) correction triple (35 more than the earlier screen). Theorem~\ref{triangleC16twocorrectionsclosed} closes two entire exponent-sixteen correction triples without separation, via the top-cube low-trace obstruction. Theorem~\ref{triangleC16allcorrectionsclosed} closes the other two correction triples by a single integral low-plane marginal and an adjacent-point joint-marginal obstruction. Proposition~\ref{triangleTracePeriodCounts} gives an additional period screen for the two-full-axis homocyclic parity models at exponents 32, 64, 128 and 256; nonminimal models descend rather than being excluded. Theorem~\ref{triangleTraceUniform} now classifies all the trace survivors in three explicit families uniformly in the exponent; Proposition~\ref{triangleTraceGenericRidge} supplies a single-ridge and neighbouring-point obstruction for the generic family. Theorem~\ref{triangleGenericRidgeClosed} now eliminates that entire family in a full stabilizer quotient by an exact marginal saturation and a twisted unsigned-frequency argument. Theorem~\ref{triangleExceptionalRidgeClosed} eliminates all sixteen exceptional candidates by a pair-ridge average with constant even part, leaving only family (1). Theorem~\ref{triangleFirstSingleRidge} and Proposition~\ref{triangleFirstSingleScreen} close its nondegenerate single-ridge cases and reduce the two-full-axis screen to ten labelled corrections at each tested exponent from 32 through 1024. Higher parity exponents and ranks, other unsigned geometries and the unrestricted lattice remain open.
+The smallest index left by these arguments is \(5184\). Theorems~\ref{trianglecompulsorysigns} and~\ref{triangletwoquarter} exclude elementary parity, rank-three parity with cyclic double subgroup, and $C_4^2\times C_2$ in the homocyclic distinct-projective triangle. Corollary~\ref{trianglefiltration} gives further restrictions for higher parity exponent. Theorems~\ref{trianglethreequarter} and~\ref{trianglequartertrace}, and Corollary~\ref{triangletwoeight}, strengthen these: in the triangle with rank-three parity all three factors must have order at least four and at least two must have order at least eight. Theorem~\ref{triangletwononeighth} forces two distinct normals to have non-quarter-integral coefficients and excludes $C_8^2\times C_4$ as well. Theorem~\ref{triangleC8normalform} and Proposition~\ref{triangleC8residues} reduce the exponent-eight homocyclic parity group to four labelled parity correction triples and 27 necessary residue patterns; that case was open at that stage. Proposition~\ref{triangleC8exactcapacity} fixes all three line sums and Proposition~\ref{triangleC8edgewitness} constructs an exponent-eight unsigned witness obeying all projected edge inequalities. Theorem~\ref{triangleC8signedscreen} uses signed-fibre vanishing to exclude 800 of 896 necessary labelled geometries uniformly in the ternary exponent; 96 remain after that historical test. Corollary~\ref{triangleC8closed} now excludes the entire exponent-eight rank-three triangle (including those 96 geometries) using the saturated-socle obstruction in Theorem~\ref{trianglesaturated}. Proposition~\ref{triangleC16screen} starts the exponent-sixteen homocyclic parity case, leaving 189 necessary residue triples. Theorem~\ref{triangleeightuniform} strengthens the closure to every rank-three parity group with $8g$ integral. Theorem~\ref{trianglesixteendenom} forces two non-eighth-integral normals and three non-quarter-integral normals when $16g$ is integral. Corollary~\ref{triangleC16normalform} gives the four correction triples at $Q=C_{16}^3$; the remaining 189 residue patterns were open at that stage. Theorem~\ref{triangleactualrankthreeclosed} now excludes the entire distinct-projective triangle whenever the actual ternary rank is three, for arbitrary parity rank and exponent. Theorem~\ref{trianglehigherclean} further excludes every triangle with two clean non-quarter-integral normals, including all actual ternary ranks with parity rank three and $a_0\in3P$. Proposition~\ref{triangleactualrankfourclean} excludes 22 of 40 labelled mod-three extension spaces in actual ternary rank four with parity rank three. Corollary~\ref{trianglehigherallrankscreen} gives the analogous complete screen at ranks five through seven. Theorem~\ref{triangleshiftseparation} gives a separating parity translation criterion for contaminated normals and excludes them in combination with a clean non-quarter-integral normal. Proposition~\ref{triangleC16shiftscreen} excludes six additional rank-four and nine additional rank-five extension spaces for each $C_{16}^3$ parity correction triple. Theorem~\ref{triangletransverseseparation} removes the clean-normal requirement by exact transverse socle invariance, and allows different separation thresholds. Proposition~\ref{triangleC16thresholdscreen} excludes 90 of the 211 higher-rank extension spaces for each \(C_{16}^3\) correction triple (35 more than the earlier screen). Theorem~\ref{triangleC16twocorrectionsclosed} closes two entire exponent-sixteen correction triples without separation, via the top-cube low-trace obstruction. Theorem~\ref{triangleC16allcorrectionsclosed} closes the other two correction triples by a single integral low-plane marginal and an adjacent-point joint-marginal obstruction. Proposition~\ref{triangleTracePeriodCounts} gives an additional period screen for the two-full-axis homocyclic parity models at exponents 32, 64, 128 and 256; nonminimal models descend rather than being excluded. Theorem~\ref{triangleTraceUniform} now classifies all the trace survivors in three explicit families uniformly in the exponent; Proposition~\ref{triangleTraceGenericRidge} supplies a single-ridge and neighbouring-point obstruction for the generic family. Theorem~\ref{triangleGenericRidgeClosed} now eliminates that entire family in a full stabilizer quotient by an exact marginal saturation and a twisted unsigned-frequency argument. Theorem~\ref{triangleExceptionalRidgeClosed} eliminates all sixteen exceptional candidates by a pair-ridge average with constant even part, leaving only family (1). Theorem~\ref{triangleFirstSingleRidge} and Proposition~\ref{triangleFirstSingleScreen} close its nondegenerate single-ridge cases and reduce the two-full-axis screen to ten labelled corrections at each tested exponent from 32 through 1024. Theorem~\ref{triangleDegenerateRidgeClosed} eliminates the degenerate single ridge $a=n/2$ at every dyadic exponent by a two-subgroup absolute-mass bound, leaving eight labelled corrections at the six tested exponents. Higher parity exponents and ranks, other unsigned geometries and the unrestricted lattice remain open.
 Theorem~\ref{universaltriple} closes the integral
 triple case uniformly for arbitrary primary groups,
 but does not imply integrality of arbitrary parity projections.
